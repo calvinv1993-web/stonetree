@@ -577,7 +577,23 @@ const Fx = (() => {
     cauldron: '130,255,110', teleport: '190,130,255', lava: '255,90,30', window: '255,200,120', shot: '255,213,74', you: '255,230,190', fire: '255,120,40', energy: '200,140,255', poison: '140,255,100',
   };
   // What burns in the open and so flickers; every other light (a lantern behind glass, a crystal, a rune stone) is steady
-  const FLAMES = new Set(['torch', 'wall_torch', 'campfire', 'brazier', 'smith_hearth']);
+  const FLAMES = new Set(['torch', 'wall_torch', 'campfire', 'brazier', 'smith_hearth', 'candelabra', 'votive_rack']);
+  // How each kind of light looks at night (phase 4: local light): its warm glow (a faint colour laid in its pool, never
+  // over the dark round it), how strongly it flickers and how slowly its flame breathes, how wide its pool is, and the
+  // fall-off of its pool (HOLES). A candle: small and soft, barely moving; a torch: warmer, alive; a fire basket: wide,
+  // in slow waves; a lantern behind glass: steady. Coloured lights (crystals, portals) keep their own colour, faintly.
+  const CANDLE = { glow: '255,198,132', tint: 0.11, flicker: 0.035, slow: 3, hole: 'candle' };
+  const TORCH = { glow: '255,170,92', tint: 0.16, flicker: 0.07, slow: 4 };
+  const FIRE = { glow: '255,152,74', tint: 0.17, flicker: 0.055, slow: 7, wide: 1.12 };
+  const LAMP = { glow: '255,208,146', tint: 0.12 };
+  const LOOKS = {
+    candelabra: CANDLE, votive_rack: CANDLE, torch: TORCH, wall_torch: TORCH, campfire: FIRE, brazier: FIRE, smith_hearth: FIRE,
+    lantern: LAMP, lamppost: LAMP, temple_lantern_se: LAMP, lighthouse_lamp_lit: LAMP, window_gothic: { glow: '255,204,140', tint: 0.07 },
+    west_front_2: { glow: '255,204,140', tint: 0.07 }, opening: { glow: '255,198,128', tint: 0.09 },
+    crystal: { glow: '130,200,255', tint: 0.07 }, obelisk: { glow: '130,215,255', tint: 0.06 }, teleport: { glow: '190,140,255', tint: 0.07 },
+    cauldron: { glow: '140,230,120', tint: 0.06 }, lava: { glow: '255,110,50', tint: 0.1, flicker: 0.03, slow: 9 },
+  };
+  const LOOK_PLAIN = { tint: 0, flicker: 0.06, slow: 4 }; // (a fire field, a shot, a spell: as they were)
   // (the time the light takes each frame, for the performance test: js/bench.js)
   const stats = { lightMs: 0, lights: 0, roofs: 0 }; // (and this frame's pools of light and flat roof tiles drawn)
   function light(view, screen, pv, amount, underground) {
@@ -588,7 +604,8 @@ const Fx = (() => {
   }
   function lightLayer(view, screen, pv, amount, underground) {
     if (amount <= 0.02) return; // (broad day)
-    const lights = [{ x: pv.x, y: pv.y, r: now < player.lightUntil ? 6.5 : 3.5, color: LIGHT_COLORS.you, flicker: false }];
+    // (your own light: below ground a little wider, so the way ahead can be seen while the dark round it still threatens)
+    const lights = [{ x: pv.x, y: pv.y, r: now < player.lightUntil ? 6.5 : underground ? 4 : 3.5, color: LIGHT_COLORS.you, flicker: false }];
     // other players' torchlight lights up the night for everyone, as in Tibia
     for (const c of players) {
       if (c === player || c.dead || c.z !== player.z || !(now < c.lightUntil)) continue;
@@ -637,14 +654,21 @@ const Fx = (() => {
       for (let i = 0; i + 1 < e.points.length; i++) { const t = now - e.start - i * e.step; if (t >= 0 && t < 220) lights.push({ x: e.points[i + 1].x, y: e.points[i + 1].y, r: 2.2 * (1 - t / 220), color: LIGHT_COLORS.energy, flicker: true }); }
     }
     for (const f of fields) if (f.z === player.z && f.kind !== 'magic_wall') lights.push({ x: f.x, y: f.y, r: 1.6, color: LIGHT_COLORS[f.kind] || '255,150,60', flicker: f.kind === 'fire' });
-    // fire breathes: a slow swell, a quick flutter and a sputter now and then, never in step
-    const flick = l => 1 + 0.05 * Math.sin(now / 160 + l.x * 7 + l.y * 3) + 0.035 * Math.sin(now / 47 + l.x * 13) + 0.025 * Math.sin(now / 19 + l.y * 5);
-    const rad = l => l.r * TILE * SCALE * (l.flicker ? flick(l) : 1);
+    // fire breathes, each flame on its own: a slow swell and a quicker flutter, from soft noise that moves on 25 times a
+    // second (whatever the frame rate: the night needn't be made again between), never in step, never a regular beat
+    const tick = Math.floor(now / 40);
+    const flick = l => {
+      const p = LOOKS[l.kind] || LOOK_PLAIN, seed = l.x * 73.1 + l.y * 151.7;
+      return 1 + (p.flicker ?? 0.04) * (1.3 * (noise(tick / (p.slow || 4), seed) - 0.5) + 0.7 * (noise(tick / 1.5, seed + 17) - 0.5));
+    };
+    const rad = l => l.r * TILE * SCALE * (l.flicker ? flick(l) : 1) * ((LOOKS[l.kind] || LOOK_PLAIN).wide || 1);
+    const holeOf = l => (l.soft ? 'soft' : (LOOKS[l.kind] || LOOK_PLAIN).hole || 'yours');
     if (amount > 0.02) {
       dctx.setTransform(LIGHT_RES, 0, 0, LIGHT_RES, 0, 0); // (drawn in overlay pixels, kept at LIGHT_RES)
       dctx.globalCompositeOperation = 'source-over';
       dctx.clearRect(0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
       const night = underground ? `rgba(4,3,10,${amount})` : `rgba(6,12,40,${Math.min(0.92, amount * 1.3)})`;
+      const warmth = Math.min(1, amount / 0.6); // (the glows fade with the dusk and dawn, as the pools do)
       dctx.fillStyle = night;
       dctx.fillRect(0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
       dctx.globalCompositeOperation = 'destination-out';
@@ -687,10 +711,23 @@ const Fx = (() => {
         for (const l of lights) { // pools of light, every one clear as your own torchlight (no coloured haze over them)
           if (floorOf(l) !== f) continue;
           const up = l.z === undefined ? 0 : l.z - view.z; // (a kept light: drawn where its floor is, shifted up-left)
-          const yours = !l.soft, [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
+          const [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
           if (l.arrow !== undefined) { if (onView(sx, sy, r)) arrowLight(sx, sy, rad(l), l.arrow, arrowPicture('hole')); continue; }
-          if (onView(sx, sy, r)) { dctx.drawImage(holePicture(yours ? 'yours' : 'soft'), sx - r, sy - r, r * 2, r * 2); stats.lights++; }
+          if (onView(sx, sy, r)) { dctx.drawImage(holePicture(holeOf(l)), sx - r, sy - r, r * 2, r * 2); stats.lights++; }
         }
+        // then the warm glow of each in its pool (a faint colour, the night's own pixels: no layer more), on its floor
+        // before the roofs over it are laid, so nothing shines through a floor; laid behind the night (destination-over),
+        // so it shows only as far as the light has cleared it: no warm haze over the dark round a pool
+        dctx.globalCompositeOperation = 'destination-over';
+        for (const l of lights) {
+          const p = l.kind && LOOKS[l.kind];
+          if (!p || !p.tint || floorOf(l) !== f) continue;
+          const up = l.z === undefined ? 0 : l.z - view.z, [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1) * 0.8;
+          if (!onView(sx, sy, r)) continue;
+          dctx.globalAlpha = p.tint * warmth;
+          dctx.drawImage(glowPicture(p.glow), sx - r, sy - r, r * 2, r * 2);
+        }
+        dctx.globalAlpha = 1;
       }
       dctx.globalCompositeOperation = 'source-over';
       dctx.globalAlpha = 1;
@@ -722,7 +759,16 @@ const Fx = (() => {
     if (!o) outlines.set(r, o = Sprites.raisedRoofOutline(r.x1 - r.x0 + 1, r.y1 - r.y0 + 1).map(([px, py]) => [px / TILE, py / TILE]));
     return o;
   };
-  const lightOf = (id, x, y, z, r) => ({ x, y, z, r, color: LIGHT_COLORS[id] || '255,190,110', flicker: FLAMES.has(id), kind: id });
+  // (a lamp or torch hung on a wall shines into the room it faces, not half into the wall: its pool sits 0.4 of a tile
+  // out from the wall, south of a wall running east-west, east of one running north-south, as the wall's face is seen)
+  const lightOf = (id, x, y, z, r) => {
+    let lx = x, ly = y;
+    if (THINGS[id].onWall) {
+      const wall = (wx, wy) => { const t = map.get(wx, wy, z); return !!t && t.items.some(i => THINGS[i].wall); };
+      if ((wall(x, y - 1) || wall(x, y + 1)) && !wall(x - 1, y) && !wall(x + 1, y)) lx += 0.4; else ly += 0.4;
+    }
+    return { x: lx, y: ly, z, r, color: LIGHT_COLORS[id] || '255,190,110', flicker: FLAMES.has(id), kind: id };
+  };
   function sourcesOf(cx, cy, z, below) { // what a chunk holds itself: its lights, the lights indoors, its doors and windows, its roofs
     const key = `s:${z}:${cx}:${cy}:${below ? 1 : 0}`;
     let c = kept.get(key);
@@ -801,22 +847,45 @@ const Fx = (() => {
   }
   // A pool of light, made once: how much of the night it takes away, from its middle out
   // (a light clears it as your torchlight does; light out of a window only a glimmer)
-  const HOLES = { yours: [1, 0.85], soft: [0.5, 0.25] }, holes = new Map();
+  // (a natural fall-off, from the middle (d 0) to the edge (1): as strong as before in its heart (falling gently to the
+  // plateau at d0), then easing out to nothing with a smooth step, flat at the edge, so no ring shows where it ends;
+  // a candle's heart is smaller and softer, a window's a glimmer)
+  const HOLES = { yours: [1, 0.85, 0.45], candle: [0.92, 0.7, 0.3], soft: [0.5, 0.25, 0.45] }, holes = new Map();
+  const fallOff = (g, size, rgb, [a, b, d0]) => {
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    for (let i = 0; i <= 20; i++) {
+      const d = i / 20, t = (d - d0) / (1 - d0), v = d < d0 ? a + (b - a) * d / d0 : b * (1 - t * t * (3 - 2 * t));
+      grad.addColorStop(d, `rgba(${rgb},${v.toFixed(4)})`);
+    }
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+  };
   function holePicture(kind) {
     let c = holes.get(kind);
     if (!c) {
       c = document.createElement('canvas');
-      c.width = c.height = 64;
-      const g = c.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32), [a, b] = HOLES[kind];
-      grad.addColorStop(0, `rgba(0,0,0,${a})`);
-      grad.addColorStop(0.45, `rgba(0,0,0,${b})`);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 64, 64);
+      c.width = c.height = 128;
+      fallOff(c.getContext('2d'), 128, '0,0,0', HOLES[kind]);
       holes.set(kind, c);
     }
     return c;
   }
+  // A light's warm glow, made once per colour (a dozen at most, 64 x 64 each): strongest in the middle, gone well before
+  // the pool's edge
+  const glows = new Map();
+  function glowPicture(rgb) {
+    let c = glows.get(rgb);
+    if (!c) {
+      c = document.createElement('canvas');
+      c.width = c.height = 64;
+      fallOff(c.getContext('2d'), 64, rgb, [1, 0.6, 0.25]);
+      glows.set(rgb, c);
+    }
+    return c;
+  }
+  // Soft noise for a flame: a value for each whole step, eased from one to the next
+  const hash01 = (k, seed) => { const v = Math.sin(k * 12.9898 + seed * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const noise = (t, seed) => { const k = Math.floor(t), f = t - k, a = hash01(k, seed), b = hash01(k + 1, seed); return a + (b - a) * f * f * (3 - 2 * f); };
   // A soft arrowhead (pointing right), made once: as a hole in the night ('hole'), or as a glow of a colour
   const arrows = new Map();
   function arrowPicture(kind) {
