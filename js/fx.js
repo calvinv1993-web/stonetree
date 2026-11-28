@@ -595,7 +595,7 @@ const Fx = (() => {
   };
   const LOOK_PLAIN = { tint: 0, flicker: 0.06, slow: 4 }; // (a fire field, a shot, a spell: as they were)
   // (the time the light takes each frame, for the performance test: js/bench.js)
-  const stats = { lightMs: 0, lights: 0, roofs: 0 }; // (and this frame's pools of light and flat roof tiles drawn)
+  const stats = { lightMs: 0, lights: 0, roofs: 0, kept: 0 }; // (and this frame's pools of light and flat roof tiles drawn; kept: frames whose night was the last one's)
   function light(view, screen, pv, amount, underground) {
     const t0 = performance.now();
     stats.lights = stats.roofs = 0;
@@ -654,16 +654,30 @@ const Fx = (() => {
       for (let i = 0; i + 1 < e.points.length; i++) { const t = now - e.start - i * e.step; if (t >= 0 && t < 220) lights.push({ x: e.points[i + 1].x, y: e.points[i + 1].y, r: 2.2 * (1 - t / 220), color: LIGHT_COLORS.energy, flicker: true }); }
     }
     for (const f of fields) if (f.z === player.z && f.kind !== 'magic_wall') lights.push({ x: f.x, y: f.y, r: 1.6, color: LIGHT_COLORS[f.kind] || '255,150,60', flicker: f.kind === 'fire' });
-    // fire breathes, each flame on its own: a slow swell and a quicker flutter, from soft noise that moves on 25 times a
+    // fire breathes, each flame on its own: a slow swell and a quicker flutter, from soft noise that moves on 20 times a
     // second (whatever the frame rate: the night needn't be made again between), never in step, never a regular beat
-    const tick = Math.floor(now / 40);
+    const tick = Math.floor(now / 50);
     const flick = l => {
       const p = LOOKS[l.kind] || LOOK_PLAIN, seed = l.x * 73.1 + l.y * 151.7;
       return 1 + (p.flicker ?? 0.04) * (1.3 * (noise(tick / (p.slow || 4), seed) - 0.5) + 0.7 * (noise(tick / 1.5, seed + 17) - 0.5));
     };
     const rad = l => l.r * TILE * SCALE * (l.flicker ? flick(l) : 1) * ((LOOKS[l.kind] || LOOK_PLAIN).wide || 1);
     const holeOf = l => (l.soft ? 'soft' : (LOOKS[l.kind] || LOOK_PLAIN).hole || 'yours');
-    if (amount > 0.02) {
+    // The night is made again only when something in it changed: the view moved, a light came or went or moved, a roof
+    // was lifted, the dusk deepened, or (with a flame in view) the flicker moved on, 20 times a second. Standing still
+    // by lamps, the night of the frame before is simply laid again.
+    const [ox0, oy0] = screen(0, 0);
+    let sig = `${Math.round(ox0 * 4)},${Math.round(oy0 * 4)},${amount.toFixed(2)},${underground ? 1 : 0},${dark.width}x${dark.height},${roofs.length},${lights.length},${keptGen}`;
+    if (L) sig += `,${L.x0},${L.y0},${L.x1},${L.y1}`;
+    let flame = false;
+    for (const l of lights) {
+      if (l.flicker) flame = true;
+      if (l.z === undefined) sig += `,${Math.round(l.x * 64)},${Math.round(l.y * 64)},${Math.round(l.r * 64)}`; // (yours, others', a shot's: they move)
+    }
+    if (flame) sig += `,${tick}`;
+    const same = sig === lastNight;
+    lastNight = sig;
+    if (amount > 0.02 && !same) {
       dctx.setTransform(LIGHT_RES, 0, 0, LIGHT_RES, 0, 0); // (drawn in overlay pixels, kept at LIGHT_RES)
       dctx.globalCompositeOperation = 'source-over';
       dctx.clearRect(0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
@@ -731,11 +745,12 @@ const Fx = (() => {
       }
       dctx.globalCompositeOperation = 'source-over';
       dctx.globalAlpha = 1;
-      ctx.imageSmoothingEnabled = true; // (the night is soft: no blocks when it's spread over a finer canvas)
-      ctx.drawImage(dark, 0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
-      ctx.imageSmoothingEnabled = false;
-    }
+    } else if (same) stats.kept++;
+    ctx.imageSmoothingEnabled = true; // (the night is soft: no blocks when it's spread over a finer canvas)
+    ctx.drawImage(dark, 0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
+    ctx.imageSmoothingEnabled = false;
   }
+  let lastNight = ''; // (what the night was last made of: see above)
   // ---- the light sources and roofs of the map, kept per chunk of 8 x 8 tiles and floor ------------------------------
   // Looking through every tile round you for lamps, roofs, doors and windows each frame took most of the light's time;
   // a chunk's are found once and kept until a tile in or next to it changes (Render.ground tells us: lightChanged).
@@ -744,7 +759,9 @@ const Fx = (() => {
   // A floor under another floor shown (below) keeps its lights indoors, so its chunks are kept both ways.
   const LC = 8, kept = new Map(), KEPT_MAX = 1500, outlines = new WeakMap();
   let keptMap = null;
+  let keptGen = 0; // (counts the changes, so a night kept from before one is made again)
   function lightChanged(x, y, z) {
+    keptGen++;
     if (x === undefined) { kept.clear(); return; }
     const cx = Math.floor(x / LC), cy = Math.floor(y / LC);
     // (its own floor, and the one under it: a tile over a lamp makes it indoors; and the chunks round it, whose
@@ -800,7 +817,7 @@ const Fx = (() => {
     return c;
   }
   function keptLights(cx, cy, z, below) { // a chunk's lights, with the glow out of its doors and windows, and its roofs
-    if (keptMap !== map) { kept.clear(); keptMap = map; }
+    if (keptMap !== map) { kept.clear(); keptMap = map; keptGen++; }
     const key = `l:${z}:${cx}:${cy}:${below ? 1 : 0}`;
     let c = kept.get(key);
     if (c) return c;
@@ -864,8 +881,8 @@ const Fx = (() => {
     let c = holes.get(kind);
     if (!c) {
       c = document.createElement('canvas');
-      c.width = c.height = 128;
-      fallOff(c.getContext('2d'), 128, '0,0,0', HOLES[kind]);
+      c.width = c.height = 64;
+      fallOff(c.getContext('2d'), 64, '0,0,0', HOLES[kind]);
       holes.set(kind, c);
     }
     return c;
