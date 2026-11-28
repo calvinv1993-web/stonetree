@@ -579,9 +579,10 @@ const Fx = (() => {
   // What burns in the open and so flickers; every other light (a lantern behind glass, a crystal, a rune stone) is steady
   const FLAMES = new Set(['torch', 'wall_torch', 'campfire', 'brazier', 'smith_hearth']);
   // (the time the light takes each frame, for the performance test: js/bench.js)
-  const stats = { lightMs: 0 };
+  const stats = { lightMs: 0, lights: 0, roofs: 0 }; // (and this frame's pools of light and flat roof tiles drawn)
   function light(view, screen, pv, amount, underground) {
     const t0 = performance.now();
+    stats.lights = stats.roofs = 0;
     lightLayer(view, screen, pv, amount, underground);
     stats.lightMs = performance.now() - t0;
   }
@@ -661,16 +662,19 @@ const Fx = (() => {
         if (here.length) {
           dctx.globalCompositeOperation = 'source-over';
           dctx.fillStyle = night;
+          // (the flat roofs' tiles as one shape: the night laid fresh inside it, once, rather than cleared tile by tile)
           dctx.beginPath();
+          let any = false;
           for (const [rx, ry, , out] of here) {
             if (out) continue; // (a roof standing up: by its outline, below)
             const [sx, sy] = screen(rx, ry);
             if (!onView(sx + size / 2, sy + size / 2, size)) continue;
             const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.ceil(sx + size), y1 = Math.ceil(sy + size);
-            dctx.clearRect(x0, y0, x1 - x0, y1 - y0);
             dctx.rect(x0, y0, x1 - x0, y1 - y0);
+            any = true;
+            stats.roofs++;
           }
-          dctx.fill('nonzero');
+          if (any) { dctx.save(); dctx.clip('nonzero'); dctx.clearRect(0, 0, W, H); dctx.fillRect(0, 0, W, H); dctx.restore(); }
           for (const [, , , out] of here) if (out) { // a roof standing up: the night over its whole outline, just once
             const pts = out.map(([px, py]) => screen(px, py));
             dctx.save();
@@ -685,7 +689,7 @@ const Fx = (() => {
           const up = l.z === undefined ? 0 : l.z - view.z; // (a kept light: drawn where its floor is, shifted up-left)
           const yours = !l.soft, [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
           if (l.arrow !== undefined) { if (onView(sx, sy, r)) arrowLight(sx, sy, rad(l), l.arrow, arrowPicture('hole')); continue; }
-          if (onView(sx, sy, r)) dctx.drawImage(holePicture(yours ? 'yours' : 'soft'), sx - r, sy - r, r * 2, r * 2);
+          if (onView(sx, sy, r)) { dctx.drawImage(holePicture(yours ? 'yours' : 'soft'), sx - r, sy - r, r * 2, r * 2); stats.lights++; }
         }
       }
       dctx.globalCompositeOperation = 'source-over';
