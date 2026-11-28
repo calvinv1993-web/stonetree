@@ -305,3 +305,130 @@ Pictures in `phase3/checks/` (phase 2 left, now right).
   - it no longer counts as blank the things meant to be bare: the great gable's top corners, and the stained glass's
     light, which is in no place any more
   - 60 s, 284 random actions, slowest frame 35 ms: passed
+
+## Phase 4: the light engine and local light (2026-11-28, on the branch, not live)
+
+### What the light engine was (`Fx.light`, js/fx.js)
+
+- At night, and always below ground, every frame it:
+  - looked through every tile within 16 x 13 of you, on every floor in view, about 900 tiles a floor, for lamps,
+    roofs, doors and windows;
+  - for each, checked walls (`facesIn`), roofs (`raisedAt`) and whether a lamp indoors reaches a door or window
+    (`sameRoom`, tile by tile);
+  - cleared and refilled the night, a canvas at a quarter of the view (`LIGHT_RES` 0.25: 160 x 256 on a phone at low);
+  - cut a pool out of it per light (a kept 64 px gradient: `holePicture`);
+  - cleared each flat roof tile on its own;
+  - laid the night over the view (scaled 4x, smoothed).
+- In daylight it does nothing (the night's amount is 0): that stays so.
+- Lights had no colour: a pool was a hole in the night, nothing more.
+- Flames flickered from three sines of the clock.
+- Floors are kept apart by laying, floor by floor from the bottom, the night again over each floor's roofs before
+  that floor's own lights. Phase 4 keeps that as it is.
+
+Measured: 0.8 to 0.9 ms of a frame's 2.5 at night (p50), up to 5 ms (p99) on the square. That is about a third of the
+work.
+
+### Step 1: optimised (the picture unchanged)
+
+- **Light sources kept per chunk** of 8 x 8 tiles and floor (`keptLights`, `sourcesOf`):
+  - kept: the lights, the glow out of the doors and windows of lit rooms, and the roofs;
+  - made once, the first time the chunk is in view;
+  - forgotten only when a tile in or next to it changes. `Render.ground` already learns of every change (`map.dirty`)
+    and tells the light (`Fx.lightChanged`), with the floor under the change and the chunks round it.
+  - Each frame now only puts the kept lists together and works out the roofs lifted away this frame (looking in at a
+    window).
+  - At most 1500 kept, then started again.
+- **Flat roofs kept dark in one go**: the roof tiles are clipped as one shape, then cleared and filled once, instead of
+  being cleared tile by tile.
+- **Visible only**: the chunks over the view, and of those only the pools that reach it.
+- **Checked pixel for pixel** at eight night spots, with time stood still: the same picture. In the crypt the roof
+  over a torch one floor below is now found, so its pool stays dark (it lay just outside the old 16-tile search).
+
+Result: the light's own work about halved, with the scaling of the night left out:
+
+| spot | before | after |
+|---|---|---|
+| square | 0.51 | 0.27 ms |
+| street | 0.45 | 0.27 ms |
+| many lights | 0.52 | 0.25 ms |
+| sewer | 0.28 | 0.13 ms |
+
+On the whole route, the light's p95 fell by 17 to 50 %.
+
+What remains is mostly laying the night over the view. In headless Chromium that is drawn by the processor (0.4 to
+0.9 ms); on a phone the graphics chip does it. It has to happen every frame.
+
+### Step 2: the light itself (no layer more, no filter, no per-frame pixel work)
+
+- **A look per kind of light** (`LOOKS`):
+  - candles (candle stands, racks of candles): small and soft, barely moving;
+  - torches: warmer, alive;
+  - fire baskets, campfires and the hearth: wide, breathing in slow waves;
+  - lanterns, street lamps and the temple's lantern: steady;
+  - windows and doors of lit rooms: a soft warm glimmer;
+  - crystals, portals and the cauldron: their own colour, faintly.
+- **Natural fall-off**:
+  - as strong as before in its heart;
+  - then easing out to nothing with a smooth step, flat at the edge, so no ring shows where a pool ends;
+  - pools overlap by taking the night away together.
+- **A warm glow in each pool**:
+  - a faint colour (7 to 17 %), not the orange of a filter;
+  - drawn into the night layer itself, behind the night (`destination-over`), so it shows only where the light has
+    cleared the night, never as haze over the dark round it;
+  - fading with the dusk;
+  - on its own floor, before the roofs over it are laid, so nothing shines through a floor;
+  - one 64 px picture per colour, made once.
+- **Flicker**:
+  - soft noise moved on 20 times a second, eased between, each flame on its own;
+  - a slow swell and a quicker flutter, never a regular beat.
+- **Lamps on walls**: a lamp or torch on a wall shines into the room it faces (its pool 0.4 of a tile out from the
+  wall), not half into the wall.
+- **Below ground** your own light reaches 4 tiles instead of 3.5, so the way ahead can be seen while the dark round it
+  still threatens.
+- **The night made again only when something in it changed**: the view moved, a light came, went or moved, a roof was
+  lifted, the dusk deepened, or, with a flame in view, its flicker moved on. Standing still by lamps, the night of the
+  frame before is laid again (about a third of the frames at 30 fps).
+
+### Screenshots (`phase4/`, before left, after right, time stood still, night)
+
+- On a computer and on a phone at low (`*-phone-low.jpg`):
+  - the square at night
+  - the high street at night
+  - the sewer
+  - an underground hall (braziers and wall torches)
+  - the crypt
+  - lamps on the temple mount (`many-lights`)
+  - a building with storeys, outside and upstairs
+- Close up: a fire basket (`brazier-zoom.jpg`), a wall torch (`wall-torch-zoom.jpg`).
+- On a phone at low:
+  - walking down the high street at night (`walking-phone-low.jpg`)
+  - up the church tower floor by floor (`floors-phone-low.jpg`): no light through floors or roofs, no errors
+
+Brightness of the view, before and after:
+- night outdoors: -1 to +5 %;
+- lit areas (the brightest quarter): +1 to +6 %;
+- the sewer and crypt the same, with your own light wider.
+
+### Performance at low (headless as an iPhone, three runs each)
+
+The three states one after another varied with this computer's load, so before and after were also run alternately
+(before, after, before...: `phase4-interleaved-*`):
+
+| (median of 3) | before phase 4 | after phase 4 |
+|---|---|---|
+| fps walking by night / by day | 58.8 / 58.9 | 59.6 / 58.6 |
+| work p50 / p95 / p99, square at night | 2.8 / 5.0 / 11.1 ms | 2.5 / 4.1 / 6.4 ms |
+| work p50 / p95 / p99, night walk | 2.9 / 4.4 / 6.3 ms | 2.9 / 4.2 / 5.4 ms |
+| light p50 / p95 / p99, square at night | 0.9 / 2.0 / 5.1 ms | 0.8 / 1.4 / 2.8 ms |
+| light p50 / p95 / p99, night walk | 0.8 / 1.4 / 1.8 ms | 0.9 / 1.4 / 1.9 ms |
+| light p50 / p95 / p99, sewer | 0.4 / 0.8 / 1.7 ms | 0.1 / 0.5 / 0.8 ms |
+| stalls (whole route) | 7 | 4 |
+| pictures | 200.4 MB | 199.4 MB |
+| ground chunks made | 615 ms | 597 ms |
+
+**Nothing worse past the limits.** The optimisation pays for the new light: its middle stays the same, its peaks are
+lower. The three steps run one after another (`phase4-before-*`, `phase4-optimised-*`, `phase4-visual-*`):
+- the light's p50 on the square went 0.9 -> 0.6 -> 0.9 ms
+- its p95 went 2.0 -> 1.0 -> 1.4 ms
+
+The new pictures are a dozen small canvases (64 x 64), about 0.2 MB.

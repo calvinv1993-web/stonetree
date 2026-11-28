@@ -1,0 +1,402 @@
+{
+ "version": 1,
+ "page": "ui537",
+ "at": "2026-11-28T16:12:09.018Z",
+ "id": "mx0lyxmi",
+ "device": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+  "standalone": false,
+  "dpr": 3,
+  "screen": "390x844",
+  "window": "390x844",
+  "canvas": "640x1024",
+  "view": "10x16",
+  "sharp": 2,
+  "sharpDrop": 0,
+  "sharpDropBefore": 0,
+  "quality": "low",
+  "fpsSetting": 60,
+  "cores": 4,
+  "deviceMemory": 16,
+  "chunksKept": 64
+ },
+ "summary": {
+  "fps": 40.6,
+  "workP50": 2.5,
+  "workP95": 8.1,
+  "stalls": 18,
+  "chunksMade": 68,
+  "chunkMs": 575.1,
+  "chunkMaxMs": 156.8,
+  "picturesMB": 199.5,
+  "startMB": 2.7
+ },
+ "legs": [
+  {
+   "name": "square-day",
+   "hour": 12,
+   "seconds": 6,
+   "fps": 30,
+   "frames": 180,
+   "intervalMs": {
+    "p50": 33.3,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "workMs": {
+    "p50": 2,
+    "p95": 5.6,
+    "p99": 8,
+    "max": 10.3
+   },
+   "lightMs": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0.1
+   },
+   "stalls": 0,
+   "arrival": {
+    "readyMs": 107,
+    "gaveUp": false,
+    "chunks": 0,
+    "chunkMs": 25
+   },
+   "chunks": {
+    "made": 14,
+    "ms": 143.3,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 68,
+    "chunkMB": 61.8,
+    "sprites": 1957,
+    "spriteMB": 118.8,
+    "viewMB": 2.7,
+    "picturesMB": 183.3,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "church-inside",
+   "hour": 12,
+   "seconds": 6,
+   "fps": 30,
+   "frames": 180,
+   "intervalMs": {
+    "p50": 33.3,
+    "p95": 33.4,
+    "p99": 33.5,
+    "max": 50
+   },
+   "workMs": {
+    "p50": 2.1,
+    "p95": 3.7,
+    "p99": 6.7,
+    "max": 15.8
+   },
+   "lightMs": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0
+   },
+   "stalls": 1,
+   "arrival": {
+    "readyMs": 193,
+    "gaveUp": false,
+    "chunks": 2,
+    "chunkMs": 54.3
+   },
+   "chunks": {
+    "made": 0,
+    "ms": 0,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 70,
+    "chunkMB": 63.8,
+    "sprites": 2030,
+    "spriteMB": 120.9,
+    "viewMB": 2.7,
+    "picturesMB": 187.3,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "tower-top",
+   "hour": 12,
+   "seconds": 6,
+   "fps": 29.8,
+   "frames": 179,
+   "intervalMs": {
+    "p50": 33.3,
+    "p95": 33.4,
+    "p99": 49.9,
+    "max": 50
+   },
+   "workMs": {
+    "p50": 2.8,
+    "p95": 4.9,
+    "p99": 10.7,
+    "max": 24.1
+   },
+   "lightMs": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0
+   },
+   "stalls": 1,
+   "arrival": {
+    "readyMs": 441,
+    "gaveUp": false,
+    "chunks": 11,
+    "chunkMs": 86.8
+   },
+   "chunks": {
+    "made": 0,
+    "ms": 0,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 74,
+    "chunkMB": 64.2,
+    "sprites": 2062,
+    "spriteMB": 124.1,
+    "viewMB": 2.7,
+    "picturesMB": 191,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "walk-street-day",
+   "hour": 12,
+   "seconds": 15.9,
+   "fps": 57.6,
+   "frames": 918,
+   "intervalMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 50,
+    "max": 99.9
+   },
+   "workMs": {
+    "p50": 2,
+    "p95": 3.5,
+    "p99": 13.8,
+    "max": 62.9
+   },
+   "lightMs": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0.1
+   },
+   "stalls": 12,
+   "arrival": {
+    "readyMs": 631,
+    "gaveUp": false,
+    "chunks": 7,
+    "chunkMs": 130.6
+   },
+   "chunks": {
+    "made": 7,
+    "ms": 12.3,
+    "live": 21
+   },
+   "memory": {
+    "chunks": 84,
+    "chunkMB": 63.8,
+    "sprites": 2095,
+    "spriteMB": 125.8,
+    "viewMB": 2.7,
+    "picturesMB": 192.2,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "outside-east",
+   "hour": 12,
+   "seconds": 6,
+   "fps": 30.8,
+   "frames": 185,
+   "intervalMs": {
+    "p50": 33.3,
+    "p95": 33.4,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "workMs": {
+    "p50": 1.2,
+    "p95": 1.9,
+    "p99": 4,
+    "max": 4.2
+   },
+   "lightMs": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0.1
+   },
+   "stalls": 0,
+   "arrival": {
+    "readyMs": 266,
+    "gaveUp": false,
+    "chunks": 12,
+    "chunkMs": 90.9
+   },
+   "chunks": {
+    "made": 0,
+    "ms": 0,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 89,
+    "chunkMB": 63.4,
+    "sprites": 2143,
+    "spriteMB": 127.1,
+    "viewMB": 2.7,
+    "picturesMB": 193.2,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "sewer",
+   "hour": 12,
+   "seconds": 6,
+   "fps": 58.5,
+   "frames": 352,
+   "intervalMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.4,
+    "max": 50
+   },
+   "workMs": {
+    "p50": 4.1,
+    "p95": 8.1,
+    "p99": 13,
+    "max": 19.2
+   },
+   "lightMs": {
+    "p50": 0.3,
+    "p95": 0.4,
+    "p99": 0.6
+   },
+   "stalls": 1,
+   "arrival": {
+    "readyMs": 769,
+    "gaveUp": false,
+    "chunks": 15,
+    "chunkMs": 31.9
+   },
+   "chunks": {
+    "made": 0,
+    "ms": 0,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 96,
+    "chunkMB": 63.2,
+    "sprites": 2282,
+    "spriteMB": 133.6,
+    "viewMB": 2.7,
+    "picturesMB": 199.5,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "square-night",
+   "hour": 23,
+   "seconds": 6,
+   "fps": 29.5,
+   "frames": 177,
+   "intervalMs": {
+    "p50": 33.3,
+    "p95": 33.4,
+    "p99": 50,
+    "max": 83.3
+   },
+   "workMs": {
+    "p50": 2.5,
+    "p95": 3.8,
+    "p99": 5.9,
+    "max": 6.3
+   },
+   "lightMs": {
+    "p50": 0.7,
+    "p95": 1.1,
+    "p99": 1.7
+   },
+   "stalls": 3,
+   "arrival": {
+    "readyMs": 110,
+    "gaveUp": false,
+    "chunks": 0,
+    "chunkMs": 0
+   },
+   "chunks": {
+    "made": 0,
+    "ms": 0,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 96,
+    "chunkMB": 63.2,
+    "sprites": 2282,
+    "spriteMB": 133.6,
+    "viewMB": 2.7,
+    "picturesMB": 199.5,
+    "heapMB": 29.8
+   }
+  },
+  {
+   "name": "walk-street-night",
+   "hour": 23,
+   "seconds": 15.8,
+   "fps": 58.4,
+   "frames": 925,
+   "intervalMs": {
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 33.4,
+    "max": 33.4
+   },
+   "workMs": {
+    "p50": 3,
+    "p95": 4.4,
+    "p99": 5.6,
+    "max": 16.8
+   },
+   "lightMs": {
+    "p50": 0.7,
+    "p95": 1.1,
+    "p99": 1.6
+   },
+   "stalls": 0,
+   "arrival": {
+    "readyMs": 100,
+    "gaveUp": false,
+    "chunks": 0,
+    "chunkMs": 0
+   },
+   "chunks": {
+    "made": 0,
+    "ms": 0,
+    "live": 0
+   },
+   "memory": {
+    "chunks": 96,
+    "chunkMB": 63.2,
+    "sprites": 2282,
+    "spriteMB": 133.6,
+    "viewMB": 2.7,
+    "picturesMB": 199.5,
+    "heapMB": 29.8
+   }
+  }
+ ],
+ "runner": {
+  "tool": "tests/bench.js",
+  "cpuSlowdown": 1,
+  "emulated": "iPhone 390x844 @3x",
+  "headless": true
+ }
+}
