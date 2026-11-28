@@ -48,6 +48,8 @@ for (const leg of b0.legs) {
   line('fps', r => L(r).fps, /walk/.test(leg.name) ? LIMITS.fps : LIMITS.fpsInfo);
   line('work p50 ms', r => L(r).workMs.p50, LIMITS.work50);
   line('work p95 ms', r => L(r).workMs.p95, LIMITS.work95);
+  line('work p99 ms', r => L(r).workMs.p99, LIMITS.fpsInfo);
+  if (leg.lightMs) { line('light p50 ms', r => L(r).lightMs.p50, LIMITS.fpsInfo); line('light p95 ms', r => L(r).lightMs.p95, LIMITS.fpsInfo); }
   line('stalls', r => L(r).stalls, LIMITS.stalls);
   line('pictures MB', r => L(r).memory.picturesMB, LIMITS.memory);
 }

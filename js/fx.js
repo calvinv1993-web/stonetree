@@ -578,7 +578,14 @@ const Fx = (() => {
   };
   // What burns in the open and so flickers; every other light (a lantern behind glass, a crystal, a rune stone) is steady
   const FLAMES = new Set(['torch', 'wall_torch', 'campfire', 'brazier', 'smith_hearth']);
+  // (the time the light takes each frame, for the performance test: js/bench.js)
+  const stats = { lightMs: 0 };
   function light(view, screen, pv, amount, underground) {
+    const t0 = performance.now();
+    lightLayer(view, screen, pv, amount, underground);
+    stats.lightMs = performance.now() - t0;
+  }
+  function lightLayer(view, screen, pv, amount, underground) {
     if (amount <= 0.02) return; // (broad day)
     const lights = [{ x: pv.x, y: pv.y, r: now < player.lightUntil ? 6.5 : 3.5, color: LIGHT_COLORS.you, flicker: false }];
     // other players' torchlight lights up the night for everyone, as in Tibia
@@ -953,5 +960,5 @@ const Fx = (() => {
 
   // a shake of the screen from something else (a cannon on the wall: The Last Town)
   const quake = a => { shake = Math.max(a, (now - shakeAt) / 280 < 1 ? shake : 0); shakeAt = now; };
-  return { frame, creature, settle, offset, ground, world, light, overlay, ambience, wind: () => wind(), roofSnow, quake };
+  return { frame, creature, settle, offset, ground, world, light, overlay, ambience, wind: () => wind(), roofSnow, quake, stats };
 })();

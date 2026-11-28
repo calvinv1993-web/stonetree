@@ -5,6 +5,7 @@
 // at fixed hours of the day, and notes for every part of the route:
 //  - frames a second, and the time between frames (its middle, 95th and 99th percentile, and the stalls of 50 ms or more)
 //  - the work in a frame: the game's own time per frame (update, drawing, the interface), the same percentiles
+//  - of that work, the light layer's (the night and its lights, Fx.light): its middle, 95th and 99th percentile
 //  - the ground made into chunks: how many, how long in all, the longest single go (see Render.stats)
 //  - memory: the pictures kept (chunks, sprites, the view's canvases, in bytes of pixels) and, where the browser tells
 //    it (Chrome), the script heap
@@ -70,7 +71,7 @@ const Bench = (() => {
   // every frame the game draws (game.js frame): its time since the one before and its work
   B.frame = (t, dt, work) => {
     if (player) { player.hp = player.maxHp; player.mana = player.maxMana; } // (the test's character never dies on the way)
-    if (seg && seg.measuring && dt < 1000) frames.push([dt, work]);
+    if (seg && seg.measuring && dt < 1000) frames.push([dt, work, Fx.stats.lightMs]);
   };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async (test, max) => { const end = performance.now() + max; while (!test() && performance.now() < end) await wait(50); };
@@ -94,12 +95,13 @@ const Bench = (() => {
     } else await wait(step.hold * 1000);
     const span = performance.now() - from;
     seg.measuring = false;
-    const s2 = { ...Render.stats }, dts = frames.map(f => f[0]), works = frames.map(f => f[1]);
+    const s2 = { ...Render.stats }, dts = frames.map(f => f[0]), works = frames.map(f => f[1]), lights = frames.map(f => f[2] || 0);
     out.push({
       name: step.name, hour: step.hour, seconds: round(span / 1000),
       fps: round(frames.length / (span / 1000)), frames: frames.length,
       intervalMs: { p50: round(pct(dts, 0.5)), p95: round(pct(dts, 0.95)), p99: round(pct(dts, 0.99)), max: round(Math.max(0, ...dts)) },
       workMs: { p50: round(pct(works, 0.5), 2), p95: round(pct(works, 0.95), 2), p99: round(pct(works, 0.99), 2), max: round(Math.max(0, ...works)) },
+      lightMs: { p50: round(pct(lights, 0.5), 2), p95: round(pct(lights, 0.95), 2), p99: round(pct(lights, 0.99), 2) }, // (of the work: the light layer, js/fx.js)
       stalls: dts.filter(d => d >= 50).length,
       arrival: { readyMs: Math.round(ready), gaveUp: ready >= 14900, chunks: s1.chunksMade - s0.chunksMade, chunkMs: round(s1.chunkMs - s0.chunkMs) },
       chunks: { made: s2.chunksMade - s1.chunksMade, ms: round(s2.chunkMs - s1.chunkMs), live: s2.live - s1.live },
