@@ -595,52 +595,23 @@ const Fx = (() => {
       lights.push({ x: v.x, y: v.y, r: 6.5, color: LIGHT_COLORS.you, flicker: false, carried: true });
     }
     // the roofs on the floor you're on and above, where they're drawn: lights on a floor below them (the lamps down in the
-    // street) don't light them; lights on their own floor or higher (your torch on the wall beside one) do
-    const roofs = [];
+    // street) don't light them; lights on their own floor or higher (your torch on the wall beside one) do. What lights
+    // and roofs a floor has is kept per chunk (keptLights, below): only the roofs lifted away this frame are worked out.
+    const roofs = [], L = typeof peekLift !== 'undefined' && peekLift;
+    const near = (ax0, ay0, ax1, ay1) => L && ax1 >= L.x0 - 1 && ax0 <= L.x1 + 1 && ay1 >= L.y0 - 1 && ay0 <= L.y1 + 1;
+    const cx0 = Math.floor((player.x - 16) / LC), cx1 = Math.floor((player.x + 16) / LC);
+    const cy0 = Math.floor((player.y - 13) / LC), cy1 = Math.floor((player.y + 13) / LC);
     for (let z = view.minZ; z <= view.maxZ; z++) {
-      const d = z - view.z, inside = [], openings = [];
-      for (let y = player.y - 13; y <= player.y + 13; y++) for (let x = player.x - 16; x <= player.x + 16; x++) {
-        const t = map.get(x, y, z);
-        if (!t) continue;
-        if (d >= 0 && THINGS[t.ground] && THINGS[t.ground].roof) { // (where a roof is drawn: see below)
-          const r = raisedAt(map, x, y, z); // (a roof standing up: its whole outline, once)
+      const d = z - view.z, below = z < view.maxZ;
+      for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+        const c = keptLights(cx, cy, z, below);
+        for (const l of c.lights) lights.push(l);
+        if (d >= 0) for (const [x, y, r] of c.roofs) {
           // (a roof lifted away, over the building you look into at a window or door: no night of its own, it isn't there)
-          const L = d > 0 && typeof peekLift !== 'undefined' && peekLift, near = (ax0, ay0, ax1, ay1) => L && ax1 >= L.x0 - 1 && ax0 <= L.x1 + 1 && ay1 >= L.y0 - 1 && ay0 <= L.y1 + 1;
-          const gone = r ? near(r.x0, r.y0, r.x1, r.y1) : near(x, y, x, y);
-          if (!r) { if (!gone) roofs.push([x - d, y - d, z]); }
-          else if (!gone && r.x0 === x && r.y0 === y) {
-            const out = Sprites.raisedRoofOutline(r.x1 - r.x0 + 1, r.y1 - r.y0 + 1).map(([px, py]) => [x - d + px / TILE, y - d + py / TILE]);
-            roofs.push([x - d, y - d, z, out]);
-          }
+          if (!r) { if (!(d > 0 && near(x, y, x, y))) roofs.push([x - d, y - d, z]); continue; }
+          if (d > 0 && near(r.x0, r.y0, r.x1, r.y1)) continue;
+          roofs.push([x - d, y - d, z, roofOutline(r).map(([px, py]) => [x - d + px, y - d + py])]); // (a roof standing up: its whole outline, once)
         }
-        // (doors and windows with open sky in front, on a side you see (south, east): where light from inside gets out)
-        if (z < view.maxZ && t.items.some(id => id === 'window' || id === 'window_stained' || id.startsWith('door'))) {
-          const out = [[0, 1], [1, 0]].find(([ox, oy]) => { const n = map.get(x + ox, y + oy, z); return n && !map.get(x + ox, y + oy, z + 1) && !n.items.some(i => THINGS[i].wall); });
-          if (out) openings.push([x, y, out, t.items.some(id => id.startsWith('door'))]);
-        }
-        // (a light indoors stays in while its roof or the floor above shows: it shines out through the doors and windows
-        // of its room instead, below; only a lamp on an outer wall shines out itself)
-        if (z < view.maxZ && map.get(x, y, z + 1) && (!t.items.some(id => THINGS[id].wall) || facesIn(x, y, z))) {
-          for (const id of [t.ground, ...t.items]) if (id && THINGS[id] && THINGS[id].light) inside.push([x, y, THINGS[id].light, LIGHT_COLORS[id] || '255,190,110', FLAMES.has(id)]);
-          continue;
-        }
-        if (t.ground && THINGS[t.ground].light) lights.push({ x: x - d, y: y - d, z, r: 1.6, color: LIGHT_COLORS[t.ground], flicker: FLAMES.has(t.ground) });
-        for (const id of t.items) {
-          if (THINGS[id].light) lights.push({ x: x - d, y: y - d, z, r: THINGS[id].light, color: LIGHT_COLORS[id] || '255,190,110', flicker: FLAMES.has(id) });
-        }
-      }
-      // a fire or a lamp inside a house, seen from the street: its light out of each door and window of its room it
-      // reaches (only real lights: a dark house stays dark), weaker the further it has to come
-      for (const [ox, oy, out, door] of openings) {
-        let best = null;
-        for (const l of inside) {
-          const far = Math.max(Math.abs(l[0] - ox), Math.abs(l[1] - oy));
-          if (far > l[2] + 2 || (best && far >= best.far) || !sameRoom(l[0], l[1], ox, oy, z)) continue;
-          best = { far, r: l[2], color: l[3], flame: l[4] };
-        }
-        if (!best) continue;
-        const k = Math.max(0.35, 1 - best.far / (best.r + 3));
-        lights.push({ x: ox - d + out[0] * 0.6, y: oy - d + out[1] * 0.6, z, r: (door ? 2.4 : 2) * k, color: best.color, flicker: best.flame, soft: !door });
       }
     }
     // a power shot lights the dark: the bow glows brighter as it's drawn, then the arrow carries its light all the way,
@@ -711,7 +682,8 @@ const Fx = (() => {
         dctx.globalCompositeOperation = 'destination-out';
         for (const l of lights) { // pools of light, every one clear as your own torchlight (no coloured haze over them)
           if (floorOf(l) !== f) continue;
-          const yours = !l.soft, [sx, sy] = screen(l.x + 0.5, l.y + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
+          const up = l.z === undefined ? 0 : l.z - view.z; // (a kept light: drawn where its floor is, shifted up-left)
+          const yours = !l.soft, [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
           if (l.arrow !== undefined) { if (onView(sx, sy, r)) arrowLight(sx, sy, rad(l), l.arrow, arrowPicture('hole')); continue; }
           if (onView(sx, sy, r)) dctx.drawImage(holePicture(yours ? 'yours' : 'soft'), sx - r, sy - r, r * 2, r * 2);
         }
@@ -722,6 +694,88 @@ const Fx = (() => {
       ctx.drawImage(dark, 0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
       ctx.imageSmoothingEnabled = false;
     }
+  }
+  // ---- the light sources and roofs of the map, kept per chunk of 8 x 8 tiles and floor ------------------------------
+  // Looking through every tile round you for lamps, roofs, doors and windows each frame took most of the light's time;
+  // a chunk's are found once and kept until a tile in or next to it changes (Render.ground tells us: lightChanged).
+  //  - lights: the lights that shine of themselves there, and the glow out of each door and window of a lit room
+  //  - roofs: [x, y, raised roof or null] (a roof standing up only at its corner tile, once)
+  // A floor under another floor shown (below) keeps its lights indoors, so its chunks are kept both ways.
+  const LC = 8, kept = new Map(), KEPT_MAX = 1500, outlines = new WeakMap();
+  let keptMap = null;
+  function lightChanged(x, y, z) {
+    if (x === undefined) { kept.clear(); return; }
+    const cx = Math.floor(x / LC), cy = Math.floor(y / LC);
+    // (its own floor, and the one under it: a tile over a lamp makes it indoors; and the chunks round it, whose
+    // rooms' light may come out of a window here)
+    for (const zz of [z, z - 1]) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const b of [0, 1]) {
+      kept.delete(`s:${zz}:${cx + dx}:${cy + dy}:${b}`);
+      kept.delete(`l:${zz}:${cx + dx}:${cy + dy}:${b}`);
+    }
+  }
+  const roofOutline = r => { // (a raised roof's outline in tiles from its corner, made once per roof)
+    let o = outlines.get(r);
+    if (!o) outlines.set(r, o = Sprites.raisedRoofOutline(r.x1 - r.x0 + 1, r.y1 - r.y0 + 1).map(([px, py]) => [px / TILE, py / TILE]));
+    return o;
+  };
+  const lightOf = (id, x, y, z, r) => ({ x, y, z, r, color: LIGHT_COLORS[id] || '255,190,110', flicker: FLAMES.has(id), kind: id });
+  function sourcesOf(cx, cy, z, below) { // what a chunk holds itself: its lights, the lights indoors, its doors and windows, its roofs
+    const key = `s:${z}:${cx}:${cy}:${below ? 1 : 0}`;
+    let c = kept.get(key);
+    if (c) return c;
+    c = { lights: [], inside: [], openings: [], roofs: [] };
+    for (let y = cy * LC; y < cy * LC + LC; y++) for (let x = cx * LC; x < cx * LC + LC; x++) {
+      const t = map.get(x, y, z);
+      if (!t) continue;
+      if (THINGS[t.ground] && THINGS[t.ground].roof) {
+        const r = raisedAt(map, x, y, z);
+        if (!r) c.roofs.push([x, y, null]);
+        else if (r.x0 === x && r.y0 === y) c.roofs.push([x, y, r]);
+      }
+      // (doors and windows with open sky in front, on a side you see (south, east): where light from inside gets out)
+      if (below && t.items.some(id => id === 'window' || id === 'window_stained' || id.startsWith('door'))) {
+        const out = [[0, 1], [1, 0]].find(([ox, oy]) => { const n = map.get(x + ox, y + oy, z); return n && !map.get(x + ox, y + oy, z + 1) && !n.items.some(i => THINGS[i].wall); });
+        if (out) c.openings.push([x, y, out, t.items.some(id => id.startsWith('door'))]);
+      }
+      // (a light indoors stays in while its roof or the floor above shows: it shines out through the doors and windows
+      // of its room instead; only a lamp on an outer wall shines out itself)
+      if (below && map.get(x, y, z + 1) && (!t.items.some(id => THINGS[id].wall) || facesIn(x, y, z))) {
+        for (const id of [t.ground, ...t.items]) if (id && THINGS[id] && THINGS[id].light) c.inside.push([x, y, THINGS[id].light, LIGHT_COLORS[id] || '255,190,110', FLAMES.has(id), id]);
+        continue;
+      }
+      if (t.ground && THINGS[t.ground].light) c.lights.push(lightOf(t.ground, x, y, z, 1.6));
+      for (const id of t.items) if (THINGS[id].light) c.lights.push(lightOf(id, x, y, z, THINGS[id].light));
+    }
+    kept.set(key, c);
+    return c;
+  }
+  function keptLights(cx, cy, z, below) { // a chunk's lights, with the glow out of its doors and windows, and its roofs
+    if (keptMap !== map) { kept.clear(); keptMap = map; }
+    const key = `l:${z}:${cx}:${cy}:${below ? 1 : 0}`;
+    let c = kept.get(key);
+    if (c) return c;
+    if (kept.size > KEPT_MAX) kept.clear(); // (wandered far: start again, rather than keep the whole world)
+    const own = sourcesOf(cx, cy, z, below), lights = own.lights.slice();
+    if (own.openings.length) {
+      // a fire or a lamp inside a house, seen from the street: its light out of each door and window of its room it
+      // reaches (only real lights: a dark house stays dark), weaker the further it has to come
+      const inside = [];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) inside.push(...sourcesOf(cx + dx, cy + dy, z, below).inside);
+      for (const [ox, oy, out, door] of own.openings) {
+        let best = null;
+        for (const l of inside) {
+          const far = Math.max(Math.abs(l[0] - ox), Math.abs(l[1] - oy));
+          if (far > l[2] + 2 || (best && far >= best.far) || !sameRoom(l[0], l[1], ox, oy, z)) continue;
+          best = { far, r: l[2], color: l[3], flame: l[4], kind: l[5] };
+        }
+        if (!best) continue;
+        const k = Math.max(0.35, 1 - best.far / (best.r + 3));
+        lights.push({ x: ox + out[0] * 0.6, y: oy + out[1] * 0.6, z, r: (door ? 2.4 : 2) * k, color: best.color, flicker: best.flame, soft: !door, kind: 'opening' });
+      }
+    }
+    c = { lights, roofs: own.roofs };
+    kept.set(key, c);
+    return c;
   }
   // Whether a wall's face (where a lamp or torch hangs on it) looks into a room: a wall running east-west shows its
   // south face, one running north-south its east face; the tile in front of that face under a floor above is indoors
@@ -960,5 +1014,5 @@ const Fx = (() => {
 
   // a shake of the screen from something else (a cannon on the wall: The Last Town)
   const quake = a => { shake = Math.max(a, (now - shakeAt) / 280 < 1 ? shake : 0); shakeAt = now; };
-  return { frame, creature, settle, offset, ground, world, light, overlay, ambience, wind: () => wind(), roofSnow, quake, stats };
+  return { frame, creature, settle, offset, ground, world, light, overlay, ambience, wind: () => wind(), roofSnow, quake, stats, lightChanged };
 })();

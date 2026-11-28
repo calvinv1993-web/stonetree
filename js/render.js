@@ -223,10 +223,11 @@ const Render = {
   },
   ground(g, map, z, v, ox, oy, gx0, gx1, gy0, gy1, x0, x1, y0, y1, shoreFrame, pass, beyond, prepare) {
     const C = Render.CHUNK, R = Render.CHUNK_RES, keep = Render.chunks;
-    if (keep.map !== map) { for (const k of [...keep.keys()]) Render.forget(k); keep.map = map; map.dirty = []; map.aoMasks = null; }
+    const lit = typeof Fx !== 'undefined' && Fx.lightChanged; // (the light's kept lamps and roofs: forgotten with the ground)
+    if (keep.map !== map) { for (const k of [...keep.keys()]) Render.forget(k); keep.map = map; map.dirty = []; map.aoMasks = null; if (lit) lit(); }
     if (map.dirty && map.dirty.length) { // forget the chunks round what changed
-      if (map.dirty.length > 400) { map.aoMasks = null; for (const k of [...keep.keys()]) Render.forget(k); }
-      else for (const [x, y, dz] of map.dirty) { Render.aoChanged(map, x, y, dz); for (const [dx, dy] of NEAR_CORNERS) Render.forget(`${dz}:${Math.floor((x + dx) / C)}:${Math.floor((y + dy) / C)}`); }
+      if (map.dirty.length > 400) { map.aoMasks = null; for (const k of [...keep.keys()]) Render.forget(k); if (lit) lit(); }
+      else for (const [x, y, dz] of map.dirty) { Render.aoChanged(map, x, y, dz); if (lit) lit(x, y, dz); for (const [dx, dy] of NEAR_CORNERS) Render.forget(`${dz}:${Math.floor((x + dx) / C)}:${Math.floor((y + dy) / C)}`); }
       map.dirty.length = 0;
     }
     const snow = v.roofSnow > 0.05 ? Math.min(5, Math.ceil(v.roofSnow * 5)) : 0, MOVING = ['lava', 'sewer_water'];
