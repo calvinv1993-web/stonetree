@@ -603,13 +603,12 @@ const Fx = (() => {
     stats.lightMs = performance.now() - t0;
   }
   // Inside a building its rooms are a little dimmer than the open air at any hour (INDOOR_DIM more than outside), lit by
-  // the daylight through its windows and open doors (as strong as the day: gone by dusk) and by its own lamps and candles. Only while a building's
-  // inside shows: you're in it (the floors above you are left out), or you look in at a window or door (its roof lifted).
-  // Stepping in, the dimness eases in over a moment, never at once (indoorLevel).
-  const INDOOR_DIM = 0.34, INDOOR = '24,17,11';
-  const INDOOR_WHERE = (x, y, z) => x >= 128 && x <= 147 && y >= 94 && y <= 112 && z >= 8 && z <= 12; // (step B: the temple) // (a warm dark: old stone and wood, not the night's blue)
+  // the daylight through its windows and open doors (as strong as the day: gone by dusk) and by its own lamps and
+  // candles. Only while a building's inside shows: you're in it (the floors above you are left out), or you look in at a
+  // window or door (its roof lifted). Stepping in, the dimness eases in over a moment, never at once (indoorLevel).
+  const INDOOR_DIM = 0.34, INDOOR = '24,17,11'; // (a warm dark: old stone and wood, not the night's blue)
+  const indoorAllowed = () => true; // (every building; phase 5 B had the temple alone, to get it right there first)
   let indoorLevel = 0, indoorAt = 0;
-  const indoorAllowed = (x, y, z) => INDOOR_WHERE(x, y, z);
   function indoorsInView(view) {
     if (view.z < map.surfaceZ) return null; // (below ground it's dark anyway)
     const L = typeof peekLift !== 'undefined' && peekLift;
@@ -735,7 +734,7 @@ const Fx = (() => {
       const warmth = Math.min(1, Math.max(amount, runs.length ? indoorLevel * 2 : 0) / 0.6);
       if (night) { dctx.fillStyle = nightStyle; dctx.fillRect(0, 0, W, H); }
       // the inside: its tiles a little dimmer than outside (over the night already there), as one shape
-      const more = indoorLevel;
+      const more = indoorLevel, total = 1 - (1 - nightA) * (1 - more), sunShare = total > 0 ? (total - nightA) / total : 0;
       if (runs.length && more > 0.005) {
         dctx.fillStyle = `rgba(${INDOOR},${more.toFixed(3)})`;
         dctx.beginPath();
@@ -788,7 +787,9 @@ const Fx = (() => {
           const [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
           if (l.arrow !== undefined) { if (onView(sx, sy, r)) arrowLight(sx, sy, rad(l), l.arrow, arrowPicture('hole')); continue; }
           if (!onView(sx, sy, r)) continue;
-          dctx.globalAlpha = l.kind === 'sun' ? sun : 1; // (daylight in at a window: as strong as the day outside)
+          // (daylight in at a window: as strong as the day outside, and taking away only the room's own dimness, never
+          // the dusk outside: a room is never lighter than the street)
+          dctx.globalAlpha = l.kind === 'sun' ? sun * sunShare : 1;
           dctx.drawImage(holePicture(holeOf(l)), sx - r, sy - r, r * 2, r * 2);
           stats.lights++;
         }
@@ -899,10 +900,10 @@ const Fx = (() => {
     for (let y = cy * LC; y < cy * LC + LC; y++) {
       let run = -1;
       for (let x = cx * LC; x <= cx * LC + LC; x++) {
-        const inside = x < cx * LC + LC && covered(x, y) && !solid(x, y);
+        const roofed = x < cx * LC + LC && covered(x, y), inside = roofed && !solid(x, y);
         if (inside && run < 0) run = x;
         if (!inside && run >= 0) { c.runs.push([y, run, x - 1]); run = -1; }
-        if (!inside) continue;
+        if (!roofed) continue; // (a window or door is in the wall: it's looked at even though the wall isn't dimmed)
         const t = map.get(x, y, z), id = t.items.find(SUN_IN);
         if (!id) continue;
         for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { // (the sky on one side, the room on the other)
