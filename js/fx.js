@@ -51,12 +51,7 @@ const Fx = (() => {
     const hot = share('sand') + share('sandstone') + share('ash') + share('lava') + share('jungle'), cold = share('snow') + share('ice');
     const kind = cold > 0.25 && cold > hot ? 'frost' : share('ash') + share('lava') > 0.25 ? 'volcano' : share('sand') + share('sandstone') > 0.25 ? 'desert'
       : share('swamp') > 0.2 ? 'swamp' : share('jungle') > 0.25 ? 'jungle' : 'green';
-    // (and what kind of place it is for the colour grading, see grade: a temple's hall, the woods, a town, outdoors)
-    let trees = 0;
-    for (let y = player.y - 6; y <= player.y + 6; y++) for (let x = player.x - 8; x <= player.x + 8; x++) { const t = tileAt(x, y, z); if (t && t.items.some(id => id === 'tree' || id === 'pine')) trees++; }
-    const here = tileAt(player.x, player.y, z), roofed = !!tileAt(player.x, player.y, z + 1);
-    const place = z < map.surfaceZ ? 'underground' : roofed && here && (here.ground === 'marble' || here.ground === 'marble_check') ? 'temple' : trees > 18 ? 'forest' : nearTown() ? 'town' : 'wild';
-    return { kind, hot, water: share('water'), flowers, waters, grass, underground: z < map.surfaceZ, town: nearTown(), place };
+    return { kind, hot, water: share('water'), flowers, waters, grass, underground: z < map.surfaceZ, town: nearTown() };
   }
   const nearTown = () => typeof MAP_TOWNS !== 'undefined' && MAP_TOWNS.some(([, x, y, z]) => z === map.surfaceZ && Math.abs(x - player.x) < 26 && Math.abs(y - player.y) < 22);
 
@@ -558,19 +553,6 @@ const Fx = (() => {
     g.globalAlpha = 1;
   }
 
-  // ---- colour grading: the mood of each kind of place --------------------------------------------------------
-  // The palette itself (calmer colours, cooler shadows, warmer light) is baked into the ground as it's kept in chunks
-  // (Render.gradeChunk): nothing a frame. On top, each kind of place has a faint tint of its own, laid over the view by
-  // the page's sky layer (see overlay: a fill the browser lays over for next to nothing, easing from one place to the
-  // next with a CSS transition): [r, g, b, strength].
-  const MOOD = {
-    temple: [255, 210, 160, 0.05],    // warm stone, calm
-    forest: [24, 64, 44, 0.07],       // deeper, organic greens
-    underground: [24, 44, 86, 0.1],   // cool and threatening
-    town: null, wild: null,           // natural, as it is
-  };
-  const NIGHT_MOOD = [30, 42, 92, 0.07]; // (night outdoors: a touch of blue, mysterious; its light is the light layer's)
-
   // Light and dark, in canvas pixels: the night, holes of light, and coloured glows on top.
   const LIGHT_COLORS = {
     temple_lantern_se: '255,214,140', torch: '255,170,80', wall_torch: '255,170,80', campfire: '255,150,60', brazier: '255,150,60', smith_hearth: '255,140,50', lamppost: '255,210,130', crystal: '120,210,255', obelisk: '120,220,255',
@@ -591,7 +573,7 @@ const Fx = (() => {
     lantern: LAMP, lamppost: LAMP, temple_lantern_se: LAMP, lighthouse_lamp_lit: LAMP, window_gothic: { glow: '255,204,140', tint: 0.07 },
     west_front_2: { glow: '255,204,140', tint: 0.07 }, opening: { glow: '255,198,128', tint: 0.09 },
     crystal: { glow: '130,200,255', tint: 0.07 }, obelisk: { glow: '130,215,255', tint: 0.06 }, teleport: { glow: '190,140,255', tint: 0.07 },
-    cauldron: { glow: '140,230,120', tint: 0.06 }, sun: { glow: '255,246,228', tint: 0.06, hole: 'sun' }, // (daylight in at a window or door) lava: { glow: '255,110,50', tint: 0.1, flicker: 0.03, slow: 9 },
+    cauldron: { glow: '140,230,120', tint: 0.06 }, lava: { glow: '255,110,50', tint: 0.1, flicker: 0.03, slow: 9 },
   };
   const LOOK_PLAIN = { tint: 0, flicker: 0.06, slow: 4 }; // (a fire field, a shot, a spell: as they were)
   // (the time the light takes each frame, for the performance test: js/bench.js)
@@ -602,31 +584,10 @@ const Fx = (() => {
     lightLayer(view, screen, pv, amount, underground);
     stats.lightMs = performance.now() - t0;
   }
-  // Inside a building its rooms are a little dimmer than the open air at any hour (INDOOR_DIM more than outside), lit by
-  // the daylight through its windows and open doors (as strong as the day: gone by dusk) and by its own lamps and
-  // candles. Only while a building's inside shows: you're in it (the floors above you are left out), or you look in at a
-  // window or door (its roof lifted). Stepping in, the dimness eases in over a moment, never at once (indoorLevel).
-  const INDOOR_DIM = 0.34, INDOOR = '24,17,11'; // (a warm dark: old stone and wood, not the night's blue)
-  const indoorAllowed = () => true; // (every building; phase 5 B had the temple alone, to get it right there first)
-  let indoorLevel = 0, indoorAt = 0;
-  function indoorsInView(view) {
-    if (view.z < map.surfaceZ) return null; // (below ground it's dark anyway)
-    const L = typeof peekLift !== 'undefined' && peekLift;
-    if (view.maxZ === view.z && map.get(player.x, player.y, view.z + 1)) return 'all';
-    return L || null;
-  }
   function lightLayer(view, screen, pv, amount, underground) {
-    const inside = indoorsInView(view), day = underground ? 0 : Math.max(0, Math.min(1, daylight()));
-    const sun = Math.max(0, Math.min(1, (day - 0.2) / 0.6)); // (daylight in at the windows: full by mid-morning, gone at dusk)
-    const target = inside ? INDOOR_DIM : 0, step = Math.min(1, Math.max(0, now - indoorAt) / 450);
-    indoorAt = now;
-    indoorLevel += (target - indoorLevel) * step;
-    if (Math.abs(indoorLevel - target) < 0.004) indoorLevel = target;
-    if (amount <= 0.02 && indoorLevel < 0.01) { lastNight = ''; return; } // (broad day, outdoors: nothing at all)
-    const night = amount > 0.02; // (else: a building's inside by day, and only that)
-    // (your own light: below ground a little wider, so the way ahead can be seen while the dark round it still threatens;
-    // by day you carry none)
-    const lights = night ? [{ x: pv.x, y: pv.y, r: now < player.lightUntil ? 6.5 : underground ? 4 : 3.5, color: LIGHT_COLORS.you, flicker: false }] : [];
+    if (amount <= 0.02) return; // (broad day)
+    // (your own light: below ground a little wider, so the way ahead can be seen while the dark round it still threatens)
+    const lights = [{ x: pv.x, y: pv.y, r: now < player.lightUntil ? 6.5 : underground ? 4 : 3.5, color: LIGHT_COLORS.you, flicker: false }];
     // other players' torchlight lights up the night for everyone, as in Tibia
     for (const c of players) {
       if (c === player || c.dead || c.z !== player.z || !(now < c.lightUntil)) continue;
@@ -651,20 +612,6 @@ const Fx = (() => {
           if (d > 0 && near(r.x0, r.y0, r.x1, r.y1)) continue;
           roofs.push([x - d, y - d, z, roofOutline(r).map(([px, py]) => [x - d + px, y - d + py])]); // (a roof standing up: its whole outline, once)
         }
-      }
-    }
-    // the inside of the building(s) in view, on your floor: its tiles to dim, and its daylight
-    const runs = [];
-    if (indoorLevel >= 0.01 && inside) {
-      for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
-        const c = interiorOf(cx, cy, view.z);
-        for (const r of c.runs) {
-          const [y, x0, x1] = r;
-          if (inside !== 'all' && (y < inside.y0 || y > inside.y1 || x1 < inside.x0 || x0 > inside.x1)) continue;
-          if (!indoorAllowed(x0, y, view.z)) continue;
-          runs.push(inside === 'all' ? r : [y, Math.max(x0, inside.x0), Math.min(x1, inside.x1)]);
-        }
-        if (sun > 0.02) for (const s of c.sun) if (indoorAllowed(Math.round(s.x), Math.round(s.y), view.z) && (inside === 'all' || (s.x >= inside.x0 - 1 && s.x <= inside.x1 + 1 && s.y >= inside.y0 - 1 && s.y <= inside.y1 + 1))) lights.push(s);
       }
     }
     // a power shot lights the dark: the bow glows brighter as it's drawn, then the arrow carries its light all the way,
@@ -710,55 +657,31 @@ const Fx = (() => {
       if (l.z === undefined) sig += `,${Math.round(l.x * 64)},${Math.round(l.y * 64)},${Math.round(l.r * 64)}`; // (yours, others', a shot's: they move)
     }
     if (flame) sig += `,${tick}`;
-    if (runs.length) sig += `,in${indoorLevel.toFixed(2)},${sun.toFixed(2)},${runs.length},${inside === 'all' ? 'all' : `${inside.x0},${inside.y0}`}`;
     const same = sig === lastNight;
     lastNight = sig;
-    const W = dark.width / LIGHT_RES, H = dark.height / LIGHT_RES, size = TILE * SCALE;
-    // (by day only the inside is laid over the view: the box round its tiles on screen, not the whole view)
-    let box = null;
-    if (!night) {
-      for (const [y, x0, x1] of runs) {
-        const [ax, ay] = screen(x0, y), [bx, by] = screen(x1 + 1, y + 1);
-        box = box ? [Math.min(box[0], ax), Math.min(box[1], ay), Math.max(box[2], bx), Math.max(box[3], by)] : [ax, ay, bx, by];
-      }
-      if (box) box = [Math.max(0, Math.floor(box[0] / 4) * 4), Math.max(0, Math.floor(box[1] / 4) * 4), Math.min(W, Math.ceil(box[2] / 4) * 4), Math.min(H, Math.ceil(box[3] / 4) * 4)];
-      if (!box || box[2] <= box[0] || box[3] <= box[1]) { lastNight = ''; return; }
-    }
-    if (!same) {
+    if (amount > 0.02 && !same) {
       dctx.setTransform(LIGHT_RES, 0, 0, LIGHT_RES, 0, 0); // (drawn in overlay pixels, kept at LIGHT_RES)
       dctx.globalCompositeOperation = 'source-over';
-      dctx.clearRect(0, 0, W, H);
-      const nightA = night ? (underground ? amount : Math.min(0.92, amount * 1.3)) : 0;
-      const nightStyle = underground ? `rgba(4,3,10,${amount})` : `rgba(6,12,40,${nightA})`;
-      // (the glows fade with the dusk and dawn, as the pools do; indoors by day a lamp or candle still glows)
-      const warmth = Math.min(1, Math.max(amount, runs.length ? indoorLevel * 2 : 0) / 0.6);
-      if (night) { dctx.fillStyle = nightStyle; dctx.fillRect(0, 0, W, H); }
-      // the inside: its tiles a little dimmer than outside (over the night already there), as one shape
-      const more = indoorLevel, total = 1 - (1 - nightA) * (1 - more), sunShare = total > 0 ? (total - nightA) / total : 0;
-      if (runs.length && more > 0.005) {
-        dctx.fillStyle = `rgba(${INDOOR},${more.toFixed(3)})`;
-        dctx.beginPath();
-        for (const [y, x0, x1] of runs) {
-          const [ax, ay] = screen(x0, y), [bx, by] = screen(x1 + 1, y + 1);
-          dctx.rect(Math.floor(ax), Math.floor(ay), Math.ceil(bx) - Math.floor(ax), Math.ceil(by) - Math.floor(ay));
-        }
-        dctx.fill('nonzero');
-      }
-      const night_ = nightStyle;
+      dctx.clearRect(0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
+      const night = underground ? `rgba(4,3,10,${amount})` : `rgba(6,12,40,${Math.min(0.92, amount * 1.3)})`;
+      const warmth = Math.min(1, amount / 0.6); // (the glows fade with the dusk and dawn, as the pools do)
+      dctx.fillStyle = night;
+      dctx.fillRect(0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
       dctx.globalCompositeOperation = 'destination-out';
       dctx.imageSmoothingEnabled = true;
-      const onView = (sx, sy, r) => sx + r > 0 && sy + r > 0 && sx - r < W && sy - r < H;
+      const W = dark.width / LIGHT_RES, H = dark.height / LIGHT_RES, onView = (sx, sy, r) => sx + r > 0 && sy + r > 0 && sx - r < W && sy - r < H;
       // floor by floor from the bottom: first the roofs on that floor keep the night (the pools of light from the floors
       // below would show through them), then that floor's own lights (yours and every light without a floor: player.z)
       const floorOf = l => (l.z === undefined ? view.z : l.z);
-      const floors = [...new Set([...lights.map(floorOf), ...(night ? roofs.map(r => r[2]) : [])])].sort((a, b) => a - b);
+      const floors = [...new Set([...lights.map(floorOf), ...roofs.map(r => r[2])])].sort((a, b) => a - b);
+      const size = TILE * SCALE;
       for (const f of floors) {
         // (all of a floor's roofs as one shape, on whole pixels: tile by tile, the overlaps were darker and showed a grid)
         // (the eaves sticking out past a roof's edge may catch the light: only the roof's own tiles stay dark)
-        const here = night ? roofs.filter(r => r[2] === f) : []; // (by day the roofs keep no night)
+        const here = roofs.filter(r => r[2] === f);
         if (here.length) {
           dctx.globalCompositeOperation = 'source-over';
-          dctx.fillStyle = night_;
+          dctx.fillStyle = night;
           // (the flat roofs' tiles as one shape: the night laid fresh inside it, once, rather than cleared tile by tile)
           dctx.beginPath();
           let any = false;
@@ -786,12 +709,7 @@ const Fx = (() => {
           const up = l.z === undefined ? 0 : l.z - view.z; // (a kept light: drawn where its floor is, shifted up-left)
           const [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1);
           if (l.arrow !== undefined) { if (onView(sx, sy, r)) arrowLight(sx, sy, rad(l), l.arrow, arrowPicture('hole')); continue; }
-          if (!onView(sx, sy, r)) continue;
-          // (daylight in at a window: as strong as the day outside, and taking away only the room's own dimness, never
-          // the dusk outside: a room is never lighter than the street)
-          dctx.globalAlpha = l.kind === 'sun' ? sun * sunShare : 1;
-          dctx.drawImage(holePicture(holeOf(l)), sx - r, sy - r, r * 2, r * 2);
-          stats.lights++;
+          if (onView(sx, sy, r)) { dctx.drawImage(holePicture(holeOf(l)), sx - r, sy - r, r * 2, r * 2); stats.lights++; }
         }
         // then the warm glow of each in its pool (a faint colour, the night's own pixels: no layer more), on its floor
         // before the roofs over it are laid, so nothing shines through a floor; laid behind the night (destination-over),
@@ -802,17 +720,16 @@ const Fx = (() => {
           if (!p || !p.tint || floorOf(l) !== f) continue;
           const up = l.z === undefined ? 0 : l.z - view.z, [sx, sy] = screen(l.x - up + 0.5, l.y - up + 0.5), r = rad(l) * (l.soft ? 0.7 : 1) * 0.8;
           if (!onView(sx, sy, r)) continue;
-          dctx.globalAlpha = p.tint * (l.kind === 'sun' ? sun : warmth);
+          dctx.globalAlpha = p.tint * warmth;
           dctx.drawImage(glowPicture(p.glow), sx - r, sy - r, r * 2, r * 2);
         }
         dctx.globalAlpha = 1;
       }
       dctx.globalCompositeOperation = 'source-over';
       dctx.globalAlpha = 1;
-    } else stats.kept++;
+    } else if (same) stats.kept++;
     ctx.imageSmoothingEnabled = true; // (the night is soft: no blocks when it's spread over a finer canvas)
-    if (box) ctx.drawImage(dark, box[0] * LIGHT_RES, box[1] * LIGHT_RES, (box[2] - box[0]) * LIGHT_RES, (box[3] - box[1]) * LIGHT_RES, box[0], box[1], box[2] - box[0], box[3] - box[1]);
-    else ctx.drawImage(dark, 0, 0, W, H);
+    ctx.drawImage(dark, 0, 0, dark.width / LIGHT_RES, dark.height / LIGHT_RES);
     ctx.imageSmoothingEnabled = false;
   }
   let lastNight = ''; // (what the night was last made of: see above)
@@ -834,7 +751,6 @@ const Fx = (() => {
     for (const zz of [z, z - 1]) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const b of [0, 1]) {
       kept.delete(`s:${zz}:${cx + dx}:${cy + dy}:${b}`);
       kept.delete(`l:${zz}:${cx + dx}:${cy + dy}:${b}`);
-      kept.delete(`i:${zz}:${cx + dx}:${cy + dy}`);
     }
   }
   const roofOutline = r => { // (a raised roof's outline in tiles from its corner, made once per roof)
@@ -878,42 +794,6 @@ const Fx = (() => {
       }
       if (t.ground && THINGS[t.ground].light) c.lights.push(lightOf(t.ground, x, y, z, 1.6));
       for (const id of t.items) if (THINGS[id].light) c.lights.push(lightOf(id, x, y, z, THINGS[id].light));
-    }
-    kept.set(key, c);
-    return c;
-  }
-  // ---- inside buildings (phase 5): which tiles of a chunk are indoors, and where daylight comes in ------------------
-  // A tile is indoors when something lies on the floor above it (a roof, an upper storey): there are no rooms of their
-  // own in the map, so this is what makes one. Kept per chunk with the lights (and forgotten with them):
-  //  - runs: [y, x0, x1], the indoor tiles of each row, to darken them in one shape
-  //  - sun: the windows and open doors with open sky outside: a soft pool of daylight just inside each, on the side
-  //    away from the sky (a closed door lets none in: opening or closing one changes the map, and so this)
-  const SUN_IN = id => (id.startsWith('window') && id !== 'window_box') || id === 'door' || id === 'door_house_open' || id === 'sea_gate_open' || id.startsWith('arch_');
-  function interiorOf(cx, cy, z) {
-    const key = `i:${z}:${cx}:${cy}`;
-    let c = kept.get(key);
-    if (c) return c;
-    c = { runs: [], sun: [] };
-    const covered = (x, y) => !!map.get(x, y, z) && !!map.get(x, y, z + 1);
-    // (the walls themselves stay as they are: their tops and outer faces belong to the street as much as to the room)
-    const solid = (x, y) => map.get(x, y, z).items.some(i => THINGS[i].wall && !THINGS[i].onWall);
-    for (let y = cy * LC; y < cy * LC + LC; y++) {
-      let run = -1;
-      for (let x = cx * LC; x <= cx * LC + LC; x++) {
-        const roofed = x < cx * LC + LC && covered(x, y), inside = roofed && !solid(x, y);
-        if (inside && run < 0) run = x;
-        if (!inside && run >= 0) { c.runs.push([y, run, x - 1]); run = -1; }
-        if (!roofed) continue; // (a window or door is in the wall: it's looked at even though the wall isn't dimmed)
-        const t = map.get(x, y, z), id = t.items.find(SUN_IN);
-        if (!id) continue;
-        for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { // (the sky on one side, the room on the other)
-          const n = map.get(x + dx, y + dy, z);
-          if (!n || map.get(x + dx, y + dy, z + 1) || n.items.some(i => THINGS[i].wall && !THINGS[i].onWall) || !covered(x - dx, y - dy)) continue;
-          const door = !id.startsWith('window');
-          c.sun.push({ x: x - dx * 0.7, y: y - dy * 0.7, z, r: door ? 3 : 2.6, kind: 'sun', door });
-          break;
-        }
-      }
     }
     kept.set(key, c);
     return c;
@@ -969,7 +849,7 @@ const Fx = (() => {
   // (a natural fall-off, from the middle (d 0) to the edge (1): as strong as before in its heart (falling gently to the
   // plateau at d0), then easing out to nothing with a smooth step, flat at the edge, so no ring shows where it ends;
   // a candle's heart is smaller and softer, a window's a glimmer)
-  const HOLES = { yours: [1, 0.85, 0.45], candle: [0.92, 0.7, 0.3], soft: [0.5, 0.25, 0.45], sun: [0.85, 0.55, 0.3] }, holes = new Map();
+  const HOLES = { yours: [1, 0.85, 0.45], candle: [0.92, 0.7, 0.3], soft: [0.5, 0.25, 0.45] }, holes = new Map();
   const fallOff = (g, size, rgb, [a, b, d0]) => {
     const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
     for (let i = 0; i <= 20; i++) {
@@ -1045,12 +925,10 @@ const Fx = (() => {
     sky.edge = document.createElement('div'); sky.edge.className = 'sky-fill'; sky.el.append(sky.edge);
     return sky.el;
   }
-  function overlay(screen, lite = false) { // (lite: the quality leaves out the sky's drifting parts; its tint and edge stay)
+  function overlay(screen) {
     const W = viewPxW(), H = viewPxH(), w = weather(), h = worldMinutes() / 60, el = skyLayer();
     if (el) {
-      // (the tint of dawn, dusk, season and weather and the soft edge are on every quality: a fill and a gradient, laid
-      // over by the browser for next to nothing; only the drifting clouds go at medium and low)
-      const off = typeof Render !== 'undefined' && Render.off.has('sky'), noClouds = typeof Render !== 'undefined' && Render.skip('sky');
+      const off = typeof Render !== 'undefined' && Render.skip('sky');
       el.hidden = off;
       if (!off) {
         const view = document.getElementById('view');
@@ -1061,7 +939,7 @@ const Fx = (() => {
         }
         const k = sky.k;
         // clouds drifting over the land (the sky is the same for everyone: it follows the clock)
-        const clouds = !noClouds && !climate.underground && daylight() > 0.5;
+        const clouds = !climate.underground && daylight() > 0.5;
         // (each written only when it changes: a cloud's size and look hardly ever do, and it moves a whole pixel only
         // now and then; writing the same again each frame still made the browser work the page's look out again)
         sky.clouds.forEach((c, i) => {
@@ -1081,20 +959,15 @@ const Fx = (() => {
         // one tint: dawn and dusk, the season, the weather (blended into a single colour)
         const tints = [];
         if (!climate.underground) {
-          // (dawn and dusk a soft warmth, not a sepia veil: gentler than they were, now that every quality shows them)
-          if (h >= 5 && h < 8) tints.push([255, 160, 120, 0.1 * (1 - Math.abs(h - 6.4) / 1.6)]);
-          else if (h >= 18 && h < 21.2) tints.push([255, 130, 60, 0.12 * (1 - Math.abs(h - 19.6) / 1.6)]);
+          if (h >= 5 && h < 8) tints.push([255, 150, 110, 0.15 * (1 - Math.abs(h - 6.4) / 1.6)]);
+          else if (h >= 18 && h < 21.2) tints.push([255, 110, 40, 0.2 * (1 - Math.abs(h - 19.6) / 1.6)]);
           const sea = season();
           if (sea === 'autumn') tints.push([255, 160, 70, 0.05]);
           if (sea === 'winter') tints.push([170, 200, 255, 0.06]);
           if (w && w.kind === 'rain') tints.push([24, 34, 56, 0.26 * w.strength]);
           if (w && w.kind === 'sand') tints.push([210, 170, 100, 0.22 * w.strength]);
           if (w && w.kind === 'snow' && w.strength > 0.8) tints.push([230, 240, 255, 0.16]);
-          const night = Math.max(0, Math.min(1, (1 - daylight()) / 0.75));
-          if (night > 0.01) tints.push([...NIGHT_MOOD.slice(0, 3), NIGHT_MOOD[3] * night]);
         }
-        const mood = MOOD[climate.place];
-        if (mood) tints.push(mood);
         let a = 0, rgb = [0, 0, 0];
         for (const [r0, g0, b0, a0] of tints.filter(t => t[3] > 0)) { // (painted one over another, as before)
           const na = a0 + a * (1 - a0);
@@ -1117,7 +990,6 @@ const Fx = (() => {
         }
       }
     }
-    if (lite) return; // (as before at medium and low: no blowing dust, lightning or banners drawn here)
     if (!climate.underground) {
       if (w && w.kind === 'sand') {
         for (let i = 0; i < 4; i++) { // bands of dust blowing through

@@ -542,3 +542,29 @@ runs at low will say what it costs there.
 - Archways count as open doors: daylight comes in under them.
 - The academy, the depot and the smithy take the same warm dark as the houses: there's no kind of room to tell them
   apart.
+
+## Phases 3 and 5 taken out again (2026-11-29, after ui539)
+
+Looked at on the owner's iPhone, the picture was flat and dull in many places. An audit of 22 spots (day, dusk and night;
+an iPhone's screen at quality low; ui530 against ui539: `audit/ui530-vs-ui539.jpg`) showed why:
+
+- **Contrast down everywhere**: -8 % on the streets by day, -16 % in the woods, -19 % in the temple by day, -20 % on
+  the square and in the inn at dusk, -25 % in the temple at night.
+- **Blacks lifted**: the darkest twentieth of the view went from 0.13 to 0.20 in the temple and at dusk.
+- **Colour down 15 to 20 %** in the woods and on the fields.
+
+The causes:
+
+1. **Phase 3's grading of the ground.** Its `lighten` towards a blue-grey lifted every dark pixel, and its
+   desaturation took the colour out. It was meant as cooler shadows; it read as a grey film.
+2. **Phase 3's sky tint on low.** Low and medium showed no sky tint before; turned on, the dusk tint made a milky veil
+   over the whole view.
+3. **Phase 5's warm dark indoors.** It turned the temple's white marble grey and the inn and smithy muddy, instead of
+   atmospheric.
+
+Phases 1 (shades in corners), 2 (contact shadows) and 4 (the light at night) look as good or better and stay. Phases 3
+and 5 are reverted in the code (`js/fx.js`, `js/render.js`, `js/game.js`, `css/game.css`). Their notes above stay as
+the record of what was tried; the sprite list (`../sprites-to-repaint.md`) still holds.
+
+What we learned: judge a look on the phone it's played on, at the quality it's played at, and against the picture
+before it. Numbers such as saturation or temperature on a desktop screen are no substitute.

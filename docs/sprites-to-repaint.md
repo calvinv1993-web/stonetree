@@ -23,8 +23,8 @@ For comparison, the graded ground in daylight is about sat 0.50 to 0.60 (grass) 
 - **After putting it in `sprites/`:**
   - run `node tests/sprite-versions.js`
   - look at it in the game at noon, at night and on a phone at quality low
-- **Once the plants are repainted calmer**, drop the half-strength grading they get in the game. That is
-  `GROWING` in `js/render.js`: plants are graded at half strength so that they stay as far from the grass as before.
+- The game no longer grades the colours of the ground or the plants (phase 3 was taken out after ui539): a repaint
+  is seen exactly as painted.
 
 ## The list
 
