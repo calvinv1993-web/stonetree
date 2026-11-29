@@ -432,3 +432,113 @@ lower. The three steps run one after another (`phase4-before-*`, `phase4-optimis
 - its p95 went 2.0 -> 1.0 -> 1.4 ms
 
 The new pictures are a dozen small canvases (64 x 64), about 0.2 MB.
+
+## Phase 5: inside buildings (2026-11-29, on the branch, not live)
+
+### What was there
+
+- **In or out.** The game tells whether you're inside in `seenTop`/`peekMaxZ` (game.js):
+  - standing under a roof, the floors above you are left out (`view.maxZ` is your own floor), so every building in
+    view shows its inside;
+  - beside a window or door, outside, only that building's roof lifts (`peekLift`, the box of its tiles).
+- **No rooms of their own.** A tile is indoors when something lies on the floor above it.
+- **Windows and doors** are items: `window*`, and `door`, `door_house_open` open, `door_closed` shut. Opening or
+  shutting one changes the map, so the kept light (phase 4) already learns of it.
+- **By day the light layer did nothing**: a room was as bright as the street.
+
+### How (the light engine and its chunk cache of phase 4, nothing new beside it)
+
+- **A: which tiles are indoors, and when to light them** (`interiorOf`, kept per chunk with the lights, forgotten with
+  them):
+  - each row's indoor tiles as runs, walls left out (their tops and outer faces belong to the street as much as to the
+    room);
+  - and where daylight comes in: each window, open door or archway with open sky on one side and the room on the
+    other, a pool just inside it.
+  - The layer works by day only while a building's inside shows: you're in it, or you look in at a window or door
+    (then only that building).
+  - It is laid only over the box round those tiles on screen, not the whole view.
+  - Outdoors by day nothing changes: the layer stays off, 0.00 ms.
+- **B: the temple first** (`indoorAllowed` limited to it, then opened up):
+  - indoors is a little dimmer than outdoors at any hour: 34 % more, a warm dark (`INDOOR`), never the night's blue;
+  - daylight pools inside the windows, as strong as the day, gone by dusk;
+  - a pool only takes away the room's own dimness, never the dusk outside, so a room is never lighter than the street;
+  - the candles, the hearth and the lamps glow by day too (the warm glows of phase 4, `warmth`);
+  - stepping in, the dimness eases in over a moment (`indoorLevel`, about half a second), never at once.
+- **C: every building**: houses, shops, the inn, the academy and the tower's floors take the same rules.
+  - A tower's floors differ by themselves: shut floors with few windows are darker, the open belfry hardly at all.
+- **Below ground** nothing changed: the threat of phase 4 stays.
+
+**Not baked into the ground's chunks, and why**: a chunk holds only the ground. A dimness baked in there would dim the
+floor but not what stands on it: furniture, people and monsters would shine against a dark floor, and a chunk would
+need a picture by day and one by night. What is worked out once and kept is what doesn't change: which tiles are
+indoors and where the windows are.
+
+**Cheaper alternatives taken**:
+- one shape for all a floor's indoor tiles, not tile by tile;
+- the layer laid only over the inside's box;
+- no light from a room's windows when no inside shows;
+- no beams of light and no shadows from window frames: pools only.
+
+### Pictures (`phase5/`, phase 4 left, phase 5 right, time stood still)
+
+- The temple at noon, at dusk and at night.
+- A house, a shop and the inn by day; the inn at night.
+- The church tower floor by floor (`tower-floors.jpg`).
+- The street by day: the same pixels.
+- Each also on a phone at low (`*-phone-low.jpg`).
+- A house's door shut and opened, from inside: daylight comes in at the open door (`door-closed-open.jpg`).
+- Looking in at a door from the street: only that house's inside (`peek-in-at-a-door.jpg`).
+- A fight at the inn's door at noon, dusk and night (`fight-at-a-door-phone-low.jpg`): the rat and you plain to see.
+- The tower's floors on a phone.
+
+Brightness of the view:
+- the temple at noon: -9 % in the middle (158.9 -> 146.6 of 255), the darkest tenth the same;
+- the temple at dusk: -1 %;
+- the temple at night: the same;
+- houses and the inn by day: -2 to -7 % inside;
+- the street: the same pixels.
+
+Stepping into the temple by day, the view's brightness changes by at most 6.7 of 255 from one frame to the next, the
+same as in phase 4 (7.1: the camera and the roof lifting). Nothing jumps.
+
+### Performance at low (headless as an iPhone; phase 4 = ui538 and phase 5 run alternately, three each)
+
+| (median of 3) | phase 4 (ui538) | phase 5 |
+|---|---|---|
+| fps walking by day / by night | 59.9 / 59.7 | 59.5 / 59.8 |
+| work p50 (whole route) / worst p95 | 1.5 / 6.1 ms | 1.6 / 5.2 ms |
+| in the temple by day: work p50 / p95 / p99 | 1.3 / 2.2 / 4.3 ms | 2.2 / 3.6 / 7.2 ms |
+| in the temple by day: light p50 / p95 | 0 / 0 ms | 1.0 / 1.6 ms |
+| night walk: light p50 / p95 | 0.7 / 1.0 ms | 0.6 / 0.9 ms |
+| stalls (whole route) | 0 | 1 |
+| pictures | 199.5 MB | 199.7 MB |
+| ground chunks made | 442 ms | 476 ms |
+
+**Nothing worse past the limits.**
+
+The light's own time walking through buildings by day (`walkin`, two runs each, p50 / p95), against 0 in phase 4:
+- the temple: 1.1-1.2 / 1.5-1.8 ms
+- a house: 0.7-0.8 / 1.0-1.1 ms
+- the inn: 0.8-0.9 / 1.3-2.8 ms
+- the street: 0.00 ms
+
+Most of it is laying the layer over the view, which this computer draws without a graphics chip; on a phone the
+graphics chip does it.
+
+Against the baseline's reference values (iPhone, ui530):
+- 59.7 / 59.8 fps walking by day / night
+- 2 ms work p50
+- 6 ms p95
+- 201 MB pictures
+
+Headless, phase 5 stays within them: 59.5 / 59.8 fps, 1.6 ms p50, a worst p95 of 5.2 ms, 199.7 MB. The phone's own
+runs at low will say what it costs there.
+
+### Limits
+
+- A pool of daylight is round: next to a window it may reach a little past a thin inner wall into the next room (as a
+  lamp's pool already could at night). Rooms aren't known to the map, and cutting pools to rooms would cost a search
+  every frame.
+- Archways count as open doors: daylight comes in under them.
+- The academy, the depot and the smithy take the same warm dark as the houses: there's no kind of room to tell them
+  apart.
