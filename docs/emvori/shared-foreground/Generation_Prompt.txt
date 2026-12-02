@@ -1,0 +1,10 @@
+Use case: background-extraction / precise-object-edit. Asset: a high-resolution detail tile for an existing transparent foreground parallax layer. IMAGE 1 is the exact edit target, a cropped transparent vegetation window. Reconstruct only IMAGE 1 with newly resolved live-action realistic fine detail. Lock its exact framing, object scale, branch and rock placement, foliage mass, lighting and silhouette; keep every cut-off stem and object cut off at the same crop edge. Keep existing transparent space genuinely transparent. No black/white backdrop, checkerboard, landscape, sky, buildings, stone wall, people, animals, extra plants, magical light, text, frame or watermark. Natural muted greens, restrained pink wildflowers where already present, gray weathered rock where present. Tangible bark, realistic leaves, individual grass stems and believable materials, soft natural daylight matching the approved scene. Fine clean alpha edges, no colored fringe or painted halo. Preserve natural foreground optical softness where appropriate, without blurry low-resolution smudges or sharpening halos. One registered RGBA crop only, not a new composition.
+
+Built-in generation, sequential detail-window edits:
+Canopy_Left: 1024x1536 portrait, upper-left branches with diagonal hanging silhouette.
+Canopy_Top: 1536x1024 landscape, shallow canopy along top edge, lower area transparent.
+Plants_Left: 1024x1536 portrait, lower-left flowers, grass and rock; nearest sprig naturally soft.
+Plants_Left_Extension: 1024x1536 portrait, tiny cropped rock and grass continuation only.
+Plants_Right: 1536x1024 landscape, lower-right rock and small wildflower stems; upper-left transparent.
+
+Native tile placement and hashes are recorded in Production_Manifest.json. Assembly is mechanical premultiplied RGBA compositing with narrow overlap seams; no generated detail tile was enlarged.

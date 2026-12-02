@@ -1,0 +1,21 @@
+{
+  "project": "EMVORI",
+  "asset_key": "shared_terrace_foreground",
+  "production_status": "High-resolution delivery completed; no new user approval is recorded by this file.",
+  "canon_additions": false,
+  "continuity_reference": "Stop_01_Foreground_v1.png",
+  "render_canvas": [
+    5334,
+    3200
+  ],
+  "shared_stops": [
+    "01",
+    "02"
+  ],
+  "native_detail_tiles": 5,
+  "design_changes": "Higher-resolution natural materials and clean compositing; existing corner foliage placement retained.",
+  "character_identity_changes": false,
+  "narration_changes": false,
+  "remaining_step": "Upgrade the stop 02 homecoming middle plane; retain existing layer until then.",
+  "game_code_modified": false
+}

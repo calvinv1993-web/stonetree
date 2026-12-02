@@ -18,7 +18,8 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/valley-left.webp`, `valley-right.webp` | What the game shows of the valley: a derivative of the master, two halves of 2699 x 3200, overlapping 64 of its pixels, WebP at quality 90 (about 3 MB each). |
 | `stop-01-characters/EMVORI_Stop_01_Family_Terrace_5334x3200.webp` | The owner's high-resolution family and terrace for stop 01: 5334 x 3200, RGBA, lossless, on the valley's own canvas. Kept exactly as delivered (sha256 in its `Production_Manifest.json`), with its handoff, prompt and preview. The earlier 1620 x 971 middle layer it replaces is kept in `stop-01/` for the record. |
 | `sprites/ui/story/emvori/family-left.webp`, `family-right.webp` | What the game shows of the family: cut like the valley, WebP at quality 90 with its transparency exact (alpha checked pixel for pixel). |
-| `sprites/ui/story/emvori/stop-01-foreground.png` | Stop 01's foreground of leaves, flowers and rocks: the package's PNG, unchanged, for now. |
+| `shared-foreground/EMVORI_Shared_Foreground_5334x3200.webp` | The owner's high-resolution foreground shared by stops 01 and 02: 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews. The earlier 1620 x 971 foreground is kept in `stop-01/` for the record. |
+| `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
 | `js/story-emvori.js` | The preview's pictures and stops, in the story panorama's own format (`docs/story-panorama.md`). |
 
 **Why the derivative is in two halves.** One picture of 17 million pixels is just over what an iPhone safely decodes at
@@ -63,12 +64,11 @@ On an iPhone screen (428 x 746, 3x) and on a desktop:
 `tests/story-panorama.test.js` now runs the preview on its four screens too.
 
 Sharpness, as magnification on the iPhone:
-- the valley and the family: 0.70x (sharp: the files have more pixels than needed);
-- the foreground: 2.30x (soft). It's the temporary 1620 x 971 layer; its high-resolution replacement is to follow.
+- the valley, the family and the foreground: all 0.70x (sharp: the files have more pixels than needed).
 
 ## Still to come
 
-- A new high-resolution foreground.
+- Stop 02's own high-resolution homecoming figures (stop 02 shows stop 01's family for now).
 - The words of stop 02, and Tyvu's own figures for it.
 - The game's name on screen: the wordmark still says SORTIA.
 - Whether, and when, EMVORI replaces the current story.

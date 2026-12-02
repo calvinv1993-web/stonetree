@@ -9,8 +9,9 @@
 // decodes safely at once). Placed at 724 / 3200 = 0.22625 world units a pixel, so the valley is 1206.8175 x 724.
 // Over it, stop 01's family on their terrace: the owner's EMVORI_Stop_01_Family_Terrace (5334 x 3200, RGBA, lossless, kept
 // unchanged in docs/emvori/stop-01-characters), on the valley's own canvas, shown from a derivative cut the same way
-// (family-left and family-right, WebP at quality 90, its transparency exact). In front, for now, stop 01's earlier
-// foreground (its PNG unchanged, 1620 x 971 laid over the whole canvas); its high-resolution replacement is to follow.
+// (family-left and family-right, WebP at quality 90, its transparency exact). In front, the shared foreground of both
+// stops: the owner's EMVORI_Shared_Foreground (5334 x 3200, RGBA, lossless, kept unchanged in docs/emvori/shared-foreground),
+// on the same canvas, cut the same way (foreground-left and foreground-right).
 // At each stop the three planes lie as registered; between the stops the valley falls a little behind (factor 0.92) and
 // the foreground runs a little ahead (1.1).
 // After the valley, Sister Ama's room as in the story now (reached through black), so the preview ends as the story does.
@@ -42,7 +43,8 @@ const STORY_EMVORI = {
       ] },
       // the leaves above and the flowers and rocks in the lower corners, a little ahead of the camera between the stops
       foreground: { factor: 1.1, planes: [
-        { id: 'emvori-stop01-foreground', src: 'ui/story/emvori/stop-01-foreground.png', x: 0, y: 0, w: EMVORI_W, h: 724, z: 3 },
+        { id: 'emvori-foreground-left', src: 'ui/story/emvori/foreground-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3 },
+        { id: 'emvori-foreground-right', src: 'ui/story/emvori/foreground-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3 },
       ] },
     },
   },

@@ -1,0 +1,87 @@
+{
+  "canvas": [
+    5334,
+    3200
+  ],
+  "mode": "RGBA",
+  "native_generated_tile_count": 5,
+  "tiles": [
+    {
+      "id": "Canopy_Left",
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "6da87a30a1356d4b9045c5dc2a1b4813e348173b8e933be85f6aec7f199fb366"
+    },
+    {
+      "id": "Canopy_Top",
+      "x": 900,
+      "y": 0,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "a9dd834de31672dc3065be27b6881317266dd5f75bf1b2d921fdfbeefc9568a3"
+    },
+    {
+      "id": "Plants_Left",
+      "x": 0,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "894929e527ada35983155b16ade57e8e973c82ccc91d46aacc37121ec5dde56e"
+    },
+    {
+      "id": "Plants_Left_Extension",
+      "x": 800,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "sha256": "cd137bdf4c879c7687ab2d9656a324e2ef1185d31c40a3c5b7763a845178d897"
+    },
+    {
+      "id": "Plants_Right",
+      "x": 3798,
+      "y": 2176,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "5227cc085e6b13f7275b55f221f2f47e4a8af80b3babeabb846353e5f22a863f"
+    }
+  ],
+  "assembly": "Premultiplied RGBA overlaps, minimum-error paths and 8px local transition. No enlargement of generated detail tiles. Empty areas remain transparent.",
+  "shared_stops": [
+    "01",
+    "02"
+  ],
+  "source_placement": "Stop_01_Foreground_v1.png",
+  "webp_rgba_pixel_identical_to_png": true,
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "transparent_pixel_fraction": 0.8720827474690663,
+  "webp_sha256": "b33fcc487eeb1a869ace96864cc1274a46b4d39b8164b6c0f5b5d20b1aba49af",
+  "png_sha256": "c96dbd644c9cbe144c861e151bf2e87ac45d0c237dd69fece3baf23c359d25e5",
+  "webp_size_bytes": 3942874,
+  "stop02_qa_note": "Stop 02 preview deliberately uses its existing lower-resolution middle layer; it is not a new high-resolution character delivery.",
+  "visual_checks": [
+    "Stop 01 neutral three-layer composite",
+    "Stop 02 compatibility with existing middle plane",
+    "Native canopy seam",
+    "Native lower-left rock/plant seam",
+    "Native lower-right plant alpha edge",
+    "25 parallax-offset contact sheet",
+    "Two mobile focus examples"
+  ],
+  "face_region_alpha_max": {
+    "Dazek": 1,
+    "Esku": 1,
+    "Narevima": 0,
+    "Tyvu": 0
+  },
+  "alpha_note": "Face regions contain no visible foreground. The first two regions include negligible alpha=1 quantization speckles, preserved from generation; remaining faces are alpha=0."
+}
