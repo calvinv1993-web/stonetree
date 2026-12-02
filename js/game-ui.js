@@ -2846,7 +2846,9 @@ const storyArt = image => { const h = typeof SPRITE_HASHES !== 'undefined' && SP
 // Ama. The words stay where they are and change as the camera lands. Its lanterns flicker (glows in the manifest); mist
 // and snow drift in front, each at its own pace, as each stop asks. Browser tests go straight on unless they ask for it
 // with ?story.
-const storyPicked = () => (/[?&]storydemo\b/.test(location.search) && typeof STORY_DEMO !== 'undefined') ? STORY_DEMO : { manifest: STORY_MANIFEST, script: STORY_SCRIPT };
+// (?emvori: EMVORI's opening in preview, js/story-emvori.js)
+const storyPicked = () => (/[?&]storydemo\b/.test(location.search) && typeof STORY_DEMO !== 'undefined') ? STORY_DEMO
+  : (/[?&]emvori\b/.test(location.search) && typeof STORY_EMVORI !== 'undefined') ? STORY_EMVORI : { manifest: STORY_MANIFEST, script: STORY_SCRIPT };
 const Intro = (() => {
   // the steps: a card for every stop but the last, the name (when asked), Sister Ama's lines
   let at = 0, opts = null, name = '', drag = null, landing = 0, pano = null, story = null, NAME = 0;

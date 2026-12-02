@@ -18,6 +18,7 @@ unchanged.
 
 - `index.html?story`: the story as it is (in browser tests the story is skipped unless `?story` is given)
 - `index.html?story&storydemo`: the placeholder demonstration
+- `index.html?story&emvori`: EMVORI's opening in preview (`js/story-emvori.js`, `docs/emvori/README.md`)
 - add `&storydev`, or press **Shift+D** while the story is open: the development view
 
 ## The world and the camera

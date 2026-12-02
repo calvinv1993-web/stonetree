@@ -37,7 +37,7 @@ let URL;
   const browser = await pw.chromium.launch();
 
   // every screen, both panoramas: no bare spot anywhere the camera can go, and every stop reachable
-  for (const [name, device] of SCREENS) for (const query of ['', '&storydemo']) {
+  for (const [name, device] of SCREENS) for (const query of ['', '&storydemo', '&emvori']) {
     const { context, page, errors } = await openStory(browser, device, query);
     const label = `${name}${query || ' (story)'}`;
     const info = await page.evaluate(() => ({ gaps: Intro.panorama.gaps().length, count: Intro.panorama.count, depths: [...document.querySelectorAll('.sp-layer')].map(l => l.dataset.depth), dots: siDots.children.length }));

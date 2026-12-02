@@ -84,7 +84,7 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 #sortiaIntro h2:focus { outline: none; }
 .si-copy { margin: 12px 0 18px; max-width: 42ch; line-height: 1.55; text-wrap: pretty; }
 .si-col[data-screen="story"] .si-copy { min-block-size: 9.3em; }
-.si-col[data-screen="ama"] .si-copy { white-space: pre-line; }
+.si-copy { white-space: pre-line; } /* (a blank line in the words, a card's too, is kept: EMVORI's stop 01 has one) */
 .si-foot { border-top: 1px solid var(--si-line); padding-top: 9px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #sortiaIntro .si-back { min-width: 44px; margin-inline-start: -11px; color: #dec79e; }
 #sortiaIntro .si-back:disabled { visibility: hidden; }

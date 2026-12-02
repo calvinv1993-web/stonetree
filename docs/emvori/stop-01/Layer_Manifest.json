@@ -1,0 +1,47 @@
+{
+  "layers": [
+    {
+      "file": "layers/Stop_01_Background_v1.png",
+      "width": 1620,
+      "height": 971,
+      "mode": "RGB",
+      "sha256": "c0ee1c2f688568cb1ecd22a85a2f11b4174b39c28d9b276936679e269c4393dc"
+    },
+    {
+      "file": "layers/Stop_01_Foreground_v1.png",
+      "width": 1620,
+      "height": 971,
+      "mode": "RGBA",
+      "sha256": "7aa1868a12ef9f15e5c1e85bf1e58dd3e660a3ebe806516efcfdc969fd6a87be",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1358533,
+      "most_common_alpha": 0
+    },
+    {
+      "file": "layers/Stop_01_Midground_v1.png",
+      "width": 1620,
+      "height": 971,
+      "mode": "RGBA",
+      "sha256": "a8cf97a663005c8d5379dfbeb709dca2fe6cf234007d61b7503bebffbde899de",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 543819,
+      "most_common_alpha": 253
+    }
+  ],
+  "actual_stack_rendered": true,
+  "visually_inspected": [
+    "Wide.png",
+    "Mobile_Dazek.png",
+    "Mobile_Esku.png",
+    "Mobile_Narevima.png"
+  ],
+  "portrait_sample_size": [
+    390,
+    844
+  ],
+  "source_pixels_unmodified": true,
+  "final_native_resolution_met": false,
+  "final_game_integration": false
+}

@@ -1,0 +1,56 @@
+'use strict';
+// EMVORI's opening, a preview beside the story the game tells now (index.html?story&emvori; add &storydev for the
+// development view). The format is js/story-manifest.js's and js/story-script.js's (docs/story-panorama.md); what it
+// holds and why is in docs/emvori/README.md.
+//
+// One valley behind the first two stops: the owner's EMVORI_Shared_Valley (5334 x 3200, lossless, kept unchanged in
+// docs/emvori/source), shown from a derivative in two halves (sprites/ui/story/emvori/valley-left and valley-right, WebP
+// at quality 90, 2699 x 3200 each, overlapping 64 of its pixels: one picture of 17 million pixels is more than an iPhone
+// decodes safely at once). Placed at 724 / 3200 = 0.22625 world units a pixel, so the valley is 1206.8175 x 724.
+// Over it, for now, stop 01's characters on their terrace and its foreground (the owner's stop-01 package, its PNGs
+// unchanged, 1620 x 971 laid over the whole valley: the same composition); new high-resolution ones are to follow.
+// After the valley, Sister Ama's room as in the story now (reached through black), so the preview ends as the story does.
+const EMVORI_K = 724 / 3200; // world units a pixel of the valley
+const EMVORI_W = 5334 * EMVORI_K; // the valley's width: 1206.8175
+const EMVORI_AMA = EMVORI_W; // where Sister Ama's room begins (straight after the valley)
+const STORY_EMVORI = {
+  manifest: {
+    world: [EMVORI_AMA + 407.48, 724],
+    view: 724,
+    parallax: 'stops',
+    layers: {
+      // the shared valley: one continuous picture for stops 01 and 02, moving with the camera (factor 1), so it carries
+      // straight on from the one stop to the other
+      background: { factor: 1, planes: [
+        { id: 'emvori-valley-left', src: 'ui/story/emvori/valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
+        { id: 'emvori-valley-right', src: 'ui/story/emvori/valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
+      ] },
+      main: { factor: 1, planes: [
+        // stop 01's four on their terrace (Dazek, Esku, Narevima, Tyvu), laid over the whole valley as composed
+        { id: 'emvori-stop01-figures', src: 'ui/story/emvori/stop-01-midground.png', x: 0, y: 0, w: EMVORI_W, h: 724, z: 2 },
+        // Sister Ama's room, as in js/story-manifest.js, moved to follow the valley
+        { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
+          cover: true, drift: { x: 5.43, y: 3.62, stop: 2 } },
+        { id: 'ama-temple', src: 'ui/story/ama/02-ama-tempel.png', x: EMVORI_AMA, y: 0, w: 407.48, h: 724, z: 2,
+          cover: [[EMVORI_AMA, 0, 343, 724], [EMVORI_AMA + 343, 246.61, 64.48, 477.39], [EMVORI_AMA + 343, 0, 64.48, 27.83]] },
+      ] },
+      // the leaves above and the flowers and rocks in the lower corners, a little ahead of the camera between the stops
+      foreground: { factor: 1.1, planes: [
+        { id: 'emvori-stop01-foreground', src: 'ui/story/emvori/stop-01-foreground.png', x: 0, y: 0, w: EMVORI_W, h: 724, z: 3 },
+      ] },
+    },
+  },
+  script: {
+    opening: { zoom: 1.09, ms: 10000, delay: 1400 },
+    stops: [
+      // 01, the family at peace (the official words of stop 01, unchanged): the camera on Esku, Dazek and Narevima beside him
+      { title: 'Emvori', at: [0.38 * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
+        text: 'Lang geleden kende Emvori vrede.\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.' },
+      // 02, Tyvu's homecoming: the same valley, the camera gliding on to Tyvu (its words and its own figures are to follow)
+      { title: 'Tyvu', at: [0.62 * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
+        text: '(De vertelling van stop 02, Tyvu’s thuiskomst, volgt nog.)' },
+      { title: 'Sister Ama', cut: true, at: [EMVORI_AMA + 203.74, 0], frame: [EMVORI_AMA, 0, 407.48, 724], snow: false, mist: false },
+    ],
+    ama: STORY_SCRIPT.ama,
+  },
+};

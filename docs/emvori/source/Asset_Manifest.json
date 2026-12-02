@@ -1,0 +1,14 @@
+{
+  "asset": "EMVORI_Shared_Valley_5334x3200.webp",
+  "dimensions": [
+    5334,
+    3200
+  ],
+  "encoding": "lossless WebP",
+  "decoded_rgb_identical_to_png_master": true,
+  "sha256": "c2a7b5078e55894b075d96d6c2f41a8317df65baeced7867d1ac08328c645123",
+  "shared_stops": [
+    "01",
+    "02"
+  ]
+}
