@@ -1,0 +1,185 @@
+{
+  "canvas": [
+    5334,
+    3200
+  ],
+  "tiles": [
+    {
+      "id": "r1_c1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "88e6968b376fe2a4e76880786aa8e75fc319f7666368f4183c39874359b72ada"
+    },
+    {
+      "id": "r1_c2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "f42e8713b9a24f42677e4f4da6bd7072e7d5f7d4212fc955bcd6901dedfd5d90"
+    },
+    {
+      "id": "r1_c3",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "10dccb1de4bc36efe4a35ac7f5bdc4c580a303b870d66933c2a105adffc07ded"
+    },
+    {
+      "id": "r1_c4",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "cf4d89bafdfabd22618ea7a9071d20e586cb2448cbb73404cc9fe05c1e6c840f"
+    },
+    {
+      "id": "r1_c5",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "2e3d7ae46d9e2f0e1e49a595d3f5d7db2cbc2cffe0f7e6b719454510e9eddbaf"
+    },
+    {
+      "id": "r2_c1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "fd3c51fb52cdee1c5fcdb6c6f821bd4f92965d3a53c642532f44b70ec257a68d"
+    },
+    {
+      "id": "r2_c2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "356542332e97c5f67abf1570d0693993a2936bc87eb26f8065d0f133e916b65f"
+    },
+    {
+      "id": "r2_c3",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "48aa9173f25dd231ee6ce4216d8d62b174978d224964d9f2208a091db4a9ebfe"
+    },
+    {
+      "id": "r2_c4",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "1f7d948edf5b7b41aae0c9685eb92277c87a19f4eeba0a805bcb79bf64cd260f"
+    },
+    {
+      "id": "r2_c5",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "bfa81615e5af453fecf5b4f1ee6f09507a90e1d0062020998a74723c23f1d7c7"
+    },
+    {
+      "id": "r2_c6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "3b1291404a80d507c3e206d4c9cbf410ee387b8587c0b17f2e4c4f56cd096f05"
+    },
+    {
+      "id": "r3_c1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "d70ebbec58e79e67320051c47aadaba0d9ac1bb9fb98d6c1c847e6ab7bafeb8e"
+    },
+    {
+      "id": "r3_c2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "586c24442fe71f9741faa9d82b92a56788c51ec16ab586a408cf170428a0f994"
+    },
+    {
+      "id": "r3_c3",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "6e735284e90671ea9331e28a9b22b3b2891301ab55b252d0063c47f4963ef763"
+    },
+    {
+      "id": "r3_c4",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "bb4ce159a5c617cb88bf92997a41405ef5ffd373642a88ba9324764af2fb0ef9"
+    },
+    {
+      "id": "r3_c5",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "827b9e2b7112918ab4500bf95acc85149c19d31a645148cb667da722bf82577d"
+    },
+    {
+      "id": "r3_c6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "751901f60cf65e8470e50652db18e4762157e30e3e741e48736fcdceda5ff317"
+    }
+  ],
+  "native_tile_count": 17,
+  "empty_upper_right": "No redundant tile: the raised hand is entirely inside R1 C5; remaining extension is transparent.",
+  "assembly": "Premultiplied RGBA minimum-error seams with 8px local feather; complete faces retained from one tile each; no generated tile enlargement.",
+  "face_sources": {
+    "Dazek": "r1_c2",
+    "Esku": "r1_c3",
+    "Narevima": "r1_c3",
+    "Tyvu": "r1_c4"
+  },
+  "sha256": "4693a24cd44e60fb8deaf101041405022b6c0a90906da4d33c2f114bfe496dba",
+  "webp_sha256": "db59ba0f746d52549b34e9e9b954c1feddc48b1204eb7203f63c450ea22ef735",
+  "lossless_rgba_pixel_match": true,
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "visual_checks": [
+    "Composite overview",
+    "Four complete faces at native scale",
+    "Bodice jewel and hands",
+    "Boots and grounding",
+    "Antler continuity",
+    "Vertical seam contact sheets"
+  ]
+}

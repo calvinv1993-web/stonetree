@@ -7,8 +7,12 @@
 // docs/emvori/source), shown from a derivative in two halves (sprites/ui/story/emvori/valley-left and valley-right, WebP
 // at quality 90, 2699 x 3200 each, overlapping 64 of its pixels: one picture of 17 million pixels is more than an iPhone
 // decodes safely at once). Placed at 724 / 3200 = 0.22625 world units a pixel, so the valley is 1206.8175 x 724.
-// Over it, for now, stop 01's characters on their terrace and its foreground (the owner's stop-01 package, its PNGs
-// unchanged, 1620 x 971 laid over the whole valley: the same composition); new high-resolution ones are to follow.
+// Over it, stop 01's family on their terrace: the owner's EMVORI_Stop_01_Family_Terrace (5334 x 3200, RGBA, lossless, kept
+// unchanged in docs/emvori/stop-01-characters), on the valley's own canvas, shown from a derivative cut the same way
+// (family-left and family-right, WebP at quality 90, its transparency exact). In front, for now, stop 01's earlier
+// foreground (its PNG unchanged, 1620 x 971 laid over the whole canvas); its high-resolution replacement is to follow.
+// At each stop the three planes lie as registered; between the stops the valley falls a little behind (factor 0.92) and
+// the foreground runs a little ahead (1.1).
 // After the valley, Sister Ama's room as in the story now (reached through black), so the preview ends as the story does.
 const EMVORI_K = 724 / 3200; // world units a pixel of the valley
 const EMVORI_W = 5334 * EMVORI_K; // the valley's width: 1206.8175
@@ -19,15 +23,17 @@ const STORY_EMVORI = {
     view: 724,
     parallax: 'stops',
     layers: {
-      // the shared valley: one continuous picture for stops 01 and 02, moving with the camera (factor 1), so it carries
-      // straight on from the one stop to the other
-      background: { factor: 1, planes: [
+      // the shared valley: one continuous picture for stops 01 and 02, carrying straight on from the one to the other,
+      // a slower depth than the family (as the owner's package asks): exactly registered at each stop, drifting a little
+      // behind between them
+      background: { factor: 0.92, planes: [
         { id: 'emvori-valley-left', src: 'ui/story/emvori/valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
         { id: 'emvori-valley-right', src: 'ui/story/emvori/valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
       ] },
       main: { factor: 1, planes: [
-        // stop 01's four on their terrace (Dazek, Esku, Narevima, Tyvu), laid over the whole valley as composed
-        { id: 'emvori-stop01-figures', src: 'ui/story/emvori/stop-01-midground.png', x: 0, y: 0, w: EMVORI_W, h: 724, z: 2 },
+        // stop 01's four on their terrace (Dazek, Esku, Narevima, Tyvu), on the valley's own canvas, in its two halves
+        { id: 'emvori-family-left', src: 'ui/story/emvori/family-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 2 },
+        { id: 'emvori-family-right', src: 'ui/story/emvori/family-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 2 },
         // Sister Ama's room, as in js/story-manifest.js, moved to follow the valley
         { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
           cover: true, drift: { x: 5.43, y: 3.62, stop: 2 } },
