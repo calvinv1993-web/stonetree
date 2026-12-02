@@ -5,6 +5,9 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 - **`index.html?story&emvori`** shows it.
 - **`&storydev`**, or **Shift+D**, adds the development view.
 - **Without `&emvori`** the game still tells its current story, unchanged.
+- **On a phone**, the game opens only as the app on the home screen, and that app always opens the plain address. So
+  there the way in is a switch: Menu (Settings), Game, **EMVORI intro (preview)**. While it's on, a new character sees
+  EMVORI's opening. It's kept in this app's own storage (`tilequest.storyPreview`).
 
 ## What's here
 

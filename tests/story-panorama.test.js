@@ -49,6 +49,21 @@ let URL;
     await context.close();
   }
 
+  // EMVORI's preview switched on in the app (Menu, Game), the plain address: the app on a phone's home screen can't add ?emvori
+  {
+    const context = await browser.newContext(SCREENS[0][1]);
+    await context.addInitScript(() => localStorage.setItem('tilequest.storyPreview', 'emvori'));
+    const page = await context.newPage();
+    await page.goto(`${URL}/index.html?story`);
+    await page.waitForSelector('#sgAuth:not([hidden])', { timeout: 30000 });
+    await page.waitForTimeout(300);
+    await page.fill('#sgName', 'Preview tester'); await page.fill('#sgPass', 'secret12'); await page.fill('#sgPass2', 'secret12'); await page.click('#sgGo');
+    await page.waitForSelector('#sgChars:not([hidden])'); await page.click('#sgNewGo');
+    await page.waitForSelector('#sortiaIntro:not([hidden])', { timeout: 30000 });
+    check(await page.evaluate(() => siTitle.textContent === 'Emvori' && Intro.panorama.count === 3), 'the switch in the app: EMVORI\'s opening without ?emvori');
+    await context.close();
+  }
+
   // the demonstration: its planes, overlaps both ways, Continue and a swipe
   {
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&storydemo');

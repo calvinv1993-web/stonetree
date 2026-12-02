@@ -2846,9 +2846,11 @@ const storyArt = image => { const h = typeof SPRITE_HASHES !== 'undefined' && SP
 // Ama. The words stay where they are and change as the camera lands. Its lanterns flicker (glows in the manifest); mist
 // and snow drift in front, each at its own pace, as each stop asks. Browser tests go straight on unless they ask for it
 // with ?story.
-// (?emvori: EMVORI's opening in preview, js/story-emvori.js)
+// (?emvori, or the switch in the phone's Menu, Game: EMVORI's opening in preview, js/story-emvori.js. The app on a phone's
+// home screen always opens the plain address, so there the switch is the way in; it's kept in tilequest.storyPreview.)
+const emvoriPreview = on => { try { if (on !== undefined) { if (on) localStorage.setItem('tilequest.storyPreview', 'emvori'); else localStorage.removeItem('tilequest.storyPreview'); } return localStorage.getItem('tilequest.storyPreview') === 'emvori'; } catch (e) { return false; } };
 const storyPicked = () => (/[?&]storydemo\b/.test(location.search) && typeof STORY_DEMO !== 'undefined') ? STORY_DEMO
-  : (/[?&]emvori\b/.test(location.search) && typeof STORY_EMVORI !== 'undefined') ? STORY_EMVORI : { manifest: STORY_MANIFEST, script: STORY_SCRIPT };
+  : ((/[?&]emvori\b/.test(location.search) || emvoriPreview()) && typeof STORY_EMVORI !== 'undefined') ? STORY_EMVORI : { manifest: STORY_MANIFEST, script: STORY_SCRIPT };
 const Intro = (() => {
   // the steps: a card for every stop but the last, the name (when asked), Sister Ama's lines
   let at = 0, opts = null, name = '', drag = null, landing = 0, pano = null, story = null, NAME = 0;
