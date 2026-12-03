@@ -2885,11 +2885,14 @@ const Intro = (() => {
       const b = list[told.n++];
       $('siCopy').textContent = toldText(i);
       if (b.cue === 'raise') told.look = 'raise';
-      if (b.look !== undefined) { told.look = b.look; pano.cue('look', b.look, b.ms); }
+      const me = told, moved = b.look !== undefined ? (told.look = b.look, pano.cue('look', b.look, b.ms)) : Promise.resolve(true);
       if (b.pose) pano.cue('pose', b.pose); // (a settled bird in another of its poses)
-      if (b.cue === 'fly') { // (the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
-        $('sortiaIntro').classList.add('si-flight');
-        pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));
+      if (b.cue === 'fly') { // (once the camera is there; the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
+        moved.then(ok => {
+          if (!ok || told !== me) return; // (Continue took over: all of it shown at once)
+          $('sortiaIntro').classList.add('si-flight');
+          pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));
+        });
       } else if (b.cue) pano.cue(b.cue);
       if (told.n < list.length) { const w = list[told.n].wait; told.timer = setTimeout(next, Number.isFinite(w) ? w : readMs(b.text)); return; }
       told.done = true;

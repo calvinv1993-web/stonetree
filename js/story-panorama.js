@@ -355,7 +355,7 @@ const StoryPanorama = (() => {
     // own pixels (unit: world units a pixel): samples of { p, x, y, w } (the body's place, the picture's width), one pose
     // (a picture of the bird, its size and its body's pivot in its own pixels) up to switchAt, the other after; the box's
     // mask (mask.src, over the whole box) hides it behind what stands in front of it from mask.from on (or until
-    // mask.until). It's shown at its stop from the start (show: 'start') or from the cue raise; flown by the cue fly in ms,
+    // mask.until). It's shown at its stop from the start (show: 'start') or from the cue raise (show: 'raise') or fly (show: 'fly'); flown by the cue fly in ms,
     // gone at its end, or (stay) settled there, where the cue pose shows it in another pose (endPose: the one it ends in
     // when the stop is shown all at once). A sample may carry its own p and pose (a landing: glide, then touchdown).
     const flights = () => layers.flatMap(L => L.planes.filter(p => p.flight));
@@ -419,7 +419,7 @@ const StoryPanorama = (() => {
     function showStates() {
       for (const L of layers) for (const p of L.planes) {
         const d = p.def;
-        if (p.flight) { p.visible = state === d.stop && (d.show === 'start' || beats.has('raise')); p.el.style.opacity = p.visible ? '1' : '0'; drawBird(p); continue; }
+        if (p.flight) { p.visible = state === d.stop && (d.show === 'start' || beats.has(d.show || 'raise')); p.el.style.opacity = p.visible ? '1' : '0'; drawBird(p); continue; }
         if (!(Number.isFinite(d.fromStop) || Number.isFinite(d.untilStop) || d.beat || d.untilBeat)) continue;
         const on = (!Number.isFinite(d.fromStop) || state >= d.fromStop) && (!Number.isFinite(d.untilStop) || state <= d.untilStop)
           && (!d.beat || beats.has(d.beat)) && (!d.untilBeat || !beats.has(d.untilBeat));
@@ -434,7 +434,7 @@ const StoryPanorama = (() => {
       if (name === 'look') { const t = to ? at(to) : c; return t ? glide(t, still() ? 0 : ms || 2000, easeInOut) : Promise.resolve(true); }
       // pose: a settled bird of the stop shown in another of its poses (to), in the same place
       if (name === 'pose') { for (const p of flights()) if (p.def.stop === state) { p.pose = to; drawBird(p); } return Promise.resolve(true); }
-      if (name === 'fly') { const ps = flights().filter(p => p.def.stop === state && p.visible); return Promise.all(ps.map(fly)); }
+      if (name === 'fly') { beats.add('fly'); showStates(); const ps = flights().filter(p => p.def.stop === state && p.visible); return Promise.all(ps.map(fly)); }
       if (name === 'end') {
         if (at('raise')) { beats.add('raise'); showStates(); }
         const t = to ? at(to) : at('raise');

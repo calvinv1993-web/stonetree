@@ -1,0 +1,283 @@
+{
+  "canvas": [
+    5334,
+    3200
+  ],
+  "status": "Production artwork and offline focus/flight review complete; Claude integration pending",
+  "source_middle": "Stop05 return base, which contains no fixed hawk.",
+  "source_sha256": "19a4186d1f8550ce740d6e228dba32723035274b19603ee03c484ad2c3c26df5",
+  "new_native_detail_edits": 2,
+  "edit_native_size": [
+    1024,
+    1536
+  ],
+  "used_world_regions": [
+    [
+      1150,
+      1630,
+      1750,
+      2130
+    ],
+    [
+      1850,
+      650,
+      2720,
+      1780
+    ]
+  ],
+  "all_pixels_outside_regions_identical": true,
+  "canon_additions": false,
+  "shared_environment": "Existing valley and foreground unchanged. Common evening grade reused for visual continuity; no new chronological date introduced.",
+  "narration": "Dazek verlangde gehoorzaamheid van Borzun. Esku hield Kesru gevangen om diens vermogens te onderzoeken. Ik liet Aevro gaan waar hij wilde.",
+  "mobile_reference_crops": [
+    {
+      "Dazek": [
+        650,
+        350,
+        2300,
+        2550
+      ]
+    },
+    {
+      "Esku": [
+        1750,
+        550,
+        2900,
+        2083
+      ]
+    },
+    {
+      "Tyvu": [
+        2800,
+        0,
+        5200,
+        3200
+      ]
+    }
+  ],
+  "official_intro_sha256": "e8209e2487c7937039b1f0f682f6a85b42bff970d6e7142bc13220886f688f01",
+  "official_intro_unchanged": true,
+  "webp_rgba_pixel_identical_to_png": true,
+  "webp_bytes": 17251222,
+  "webp_sha256": "1263043bbb00196f46a40c267bdea1ab094868c5936d205eba161ec38323ffb0",
+  "sequence_checks": {
+    "flight_positions": 41,
+    "maximum_character_overlap_pixels": 0,
+    "all_visible_bird_bounds_inside_wide_and_portrait_reference_crops": true,
+    "last_bird_visibility": 0.0,
+    "checks": [
+      {
+        "p": 0.0,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.025,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.05,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.075,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.1,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.125,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.15,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.175,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.2,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.225,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.25,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.275,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.3,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.325,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.35,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.375,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.4,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.425,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.45,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.475,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.5,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.525,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.55,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.575,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.6,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.625,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.65,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.675,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.7,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.725,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.75,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.775,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.8,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.825,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.85,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.875,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.9,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.925,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.95,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 0.975,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      },
+      {
+        "p": 1.0,
+        "character_overlap_pixels": 0,
+        "visible_bird_unclipped": true
+      }
+    ],
+    "scope": "Offline image-space review, not browser/game or FPS test."
+  },
+  "limitations": [
+    "No full wing or hand animation rig",
+    "No browser/device or audio-sync testing",
+    "No gameplay code modified",
+    "Stop07 not included"
+  ]
+}

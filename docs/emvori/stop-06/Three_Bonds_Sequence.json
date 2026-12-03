@@ -1,0 +1,401 @@
+{
+  "coordinate_space": [
+    5334,
+    3200
+  ],
+  "scope": "One panorama stop, three sequential narration focus positions; not three new numbered stops or a complete animation rig.",
+  "narration": "Dazek verlangde gehoorzaamheid van Borzun. Esku hield Kesru gevangen om diens vermogens te onderzoeken. Ik liet Aevro gaan waar hij wilde.",
+  "wide_crops": {
+    "Dazek": [
+      0,
+      400,
+      3500,
+      2500
+    ],
+    "Esku": [
+      1000,
+      400,
+      3000,
+      1600
+    ],
+    "Tyvu": [
+      2600,
+      0,
+      5334,
+      1640
+    ]
+  },
+  "portrait_crops": {
+    "Dazek": [
+      650,
+      350,
+      2300,
+      2550
+    ],
+    "Esku": [
+      1750,
+      550,
+      2900,
+      2083
+    ],
+    "Tyvu": [
+      2800,
+      0,
+      5200,
+      3200
+    ]
+  },
+  "camera_order": [
+    "Dazek",
+    "Esku",
+    "Tyvu"
+  ],
+  "camera_cues": [
+    "Dazek verlangde gehoorzaamheid van Borzun.",
+    "Esku hield Kesru gevangen om diens vermogens te onderzoeken.",
+    "Ik liet Aevro gaan waar hij wilde."
+  ],
+  "transitions": "Move attention left-to-right smoothly; the proof uses direct reference cuts, not the finished camera animation. On portrait screens keep each relationship readable instead of displaying three tiny simultaneous panels. Dazek crop shows the commanding hand and attentive lion; Esku crop shows his face, closed cage, supporting hand and raven; Tyvu crop leaves open sky.",
+  "bird": {
+    "file": "bird/EMVORI_Hawk_Glide_1536x1024.webp",
+    "native_size": [
+      1536,
+      1024
+    ],
+    "pivot": [
+      800,
+      520
+    ],
+    "flip_x": false,
+    "only_in_third_beat": true,
+    "keyframes": [
+      [
+        0.0,
+        4050.0,
+        250.0,
+        480.0
+      ],
+      [
+        0.4,
+        4500.0,
+        105.0,
+        160.0
+      ],
+      [
+        0.75,
+        4800.0,
+        120.0,
+        65.0
+      ],
+      [
+        1.0,
+        4960.0,
+        225.0,
+        26.0
+      ]
+    ],
+    "interpolation": "PCHIP or the sampled positions below",
+    "samples": [
+      {
+        "p": 0.0,
+        "body_x": 4050.0,
+        "body_y": 250.0,
+        "width": 480.0,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.025,
+        "body_x": 4081.491,
+        "body_y": 235.656,
+        "width": 453.221,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.05,
+        "body_x": 4112.566,
+        "body_y": 221.617,
+        "width": 427.026,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.075,
+        "body_x": 4143.218,
+        "body_y": 207.967,
+        "width": 401.483,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.1,
+        "body_x": 4173.441,
+        "body_y": 194.792,
+        "width": 376.66,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.125,
+        "body_x": 4203.226,
+        "body_y": 182.179,
+        "width": 352.627,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.15,
+        "body_x": 4232.568,
+        "body_y": 170.213,
+        "width": 329.453,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.175,
+        "body_x": 4261.458,
+        "body_y": 158.98,
+        "width": 307.204,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.2,
+        "body_x": 4289.89,
+        "body_y": 148.565,
+        "width": 285.952,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.225,
+        "body_x": 4317.857,
+        "body_y": 139.055,
+        "width": 265.763,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.25,
+        "body_x": 4345.351,
+        "body_y": 130.534,
+        "width": 246.707,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.275,
+        "body_x": 4372.366,
+        "body_y": 123.089,
+        "width": 228.852,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.3,
+        "body_x": 4398.894,
+        "body_y": 116.806,
+        "width": 212.267,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.325,
+        "body_x": 4424.929,
+        "body_y": 111.769,
+        "width": 197.021,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.35,
+        "body_x": 4450.463,
+        "body_y": 108.066,
+        "width": 183.182,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.375,
+        "body_x": 4475.489,
+        "body_y": 105.781,
+        "width": 170.819,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.4,
+        "body_x": 4500.0,
+        "body_y": 105.0,
+        "width": 160.0,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.425,
+        "body_x": 4524.078,
+        "body_y": 105.084,
+        "width": 150.296,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.45,
+        "body_x": 4547.802,
+        "body_y": 105.332,
+        "width": 141.204,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.475,
+        "body_x": 4571.158,
+        "body_y": 105.742,
+        "width": 132.684,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.5,
+        "body_x": 4594.132,
+        "body_y": 106.311,
+        "width": 124.694,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.525,
+        "body_x": 4616.712,
+        "body_y": 107.035,
+        "width": 117.194,
+        "visible_alpha_ratio": 0.9995
+      },
+      {
+        "p": 0.55,
+        "body_x": 4638.884,
+        "body_y": 107.911,
+        "width": 110.142,
+        "visible_alpha_ratio": 0.99792
+      },
+      {
+        "p": 0.575,
+        "body_x": 4660.635,
+        "body_y": 108.936,
+        "width": 103.499,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.6,
+        "body_x": 4681.953,
+        "body_y": 110.106,
+        "width": 97.223,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.625,
+        "body_x": 4702.822,
+        "body_y": 111.418,
+        "width": 91.274,
+        "visible_alpha_ratio": 0.97906
+      },
+      {
+        "p": 0.65,
+        "body_x": 4723.232,
+        "body_y": 112.87,
+        "width": 85.611,
+        "visible_alpha_ratio": 0.97269
+      },
+      {
+        "p": 0.675,
+        "body_x": 4743.167,
+        "body_y": 114.457,
+        "width": 80.192,
+        "visible_alpha_ratio": 0.88885
+      },
+      {
+        "p": 0.7,
+        "body_x": 4762.616,
+        "body_y": 116.176,
+        "width": 74.978,
+        "visible_alpha_ratio": 0.99585
+      },
+      {
+        "p": 0.725,
+        "body_x": 4781.565,
+        "body_y": 118.025,
+        "width": 69.928,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.75,
+        "body_x": 4800.0,
+        "body_y": 120.0,
+        "width": 65.0,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.775,
+        "body_x": 4817.965,
+        "body_y": 123.291,
+        "width": 60.198,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.8,
+        "body_x": 4835.507,
+        "body_y": 128.91,
+        "width": 55.561,
+        "visible_alpha_ratio": 1.0
+      },
+      {
+        "p": 0.825,
+        "body_x": 4852.621,
+        "body_y": 136.584,
+        "width": 51.102,
+        "visible_alpha_ratio": 0.8167
+      },
+      {
+        "p": 0.85,
+        "body_x": 4869.302,
+        "body_y": 146.041,
+        "width": 46.835,
+        "visible_alpha_ratio": 0.36941
+      },
+      {
+        "p": 0.875,
+        "body_x": 4885.545,
+        "body_y": 157.01,
+        "width": 42.772,
+        "visible_alpha_ratio": 0.00992
+      },
+      {
+        "p": 0.9,
+        "body_x": 4901.344,
+        "body_y": 169.218,
+        "width": 38.928,
+        "visible_alpha_ratio": 0.0
+      },
+      {
+        "p": 0.925,
+        "body_x": 4916.695,
+        "body_y": 182.393,
+        "width": 35.315,
+        "visible_alpha_ratio": 0.0
+      },
+      {
+        "p": 0.95,
+        "body_x": 4931.591,
+        "body_y": 196.263,
+        "width": 31.947,
+        "visible_alpha_ratio": 0.0
+      },
+      {
+        "p": 0.975,
+        "body_x": 4946.028,
+        "body_y": 210.556,
+        "width": 28.838,
+        "visible_alpha_ratio": 0.0
+      },
+      {
+        "p": 1.0,
+        "body_x": 4960.0,
+        "body_y": 225.0,
+        "width": 26.0,
+        "visible_alpha_ratio": 0.0
+      }
+    ],
+    "illustrative_scope": "An illustration of Aevro being allowed to come and go, not a newly narrated historical incident or forced recall.",
+    "occlusion": {
+      "mask": "Ridge_Occlusion_Mask_701x500.png",
+      "origin": [
+        4500,
+        0
+      ],
+      "enabled_after_p": 0.5,
+      "white": "mountain blocks bird only",
+      "transform": "same as background"
+    }
+  },
+  "parallax": "Reuse existing three environment planes. Keep people/cage together on the middle plane. The free bird is a small entity; use the background transform for its distant path and ridge mask. Clamp motion to the shown crop, especially vertical portrait motion during flight.",
+  "remaining_work": "Claude integration, smooth camera transitions, narration timing, device validation and animation beyond the single painted glide pose."
+}

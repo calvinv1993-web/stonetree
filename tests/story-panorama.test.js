@@ -142,7 +142,7 @@ let URL;
     const st = await page.evaluate(() => STORY_EMVORI.script.stops.find(s => s.title === 'Terugkeer'));
     check(st.beats.map(b => b.text).join('') === st.text && st.text.startsWith('Die avond zat Narevima naast me toen hij terugkeerde.') && st.text.endsWith('Mijn zuster glimlachte.'),
       `${name}: stop 05's sentences together are its official words`);
-    check(await page.evaluate(() => STORY_EMVORI.script.stops.every(s => s.title === 'Terugkeer' || !/Aevro/.test(`${s.title} ${s.text || ''}`))), `${name}: Aevro is named nowhere before stop 05`);
+    check(await page.evaluate(() => (ss => ss.slice(0, ss.findIndex(s => s.title === 'Terugkeer')).every(s => !/Aevro/.test(`${s.title} ${s.text || ''}`)))(STORY_EMVORI.script.stops)), `${name}: Aevro is named nowhere before stop 05`);
     // (Continue: on, and at stops 03 and 04 first all their words at once; with reduced motion they're whole already)
     for (let k = 0; k < (extra.reducedMotion ? 3 : 5); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
     await page.click('#siNext');
@@ -183,6 +183,45 @@ let URL;
       check(d.ui === 'none', `${name}: the words and the page aren't graded`);
     }
     check(!errors.length, `${name}: stop 05 without errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+
+  // EMVORI stop 06, Drie banden: the same evening (no second dusk), the camera from Dazek and the lion to Esku and the
+  // closed cage to the sky above Tyvu, where Aevro glides off only in the last sentence
+  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
+    const st = await page.evaluate(() => STORY_EMVORI.script.stops.find(s => s.title === 'Drie banden'));
+    check(st.beats.map(b => b.text).join('') === st.text && st.text === 'Dazek verlangde gehoorzaamheid van Borzun. Esku hield Kesru gevangen om diens vermogens te onderzoeken. Ik liet Aevro gaan waar hij wilde.',
+      `${name}: stop 06's sentences together are its official words`);
+    for (let k = 0; k < (extra.reducedMotion ? 4 : 7); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
+    const evening = await page.evaluate(() => getComputedStyle(document.querySelector('.sp-plane[data-id="emvori-evening-valley-left"]')).opacity);
+    await page.click('#siNext');
+    await page.waitForFunction(() => siTitle.textContent === 'Drie banden', null, { timeout: 10000 });
+    const now = () => page.evaluate(() => { const h = Intro.panorama.flight('emvori-free'), on = id => getComputedStyle(document.querySelector(`.sp-plane[data-id="${id}"]`)).opacity;
+      return { ...h, birds: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none').length, copy: siCopy.textContent, x: Intro.panorama.camera.x / 1206.8175,
+        zoom: Intro.panorama.camera.zoom, gaps: Intro.panorama.gaps().length, bonds: on('emvori-evening-bonds-left') === '1' && on('emvori-evening-return-left') === '0',
+        evening: on('emvori-evening-valley-left') === '1' && on('emvori-evening-foreground-left') === '1' }; });
+    check(evening === '1', `${name}: the evening already there before stop 06: no second dusk`);
+    await page.waitForTimeout(1200);
+    const a = await now();
+    check(a.bonds && a.evening && a.gaps === 0, `${name}: stop 06's own picture in the same evening`);
+    if (extra.reducedMotion) {
+      check(a.copy === st.text && a.birds === 0 && Math.abs(a.x - 0.75) < 0.01, `${name}: stop 06 told whole at once, on the sky above Tyvu, the hawk gone (${JSON.stringify(a)})`);
+    } else {
+      check(a.copy === st.beats[0].text && Math.abs(a.x - 0.2765) < 0.01 && a.birds === 0 && !a.visible, `${name}: "Dazek verlangde gehoorzaamheid": on Dazek and the lion, no hawk (${a.x.toFixed(3)})`);
+      await page.waitForFunction(() => /Kesru/.test(siCopy.textContent), null, { timeout: 8000 });
+      await page.waitForTimeout(2900);
+      const b = await now();
+      check(Math.abs(b.x - 0.436) < 0.01 && b.zoom > 1.2 && b.birds === 0 && !/Aevro/.test(b.copy), `${name}: "Esku hield Kesru gevangen": in to Esku and the cage, no hawk yet (${b.x.toFixed(3)} @ ${b.zoom.toFixed(2)})`);
+      await page.waitForFunction(() => /Aevro/.test(siCopy.textContent), null, { timeout: 8000 });
+      await page.waitForFunction(() => Intro.panorama.flight('emvori-free').at > 0.05, null, { timeout: 8000 });
+      const c = await now();
+      check(Math.abs(c.x - 0.75) < 0.01 && c.birds === 1 && c.visible, `${name}: "Ik liet Aevro gaan": the sky above Tyvu, one hawk gliding off`);
+      const poses = [];
+      for (const at of [0.2, 0.49, 0.51, 0.9, 1]) { await page.evaluate(a => Intro.panorama.flightAt('emvori-free', a), at); poses.push({ at, ...await now() }); }
+      check(poses.map(p => p.birds).join() === '1,1,1,1,0' && poses.map(p => p.masked).join() === 'false,false,true,true,true', `${name}: one hawk, behind the ridge from 0.5, gone at the end (${poses.map(p => p.birds + (p.masked ? 'M' : '')).join()})`);
+    }
+    check(!errors.length, `${name}: stop 06 without errors (${errors.join(' | ')})`);
     await context.close();
   }
 

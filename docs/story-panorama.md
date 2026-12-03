@@ -80,7 +80,7 @@ samples `{ x, y, w }` in the source canvas's pixels (`unit`: world units a pixel
 `sprites` a picture per pose (`src`, `size`, `pivot` in the picture's pixels, the point on the path); one pose at a
 time, the first until `switchAt` (0 to 1), the next after; never two birds. `mask: { src, from }`: an alpha mask over the
 box (stretched to it) from `from` on, so it can go behind a ridge. `show: 'start'` shows it held at the start from the
-stop's arrival, `'raise'` only from that cue. It flies (`ms`) on the cue `fly`; with reduced motion it's gone at once.
+stop's arrival, `'raise'` only from that cue. `show: 'fly'` shows it only from the cue `fly`. It flies (`ms`) on the cue `fly` (after the camera arrives, when that sentence also has a `look`); with reduced motion it's gone at once.
 A path's samples may carry their own `p` and `pose`; `stay: true` keeps the bird settled at the end (`endPose`: its
 pose when the stop is shown all at once); `mask.until` masks it only up to a point. A plane's `fade` (ms) slows its
 change of state. The test helpers `flightAt(id, at)` and `flight(id)` hold it at a point and read it back.
