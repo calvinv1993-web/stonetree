@@ -112,10 +112,17 @@ const StoryPanorama = (() => {
         }
         return best.got;
       }
-      // looks: { name: [x, y] }, more framings of the same stop (a cue moves the camera there: see cue), and then: [x, y],
-      // the one the cue raise goes to; at each, as at a stop, every depth shows its pictures exactly as placed
+      // looks: { name: [x, y] or [x, y, zoom] or { fit: [x, y, w, h], max } }, more framings of the same stop (a cue moves
+      // the camera there: see cue; fit: as close as that part still fills the screen's width or height, never closer than
+      // max nor further than the stop), and then: [x, y], the one the cue raise goes to; at each, as at a stop, every
+      // depth shows its pictures exactly as placed
+      const lookCam = v => {
+        if (Array.isArray(v)) return held(v[2] > 0 ? Math.max(zoom, v[2]) : zoom, v[0], v[1]);
+        const [x, y, w, h] = v.fit, z = clamp(Math.min(colW / (s0 * w), colH / (s0 * h)), zoom, Math.max(zoom, v.max || zoom));
+        return held(z, x + w / 2, y + h / 2);
+      };
       const c = held(zoom, at[0], at[1]), looks = { ...(st.looks || {}), ...(st.then ? { raise: st.then } : {}) };
-      if (Object.keys(looks).length) c.looks = Object.fromEntries(Object.entries(looks).map(([k, [x, y]]) => [k, held(zoom, x, y)]));
+      if (Object.keys(looks).length) c.looks = Object.fromEntries(Object.entries(looks).map(([k, v]) => [k, lookCam(v)]));
       return c;
     });
   }
@@ -123,13 +130,15 @@ const StoryPanorama = (() => {
   // pictures exactly as placed, and between two stops the depths drift apart (most half way) by their factor, as if
   // the far ones fell behind and the near ones ran ahead; 'anchor': classic parallax around the manifest's anchor.
   const framings = c => [c, ...Object.values(c.looks || {})]; // (a stop's camera and its other framings)
+  // (those the depths meet exactly at: a framing closer in than its stop is passed through on the way, not met)
+  const aligned = c => framings(c).filter(f => Math.abs(f.zoom - c.zoom) < 1e-6);
   function depthCam(m, cams, factor, cam) {
     if (factor === 1) return cam;
     if (m.parallax === 'anchor') {
       const [ax, ay] = m.anchor || [m.world[0] / 2, m.world[1] / 2];
       return { x: ax + (cam.x - ax) * factor, y: ay + (cam.y - ay) * factor, zoom: cam.zoom };
     }
-    const byX = cams.flatMap(framings).sort((a, b) => a.x - b.x);
+    const byX = cams.flatMap(aligned).sort((a, b) => a.x - b.x);
     for (let i = 0; i + 1 < byX.length; i++) {
       const a = byX[i], b = byX[i + 1];
       if (b.x - a.x < 1 || cam.x < a.x || cam.x > b.x) continue;
@@ -254,6 +263,7 @@ const StoryPanorama = (() => {
         if (Number.isFinite(def.fromStop) || Number.isFinite(def.untilStop) || def.beat || def.untilBeat) box.classList.add('sp-state');
         if (def.beat || def.untilBeat) box.classList.add('sp-beat');
         if (def.instant) box.style.transition = 'none'; // a separate scene changes only while the story's veil is black
+        else if (def.fade > 0) box.style.transitionDuration = `${def.fade}ms`; // (a slower change of state: the evening coming)
         const img = document.createElement('img');
         img.alt = ''; img.draggable = false; img.decoding = 'async';
         box.append(img);
@@ -344,19 +354,32 @@ const StoryPanorama = (() => {
     // ---- a flight (kind 'flight'): a bird crossing its stop's scene along its path (p 0 to 1). The path is in the scene's
     // own pixels (unit: world units a pixel): samples of { p, x, y, w } (the body's place, the picture's width), one pose
     // (a picture of the bird, its size and its body's pivot in its own pixels) up to switchAt, the other after; the box's
-    // mask (mask.src, over the whole box) hides it behind what stands in front of it from mask.from on. It's shown at its
-    // stop from the start (show: 'start') or from the cue raise; flown by the cue fly in ms, gone at its end.
+    // mask (mask.src, over the whole box) hides it behind what stands in front of it from mask.from on (or until
+    // mask.until). It's shown at its stop from the start (show: 'start') or from the cue raise; flown by the cue fly in ms,
+    // gone at its end, or (stay) settled there, where the cue pose shows it in another pose (endPose: the one it ends in
+    // when the stop is shown all at once). A sample may carry its own p and pose (a landing: glide, then touchdown).
     const flights = () => layers.flatMap(L => L.planes.filter(p => p.flight));
+    // (samples evenly spread, or each at its own p; a sample's pose, when it has one, holds until the next sample's)
     function birdAt(d, t) {
-      const path = d.path, k = clamp(t, 0, 1) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(k)), f = k - i, a = path[i], b = path[i + 1];
-      return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, w: a.w + (b.w - a.w) * f, pose: t < d.switchAt ? d.poses[0] : d.poses[1] };
+      const path = d.path, n = path.length - 1;
+      t = clamp(t, 0, 1);
+      let i, f;
+      if (Number.isFinite(path[0].p)) {
+        i = 0;
+        while (i < n - 1 && path[i + 1].p <= t) i++;
+        f = clamp((t - path[i].p) / ((path[i + 1].p - path[i].p) || 1), 0, 1);
+      } else { const k = t * n; i = Math.min(n - 1, Math.floor(k)); f = k - i; }
+      const a = path[i], b = path[i + 1], pose = (f >= 1 && b.pose) || a.pose || (t < d.switchAt ? d.poses[0] : d.poses[1]);
+      return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, w: a.w + (b.w - a.w) * f, pose };
     }
     function drawBird(p) {
-      const d = p.def, sl = p.sl, show = p.visible && p.at < 1 && p.loaded;
-      p.el.classList.toggle('sp-masked', !!d.mask && p.at >= d.mask.from);
+      const d = p.def, sl = p.sl, show = p.visible && (p.at < 1 || d.stay) && p.loaded;
+      p.el.classList.toggle('sp-masked', !!d.mask && (!Number.isFinite(d.mask.from) || p.at >= d.mask.from) && (!Number.isFinite(d.mask.until) || p.at < d.mask.until));
       if (!show || !sl) { for (const img of Object.values(p.birds)) img.style.display = 'none'; return; }
       // (the picture's top left: the body's place less its pivot at this size, in css px, less the box's own top left)
-      const b = birdAt(d, p.at), spr = d.sprites[b.pose], k = b.w / spr.size[0], u = d.unit * sl;
+      const b = birdAt(d, p.at);
+      if (p.at >= 1 && p.pose) b.pose = p.pose; // (settled: the pose a cue gave it)
+      const spr = d.sprites[b.pose], k = b.w / spr.size[0], u = d.unit * sl;
       const left = (b.x - spr.pivot[0] * k) * u - p.box[0], top = (b.y - spr.pivot[1] * k) * u - p.box[1];
       for (const [pose, img] of Object.entries(p.birds)) {
         if (pose !== b.pose) { img.style.display = 'none'; continue; } // (one bird: the other pose is never shown with it)
@@ -409,12 +432,14 @@ const StoryPanorama = (() => {
       if (name === 'raise') { beats.add('raise'); showStates(); return at('raise') ? glide(at('raise'), still() ? 0 : 1100) : Promise.resolve(true); }
       // look: the camera eased to another framing of the stop (to: its name, or none for the stop's own), gently, over ms
       if (name === 'look') { const t = to ? at(to) : c; return t ? glide(t, still() ? 0 : ms || 2000, easeInOut) : Promise.resolve(true); }
+      // pose: a settled bird of the stop shown in another of its poses (to), in the same place
+      if (name === 'pose') { for (const p of flights()) if (p.def.stop === state) { p.pose = to; drawBird(p); } return Promise.resolve(true); }
       if (name === 'fly') { const ps = flights().filter(p => p.def.stop === state && p.visible); return Promise.all(ps.map(fly)); }
       if (name === 'end') {
         if (at('raise')) { beats.add('raise'); showStates(); }
         const t = to ? at(to) : at('raise');
         if (t) { halt(); place(t); }
-        for (const p of flights()) if (p.def.stop === state) { cancelAnimationFrame(p.req); p.at = 1; drawBird(p); }
+        for (const p of flights()) if (p.def.stop === state) { cancelAnimationFrame(p.req); p.at = 1; p.pose = p.def.endPose || null; drawBird(p); }
       }
       return Promise.resolve(true);
     }
@@ -597,7 +622,7 @@ const StoryPanorama = (() => {
       // the camera doesn't move for it)
       // (landed: the camera is at stop i, still; a plane marked after shows only then, and stays while the story is on)
       state(i, landed) {
-        if (i !== state) { beats.clear(); for (const p of flights()) { cancelAnimationFrame(p.req); p.at = 0; } } // (another stop: its beats told again)
+        if (i !== state) { beats.clear(); for (const p of flights()) { cancelAnimationFrame(p.req); p.at = 0; p.pose = null; } } // (another stop: its beats told again)
         state = i;
         look();
         for (const L of layers) for (const p of L.planes) p.landed = landed;

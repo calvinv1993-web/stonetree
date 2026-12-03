@@ -1,0 +1,73 @@
+{
+  "name": "EMVORI stop05 quiet early evening",
+  "input_space": "sRGB encoded normalized RGB, 0..1; not linear-light RGB",
+  "feature_order": [
+    "r",
+    "g",
+    "b",
+    "r*r",
+    "g*g",
+    "b*b",
+    "r*g",
+    "r*b",
+    "g*b",
+    "1"
+  ],
+  "coefficient_rows": [
+    [
+      0.5676817321356668,
+      -0.03396150496750944,
+      -0.14946953145619613
+    ],
+    [
+      -0.18604138864347164,
+      0.4912449428043319,
+      0.34488747342275133
+    ],
+    [
+      0.09978115405286479,
+      0.09872914229548137,
+      0.4854560710164435
+    ],
+    [
+      0.6026498737196526,
+      0.058749694651244036,
+      0.0276588622325215
+    ],
+    [
+      -1.124930625002136,
+      -1.3401459094331047,
+      -0.9451058074741476
+    ],
+    [
+      0.39290567041250485,
+      0.3368466800073083,
+      0.3451530160205513
+    ],
+    [
+      0.8493913066850389,
+      1.433110288374478,
+      0.6364705649169657
+    ],
+    [
+      -0.8243246476981456,
+      -0.6554981708364283,
+      0.025643398904979214
+    ],
+    [
+      0.14358248663674647,
+      0.20216846992092524,
+      -0.052861214331989474
+    ],
+    [
+      0.03060652647539183,
+      0.031103545707929395,
+      0.028209317879384813
+    ]
+  ],
+  "formula": "outRGB = clamp(features(inputRGB) @ coefficient_rows, 0, 1)",
+  "application": "Apply once to the complete panorama RGB (environment plus bird), before UI/text. Preserve alpha. Do not apply twice. Full-resolution source art remains ungraded and reusable.",
+  "transition": "After stop04 bird has gone and the narration establishes that evening, transition to this grade under the existing foreground wipe. Do not change the official text or add a new date.",
+  "median_reference_error_8bit": 7.447482817370327,
+  "lighting_reference": "Evening_Lighting_Reference.png; mood guide only, never a production plane."
+}

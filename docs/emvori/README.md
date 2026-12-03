@@ -28,6 +28,8 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/release-left.webp`, `release-right.webp` | What the game shows of the release terrace: cut like the family, then each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
 | `sprites/ui/story/emvori/hawk-takeoff.webp`, `hawk-glide.webp` | The hawk's poses at 1024 x 683 and 512 x 341 (big enough for the size they fly at). |
 | `sprites/ui/story/emvori/hawk-ridge-mask.png` | The ridge mask as an alpha mask over the flight's box (the canvas from x 3000 to 5334, y 0 to 1600), 583 x 400: clear where the mountain stands in front of the hawk. |
+| `stop-05/` | The owner's stop-05 package (Terugkeer): the return terrace `EMVORI_Stop_05_Return_Base_5334x3200.webp` (the hawk taken off the arm; ungraded, RGBA, on the same canvas), the hawk's poses in `bird/` (the glide again, and touchdown, preen and look, 1024 x 1536, one pivot [425, 992]), `Return_Sequence.json` (the path, the poses, the foot anchor, the camera's crops), `Evening_Grade.json` (and its LUT, not used), the ridge mask, its handoff, QA and previews. Kept exactly as delivered; the JPEGs and the GIF are references only. |
+| `sprites/ui/story/emvori/evening-*.webp`, `evening-ridge-mask.png` | Stop 05's pictures, graded with `Evening_Grade.json` once, ahead of time: the valley, the foreground and the return terrace (75 %, cut as the day's), the four hawk poses (the glide mirrored), and the ridge mask over the return's box. |
 | `js/story-emvori.js` | The preview's pictures and stops, in the story panorama's own format (`docs/story-panorama.md`). |
 
 **Why the derivative is in two halves.** One picture of 17 million pixels is just over what an iPhone safely decodes at
@@ -39,7 +41,7 @@ once.
 - the valley is 1206.82 x 724 world units;
 - the panorama's view height is the valley's height.
 
-**Depths.**
+**Depths.** (The valley and the foreground are shown at 75 % since stop 05, like the rest.)
 
 | Depth | What | Pace |
 |---|---|---|
@@ -60,6 +62,7 @@ foreground of stop 01 fall in place:
 | 02, Tyvu's homecoming | x 0.45 of the valley: the same camera | Not written yet; a placeholder line says so |
 | 03, Drie geschenken (the gifts) | x 0.69 on the hawk, Narevima and Tyvu; x 0.28 (Dazek and the lion) at "Borzun"; x 0.43 (Esku and the raven) at "Kesru"; back to 0.69 at the last sentence | The official words, sentence by sentence |
 | 04, Vrijlaten (the release) | x 0.705 for the talk, then x 0.775 as Tyvu raises his arm | The official words, sentence by sentence (see below) |
+| 05, Terugkeer (the return) | x 0.775, where stop 04 ended; in to Tyvu and Narevima at the question, to her smile at the end | The official words, sentence by sentence; the hawk named only here |
 
 **One camera for stops 01 and 02.** The valley and the foreground stay exactly where they are between the two stops,
 and only the middle plane changes. Checked on five screens: the camera, the depths' transforms and the valley's and
@@ -114,6 +117,32 @@ ridge (0.62 of its flight), where the mask hides it behind the mountain. The haw
 arm" the gifts fade into the release terrace (450 ms, the two differ only in Tyvu's arm) as the flying hawk fades in
 just off the hand: one hawk, never one left on the arm.
 
+## Stop 05: Terugkeer
+
+**The evening.** The package's grade (`Evening_Grade.json`, its exact formula on sRGB values, alpha kept) is applied
+once, ahead of time, to the evening's own derivatives (`python3 tests/emvori-evening.py`). The page never recolours anything, and the words and the rest of the page stay as they are. At stop 05
+the evening valley, foreground and return terrace fade in over the day's (1.6 s) with the camera exactly where stop 04
+ended: the world doesn't move, only the light changes.
+
+**The hawk comes back** by himself along the package's path, up to its landing at p 0.82 (8 s):
+- the glide, mirrored, small, behind the ridge's mask up to the package's p 0.25, flying left;
+- the compact touchdown pose from p 0.65, coming straight down onto the bracer;
+- his feet at the package's anchor [3845, 1420], measured on screen within 1 px, as "Hij landde op mijn arm" appears.
+
+Then, as the words say: preening ("en begon zijn veren glad te strijken"), looking up ("De havik keek even naar me
+op"), still looking as Tyvu names him ("‘Aevro,’ zei ik."). One hawk all the way: one pose shown at a time, never
+cycled; he's drawn on the middle plane's own transform, so he never leaves the arm when the camera moves.
+
+**The camera** eases in after the landing:
+- at the question to the two of them (on a phone, where the view is already that close, it only moves a little; on
+  a wider column it comes in up to 1.33x);
+- at "Mijn zuster glimlachte" gently in to Narevima's smile (1.35x), then holds.
+
+The title is "Terugkeer", so the name isn't given away before Tyvu says it.
+
+**Memory.** All of EMVORI's planes are now at 75 % (2000 to 2024 x 2400 a half, about 19 MB each decoded): sharp on
+an iPhone (0.83x to 0.93x) and about 300 MB at most, at stop 05.
+
 After them, Sister Ama's room is reached through black, as in the story now. This is only so the preview ends the way
 the story does (your name, then Choose Your Path).
 
@@ -124,8 +153,8 @@ On an iPhone screen (428 x 746, 3x) and on a desktop:
 - no errors;
 - the blank line in stop 01's words kept.
 
-`tests/story-panorama.test.js` now runs the preview on its four screens too, and stops 03 and 04 on an iPhone, a
-desktop and with reduced motion (their sentences, the camera on each gift, one hawk at a time, the poses, the mask,
+`tests/story-panorama.test.js` now runs the preview on its four screens too, and stops 03, 04 and 05 on an iPhone, a
+desktop (05: a 320 px phone) and with reduced motion (their sentences, the camera on each gift, one hawk at a time, the poses, the mask,
 Continue).
 
 Sharpness, as magnification on the iPhone:
@@ -136,5 +165,6 @@ Sharpness, as magnification on the iPhone:
 - The words of stop 02, and Tyvu's own figures for it.
 - Frames of the arm being raised, and a wing cycle (only two poses are delivered).
 - Memory and frame rate measured on a real iPhone.
+- Stop 05: painted key poses only (no wing beat, no continuous landing); stop 06 isn't delivered yet.
 - The game's name on screen: the wordmark still says SORTIA.
 - Whether, and when, EMVORI replaces the current story.

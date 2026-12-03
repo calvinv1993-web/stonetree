@@ -2862,7 +2862,7 @@ const Intro = (() => {
   const talkLine = i => ama().talk[i - NAME - (opts.askName ? 1 : 0)];
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const spot = i => { const c = pano.stop(Math.min(i, NAME)), l = told && told.stop === i && told.look; return (l && c.looks && c.looks[l]) || c; };
-  // A card told a sentence at a time (its stop's beats: { text, cue, look, ms, wait, hold }): the first at once as the
+  // A card told a sentence at a time (its stop's beats: { text, cue, look, ms, pose, wait, hold }): the first at once as the
   // camera lands, each next after the one before has been read (wait, ms, or by its length), each with its cue for the
   // panorama (raise, fly: see StoryPanorama cue) or a look (the camera eased to that framing of the stop over ms).
   // Continue while it's told shows it all at once (the cue end); it's told again only when you come back to it from
@@ -2886,6 +2886,7 @@ const Intro = (() => {
       $('siCopy').textContent = toldText(i);
       if (b.cue === 'raise') told.look = 'raise';
       if (b.look !== undefined) { told.look = b.look; pano.cue('look', b.look, b.ms); }
+      if (b.pose) pano.cue('pose', b.pose); // (a settled bird in another of its poses)
       if (b.cue === 'fly') { // (the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
         $('sortiaIntro').classList.add('si-flight');
         pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));

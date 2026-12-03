@@ -1,0 +1,633 @@
+{
+  "coordinate_space": [
+    5334,
+    3200
+  ],
+  "scope": "Production painted key poses and placement reference; not a full wing/neck animation rig. Timing is narration-driven.",
+  "sprites": {
+    "glide": {
+      "file": "EMVORI_Hawk_Glide_1536x1024.webp",
+      "pivot": [
+        736,
+        520
+      ],
+      "flip_x": true
+    },
+    "touchdown": {
+      "file": "EMVORI_Aevro_Touchdown_1024x1536.webp",
+      "pivot": [
+        425,
+        992
+      ],
+      "flip_x": false
+    },
+    "preen": {
+      "file": "EMVORI_Aevro_Preen_1024x1536.webp",
+      "pivot": [
+        425,
+        992
+      ],
+      "flip_x": false
+    },
+    "look": {
+      "file": "EMVORI_Aevro_Look_1024x1536.webp",
+      "pivot": [
+        425,
+        992
+      ],
+      "flip_x": false
+    }
+  },
+  "arrival_keyframes": [
+    {
+      "p": 0.0,
+      "x": 4960.0,
+      "y": 225.0,
+      "width": 26.0
+    },
+    {
+      "p": 0.12,
+      "x": 4800.0,
+      "y": 100.0,
+      "width": 70.0
+    },
+    {
+      "p": 0.32,
+      "x": 4450.0,
+      "y": 90.0,
+      "width": 150.0
+    },
+    {
+      "p": 0.5,
+      "x": 4000.0,
+      "y": 340.0,
+      "width": 240.0
+    },
+    {
+      "p": 0.65,
+      "x": 3863.0,
+      "y": 880.0,
+      "width": 360.0
+    }
+  ],
+  "interpolation": "Monotone cubic Hermite for glide; sampled path below may be used directly.",
+  "touchdown": {
+    "starts_p": 0.65,
+    "ends_p": 0.82,
+    "foot_anchor_start": [
+      3845,
+      1058
+    ],
+    "foot_anchor_end": [
+      3845,
+      1420
+    ],
+    "sprite_width": 532
+  },
+  "settled": {
+    "foot_anchor": [
+      3845,
+      1420
+    ],
+    "sprite_width": 532,
+    "preen_cue": "begon zijn veren glad te strijken",
+    "look_cue": "De havik keek even naar me op.",
+    "name_cue": "Aevro, zei ik.",
+    "smile_cue": "Mijn zuster glimlachte."
+  },
+  "camera": {
+    "wide_open_crop": [
+      0,
+      0,
+      5334,
+      3200
+    ],
+    "wide_naming_crop": [
+      2600,
+      300,
+      5300,
+      1920
+    ],
+    "portrait_open_crop": [
+      2780,
+      0,
+      5180,
+      3200
+    ],
+    "portrait_naming_crop": [
+      2850,
+      300,
+      4650,
+      2700
+    ],
+    "smile_focus_crop": [
+      2600,
+      700,
+      3600,
+      1300
+    ],
+    "push_in": "After the bird has landed, smoothly interpolate toward the naming crop; avoid the abrupt cut used in the review proof. The final crop excludes the other brothers for intimacy.",
+    "parallax": "At the opening of the return the bird is distant: use the background transform and ridge mask. Once clear, gently transition it to the middle transform; fixed perched poses use the middle transform. Never move a settled bird independently of its arm.",
+    "edge_rule": "The opening portrait crop uses the full height so tiny high-flying bird stays visible; clamp vertical parallax or use a correctly expanded viewport. Never introduce uncovered source edges."
+  },
+  "occlusion": {
+    "mask": "Ridge_Occlusion_Mask_701x500.png",
+    "origin": [
+      4500,
+      0
+    ],
+    "enabled_before_p": 0.25,
+    "white": "mountain blocks only distant bird alpha",
+    "transform": "exactly the background transform"
+  },
+  "samples": [
+    {
+      "p": 0.0,
+      "pose": "glide",
+      "anchor_x": 4960.0,
+      "anchor_y": 225.0,
+      "sprite_width": 26.0,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 0.01667,
+      "pose": "glide",
+      "anchor_x": 4940.034,
+      "anchor_y": 201.172,
+      "sprite_width": 31.928,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 0.03333,
+      "pose": "glide",
+      "anchor_x": 4919.364,
+      "anchor_y": 177.537,
+      "sprite_width": 37.908,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 0.05,
+      "pose": "glide",
+      "anchor_x": 4897.977,
+      "anchor_y": 155.185,
+      "sprite_width": 43.944,
+      "visible_alpha_ratio": 0.71689
+    },
+    {
+      "p": 0.06667,
+      "pose": "glide",
+      "anchor_x": 4875.857,
+      "anchor_y": 135.211,
+      "sprite_width": 50.04,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.08333,
+      "pose": "glide",
+      "anchor_x": 4852.993,
+      "anchor_y": 118.707,
+      "sprite_width": 56.201,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.1,
+      "pose": "glide",
+      "anchor_x": 4829.369,
+      "anchor_y": 106.767,
+      "sprite_width": 62.43,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.11667,
+      "pose": "glide",
+      "anchor_x": 4804.973,
+      "anchor_y": 100.482,
+      "sprite_width": 68.731,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.13333,
+      "pose": "glide",
+      "anchor_x": 4779.871,
+      "anchor_y": 98.674,
+      "sprite_width": 75.078,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.15,
+      "pose": "glide",
+      "anchor_x": 4754.197,
+      "anchor_y": 97.155,
+      "sprite_width": 81.42,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.16667,
+      "pose": "glide",
+      "anchor_x": 4727.914,
+      "anchor_y": 95.789,
+      "sprite_width": 87.773,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.18333,
+      "pose": "glide",
+      "anchor_x": 4700.979,
+      "anchor_y": 94.574,
+      "sprite_width": 94.157,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.2,
+      "pose": "glide",
+      "anchor_x": 4673.348,
+      "anchor_y": 93.507,
+      "sprite_width": 100.589,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.21667,
+      "pose": "glide",
+      "anchor_x": 4644.98,
+      "anchor_y": 92.586,
+      "sprite_width": 107.088,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.23333,
+      "pose": "glide",
+      "anchor_x": 4615.831,
+      "anchor_y": 91.809,
+      "sprite_width": 113.673,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.25,
+      "pose": "glide",
+      "anchor_x": 4585.857,
+      "anchor_y": 91.173,
+      "sprite_width": 120.361,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.26667,
+      "pose": "glide",
+      "anchor_x": 4555.016,
+      "anchor_y": 90.677,
+      "sprite_width": 127.171,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.28333,
+      "pose": "glide",
+      "anchor_x": 4523.266,
+      "anchor_y": 90.318,
+      "sprite_width": 134.122,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.3,
+      "pose": "glide",
+      "anchor_x": 4490.563,
+      "anchor_y": 90.094,
+      "sprite_width": 141.232,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.31667,
+      "pose": "glide",
+      "anchor_x": 4456.863,
+      "anchor_y": 90.003,
+      "sprite_width": 148.52,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.33333,
+      "pose": "glide",
+      "anchor_x": 4420.557,
+      "anchor_y": 92.054,
+      "sprite_width": 155.932,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.35,
+      "pose": "glide",
+      "anchor_x": 4379.138,
+      "anchor_y": 100.053,
+      "sprite_width": 163.362,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.36667,
+      "pose": "glide",
+      "anchor_x": 4333.885,
+      "anchor_y": 113.49,
+      "sprite_width": 170.86,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.38333,
+      "pose": "glide",
+      "anchor_x": 4286.181,
+      "anchor_y": 131.725,
+      "sprite_width": 178.483,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.4,
+      "pose": "glide",
+      "anchor_x": 4237.413,
+      "anchor_y": 154.119,
+      "sprite_width": 186.285,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.41667,
+      "pose": "glide",
+      "anchor_x": 4188.965,
+      "anchor_y": 180.032,
+      "sprite_width": 194.323,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.43333,
+      "pose": "glide",
+      "anchor_x": 4142.222,
+      "anchor_y": 208.825,
+      "sprite_width": 202.652,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.45,
+      "pose": "glide",
+      "anchor_x": 4098.568,
+      "anchor_y": 239.858,
+      "sprite_width": 211.329,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.46667,
+      "pose": "glide",
+      "anchor_x": 4059.391,
+      "anchor_y": 272.491,
+      "sprite_width": 220.409,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.48333,
+      "pose": "glide",
+      "anchor_x": 4026.073,
+      "anchor_y": 306.085,
+      "sprite_width": 229.947,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.5,
+      "pose": "glide",
+      "anchor_x": 4000.0,
+      "anchor_y": 340.0,
+      "sprite_width": 240.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.51667,
+      "pose": "glide",
+      "anchor_x": 3978.244,
+      "anchor_y": 377.694,
+      "sprite_width": 250.735,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.53333,
+      "pose": "glide",
+      "anchor_x": 3957.214,
+      "anchor_y": 422.586,
+      "sprite_width": 262.246,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.55,
+      "pose": "glide",
+      "anchor_x": 3937.298,
+      "anchor_y": 473.983,
+      "sprite_width": 274.479,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.56667,
+      "pose": "glide",
+      "anchor_x": 3918.886,
+      "anchor_y": 531.187,
+      "sprite_width": 287.379,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.58333,
+      "pose": "glide",
+      "anchor_x": 3902.366,
+      "anchor_y": 593.505,
+      "sprite_width": 300.893,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.6,
+      "pose": "glide",
+      "anchor_x": 3888.129,
+      "anchor_y": 660.24,
+      "sprite_width": 314.967,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.61667,
+      "pose": "glide",
+      "anchor_x": 3876.563,
+      "anchor_y": 730.698,
+      "sprite_width": 329.545,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.63333,
+      "pose": "glide",
+      "anchor_x": 3868.057,
+      "anchor_y": 804.183,
+      "sprite_width": 344.574,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.65,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1058.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.66667,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1093.49,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.68333,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1128.98,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.7,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1164.471,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.71667,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1199.961,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.73333,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1235.451,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.75,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1270.941,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.76667,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1306.431,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.78333,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1341.922,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.8,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1377.412,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.81667,
+      "pose": "touchdown",
+      "anchor_x": 3845.0,
+      "anchor_y": 1412.902,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.83333,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.85,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.86667,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.88333,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.9,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.91667,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.93333,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.95,
+      "pose": "preen",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.96667,
+      "pose": "look",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.98333,
+      "pose": "look",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 1.0,
+      "pose": "look",
+      "anchor_x": 3845.0,
+      "anchor_y": 1420.0,
+      "sprite_width": 532.0,
+      "visible_alpha_ratio": 1.0
+    }
+  ]
+}

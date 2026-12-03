@@ -128,10 +128,61 @@ let URL;
       const raised = await scene();
       check(raised.mid === 'release-left,release-right', `${name}: once the arm is raised, only the release terrace: no second hawk (${raised.mid})`);
       await page.click('#siNext');
-      await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 10000 });
-      check(await page.evaluate(() => Intro.panorama.planes().filter(p => /family|homecoming/.test(p.id)).every(p => !p.loaded)), `${name}: at Sister Ama the family and the homecoming let go`);
+      await page.waitForFunction(() => siTitle.textContent === 'Terugkeer', null, { timeout: 10000 });
+      check(await page.evaluate(() => Intro.panorama.planes().filter(p => /family|homecoming/.test(p.id)).every(p => !p.loaded)), `${name}: at stop 05 the family and the homecoming let go`);
     }
     check(!errors.length, `${name}: stop 04 without errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+
+  // EMVORI stop 05, Terugkeer: the evening over the same world, the hawk coming back by himself and landing on the
+  // bracer, preening, looking up before he's named (only here), the camera in to the two and to Narevima's smile
+  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['320 px', SCREENS[1][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
+    const st = await page.evaluate(() => STORY_EMVORI.script.stops.find(s => s.title === 'Terugkeer'));
+    check(st.beats.map(b => b.text).join('') === st.text && st.text.startsWith('Die avond zat Narevima naast me toen hij terugkeerde.') && st.text.endsWith('Mijn zuster glimlachte.'),
+      `${name}: stop 05's sentences together are its official words`);
+    check(await page.evaluate(() => STORY_EMVORI.script.stops.every(s => s.title === 'Terugkeer' || !/Aevro/.test(`${s.title} ${s.text || ''}`))), `${name}: Aevro is named nowhere before stop 05`);
+    // (Continue: on, and at stops 03 and 04 first all their words at once; with reduced motion they're whole already)
+    for (let k = 0; k < (extra.reducedMotion ? 3 : 5); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
+    await page.click('#siNext');
+    await page.waitForFunction(() => siTitle.textContent === 'Terugkeer', null, { timeout: 10000 });
+    const now = () => page.evaluate(() => { const h = Intro.panorama.flight('emvori-return'), on = id => getComputedStyle(document.querySelector(`.sp-plane[data-id="${id}"]`)).opacity;
+      const img = [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none'), mid = document.querySelector('.sp-plane[data-id="emvori-evening-return-right"]').getBoundingClientRect(), k = mid.width / 2667;
+      const foot = img.length === 1 && h.pose !== 'glide' ? (r => Math.hypot(r.left + 425 / 1024 * r.width - (mid.left + 1178 * k), r.top + 992 / 1536 * r.height - (mid.top + 1420 * k)))(img[0].getBoundingClientRect()) : null;
+      return { ...h, birds: img.length + [...document.querySelectorAll('.sp-plane[data-id="emvori-hawk"] .sp-bird')].filter(b => b.style.display !== 'none').length, foot, copy: siCopy.textContent,
+        x: Intro.panorama.camera.x / 1206.8175, zoom: Intro.panorama.camera.zoom, gaps: Intro.panorama.gaps().length,
+        evening: on('emvori-evening-valley-left') === '1' && on('emvori-evening-return-left') === '1' && on('emvori-evening-foreground-left') === '1',
+        day: on('emvori-foreground-left') === '0' && on('emvori-release-left') === '0', ui: getComputedStyle(sortiaIntro).filter }; });
+    if (extra.reducedMotion) {
+      await page.waitForTimeout(800);
+      const r = await now();
+      check(r.copy === st.text && r.at >= 1 && r.pose === 'look' && r.birds === 1 && r.foot < 2 && r.evening && r.day, `${name}: stop 05 told whole at once: the evening, the hawk on the arm looking up (${JSON.stringify(r)})`);
+    } else {
+      await page.waitForTimeout(1900); // (the evening's 1.6 s dissolve)
+      const a = await now();
+      check(a.copy === st.beats[0].text && a.evening && a.day && a.at < 0.5 && a.pose === 'glide' && a.birds === 1, `${name}: "Die avond": the evening in, the hawk coming back over the ridge (${a.pose} ${a.at.toFixed(2)})`);
+      check(Math.abs(a.x - 0.775) < 0.002, `${name}: the evening comes in where stop 04 ended: no move`);
+      const poses = [];
+      for (const at of [0.1, 0.5, 0.78, 0.8, 0.95, 1]) { await page.evaluate(a => Intro.panorama.flightAt('emvori-return', a), at); poses.push({ at, ...await now() }); }
+      check(poses.every(p => p.birds === 1), `${name}: one hawk all the way (${poses.map(p => p.birds).join()})`);
+      check(poses.map(p => p.pose).join() === 'glide,glide,glide,touchdown,touchdown,touchdown' && poses[0].masked && !poses[1].masked, `${name}: the glide behind the ridge's mask, then the touchdown (${poses.map(p => p.pose + (p.masked ? 'M' : '')).join()})`);
+      check(poses[5].foot < 2, `${name}: landed, his feet on the bracer (${poses[5].foot && poses[5].foot.toFixed(2)} px off)`);
+      await page.waitForFunction(t => siCopy.textContent.includes(t), 'glad te strijken.', { timeout: 15000 });
+      await page.waitForTimeout(300);
+      const b = await now();
+      check(b.pose === 'preen' && b.foot < 2 && /Hij landde op mijn arm/.test(b.copy), `${name}: "begon zijn veren glad te strijken": preening, on the arm (${b.pose})`);
+      await page.waitForFunction(t => siCopy.textContent.includes(t), 'keek even naar me op.', { timeout: 15000 });
+      await page.waitForTimeout(300);
+      const c = await now();
+      check(c.pose === 'look' && !/Aevro/.test(c.copy) && c.foot < 2, `${name}: he looks up before he's named (${c.pose})`);
+      await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 15000 });
+      await page.waitForTimeout(4200);
+      const d = await now();
+      check(d.zoom > 1.2 && Math.abs(d.x - 0.58) < 0.03 && d.gaps === 0 && d.birds === 1, `${name}: at the end, gently in to Narevima's smile (${d.x.toFixed(3)} @ ${d.zoom.toFixed(2)})`);
+      check(d.ui === 'none', `${name}: the words and the page aren't graded`);
+    }
+    check(!errors.length, `${name}: stop 05 without errors (${errors.join(' | ')})`);
     await context.close();
   }
 

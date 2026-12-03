@@ -1,0 +1,511 @@
+{
+  "sample_count": 61,
+  "face_coverage": "No bird pixels above alpha32 in the documented face rectangles.",
+  "faces": {
+    "Narevima": [
+      2890,
+      790,
+      3310,
+      1210
+    ],
+    "Tyvu": [
+      4110,
+      820,
+      4540,
+      1210
+    ]
+  },
+  "settled_foot_alpha_iou": 0.9814041978642445,
+  "all_visible_bird_bounds_inside_wide_and_portrait_crops": true,
+  "checks": [
+    {
+      "p": 0.0,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.01667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.03333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.05,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.06667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.08333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.1,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.11667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.13333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.15,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.16667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.18333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.2,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.21667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.23333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.25,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.26667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.28333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.3,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.31667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.33333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.35,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.36667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.38333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.4,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.41667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.43333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.45,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.46667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.48333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.5,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.51667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.53333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.55,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.56667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.58333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.6,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.61667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.63333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.65,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.66667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.68333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.7,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.71667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.73333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.75,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.76667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.78333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.8,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.81667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.83333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.85,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.86667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.88333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.9,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.91667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.93333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.95,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.96667,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 0.98333,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    },
+    {
+      "p": 1.0,
+      "face_overlap_pixels": {
+        "Narevima": 0,
+        "Tyvu": 0
+      },
+      "visible_bird_unclipped": true
+    }
+  ],
+  "scope": "Offline image-space checks; not game integration or audio/FPS testing."
+}

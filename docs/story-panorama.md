@@ -81,7 +81,9 @@ samples `{ x, y, w }` in the source canvas's pixels (`unit`: world units a pixel
 time, the first until `switchAt` (0 to 1), the next after; never two birds. `mask: { src, from }`: an alpha mask over the
 box (stretched to it) from `from` on, so it can go behind a ridge. `show: 'start'` shows it held at the start from the
 stop's arrival, `'raise'` only from that cue. It flies (`ms`) on the cue `fly`; with reduced motion it's gone at once.
-The test helpers `flightAt(id, at)` and `flight(id)` hold it at a point and read it back.
+A path's samples may carry their own `p` and `pose`; `stay: true` keeps the bird settled at the end (`endPose`: its
+pose when the stop is shown all at once); `mask.until` masks it only up to a point. A plane's `fade` (ms) slows its
+change of state. The test helpers `flightAt(id, at)` and `flight(id)` hold it at a point and read it back.
 
 A fill: `{ kind: 'fill', id, x, y, w, h, z, cover, fill }` (no picture: a css colour or gradient), for where the view may
 reach past a scene's picture.
@@ -131,9 +133,11 @@ reduced motion it changes at once. A swipe towards it doesn't move the camera, a
 up to the stop before it, then goes on through black. Sister Ama's room uses it: from the bridge the camera never glides
 across the landscape's end into her temple (losing consciousness, waking).
 
-A stop can have `looks: { name: [x, y] }`: more framings of the same stop, which a beat's `look: 'name'` eases the
-camera to (over its `ms`), and `then: [x, y]`: the framing the cue `raise` glides to (1.1 s); the depths meet exactly
-at each of them too. And `beats`: its words told sentence by sentence, `[{ text, cue, look, ms, wait, hold }]` (joined,
+A stop can have `looks: { name: [x, y] | [x, y, zoom] | { fit: [x, y, w, h], max } }`: more framings of the same
+stop, which a beat's `look: 'name'` eases the camera to (over its `ms`; `fit`: as close as that part still fills the
+column's width or height, at most `max`), and `then: [x, y]`: the framing the cue `raise` glides to (1.1 s); the depths
+meet exactly at each framing at the stop's own zoom (closer ones are passed through). A beat's `pose` shows the stop's
+settled bird in another pose. And `beats`: its words told sentence by sentence, `[{ text, cue, look, ms, wait, hold }]` (joined,
 they're `text` exactly): each shows after the one before has had time to be read, or after its `wait` (ms). A cue
 `raise` moves to `then` and shows its `beat` planes, `fly` sends the stop's flights off (the wordmark and the top shade
 fade while it flies); Continue while it's told shows all of it at once (cue `end`: the camera at `then`, the flights
