@@ -61,6 +61,14 @@ let URL;
     await page.waitForSelector('#sgChars:not([hidden])'); await page.click('#sgNewGo');
     await page.waitForSelector('#sortiaIntro:not([hidden])', { timeout: 30000 });
     check(await page.evaluate(() => siTitle.textContent === 'Emvori' && Intro.panorama.count === 3), 'the switch in the app: EMVORI\'s opening without ?emvori');
+    // stops 01 and 02: one place, the valley and the foreground still, only the middle plane changing
+    const rects = () => page.evaluate(() => ({ cam: JSON.stringify(Intro.panorama.camera), still: [...document.querySelectorAll('.sp-plane')].filter(e => /valley|foreground/.test(e.dataset.id)).map(e => JSON.stringify(e.getBoundingClientRect())).join(),
+      middle: [...document.querySelectorAll('.sp-plane')].filter(e => /family|homecoming/.test(e.dataset.id)).map(e => `${e.dataset.id}:${e.style.opacity}`).join() }));
+    const a = await rects();
+    await page.click('#siNext'); await page.waitForTimeout(2500);
+    const b = await rects();
+    check(a.cam === b.cam && a.still === b.still, 'EMVORI stops 01 and 02: the valley and the foreground stay where they are');
+    check(/family-left:1/.test(a.middle) && /homecoming-left:0/.test(a.middle) && /family-left:0/.test(b.middle) && /homecoming-left:1/.test(b.middle), `EMVORI stops 01 and 02: only the middle plane changes (${a.middle} / ${b.middle})`);
     await context.close();
   }
 

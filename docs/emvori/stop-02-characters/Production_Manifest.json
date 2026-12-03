@@ -1,0 +1,220 @@
+{
+  "canvas": [
+    5334,
+    3200
+  ],
+  "mode": "RGBA",
+  "new_native_detail_tiles": 14,
+  "reused_native_wall_tiles": 1,
+  "tiles": [
+    {
+      "id": "r1_c2",
+      "row": 1,
+      "col": 2,
+      "x": 862,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "0ba8daaefbd508f0641116ae1e023a26c097cd4fcbc006e953d2307fc3cf02a1"
+    },
+    {
+      "id": "r1_c3",
+      "row": 1,
+      "col": 3,
+      "x": 1724,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "aeabb518424a28b524e91b71e63bdc7c67190a952eb667f827f9cd5fbee74df0"
+    },
+    {
+      "id": "r1_c4",
+      "row": 1,
+      "col": 4,
+      "x": 2660,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "b82c905183a3e87e8a76c6ba3570a88c89d6875c2b947def35f5f0d43413ee35"
+    },
+    {
+      "id": "r2_c1",
+      "row": 2,
+      "col": 1,
+      "x": 0,
+      "y": 832,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "2dc185dbff9aafe88c304f1ba80a6bd733ebda1c07e2efbb4fc5bf14e2686d20"
+    },
+    {
+      "id": "r2_c2",
+      "row": 2,
+      "col": 2,
+      "x": 862,
+      "y": 832,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "d56b03be230ad1741fcec78964d460007b4fb7ba1c460ea83f037058e4b513f1"
+    },
+    {
+      "id": "r2_c3",
+      "row": 2,
+      "col": 3,
+      "x": 1724,
+      "y": 832,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "d270679a86704bfb902d05af6da1817a219fa744c51360cc1858135dc9daab3f"
+    },
+    {
+      "id": "r2_c4",
+      "row": 2,
+      "col": 4,
+      "x": 2660,
+      "y": 832,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "cf5770b6e65783d6d6af15a01624ecab690eb37e9bb7ed36b3f2b0dfeeff6ec0"
+    },
+    {
+      "id": "r2_c5",
+      "row": 2,
+      "col": 5,
+      "x": 3520,
+      "y": 832,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "329a4452a79a840814e964cb56ea160edc7be168ba48b8cab43b826905f35c88"
+    },
+    {
+      "id": "r2_c6",
+      "row": 2,
+      "col": 6,
+      "x": 4310,
+      "y": 832,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "ff000e3c1ccd89dd7d8cb0e532a7372666faad17771cb50d8547d275a13b7eea"
+    },
+    {
+      "id": "r3_c1",
+      "row": 3,
+      "col": 1,
+      "x": 0,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGB",
+      "sha256": "3ddd209526cd31ccb80c217c9340e7dfb56d34c742774f0fefde10180d1c3453"
+    },
+    {
+      "id": "r3_c2",
+      "row": 3,
+      "col": 2,
+      "x": 862,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGB",
+      "sha256": "796d69f396c552bc10c4ce88fdd495fa4736724d5173f74c0b6bf140953c7183"
+    },
+    {
+      "id": "r3_c3",
+      "row": 3,
+      "col": 3,
+      "x": 1724,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "5d5cb73e6452b638f5bfa6b37e4cff3ddebbffbcbcb16f4bfa74f85ba3f20522"
+    },
+    {
+      "id": "r3_c4",
+      "row": 3,
+      "col": 4,
+      "x": 2660,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "d01db7040fa9a9566606b82dc069c44aa72e3bd49c9f8884ec12710a9b63dbb3"
+    },
+    {
+      "id": "r3_c5",
+      "row": 3,
+      "col": 5,
+      "x": 3520,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "reused": false,
+      "mode": "RGBA",
+      "sha256": "b0ab85be3e4301010893afcefdf985c0e8a671cd05b12a5f0e1999aff4fafda8"
+    },
+    {
+      "id": "r3_c6",
+      "row": 3,
+      "col": 6,
+      "x": 4310,
+      "y": 1664,
+      "width": 1024,
+      "height": 1536,
+      "reused": true,
+      "reuse_source": "panorama_assets/stop_01/production/characters/tiles/r3_c6.png",
+      "mode": "RGBA",
+      "sha256": "751901f60cf65e8470e50652db18e4762157e30e3e741e48736fcdceda5ff317"
+    }
+  ],
+  "assembly": "Native 1024x1536 windows; premultiplied RGBA minimum-error seams with 8px local transition. Whole faces retained from one tile each. Upper empty areas remain transparent. No enlargement of generated detail tiles.",
+  "face_sources": {
+    "Tyvu": "r1_c3",
+    "Narevima": "r1_c4"
+  },
+  "shared_background_foreground": "Exactly the previously delivered assets are reused, with no new background or foreground generation.",
+  "webp_rgba_pixel_identical_to_png": true,
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "webp_sha256": "9eac5d3cb5e68cb103d2a726d6700c18d8c5e78ecc74d3387fd6446c115315d0",
+  "png_sha256": "69daff5a75add14df86867343017e6062cbaf3678ada73e0b8befcefa4494a03",
+  "corrections": [
+    "Removed invented dangling bodice ornament; retained original green jewel.",
+    "Rejected vignetted wall tile and regenerated an opaque full-bleed masonry crop.",
+    "Replaced the incompatible reused upper-right wall tile with a scene-matching low backrest."
+  ],
+  "webp_size_bytes": 15769880,
+  "visual_checks": [
+    "Complete three-layer composite",
+    "Both native face details against stop 01 identities",
+    "Bodice jewel and hands",
+    "Boots and grounding",
+    "Corrected basket/backrest join at native size",
+    "25 offset contact sheet",
+    "Three mobile focus views"
+  ]
+}

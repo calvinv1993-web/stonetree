@@ -1,0 +1,22 @@
+{
+  "project": "EMVORI",
+  "asset_key": "stop_02_homecoming_middle",
+  "production_status": "High-resolution production delivery completed; this file records no new user approval.",
+  "canon_additions": false,
+  "scene_reference": "Stop_02_Composition_v1.png",
+  "identity_references": [
+    "Stop 01 Tyvu native detail",
+    "Stop 01 Narevima native detail"
+  ],
+  "canvas": [
+    5334,
+    3200
+  ],
+  "new_native_tiles": 14,
+  "reused_native_wall_tiles": 1,
+  "shared_background_changed": false,
+  "shared_foreground_changed": false,
+  "narration_changed": false,
+  "game_code_modified": false,
+  "next_storyboard_stop": "03 \u2014 the three animal gifts"
+}

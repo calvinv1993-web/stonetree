@@ -1,0 +1,47 @@
+{
+  "renders": 25,
+  "viewport": [
+    1600,
+    960
+  ],
+  "overscan": 1.05,
+  "layer_offsets_px": {
+    "background": {
+      "x": 2,
+      "y": 1
+    },
+    "middle": {
+      "x": 5,
+      "y": 2.5
+    },
+    "foreground": {
+      "x": 18,
+      "y": 9
+    }
+  },
+  "canvas_coverage": "All layer canvases cover the viewport at tested offsets; composed alpha remains 255.",
+  "mobile_views": [
+    {
+      "viewport": [
+        390,
+        520
+      ],
+      "focus_x": 0.49
+    },
+    {
+      "viewport": [
+        390,
+        520
+      ],
+      "focus_x": 0.38
+    },
+    {
+      "viewport": [
+        390,
+        520
+      ],
+      "focus_x": 0.59
+    }
+  ],
+  "scope": "Offline image-stack checks, not a browser or in-game performance test."
+}
