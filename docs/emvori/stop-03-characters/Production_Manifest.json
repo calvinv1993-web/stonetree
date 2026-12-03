@@ -1,0 +1,214 @@
+{
+  "canvas": [
+    5334,
+    3200
+  ],
+  "tiles": [
+    {
+      "id": "r1_c2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "8e949f1f0609f09a97e3002c3b56783c518cf0040810a82ed53d24b9894a7186"
+    },
+    {
+      "id": "r1_c3",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "ee20a60e9063d9cc1ec1873b34e0959e4eeb4d8641917fb2a7477e858ce368db"
+    },
+    {
+      "id": "r1_c4",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "9467feb8c79ee93e31dbb33074428c928c603c1a555abe2f6788dd7b69551b3f"
+    },
+    {
+      "id": "r1_c5",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "e3cf7283d7eefc947db7da3cbffe5c8da5fdacaf8907dd92ac0bf9ba9c9bd1f3"
+    },
+    {
+      "id": "r1_c6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "d39942d48a5eb0de302e793a099c886cc363dbafce9af16f252c4016c98d7b8d"
+    },
+    {
+      "id": "r1_c7",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "2aceaea2bd2cc5e86f10bd859e520286e022ff0c27916f0c6589f1bec7f4974c"
+    },
+    {
+      "id": "r2_c1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "dd54f37a3105ca7b97d13f4ef30a7f2f57397b58a7e5584404c199dd2ae30617"
+    },
+    {
+      "id": "r2_c2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "3fc5148f628db373500566f539da93d301b4c2eb853b63de712ea305e980494c"
+    },
+    {
+      "id": "r2_c3",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "a3f87d16020bc57361b55e4b32e06dd3cfdb53cbd9e201db5b62805a8a09a7f8"
+    },
+    {
+      "id": "r2_c4",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "45ff5a9aeb7428d75f7f0356e49c26b5d863b25ecf2ca410a0277cca1f685a21"
+    },
+    {
+      "id": "r2_c5",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "09a3ab37f44f7ac10e37c0dbc9a2999f0ebfaf7f48da120afe11fe6edc69ad64"
+    },
+    {
+      "id": "r2_c6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "ec8fde09a2f8f1d4f7aabc963278d0774e6271eb587f975dca5f2548c3c1780f"
+    },
+    {
+      "id": "r2_c7",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "e10e32ddbd355163bc4adb6d11d2c3ed82d723dbf12955d4a2a95e0cdc8d6363"
+    },
+    {
+      "id": "r3_c1",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "sha256": "75c5a6bd2f1b026d77ccfc7396f8014ff5b06861164be660d86b2ddc9e93a39f"
+    },
+    {
+      "id": "r3_c2",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "sha256": "7cf01e2896c1c65bea8ab9926321e45bad8c334b387ea716fef77aeac06602be"
+    },
+    {
+      "id": "r3_c3",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "sha256": "4b5d6702b4c5b3d93debe7f88cd6fda42886a50630aaaf25f88c69cea65cc6d9"
+    },
+    {
+      "id": "r3_c4",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "2bbeaf9efde5fa1824dbb86a080c28ae8e79c31ce05851a38d941573a94c4243"
+    },
+    {
+      "id": "r3_c5",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "de24b29969dba53e43cd72b06f009c5b2b847c701f1f0997b6dc54f8eeb80317"
+    },
+    {
+      "id": "r3_c6",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "c87d49ef1ba6fc101284ec4e4d98fba0566b1f3fdf440583340ba3635748df70"
+    },
+    {
+      "id": "r3_c7",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sha256": "b82bf657f290a7a357eb5dbd1bd7e7c41a9c3a3ae89d4a138c4d34d99f66761a"
+    }
+  ],
+  "native_tile_count": 20,
+  "production_status": "Artwork assembled and inspected; offline framing checks complete; game integration pending",
+  "canon_additions": false,
+  "empty_upper_left": "Original occupancy starts at x=838 above the first row transition; x<700 is genuinely empty.",
+  "assembly": "Twenty native 1024x1536 generated detail windows; premultiplied RGBA seams with local 8px feather. Source composition used for framing only, not enlarged as final artwork.",
+  "face_sources": {
+    "Dazek": "r1_c2",
+    "Esku": "r1_c3",
+    "Narevima": "r1_c5",
+    "Tyvu": "r1_c6",
+    "Borzun": "r3_c3",
+    "Kesru": "r1_c4",
+    "Hawk_Unnamed": "r1_c5"
+  },
+  "sha256": "764c3884e140b6669fbd0d03eddb2412c502c8f3c3430ddef4c8b2911ccc41dd",
+  "lossless_webp_pixel_match": true,
+  "webp_bytes": 17388966,
+  "story_text_unchanged": true,
+  "official_intro_sha256": "e8209e2487c7937039b1f0f682f6a85b42bff970d6e7142bc13220886f688f01",
+  "shared_background": "EMVORI_Shared_Valley_5334x3200.webp",
+  "shared_foreground": "EMVORI_Shared_Foreground_5334x3200.webp",
+  "local_corrections": [
+    "Regenerated lower-right paving removes accidental alpha fade.",
+    "Generated bare-ankle correction uses original alpha silhouette and retains all non-ankle source pixels."
+  ],
+  "remaining_work": "Claude implementation and real-device validation; stop 04 artwork is not included."
+}

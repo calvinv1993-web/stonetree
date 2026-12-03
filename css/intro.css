@@ -36,10 +36,10 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .sp-plane.sp-state.sp-beat { transition-duration: 450ms; } /* (a pose changing at a cue: a short dissolve, the camera already moving) */
 /* a flight (story-panorama.js fly): its bird drawn by a transform, at its picture's width; behind the ridge from the
    flight's mask on, the box masked by --sp-mask (see-through where the mountain stands in front) */
-.sp-plane.sp-flight { overflow: visible; }
+.sp-plane.sp-flight { overflow: visible; transition: opacity 450ms ease; }
 .sp-plane.sp-flight img.sp-bird { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; }
 .sp-plane.sp-flight.sp-masked { -webkit-mask-image: var(--sp-mask); mask-image: var(--sp-mask); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-@media (prefers-reduced-motion: reduce) { .sp-plane.sp-state { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sp-plane.sp-state, .sp-plane.sp-flight { transition: none; } }
 /* the development view (?storydev, or Shift+D): the planes' edges and magnification, the stops' frames, bare spots */
 .sp-dev { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 .sp-hud { position: absolute; z-index: 4; left: 8px; top: calc(70px + env(safe-area-inset-top)); max-width: calc(100% - 16px); max-height: 46%; overflow: hidden; margin: 0;

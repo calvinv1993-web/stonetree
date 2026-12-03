@@ -72,12 +72,35 @@ let URL;
     await context.close();
   }
 
-  // EMVORI stop 04, Vrijlaten: told sentence by sentence, the hawk flying off in two poses and gone behind the ridge
+  // EMVORI stop 03, Drie geschenken: told sentence by sentence, the camera from the hawk to the lion, the raven and back;
+  // then stop 04, Vrijlaten: the hawk on the arm through the talk, flying off in two poses and gone behind the ridge
   for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
     const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
-    const st = await page.evaluate(() => STORY_EMVORI.script.stops[2]);
+    const byTitle = t => page.evaluate(t => STORY_EMVORI.script.stops.find(s => s.title === t), t);
+    const s3 = await byTitle('Drie geschenken'), st = await byTitle('Vrijlaten');
+    check(s3.beats.map(b => b.text).join('') === s3.text && s3.text === 'Als dank schonk ze me een havik.\n\nDazek had van haar een leeuw gekregen, Borzun. Esku een raaf, Kesru. Ieder dier droeg iets van haar levenskracht.',
+      `${name}: stop 03's sentences together are its official words`);
     check(st.beats.map(b => b.text).join('') === st.text, `${name}: stop 04's sentences together are its official words`);
+    const scene = () => page.evaluate(() => ({ x: Intro.panorama.camera.x / 1206.8175, copy: siCopy.textContent, gaps: Intro.panorama.gaps().length,
+      mid: [...document.querySelectorAll('.sp-plane')].filter(e => /gifts|release|homecoming|family/.test(e.dataset.id) && e.style.opacity === '1').map(e => e.dataset.id.replace('emvori-', '')).join(),
+      birds: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none').length }));
     await page.click('#siNext'); await page.waitForTimeout(1500); await page.click('#siNext');
+    await page.waitForFunction(() => siTitle.textContent === 'Drie geschenken' && !sortiaIntro.classList.contains('moving'), null, { timeout: 10000 });
+    await page.waitForTimeout(1200);
+    const a = await scene();
+    check(a.mid === 'gifts-left,gifts-right' && a.birds === 0 && a.gaps === 0, `${name}: stop 03 shows the gifts alone, the hawk only on the arm (${a.mid}, ${a.birds})`);
+    if (!extra.reducedMotion) {
+      check(Math.abs(a.x - 0.69) < 0.01 && a.copy === s3.beats[0].text, `${name}: stop 03 opens on the hawk with its first sentence (${a.x.toFixed(3)})`);
+      await page.waitForTimeout(5200);
+      const b = await scene();
+      check(Math.abs(b.x - 0.28) < 0.02 && /Borzun/.test(b.copy) && !/Kesru/.test(b.copy), `${name}: at "Borzun" the camera is on Dazek and the lion (${b.x.toFixed(3)})`);
+      await page.waitForTimeout(3800);
+      const c = await scene();
+      check(Math.abs(c.x - 0.43) < 0.02 && /Kesru/.test(c.copy), `${name}: at "Kesru" on Esku and the raven (${c.x.toFixed(3)})`);
+      const ends = await page.waitForFunction(t => siCopy.textContent === t && Math.abs(Intro.panorama.camera.x / 1206.8175 - 0.69) < 0.002, s3.text, { timeout: 10000 }).then(() => true, () => false);
+      check(ends, `${name}: stop 03 told to its end, the camera back on the hawk`);
+    } else check(a.copy === s3.text && Math.abs(a.x - 0.69) < 0.01, `${name}: stop 03 told whole at once, on the hawk`);
+    await page.click('#siNext');
     await page.waitForFunction(() => siTitle.textContent === 'Vrijlaten', null, { timeout: 10000 });
     await page.waitForTimeout(400);
     const hawk = () => page.evaluate(() => ({ ...Intro.panorama.flight('emvori-hawk'), shown: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none').length,
@@ -88,7 +111,8 @@ let URL;
       check(h.copy === st.text && h.at >= 1 && h.shown === 0 && h.gaps === 0, `${name}: stop 04 told whole at once, the hawk already gone (${JSON.stringify(h)})`);
     } else {
       const first = await hawk();
-      check(first.copy === st.beats[0].text && first.shown === 1 && first.pose === 'takeoff' && first.at === 0, `${name}: stop 04 opens on its first sentence, the hawk still on the arm`);
+      const talk = await scene();
+      check(first.copy === st.beats[0].text && first.shown === 0 && first.at === 0 && talk.mid === 'gifts-left,gifts-right', `${name}: stop 04 opens on its first sentence, the hawk still on the arm in stop 03's picture (${talk.mid})`);
       const poses = [];
       for (const at of [0, 0.2, 0.41, 0.43, 0.6, 0.63, 0.9, 1]) {
         await page.evaluate(a => Intro.panorama.flightAt('emvori-hawk', a), at);
@@ -101,6 +125,8 @@ let URL;
       await page.click('#siNext'); await page.waitForTimeout(800);
       const all = await hawk();
       check(all.copy === st.text && all.at >= 1 && all.shown === 0 && all.gaps === 0, `${name}: Continue while it's told shows all of it, the hawk gone`);
+      const raised = await scene();
+      check(raised.mid === 'release-left,release-right', `${name}: once the arm is raised, only the release terrace: no second hawk (${raised.mid})`);
       await page.click('#siNext');
       await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 10000 });
       check(await page.evaluate(() => Intro.panorama.planes().filter(p => /family|homecoming/.test(p.id)).every(p => !p.loaded)), `${name}: at Sister Ama the family and the homecoming let go`);

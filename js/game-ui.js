@@ -2861,12 +2861,14 @@ const Intro = (() => {
   const kind = i => i < NAME ? 'card' : opts.askName && i === NAME ? 'name' : 'talk';
   const talkLine = i => ama().talk[i - NAME - (opts.askName ? 1 : 0)];
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const spot = i => { const c = pano.stop(Math.min(i, NAME)); return c.alt && told && told.stop === i && told.raised ? c.alt : c; };
-  // A card told a sentence at a time (its stop's beats: { text, cue, wait }): the first at once as the camera lands, each
-  // next after the one before has been read (wait, ms, or by its length), each with its cue for the panorama (raise,
-  // fly: see StoryPanorama cue). Continue while it's told shows it all at once (the cue end); it's told again only
-  // when you come back to it from another stop. With reduced motion: all of it, at its end, at once.
-  let told = null; // { stop, n, timer, resume, raised, done }
+  const spot = i => { const c = pano.stop(Math.min(i, NAME)), l = told && told.stop === i && told.look; return (l && c.looks && c.looks[l]) || c; };
+  // A card told a sentence at a time (its stop's beats: { text, cue, look, ms, wait, hold }): the first at once as the
+  // camera lands, each next after the one before has been read (wait, ms, or by its length), each with its cue for the
+  // panorama (raise, fly: see StoryPanorama cue) or a look (the camera eased to that framing of the stop over ms).
+  // Continue while it's told shows it all at once (the cue end); it's told again only when you come back to it from
+  // another stop. With reduced motion: all of it, at its end, at once.
+  let told = null; // { stop, n, timer, resume, look (the framing the camera is on), done }
+  const lastLook = list => list.reduce((l, b) => (b.look !== undefined ? b.look : b.cue === 'raise' ? 'raise' : l), null);
   const beatsOf = i => { const st = i < NAME && pick().script.stops[i]; return st && st.beats ? st.beats : null; };
   const toldText = i => beatsOf(i).slice(0, told && told.stop === i ? told.n : 1).map(b => b.text).join('');
   const readMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
@@ -2876,13 +2878,14 @@ const Intro = (() => {
     if (!list) return false;
     if (told && told.stop === i) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
     tellStop();
-    told = { stop: i, n: 0, timer: 0, resume, raised: false, done: false };
+    told = { stop: i, n: 0, timer: 0, resume, look: null, done: false };
     if (still()) return tellAll(i), true;
     const next = () => {
       if (!told || told.stop !== i) return;
       const b = list[told.n++];
       $('siCopy').textContent = toldText(i);
-      if (b.cue === 'raise') told.raised = true;
+      if (b.cue === 'raise') told.look = 'raise';
+      if (b.look !== undefined) { told.look = b.look; pano.cue('look', b.look, b.ms); }
       if (b.cue === 'fly') { // (the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
         $('sortiaIntro').classList.add('si-flight');
         pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));
@@ -2897,9 +2900,9 @@ const Intro = (() => {
   function tellAll(i) {
     tellStop();
     const list = beatsOf(i), resume = told && told.resume;
-    told = { stop: i, n: list.length, timer: 0, resume, raised: true, done: true };
+    told = { stop: i, n: list.length, timer: 0, resume, look: lastLook(list), done: true };
     $('siCopy').textContent = toldText(i);
-    pano.cue('end');
+    pano.cue('end', told.look);
   }
   // a stop reached through black (the script's cut), and how long the picture takes to fade out and in (css/intro.css:
   // 550 and 750 ms)

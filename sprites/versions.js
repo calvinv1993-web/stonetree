@@ -526,6 +526,8 @@ const SPRITE_HASHES = {
   "ui/story/emvori/family-right.webp":"793aef5ac6",
   "ui/story/emvori/foreground-left.webp":"3ef2a9c905",
   "ui/story/emvori/foreground-right.webp":"e793dc619b",
+  "ui/story/emvori/gifts-left.webp":"98f5aa5b27",
+  "ui/story/emvori/gifts-right.webp":"23a97bbe65",
   "ui/story/emvori/hawk-glide.webp":"ff27a7828f",
   "ui/story/emvori/hawk-ridge-mask.png":"1354879c00",
   "ui/story/emvori/hawk-takeoff.webp":"434f69aab8",

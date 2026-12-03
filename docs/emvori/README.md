@@ -22,6 +22,8 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/homecoming-left.webp`, `homecoming-right.webp` | What the game shows of it: cut like the family. |
 | `shared-foreground/EMVORI_Shared_Foreground_5334x3200.webp` | The owner's high-resolution foreground shared by stops 01 and 02: 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews. The earlier 1620 x 971 foreground is kept in `stop-01/` for the record. |
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
+| `stop-03-characters/` | The owner's stop-03 package (Drie geschenken): `EMVORI_Stop_03_Animal_Gifts_5334x3200.webp` (all four on the terrace; Narevima gives Tyvu the hawk, Dazek with Borzun the lion, Esku with Kesru the raven; RGBA, lossless, on the same canvas), its handoff, manifest, QA, animal crops and previews. Kept exactly as delivered; the JPEGs are references only. |
+| `sprites/ui/story/emvori/gifts-left.webp`, `gifts-right.webp` | What the game shows of it: cut like the family, each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
 | `stop-04/` | The owner's stop-04 package (Vrijlaten): the release terrace `EMVORI_Stop_04_Release_Terrace_5334x3200.webp` (RGBA, on the same canvas), the hawk's two poses in `flight/` (takeoff and glide, 1536 x 1024), the ridge mask (701 x 500), `Flight_Path.json` (61 samples, pivots, pose switch at 0.42, mask from 0.62), its handoff, QA and previews. Kept exactly as delivered. The motion preview GIF is a reference only. |
 | `sprites/ui/story/emvori/release-left.webp`, `release-right.webp` | What the game shows of the release terrace: cut like the family, then each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
 | `sprites/ui/story/emvori/hawk-takeoff.webp`, `hawk-glide.webp` | The hawk's poses at 1024 x 683 and 512 x 341 (big enough for the size they fly at). |
@@ -56,6 +58,7 @@ foreground of stop 01 fall in place:
 |---|---|---|
 | 01, the family at peace | x 0.45 of the valley | The official words of stop 01, unchanged |
 | 02, Tyvu's homecoming | x 0.45 of the valley: the same camera | Not written yet; a placeholder line says so |
+| 03, Drie geschenken (the gifts) | x 0.69 on the hawk, Narevima and Tyvu; x 0.28 (Dazek and the lion) at "Borzun"; x 0.43 (Esku and the raven) at "Kesru"; back to 0.69 at the last sentence | The official words, sentence by sentence |
 | 04, Vrijlaten (the release) | x 0.705 for the talk, then x 0.775 as Tyvu raises his arm | The official words, sentence by sentence (see below) |
 
 **One camera for stops 01 and 02.** The valley and the foreground stay exactly where they are between the two stops,
@@ -75,6 +78,20 @@ Stop 02 needs the camera at 0.45 or further right. Stop 01 was at 0.38: that's w
 - All of EMVORI's pictures together are about 16 MB to download, eight halves of about 34 MB each once decoded.
   Watch how the phone copes.
 
+## Stop 03: Drie geschenken
+
+The valley and the foreground stay; the middle plane is the gifts. Its words come one sentence at a time, and the camera
+eases (in and out, 2 to 3 s) from one gift to the next as it's named:
+1. "Als dank schonk ze me een havik.": on the hawk, with Narevima's and Tyvu's faces (0.69: a little left of the
+   package's 0.73, which cut Narevima's face off on a phone);
+2. "Dazek had van haar een leeuw gekregen, Borzun.": to Dazek and the lion (0.28);
+3. "Esku een raaf, Kesru.": to Esku and the raven (0.43);
+4. "Ieder dier droeg iets van haar levenskracht.": back to the hawk, ready for the release.
+
+On every screen the story is a column at most 540 px wide, so a desktop shows about a third of the valley as a phone
+does, and each gift gets its own framing there too. The hawk isn't named and doesn't fly here. Continue while it's told
+shows all of it at once, on the hawk; reduced motion too.
+
 ## Stop 04: Vrijlaten
 
 The valley and the foreground stay; the middle plane is the release terrace. Its words come one sentence at a time:
@@ -89,13 +106,13 @@ ridge (0.62 of its flight), where the mask hides it behind the mountain. The haw
   screen.
 - **Continue** while it's told shows all of it at once (the hawk gone); Continue again goes on to Sister Ama. Back
   tells it again from the start. Reduced motion shows all of it at once.
-- **Memory.** At stop 04 the valley, the foreground, the homecoming (next door) and the release are decoded, about
-  280 MB in all, as much as before; the family is let go.
+- **Memory.** Stop 03 and 04 each hold the valley and the foreground (about 69 MB each decoded), the gifts and the
+  release (38 MB each, at 75 %) and the pictures next door: at stop 03 the homecoming (68), at stop 04 Sister Ama's (29).
+  About 280 MB at most, as before; the family is let go from stop 03 on, the homecoming from stop 04.
 
-**For now, without stop 03.** Stop 03 (the hawk on Tyvu's arm, during the talk) is still to come. Until then the talk
-is shown on the release terrace, the arm already up and the hawk held at its start, just off the hand. When stop 03
-comes: its plane with `untilBeat: 'raise'`, the release planes with `beat: 'raise'`, the flight's `show: 'raise'`, and
-the stop numbers after it one higher (the flight's `stop`, the release's `fromStop`/`untilStop`, Ama's window drift).
+**The talk on stop 03's picture.** Through the talk, the gifts stay: the hawk perched on Tyvu's arm. At "Ik hief mijn
+arm" the gifts fade into the release terrace (450 ms, the two differ only in Tyvu's arm) as the flying hawk fades in
+just off the hand: one hawk, never one left on the arm.
 
 After them, Sister Ama's room is reached through black, as in the story now. This is only so the preview ends the way
 the story does (your name, then Choose Your Path).
@@ -107,8 +124,9 @@ On an iPhone screen (428 x 746, 3x) and on a desktop:
 - no errors;
 - the blank line in stop 01's words kept.
 
-`tests/story-panorama.test.js` now runs the preview on its four screens too, and stop 04 on an iPhone, a desktop and
-with reduced motion (its sentences, one hawk at a time, the poses, the mask, Continue).
+`tests/story-panorama.test.js` now runs the preview on its four screens too, and stops 03 and 04 on an iPhone, a
+desktop and with reduced motion (their sentences, the camera on each gift, one hawk at a time, the poses, the mask,
+Continue).
 
 Sharpness, as magnification on the iPhone:
 - the valley, the family, the homecoming and the foreground: all 0.70x on a 428 px wide iPhone, 0.62x at 390 px (sharp: the files have more pixels than needed).
@@ -116,8 +134,7 @@ Sharpness, as magnification on the iPhone:
 ## Still to come
 
 - The words of stop 02, and Tyvu's own figures for it.
-- Stop 03's picture (the hawk on the arm during the talk); frames of the arm being raised, and a wing cycle (only two
-  poses are delivered).
+- Frames of the arm being raised, and a wing cycle (only two poses are delivered).
 - Memory and frame rate measured on a real iPhone.
 - The game's name on screen: the wordmark still says SORTIA.
 - Whether, and when, EMVORI replaces the current story.

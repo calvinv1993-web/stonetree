@@ -131,8 +131,9 @@ reduced motion it changes at once. A swipe towards it doesn't move the camera, a
 up to the stop before it, then goes on through black. Sister Ama's room uses it: from the bridge the camera never glides
 across the landscape's end into her temple (losing consciousness, waking).
 
-A stop can have `then: [x, y]`: a second camera at the same stop, glided to (1.1 s) on the cue `raise` and held there;
-the depths meet exactly there too. And `beats`: its words told sentence by sentence, `[{ text, cue, wait }]` (joined,
+A stop can have `looks: { name: [x, y] }`: more framings of the same stop, which a beat's `look: 'name'` eases the
+camera to (over its `ms`), and `then: [x, y]`: the framing the cue `raise` glides to (1.1 s); the depths meet exactly
+at each of them too. And `beats`: its words told sentence by sentence, `[{ text, cue, look, ms, wait, hold }]` (joined,
 they're `text` exactly): each shows after the one before has had time to be read, or after its `wait` (ms). A cue
 `raise` moves to `then` and shows its `beat` planes, `fly` sends the stop's flights off (the wordmark and the top shade
 fade while it flies); Continue while it's told shows all of it at once (cue `end`: the camera at `then`, the flights

@@ -27,15 +27,24 @@
 // glide from p 0.42, never both), along the package's path (Flight_Path.json, 61 samples of its body's place and
 // size), hidden behind the ridge by the package's mask (applied only to the bird, from p 0.62) and gone at its end.
 // Its words are told a sentence at a time (the stop's beats): the question, Narevima's answer, then "Ik hief mijn
-// arm" (the camera moves on to the flight), "De havik vloog over de vallei" (the hawk leaves the arm), "en verdween
-// achter de bergen" (as the ridge starts to hide it). Stop 03 (the hawk perched on Tyvu's arm, for the dialogue) is
-// still to come: until then the dialogue shows the release terrace with the hawk at the start of its flight, just off
-// the hand.
+// arm" (the release terrace and the hawk on its way in, the camera moving on to the flight), "De havik vloog over de
+// vallei" (the hawk leaves the arm), "en verdween achter de bergen" (as the ridge starts to hide it). Until "Ik hief
+// mijn arm" the talk is shown on stop 03's picture: the hawk perched on Tyvu's arm, one hawk only.
+// Stop 03, the three gifts (docs/emvori/stop-03-characters: the owner's package, its master unchanged): over the same
+// valley and foreground, EMVORI_Stop_03_Animal_Gifts (all four; Narevima giving Tyvu the hawk, Dazek with Borzun the
+// lion, Esku with Kesru the raven), shown like the release at three quarters of its size (gifts-left and gifts-right).
+// It stays through stop 04's talk. Its words are told a sentence at a time, the camera easing from the hawk (0.69) to
+// Dazek and the lion (0.28) at "Borzun", to Esku and the raven (0.43) at "Kesru", and back to the hawk at the last
+// sentence; on a wide screen the whole family is in view and the camera hardly moves.
 // After the valley, Sister Ama's room as in the story now (reached through black), so the preview ends as the story does.
 const EMVORI_K = 724 / 3200; // world units a pixel of the valley
 const EMVORI_W = 5334 * EMVORI_K; // the valley's width: 1206.8175
 const EMVORI_AMA = EMVORI_W; // where Sister Ama's room begins (straight after the valley)
 const EMVORI_CAM = 0.45; // where across the valley stops 01 and 02 look (a share of its width)
+// stop 03: the framings of its gifts, as the package's portrait views: the hawk with Narevima and Tyvu (0.69, a little left of the
+// package's 0.73, so Narevima's face is in view on a phone), Dazek and the
+// lion, Esku and the raven
+const EMVORI_HAWK = 0.69, EMVORI_LION = 0.28, EMVORI_RAVEN = 0.43;
 // stop 04: the dialogue framed on Narevima (face at 0.58) and Tyvu (0.83); the release framed on Tyvu's raised hand
 // (0.69) and the whole flight (to 0.93), as the package's portrait camera (0.73 to 0.775)
 const EMVORI_TALK = 0.705, EMVORI_RELEASE = 0.775;
@@ -54,10 +63,10 @@ const STORY_EMVORI = {
       background: { factor: 0.92, planes: [
         { id: 'emvori-valley-left', src: 'ui/story/emvori/valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
         { id: 'emvori-valley-right', src: 'ui/story/emvori/valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
-        // stop 04's hawk (index 2: the stops below), in a box over the valley's pixels x 3000 to 5334, y 0 to 1600; the
+        // stop 04's hawk (index 3: the stops below), shown from "Ik hief mijn arm" on (until then stop 03's picture has it on the arm), in a box over the valley's pixels x 3000 to 5334, y 0 to 1600; the
         // ridge mask (the package's, made an alpha mask over the box at a quarter of its pixels: see-through where the
         // mountain stands in front) from p 0.62
-        { kind: 'flight', id: 'emvori-hawk', stop: 2, show: 'start', x: 3000 * EMVORI_K, y: 0, w: 2334 * EMVORI_K, h: 1600 * EMVORI_K, z: 2,
+        { kind: 'flight', id: 'emvori-hawk', stop: 3, show: 'raise', x: 3000 * EMVORI_K, y: 0, w: 2334 * EMVORI_K, h: 1600 * EMVORI_K, z: 2,
           unit: EMVORI_K, ms: EMVORI_FLY_MS, switchAt: 0.42, poses: ['takeoff', 'glide'],
           sprites: { takeoff: { src: 'ui/story/emvori/hawk-takeoff.webp', size: [1536, 1024], pivot: [995, 640] },
             glide: { src: 'ui/story/emvori/hawk-glide.webp', size: [1536, 1024], pivot: [800, 520] } },
@@ -71,13 +80,17 @@ const STORY_EMVORI = {
         // stop 02's homecoming (Tyvu and Narevima on their terrace), on the same canvas: only at stop 02
         { id: 'emvori-homecoming-left', src: 'ui/story/emvori/homecoming-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 1, untilStop: 1 },
         { id: 'emvori-homecoming-right', src: 'ui/story/emvori/homecoming-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 1, untilStop: 1 },
-        // stop 04's release: all four, the lion and the raven, Tyvu's arm raised, no hawk on it (at three quarters of its
-        // pixels: 2000 x 2400 a half, on the same canvas)
-        { id: 'emvori-release-left', src: 'ui/story/emvori/release-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 2 },
-        { id: 'emvori-release-right', src: 'ui/story/emvori/release-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 2 },
+        // stop 03's gifts: all four, the lion, the raven and the hawk on Tyvu's arm (at three quarters of its pixels: 2000
+        // x 2400 a half, on the same canvas), through stop 04's talk until "Ik hief mijn arm"
+        { id: 'emvori-gifts-left', src: 'ui/story/emvori/gifts-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 3, untilBeat: 'raise' },
+        { id: 'emvori-gifts-right', src: 'ui/story/emvori/gifts-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 3, untilBeat: 'raise' },
+        // stop 04's release: all four, the lion and the raven, Tyvu's arm raised, no hawk on it (as the gifts), from
+        // "Ik hief mijn arm"
+        { id: 'emvori-release-left', src: 'ui/story/emvori/release-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 3, untilStop: 3, beat: 'raise' },
+        { id: 'emvori-release-right', src: 'ui/story/emvori/release-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 3, untilStop: 3, beat: 'raise' },
         // Sister Ama's room, as in js/story-manifest.js, moved to follow the valley
         { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
-          cover: true, drift: { x: 5.43, y: 3.62, stop: 3 } },
+          cover: true, drift: { x: 5.43, y: 3.62, stop: 4 } },
         { id: 'ama-temple', src: 'ui/story/ama/02-ama-tempel.png', x: EMVORI_AMA, y: 0, w: 407.48, h: 724, z: 2,
           cover: [[EMVORI_AMA, 0, 343, 724], [EMVORI_AMA + 343, 246.61, 64.48, 477.39], [EMVORI_AMA + 343, 0, 64.48, 27.83]] },
       ] },
@@ -99,6 +112,17 @@ const STORY_EMVORI = {
       // 02, Tyvu's homecoming: the same place and camera, only the middle plane changing (its words are to follow)
       { title: 'Tyvu', at: [EMVORI_CAM * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
         text: '(De vertelling van stop 02, Tyvu’s thuiskomst, volgt nog.)' },
+      // 03, the three gifts (the official words, unchanged), told a sentence at a time: the camera on the hawk, then
+      // gently to the lion and to the raven as they're named, and back to the hawk (each look over ms)
+      { title: 'Drie geschenken', at: [EMVORI_HAWK * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
+        looks: { lion: [EMVORI_LION * EMVORI_W, 362], raven: [EMVORI_RAVEN * EMVORI_W, 362], hawk: [EMVORI_HAWK * EMVORI_W, 362] },
+        text: 'Als dank schonk ze me een havik.\n\nDazek had van haar een leeuw gekregen, Borzun. Esku een raaf, Kesru. Ieder dier droeg iets van haar levenskracht.',
+        beats: [
+          { text: 'Als dank schonk ze me een havik.' },
+          { text: '\n\nDazek had van haar een leeuw gekregen, Borzun.', look: 'lion', ms: 2800, wait: 3200 },
+          { text: ' Esku een raaf, Kesru.', look: 'raven', ms: 2000, wait: 4600 },
+          { text: ' Ieder dier droeg iets van haar levenskracht.', look: 'hawk', ms: 3000, wait: 3400, hold: 4500 },
+        ] },
       // 04, the release (the official words, unchanged), told a sentence at a time: the beats together are its text
       { title: 'Vrijlaten', at: [EMVORI_TALK * EMVORI_W, 362], then: [EMVORI_RELEASE * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
         text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’\n\nIk hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.',
