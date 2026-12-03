@@ -22,6 +22,10 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/homecoming-left.webp`, `homecoming-right.webp` | What the game shows of it: cut like the family. |
 | `shared-foreground/EMVORI_Shared_Foreground_5334x3200.webp` | The owner's high-resolution foreground shared by stops 01 and 02: 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews. The earlier 1620 x 971 foreground is kept in `stop-01/` for the record. |
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
+| `stop-04/` | The owner's stop-04 package (Vrijlaten): the release terrace `EMVORI_Stop_04_Release_Terrace_5334x3200.webp` (RGBA, on the same canvas), the hawk's two poses in `flight/` (takeoff and glide, 1536 x 1024), the ridge mask (701 x 500), `Flight_Path.json` (61 samples, pivots, pose switch at 0.42, mask from 0.62), its handoff, QA and previews. Kept exactly as delivered. The motion preview GIF is a reference only. |
+| `sprites/ui/story/emvori/release-left.webp`, `release-right.webp` | What the game shows of the release terrace: cut like the family, then each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
+| `sprites/ui/story/emvori/hawk-takeoff.webp`, `hawk-glide.webp` | The hawk's poses at 1024 x 683 and 512 x 341 (big enough for the size they fly at). |
+| `sprites/ui/story/emvori/hawk-ridge-mask.png` | The ridge mask as an alpha mask over the flight's box (the canvas from x 3000 to 5334, y 0 to 1600), 583 x 400: clear where the mountain stands in front of the hawk. |
 | `js/story-emvori.js` | The preview's pictures and stops, in the story panorama's own format (`docs/story-panorama.md`). |
 
 **Why the derivative is in two halves.** One picture of 17 million pixels is just over what an iPhone safely decodes at
@@ -52,6 +56,7 @@ foreground of stop 01 fall in place:
 |---|---|---|
 | 01, the family at peace | x 0.45 of the valley | The official words of stop 01, unchanged |
 | 02, Tyvu's homecoming | x 0.45 of the valley: the same camera | Not written yet; a placeholder line says so |
+| 04, Vrijlaten (the release) | x 0.705 for the talk, then x 0.775 as Tyvu raises his arm | The official words, sentence by sentence (see below) |
 
 **One camera for stops 01 and 02.** The valley and the foreground stay exactly where they are between the two stops,
 and only the middle plane changes. Checked on five screens: the camera, the depths' transforms and the valley's and
@@ -70,6 +75,28 @@ Stop 02 needs the camera at 0.45 or further right. Stop 01 was at 0.38: that's w
 - All of EMVORI's pictures together are about 16 MB to download, eight halves of about 34 MB each once decoded.
   Watch how the phone copes.
 
+## Stop 04: Vrijlaten
+
+The valley and the foreground stay; the middle plane is the release terrace. Its words come one sentence at a time:
+1. the question, 2. Narevima's answer, 3. "Ik hief mijn arm.": the camera glides right to the release framing,
+4. "De havik vloog over de vallei": the hawk flies off (6.5 s), 5. "en verdween achter de bergen." when it reaches the
+ridge (0.62 of its flight), where the mask hides it behind the mountain. The hawk isn't named yet (that's stop 05).
+
+- **One hawk only.** The hawk on the arm is the takeoff pose held at the start of the path; it flies off without jesses
+  in two poses (takeoff, then glide from 0.42), shrinking as the path says, and is gone at the end. No second hawk is
+  ever left behind, and nothing is morphed or animated beyond the two poses.
+- **While it flies** the SORTIA wordmark and the dark shade at the top fade out, since the hawk crosses the top of the
+  screen.
+- **Continue** while it's told shows all of it at once (the hawk gone); Continue again goes on to Sister Ama. Back
+  tells it again from the start. Reduced motion shows all of it at once.
+- **Memory.** At stop 04 the valley, the foreground, the homecoming (next door) and the release are decoded, about
+  280 MB in all, as much as before; the family is let go.
+
+**For now, without stop 03.** Stop 03 (the hawk on Tyvu's arm, during the talk) is still to come. Until then the talk
+is shown on the release terrace, the arm already up and the hawk held at its start, just off the hand. When stop 03
+comes: its plane with `untilBeat: 'raise'`, the release planes with `beat: 'raise'`, the flight's `show: 'raise'`, and
+the stop numbers after it one higher (the flight's `stop`, the release's `fromStop`/`untilStop`, Ama's window drift).
+
 After them, Sister Ama's room is reached through black, as in the story now. This is only so the preview ends the way
 the story does (your name, then Choose Your Path).
 
@@ -80,7 +107,8 @@ On an iPhone screen (428 x 746, 3x) and on a desktop:
 - no errors;
 - the blank line in stop 01's words kept.
 
-`tests/story-panorama.test.js` now runs the preview on its four screens too.
+`tests/story-panorama.test.js` now runs the preview on its four screens too, and stop 04 on an iPhone, a desktop and
+with reduced motion (its sentences, one hawk at a time, the poses, the mask, Continue).
 
 Sharpness, as magnification on the iPhone:
 - the valley, the family, the homecoming and the foreground: all 0.70x on a 428 px wide iPhone, 0.62x at 390 px (sharp: the files have more pixels than needed).
@@ -88,5 +116,8 @@ Sharpness, as magnification on the iPhone:
 ## Still to come
 
 - The words of stop 02, and Tyvu's own figures for it.
+- Stop 03's picture (the hawk on the arm during the talk); frames of the arm being raised, and a wing cycle (only two
+  poses are delivered).
+- Memory and frame rate measured on a real iPhone.
 - The game's name on screen: the wordmark still says SORTIA.
 - Whether, and when, EMVORI replaces the current story.

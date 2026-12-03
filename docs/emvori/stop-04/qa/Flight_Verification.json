@@ -1,0 +1,375 @@
+{
+  "sample_count": 61,
+  "maximum_character_overlap_pixels": 0,
+  "all_native_frames_inside_canvas": true,
+  "final_bird_visibility": 0.0,
+  "checks": [
+    {
+      "p": 0.0,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.01667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.03333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.05,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.06667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.08333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.1,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.11667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.13333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.15,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.16667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.18333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.2,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.21667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.23333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.25,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.26667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.28333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.3,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.31667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.33333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.35,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.36667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.38333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.4,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.41667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.43333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.45,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.46667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.48333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.5,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.51667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.53333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.55,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.56667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.58333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.6,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.61667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.63333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.65,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.66667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.68333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.7,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.71667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.73333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.75,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.76667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.78333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.8,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.81667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.83333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.85,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.86667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 1.0
+    },
+    {
+      "p": 0.88333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.80591
+    },
+    {
+      "p": 0.9,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.16208
+    },
+    {
+      "p": 0.91667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.00014
+    },
+    {
+      "p": 0.93333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 0.95,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 0.96667,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 0.98333,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.0
+    },
+    {
+      "p": 1.0,
+      "character_overlap_pixels": 0,
+      "fully_inside_canvas": true,
+      "visible_alpha_ratio": 0.0
+    }
+  ],
+  "limitations": "Offline asset-space proof; real device camera tracking, rendering and narration timing remain implementation work."
+}

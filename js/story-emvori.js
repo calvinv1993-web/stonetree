@@ -19,11 +19,29 @@
 // only the middle plane changes: the family fades out as the homecoming fades in (900 ms, at once with reduced motion).
 // The valley is a slower depth (factor 0.92) and the foreground a faster one (1.1): that shows only on the way to and
 // from Sister Ama's room, which is reached through black anyway.
+// Stop 04, the release (docs/emvori/stop-04: the owner's package, its masters unchanged): over the same valley and
+// foreground, its own middle plane, EMVORI_Stop_04_Release_Terrace (all four, the lion and the raven, Tyvu's arm raised
+// and the hawk gone from it), shown from a derivative at three quarters of its size (release-left and release-right,
+// 2000 x 2400 each: sharp on a phone, half the memory); and the hawk flying off his arm, a bird of its own (a flight in
+// the background depth, registered with the valley and its ridge): two painted poses from the package (takeoff, then
+// glide from p 0.42, never both), along the package's path (Flight_Path.json, 61 samples of its body's place and
+// size), hidden behind the ridge by the package's mask (applied only to the bird, from p 0.62) and gone at its end.
+// Its words are told a sentence at a time (the stop's beats): the question, Narevima's answer, then "Ik hief mijn
+// arm" (the camera moves on to the flight), "De havik vloog over de vallei" (the hawk leaves the arm), "en verdween
+// achter de bergen" (as the ridge starts to hide it). Stop 03 (the hawk perched on Tyvu's arm, for the dialogue) is
+// still to come: until then the dialogue shows the release terrace with the hawk at the start of its flight, just off
+// the hand.
 // After the valley, Sister Ama's room as in the story now (reached through black), so the preview ends as the story does.
 const EMVORI_K = 724 / 3200; // world units a pixel of the valley
 const EMVORI_W = 5334 * EMVORI_K; // the valley's width: 1206.8175
 const EMVORI_AMA = EMVORI_W; // where Sister Ama's room begins (straight after the valley)
 const EMVORI_CAM = 0.45; // where across the valley stops 01 and 02 look (a share of its width)
+// stop 04: the dialogue framed on Narevima (face at 0.58) and Tyvu (0.83); the release framed on Tyvu's raised hand
+// (0.69) and the whole flight (to 0.93), as the package's portrait camera (0.73 to 0.775)
+const EMVORI_TALK = 0.705, EMVORI_RELEASE = 0.775;
+const EMVORI_FLY_MS = 6500; // the flight, p 0 to 1 (the ridge starts to hide it at p 0.62, 4.0 s in)
+// the hawk's path (Flight_Path.json samples, in the valley's pixels): [body x, body y, the picture's width]
+const EMVORI_HAWK_PATH = [[3969.0,596.0,1152.0],[3969.3,584.1,1120.3],[3970.2,572.0,1088.4],[3971.6,559.7,1056.3],[3973.6,547.1,1024.1],[3976.1,534.4,991.7],[3979.0,521.5,959.1],[3982.4,508.4,926.4],[3986.2,495.1,893.4],[3990.4,481.6,860.3],[3995.0,467.9,827.1],[3999.8,454.0,793.6],[4005.0,440.0,760.0],[4013.7,425.5,725.0],[4028.5,410.3,687.9],[4048.6,394.6,649.2],[4073.1,378.5,609.5],[4101.0,362.1,569.4],[4131.7,345.6,529.4],[4164.0,329.1,490.3],[4197.2,312.8,452.4],[4230.4,296.7,416.6],[4262.8,281.0,383.2],[4293.3,265.8,352.9],[4321.2,251.3,326.3],[4345.6,237.6,303.9],[4366.8,224.2,285.1],[4387.1,210.0,267.3],[4406.5,195.2,250.5],[4425.2,180.2,234.6],[4443.4,165.1,219.6],[4461.2,150.4,205.5],[4478.5,136.3,192.2],[4495.7,123.2,179.7],[4512.7,111.2,167.9],[4529.7,100.8,157.0],[4546.9,92.1,146.7],[4564.2,85.6,137.2],[4581.9,81.4,128.3],[4600.0,80.0,120.0],[4618.6,80.4,112.3],[4637.4,81.6,105.0],[4656.5,83.4,98.1],[4675.6,85.9,91.7],[4694.8,88.8,85.7],[4713.8,92.3,80.0],[4732.6,96.1,74.7],[4751.0,100.2,69.8],[4769.1,104.6,65.1],[4786.6,109.1,60.8],[4803.6,114.1,56.7],[4820.4,120.6,52.8],[4836.9,128.4,48.9],[4853.2,137.3,45.3],[4869.3,147.4,41.8],[4885.1,158.5,38.5],[4900.6,170.5,35.5],[4915.9,183.2,32.7],[4930.9,196.6,30.1],[4945.6,210.6,27.9],[4960.0,225.0,26.0]];
 const STORY_EMVORI = {
   manifest: {
     world: [EMVORI_AMA + 407.48, 724],
@@ -36,6 +54,14 @@ const STORY_EMVORI = {
       background: { factor: 0.92, planes: [
         { id: 'emvori-valley-left', src: 'ui/story/emvori/valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
         { id: 'emvori-valley-right', src: 'ui/story/emvori/valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
+        // stop 04's hawk (index 2: the stops below), in a box over the valley's pixels x 3000 to 5334, y 0 to 1600; the
+        // ridge mask (the package's, made an alpha mask over the box at a quarter of its pixels: see-through where the
+        // mountain stands in front) from p 0.62
+        { kind: 'flight', id: 'emvori-hawk', stop: 2, show: 'start', x: 3000 * EMVORI_K, y: 0, w: 2334 * EMVORI_K, h: 1600 * EMVORI_K, z: 2,
+          unit: EMVORI_K, ms: EMVORI_FLY_MS, switchAt: 0.42, poses: ['takeoff', 'glide'],
+          sprites: { takeoff: { src: 'ui/story/emvori/hawk-takeoff.webp', size: [1536, 1024], pivot: [995, 640] },
+            glide: { src: 'ui/story/emvori/hawk-glide.webp', size: [1536, 1024], pivot: [800, 520] } },
+          path: EMVORI_HAWK_PATH.map(([x, y, w]) => ({ x, y, w })), mask: { src: 'ui/story/emvori/hawk-ridge-mask.png', from: 0.62 } },
       ] },
       main: { factor: 1, planes: [
         // stop 01's four on their terrace (Dazek, Esku, Narevima, Tyvu), on the valley's own canvas, in its two halves:
@@ -45,9 +71,13 @@ const STORY_EMVORI = {
         // stop 02's homecoming (Tyvu and Narevima on their terrace), on the same canvas: only at stop 02
         { id: 'emvori-homecoming-left', src: 'ui/story/emvori/homecoming-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 1, untilStop: 1 },
         { id: 'emvori-homecoming-right', src: 'ui/story/emvori/homecoming-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 1, untilStop: 1 },
+        // stop 04's release: all four, the lion and the raven, Tyvu's arm raised, no hawk on it (at three quarters of its
+        // pixels: 2000 x 2400 a half, on the same canvas)
+        { id: 'emvori-release-left', src: 'ui/story/emvori/release-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 2 },
+        { id: 'emvori-release-right', src: 'ui/story/emvori/release-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 2 },
         // Sister Ama's room, as in js/story-manifest.js, moved to follow the valley
         { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
-          cover: true, drift: { x: 5.43, y: 3.62, stop: 2 } },
+          cover: true, drift: { x: 5.43, y: 3.62, stop: 3 } },
         { id: 'ama-temple', src: 'ui/story/ama/02-ama-tempel.png', x: EMVORI_AMA, y: 0, w: 407.48, h: 724, z: 2,
           cover: [[EMVORI_AMA, 0, 343, 724], [EMVORI_AMA + 343, 246.61, 64.48, 477.39], [EMVORI_AMA + 343, 0, 64.48, 27.83]] },
       ] },
@@ -69,6 +99,16 @@ const STORY_EMVORI = {
       // 02, Tyvu's homecoming: the same place and camera, only the middle plane changing (its words are to follow)
       { title: 'Tyvu', at: [EMVORI_CAM * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
         text: '(De vertelling van stop 02, Tyvu’s thuiskomst, volgt nog.)' },
+      // 04, the release (the official words, unchanged), told a sentence at a time: the beats together are its text
+      { title: 'Vrijlaten', at: [EMVORI_TALK * EMVORI_W, 362], then: [EMVORI_RELEASE * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
+        text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’\n\nIk hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.',
+        beats: [
+          { text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.' },
+          { text: '\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’' },
+          { text: '\n\nIk hief mijn arm.', cue: 'raise' },
+          { text: ' De havik vloog over de vallei', cue: 'fly', wait: 1500 },
+          { text: ' en verdween achter de bergen.', wait: Math.round(0.62 * EMVORI_FLY_MS) },
+        ] },
       { title: 'Sister Ama', cut: true, at: [EMVORI_AMA + 203.74, 0], frame: [EMVORI_AMA, 0, 407.48, 724], snow: false, mist: false },
     ],
     ama: STORY_SCRIPT.ama,

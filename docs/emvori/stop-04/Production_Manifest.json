@@ -1,0 +1,111 @@
+{
+  "canvas": [
+    5334,
+    3200
+  ],
+  "new_native_tiles": [
+    {
+      "id": "r1_c5",
+      "sha256": "caf9dd86b030a5de54d07204da021ab6eb91e9a9eaacd0d5f4cf5579149035e3",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "r1_c6",
+      "sha256": "77718c3d594a139d5d8277114ccdf88d2b7ccc32dd77b3c5331b80f368933560",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "r1_c7",
+      "sha256": "152b6f3e9739b3a853d4eb2d60a67268171ffc01e52603c168896ce4c07dceca",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "r2_c5",
+      "sha256": "a1b7c15cb01610ece71cfa4ca2556cc589a411c4cd4839ff404ac14ac99a156c",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "r2_c6",
+      "sha256": "9f88715c9a50d6d9935a90312199a6d84d138eec5d59fc9fc97c1c00aced3704",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "r2_c7",
+      "sha256": "9b65407df7303323ac790da2b8c95d7e82d292f33434a3654754135c061dc0ce",
+      "size": [
+        1024,
+        1536
+      ]
+    }
+  ],
+  "new_tile_count": 6,
+  "reused_base_sha256": "764c3884e140b6669fbd0d03eddb2412c502c8f3c3430ddef4c8b2911ccc41dd",
+  "reuse": "Completed stop03 master reused exactly for all x<3500 and all y>=1810; only the upper-right registered gesture/hawk-removal region is replaced. Shared background and foreground unchanged.",
+  "canon_additions": false,
+  "production_status": "Artwork and offline placement verified; game implementation pending",
+  "sha256": "eeadd8e07661913663fb191b406a6d5e0900ffed5a257cf0e893763f66229312",
+  "official_intro_sha256": "e8209e2487c7937039b1f0f682f6a85b42bff970d6e7142bc13220886f688f01",
+  "official_text_unchanged": true,
+  "lossless_exports": [
+    {
+      "file": "EMVORI_Stop_04_Release_Terrace_5334x3200.webp",
+      "canvas": [
+        5334,
+        3200
+      ],
+      "bytes": 17306568,
+      "lossless_rgba_pixel_match": true,
+      "sha256": "4295ca99c6272e2b7928720f438bf538c72880ebbef97dbb92277e93aac8f572"
+    },
+    {
+      "file": "EMVORI_Hawk_Takeoff_1536x1024.webp",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bytes": 1334692,
+      "lossless_rgba_pixel_match": true,
+      "sha256": "55747e8d074f2b4415e369196dd98dc013cc6b7de3614e9287aad98329487d02"
+    },
+    {
+      "file": "EMVORI_Hawk_Glide_1536x1024.webp",
+      "canvas": [
+        1536,
+        1024
+      ],
+      "bytes": 1062746,
+      "lossless_rgba_pixel_match": true,
+      "sha256": "cbd895ee411fec7f01eeedd637489ef86bf38da04324e27852024d1de239ea33"
+    }
+  ],
+  "flight_native_size": [
+    1536,
+    1024
+  ],
+  "flight_position_checks": 61,
+  "wide_portrait_motion_checks": 3050,
+  "shared_background": "EMVORI_Shared_Valley_5334x3200.webp",
+  "shared_foreground": "EMVORI_Shared_Foreground_5334x3200.webp",
+  "bird_is_named_in_stop04": false,
+  "remaining_work": [
+    "Claude integration and audio synchronization",
+    "real-device performance and texture derivatives",
+    "continuous arm lift or fully animated wing cycle if requested",
+    "stop05 evening return art"
+  ]
+}

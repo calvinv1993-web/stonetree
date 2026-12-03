@@ -33,6 +33,12 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .sp-plane img:not([src]) { visibility: hidden; }
 /* (a plane of one state of a scene, e.g. the seal whole or broken: it fades in and out where it lies) */
 .sp-plane.sp-state { transition: opacity 900ms ease; }
+.sp-plane.sp-state.sp-beat { transition-duration: 450ms; } /* (a pose changing at a cue: a short dissolve, the camera already moving) */
+/* a flight (story-panorama.js fly): its bird drawn by a transform, at its picture's width; behind the ridge from the
+   flight's mask on, the box masked by --sp-mask (see-through where the mountain stands in front) */
+.sp-plane.sp-flight { overflow: visible; }
+.sp-plane.sp-flight img.sp-bird { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; }
+.sp-plane.sp-flight.sp-masked { -webkit-mask-image: var(--sp-mask); mask-image: var(--sp-mask); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 @media (prefers-reduced-motion: reduce) { .sp-plane.sp-state { transition: none; } }
 /* the development view (?storydev, or Shift+D): the planes' edges and magnification, the stops' frames, bare spots */
 .sp-dev { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
@@ -69,8 +75,14 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 @keyframes si-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(1024px, 0, 0); } }
 #siCopy, #siTitle { transition: opacity 160ms ease; }
 #sortiaIntro.moving #siTitle, #sortiaIntro.moving #siCopy { opacity: .35; } /* (the words wait, dimmed, while the camera moves) */
-.si-shade { z-index: -1; background: linear-gradient(#0b1219b0, transparent 19%), linear-gradient(180deg, transparent 59%, #0b12195e 68%, #0b1219ee 83%, var(--si-ground) 100%); }
+.si-shade { z-index: -1; background: linear-gradient(180deg, transparent 59%, #0b12195e 68%, #0b1219ee 83%, var(--si-ground) 100%); }
+.si-shade::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0b1219b0, transparent 19%); transition: opacity .8s ease; } /* (the top's shade, under the wordmark) */
+/* a bird flying through the top of the picture (story-emvori.js, stop 04): the wordmark and the top's shade step aside
+   while it flies, and come back once it's gone */
+#sortiaIntro .si-mark { transition: opacity .8s ease; }
+#sortiaIntro.si-flight .si-mark, #sortiaIntro.si-flight .si-shade::before { opacity: 0; }
 .si-col[data-screen="ama"] .si-shade { background: linear-gradient(#0b121999, transparent 18%), linear-gradient(180deg, transparent 49%, #0b12193d 57%, #0b1219e8 72%, var(--si-ground) 100%); }
+.si-col[data-screen="ama"] .si-shade::before { display: none; } /* (her screen's own top shade is in its background) */
 
 .si-head { position: relative; display: grid; place-items: center; min-height: 76px;
   padding: calc(22px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }

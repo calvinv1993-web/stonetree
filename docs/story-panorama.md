@@ -72,6 +72,16 @@ A plane:
 | `clip` | `[x, y, w, h]`: only this part of the plane is shown (world units), e.g. where a scene of its own lies over it |
 | `fromStop`, `untilStop` | a plane of one state of a scene (stop indices): shown only from / up to that stop of the story, fading in and out where it lies (none with reduced motion); the camera doesn't move for it |
 | `drift` | `{ x, y, stop, reach }`: a small shift of its own, at most `x` and `y` world units: none at that stop (its index), growing smoothly as the camera moves away, full from `reach` units on (default: the nearest other stop), never more wherever the camera goes; none with reduced motion. For a view through a window: the frame stays, the view behind moves |
+| `beat`, `untilBeat` | with `fromStop`/`untilStop`: shown only once that sentence's cue has come at that stop (`beat`), or only until it has (`untilBeat`); fading in 450 ms |
+
+A flight: `{ kind: 'flight', id, stop, show, x, y, w, h, z, unit, ms, switchAt, poses, sprites, path, mask }`, a bird
+flying off along a drawn path, at stop `stop` only. `x, y, w, h` is the box it flies in (world units); `path` its
+samples `{ x, y, w }` in the source canvas's pixels (`unit`: world units a pixel), `w` the bird's width there;
+`sprites` a picture per pose (`src`, `size`, `pivot` in the picture's pixels, the point on the path); one pose at a
+time, the first until `switchAt` (0 to 1), the next after; never two birds. `mask: { src, from }`: an alpha mask over the
+box (stretched to it) from `from` on, so it can go behind a ridge. `show: 'start'` shows it held at the start from the
+stop's arrival, `'raise'` only from that cue. It flies (`ms`) on the cue `fly`; with reduced motion it's gone at once.
+The test helpers `flightAt(id, at)` and `flight(id)` hold it at a point and read it back.
 
 A fill: `{ kind: 'fill', id, x, y, w, h, z, cover, fill }` (no picture: a css colour or gradient), for where the view may
 reach past a scene's picture.
@@ -120,6 +130,14 @@ A stop can have `cut: true`: it's reached (and left) through black instead of a 
 reduced motion it changes at once. A swipe towards it doesn't move the camera, and the story playing by itself glides only
 up to the stop before it, then goes on through black. Sister Ama's room uses it: from the bridge the camera never glides
 across the landscape's end into her temple (losing consciousness, waking).
+
+A stop can have `then: [x, y]`: a second camera at the same stop, glided to (1.1 s) on the cue `raise` and held there;
+the depths meet exactly there too. And `beats`: its words told sentence by sentence, `[{ text, cue, wait }]` (joined,
+they're `text` exactly): each shows after the one before has had time to be read, or after its `wait` (ms). A cue
+`raise` moves to `then` and shows its `beat` planes, `fly` sends the stop's flights off (the wordmark and the top shade
+fade while it flies); Continue while it's told shows all of it at once (cue `end`: the camera at `then`, the flights
+gone), Continue again goes on. Reduced motion shows all of it at once. Pictures of a state (`fromStop`/`untilStop`) are
+fetched only for the stops either side and let go further away.
 
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.

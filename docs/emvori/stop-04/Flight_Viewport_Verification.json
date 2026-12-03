@@ -1,0 +1,38 @@
+{
+  "checked_viewport_positions": 3050,
+  "flight_positions": 61,
+  "viewports": [
+    [
+      1600,
+      960
+    ],
+    [
+      390,
+      520
+    ]
+  ],
+  "motion_offsets_per_position": 25,
+  "all_canvas_coverage": true,
+  "visible_bird_unclipped_until_terrain_occlusion": true,
+  "camera": {
+    "wide": {
+      "canvas": [
+        1680,
+        1008
+      ],
+      "x": -40,
+      "y_formula": "-24 + 14 * min(p/0.65,1)"
+    },
+    "portrait": {
+      "canvas": [
+        910,
+        546
+      ],
+      "x_formula": "clamp(195 - (0.73 + 0.045*min(p/0.65,1))*910, -515, -5)",
+      "y_formula": "-13 + 9 * min(p/0.65,1)"
+    },
+    "bird_parallax_factor": "5 - 3 * clamp((p-0.42)/0.20,0,1); factor 2 matches background before ridge occlusion starts.",
+    "portrait_motion_scale": 0.24375
+  },
+  "scope": "Offline image and coordinate checks only; game implementation and audio timing not tested."
+}

@@ -2861,7 +2861,46 @@ const Intro = (() => {
   const kind = i => i < NAME ? 'card' : opts.askName && i === NAME ? 'name' : 'talk';
   const talkLine = i => ama().talk[i - NAME - (opts.askName ? 1 : 0)];
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const spot = i => pano.stop(Math.min(i, NAME));
+  const spot = i => { const c = pano.stop(Math.min(i, NAME)); return c.alt && told && told.stop === i && told.raised ? c.alt : c; };
+  // A card told a sentence at a time (its stop's beats: { text, cue, wait }): the first at once as the camera lands, each
+  // next after the one before has been read (wait, ms, or by its length), each with its cue for the panorama (raise,
+  // fly: see StoryPanorama cue). Continue while it's told shows it all at once (the cue end); it's told again only
+  // when you come back to it from another stop. With reduced motion: all of it, at its end, at once.
+  let told = null; // { stop, n, timer, resume, raised, done }
+  const beatsOf = i => { const st = i < NAME && pick().script.stops[i]; return st && st.beats ? st.beats : null; };
+  const toldText = i => beatsOf(i).slice(0, told && told.stop === i ? told.n : 1).map(b => b.text).join('');
+  const readMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
+  function tellStop() { if (told) clearTimeout(told.timer); $('sortiaIntro').classList.remove('si-flight'); }
+  function tell(i, resume) {
+    const list = beatsOf(i);
+    if (!list) return false;
+    if (told && told.stop === i) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
+    tellStop();
+    told = { stop: i, n: 0, timer: 0, resume, raised: false, done: false };
+    if (still()) return tellAll(i), true;
+    const next = () => {
+      if (!told || told.stop !== i) return;
+      const b = list[told.n++];
+      $('siCopy').textContent = toldText(i);
+      if (b.cue === 'raise') told.raised = true;
+      if (b.cue === 'fly') { // (the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
+        $('sortiaIntro').classList.add('si-flight');
+        pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));
+      } else if (b.cue) pano.cue(b.cue);
+      if (told.n < list.length) { const w = list[told.n].wait; told.timer = setTimeout(next, Number.isFinite(w) ? w : readMs(b.text)); return; }
+      told.done = true;
+      if (told.resume) told.timer = setTimeout(() => { if (told && told.stop === i && at === i) autoplay(); }, (list[list.length - 1].hold || 0));
+    };
+    next();
+    return true;
+  }
+  function tellAll(i) {
+    tellStop();
+    const list = beatsOf(i), resume = told && told.resume;
+    told = { stop: i, n: list.length, timer: 0, resume, raised: true, done: true };
+    $('siCopy').textContent = toldText(i);
+    pano.cue('end');
+  }
   // a stop reached through black (the script's cut), and how long the picture takes to fade out and in (css/intro.css:
   // 550 and 750 ms)
   const cutAt = i => !!pick().script.stops[Math.min(i, NAME)].cut, CUT_OUT = 550 + 200, CUT_IN = 750; // (out, then a moment all black)
@@ -2910,7 +2949,7 @@ const Intro = (() => {
     const col = $('sortiaIntro').querySelector('.si-col'), k = kind(at), stops = pick().script.stops, card = k === 'card' && stops[at];
     col.dataset.screen = k === 'card' ? 'story' : 'ama';
     $('siTitle').textContent = card ? card.title : stops[NAME].title || 'Sister Ama';
-    $('siCopy').textContent = card ? card.text : k === 'name' ? ama().ask : talkLine(at).replace(/\$name/g, name);
+    $('siCopy').textContent = card ? (card.beats ? toldText(at) : card.text) : k === 'name' ? ama().ask : talkLine(at).replace(/\$name/g, name);
     $('siForm').hidden = k !== 'name';
     $('siFoot').hidden = k === 'name';
     $('siSkip').hidden = k !== 'card';
@@ -2927,7 +2966,9 @@ const Intro = (() => {
   // another), and the words change as it lands; the stops beside it are fetched while it rests
   function go(i, resume = false) {
     if (i < 0) return;
+    if (!resume && i === at + 1 && told && told.stop === at && !told.done) { stopAuto(); tellAll(at); return; } // (Continue: the rest at once)
     stopAuto(); opening(false);
+    if (told && told.stop !== Math.min(i, NAME)) { tellStop(); told = null; }
     if (i >= steps()) { close(true); return; }
     const from = Math.min(at, NAME), to = Math.min(i, NAME), target = spot(to), cam = pano.camera, box = $('sortiaIntro');
     at = i;
@@ -2938,6 +2979,7 @@ const Intro = (() => {
     const land = () => {
       if (turn !== landing) return;
       box.classList.remove('moving'); pano.state(to, true); words(true); pano.prepare(to, 0);
+      if (tell(to, resume)) return;
       if (resume) autoplay();
     };
     // (another state of the same place, as the seal whole and broken: the camera stays, its picture fades to the other
@@ -2998,6 +3040,7 @@ const Intro = (() => {
         pano.place(pano.along(u));
         if (Math.floor(u) !== fetched) { fetched = Math.floor(u); pano.prepare(Math.min(NAME, fetched + 1), 0); }
         const scene = Math.min(end, Math.round(u));
+        if (scene !== at && beatsOf(scene)) { stopAuto(); go(scene, true); return; } // (a stop told a sentence at a time: landed on, told, then on)
         if (scene !== at) { // (its words: a moment's fade, then the next stop's)
           at = scene;
           pano.state(scene, true);
@@ -3058,7 +3101,7 @@ const Intro = (() => {
         return mark.height && title.height ? [mark.bottom - top + 8, title.top - top - 16] : null; }, openingZoom: script.opening ? script.opening.zoom : 1, dev: /[?&]storydev\b/.test(location.search),
     });
     $('siDots').replaceChildren(...script.stops.slice(0, NAME).map((_, i) => { const d = document.createElement('span'); d.setAttribute('aria-label', `Scene ${i + 1}`); return d; }));
-    $('siSkip').onclick = () => go(NAME);
+    $('siSkip').onclick = () => { if (told) { tellStop(); told = null; } go(NAME); }; // (skipping: whatever is being told left untold)
     $('siBack').onclick = () => turn(-1);
     $('siNext').onclick = () => go(at + 1);
     // A scene's own depth shift never moves its camera, characters or bridge, and never competes with a story swipe.

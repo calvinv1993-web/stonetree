@@ -60,7 +60,7 @@ let URL;
     await page.fill('#sgName', 'Preview tester'); await page.fill('#sgPass', 'secret12'); await page.fill('#sgPass2', 'secret12'); await page.click('#sgGo');
     await page.waitForSelector('#sgChars:not([hidden])'); await page.click('#sgNewGo');
     await page.waitForSelector('#sortiaIntro:not([hidden])', { timeout: 30000 });
-    check(await page.evaluate(() => siTitle.textContent === 'Emvori' && Intro.panorama.count === 3), 'the switch in the app: EMVORI\'s opening without ?emvori');
+    check(await page.evaluate(() => siTitle.textContent === 'Emvori' && Intro.panorama.count === STORY_EMVORI.script.stops.length), 'the switch in the app: EMVORI\'s opening without ?emvori');
     // stops 01 and 02: one place, the valley and the foreground still, only the middle plane changing
     const rects = () => page.evaluate(() => ({ cam: JSON.stringify(Intro.panorama.camera), still: [...document.querySelectorAll('.sp-plane')].filter(e => /valley|foreground/.test(e.dataset.id)).map(e => JSON.stringify(e.getBoundingClientRect())).join(),
       middle: [...document.querySelectorAll('.sp-plane')].filter(e => /family|homecoming/.test(e.dataset.id)).map(e => `${e.dataset.id}:${e.style.opacity}`).join() }));
@@ -69,6 +69,43 @@ let URL;
     const b = await rects();
     check(a.cam === b.cam && a.still === b.still, 'EMVORI stops 01 and 02: the valley and the foreground stay where they are');
     check(/family-left:1/.test(a.middle) && /homecoming-left:0/.test(a.middle) && /family-left:0/.test(b.middle) && /homecoming-left:1/.test(b.middle), `EMVORI stops 01 and 02: only the middle plane changes (${a.middle} / ${b.middle})`);
+    await context.close();
+  }
+
+  // EMVORI stop 04, Vrijlaten: told sentence by sentence, the hawk flying off in two poses and gone behind the ridge
+  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
+    const st = await page.evaluate(() => STORY_EMVORI.script.stops[2]);
+    check(st.beats.map(b => b.text).join('') === st.text, `${name}: stop 04's sentences together are its official words`);
+    await page.click('#siNext'); await page.waitForTimeout(1500); await page.click('#siNext');
+    await page.waitForFunction(() => siTitle.textContent === 'Vrijlaten', null, { timeout: 10000 });
+    await page.waitForTimeout(400);
+    const hawk = () => page.evaluate(() => ({ ...Intro.panorama.flight('emvori-hawk'), shown: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none').length,
+      copy: siCopy.textContent, gaps: Intro.panorama.gaps().length, cam: Intro.panorama.camera.x }));
+    if (extra.reducedMotion) {
+      await page.waitForTimeout(800);
+      const h = await hawk();
+      check(h.copy === st.text && h.at >= 1 && h.shown === 0 && h.gaps === 0, `${name}: stop 04 told whole at once, the hawk already gone (${JSON.stringify(h)})`);
+    } else {
+      const first = await hawk();
+      check(first.copy === st.beats[0].text && first.shown === 1 && first.pose === 'takeoff' && first.at === 0, `${name}: stop 04 opens on its first sentence, the hawk still on the arm`);
+      const poses = [];
+      for (const at of [0, 0.2, 0.41, 0.43, 0.6, 0.63, 0.9, 1]) {
+        await page.evaluate(a => Intro.panorama.flightAt('emvori-hawk', a), at);
+        poses.push({ at, ...await hawk() });
+      }
+      check(poses.every(p => p.shown === (p.at >= 1 ? 0 : 1)), `${name}: one hawk at a time, none left once it's gone (${poses.map(p => p.shown).join()})`);
+      check(poses.every(p => p.at >= 1 || p.pose === (p.at < 0.42 ? 'takeoff' : 'glide')), `${name}: takeoff, then glide from 0.42 (${poses.map(p => p.pose).join()})`);
+      check(poses.every(p => p.at >= 1 || p.masked === (p.at >= 0.62)), `${name}: the ridge hides it only from 0.62 (${poses.map(p => p.masked).join()})`);
+      await page.evaluate(() => Intro.panorama.flightAt('emvori-hawk', 0));
+      await page.click('#siNext'); await page.waitForTimeout(800);
+      const all = await hawk();
+      check(all.copy === st.text && all.at >= 1 && all.shown === 0 && all.gaps === 0, `${name}: Continue while it's told shows all of it, the hawk gone`);
+      await page.click('#siNext');
+      await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 10000 });
+      check(await page.evaluate(() => Intro.panorama.planes().filter(p => /family|homecoming/.test(p.id)).every(p => !p.loaded)), `${name}: at Sister Ama the family and the homecoming let go`);
+    }
+    check(!errors.length, `${name}: stop 04 without errors (${errors.join(' | ')})`);
     await context.close();
   }
 
