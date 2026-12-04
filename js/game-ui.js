@@ -2960,7 +2960,7 @@ const Intro = (() => {
   }
   // A stop that keeps its picture clear of its words (the script's split, EMVORI's opening): the picture above, its words
   // under it on the ground's colour. The picture as tall as the screen leaves once room is kept for all its words (told
-  // or not, so nothing moves as they come), at most 1.22 times the column's width (so enough of its width is in view) and
+  // or not, so nothing moves as they come), at most 1.22 times the column's width (split: { max }, another share) (so enough of its width is in view) and
   // at least 224 px; laid out again as it changes (between stops only while the story is black).
   let splitOn = false;
   function split(i) {
@@ -2971,11 +2971,11 @@ const Intro = (() => {
     if (on) {
       const was = copy.textContent;
       copy.textContent = st.text; content.style.alignSelf = 'start';
-      const full = copy.offsetHeight;
+      // (measured with the stop's own words in, not the ones still shown from the stop before)
+      const full = copy.offsetHeight, rest = Math.max(560, $('sortiaIntro').clientHeight) - content.offsetHeight;
       copy.textContent = was; copy.style.minHeight = `${full}px`;
-      const rest = Math.max(560, $('sortiaIntro').clientHeight) - content.offsetHeight;
       content.style.alignSelf = '';
-      col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * 1.22, rest)))}px`);
+      col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * (st.split.max || 1.22), rest)))}px`);
     } else col.style.removeProperty('--si-pic');
     if (on || on !== splitOn) pano.relayout();
     splitOn = on;

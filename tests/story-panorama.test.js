@@ -64,73 +64,90 @@ let URL;
     await context.close();
   }
 
-  // EMVORI stop 01, the opening (docs/emvori/opening-three-layers): three planes on one 4096 x 2048 rectangle, each at its
-  // own depth from the stop's camera (0.2, 0.55, 1), the camera travelling from x 220 to 620 of its pixels as it's told
-  // in three fragments; the picture above, the words under it; a swipe looks around and stays; through black to stop 02
-  const opening = page => page.evaluate(() => {
-    const r = id => document.querySelector(`.sp-plane[data-id="emvori-opening-${id}"]`).getBoundingClientRect(), w = document.querySelector('.si-world').getBoundingClientRect();
-    const left = id => { const k = r(id); return (w.left - k.left) / (k.width / 4096); }, far = r('far'), front = r('front');
-    return { h: w.height, far: left('far'), mid: left('mid'), front: left('front'), x: Intro.panorama.camera.x, start: Intro.panorama.stop(0).x, end: Intro.panorama.stop(0).looks.end.x,
+  // EMVORI stops 01 and 02 (docs/emvori/opening-three-layers, docs/emvori/stop-02-three-layers): each three planes on
+  // one rectangle of the package's pixels, each at its own depth from the stop's camera (0.2, 0.55, 1), the camera
+  // travelling across it as it's told in fragments; the picture above, the words under it; a swipe looks around and
+  // stays; from one to the other through black
+  const SCENES = [
+    { stop: 0, set: 'opening', w: 4096, h: 2048, from: 220, to: 620, fragments: 3, title: 'Emvori',
+      text: 'Lang geleden kende Emvori vrede.\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.' },
+    { stop: 1, set: 'homecoming', w: 1780, h: 883, from: 180, to: 260, fragments: 2, title: 'Tyvu', faces: [400, 900],
+      text: 'Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen. Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren.' },
+  ];
+  const scene = (page, sc) => page.evaluate(sc => {
+    const r = id => document.querySelector(`.sp-plane[data-id="emvori-${sc.set}-${id}"]`).getBoundingClientRect(), w = document.querySelector('.si-world').getBoundingClientRect();
+    const left = id => { const k = r(id); return (w.left - k.left) / (k.width / sc.w); }, far = r('far'), front = r('front'), k = front.width / sc.w;
+    const shown = e => e.style.display !== 'none' && getComputedStyle(e).opacity !== '0' && e.getBoundingClientRect().right > w.left && e.getBoundingClientRect().left < w.right;
+    return { h: w.height, far: left('far'), mid: left('mid'), front: left('front'), view: [left('front'), left('front') + w.width / k], top: (w.top - front.top) / k,
+      x: Intro.panorama.camera.x, start: Intro.panorama.stop(sc.stop).x, end: Intro.panorama.stop(sc.stop).looks.end.x,
       covered: far.left <= w.left + 0.5 && far.right >= w.right - 0.5 && far.top <= w.top + 0.5 && far.bottom >= w.bottom - 0.5 && front.bottom >= w.bottom - 0.5,
-      below: siTitle.getBoundingClientRect().top >= w.bottom - 0.5, footIn: siFoot.getBoundingClientRect().bottom <= innerHeight + 0.5, copy: siCopy.textContent,
-      split: document.querySelector('.si-col').classList.contains('si-split'), gaps: Intro.panorama.gaps().length, valleyShown: [...document.querySelectorAll('.sp-plane')].some(e => /valley/.test(e.dataset.id) && e.style.display !== 'none' && e.getBoundingClientRect().right > w.left && e.getBoundingClientRect().left < w.right) };
-  });
+      below: siTitle.getBoundingClientRect().top >= w.bottom - 0.5, footIn: siFoot.getBoundingClientRect().bottom <= innerHeight + 0.5, copy: siCopy.textContent, title: siTitle.textContent,
+      split: document.querySelector('.si-col').classList.contains('si-split'), gaps: Intro.panorama.gaps().length,
+      others: [...document.querySelectorAll('.sp-plane')].filter(e => !e.dataset.id.startsWith(`emvori-${sc.set}-`) && shown(e)).map(e => e.dataset.id) };
+  }, sc);
   const settledStory = page => page.waitForFunction(() => !['moving', 'si-cut', 'si-waking'].some(c => sortiaIntro.classList.contains(c)), null, { timeout: 10000 });
-  for (const [name, device, extra] of [['375x667', { ...SCREENS[1][1], viewport: { width: 375, height: 667 } }, {}], ['390x844', { ...SCREENS[1][1], viewport: { width: 390, height: 844 } }, {}],
-    ['428x926', { ...SCREENS[1][1], viewport: { width: 428, height: 926 } }, {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
-    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
-    const label = `EMVORI opening, ${name}`, st = await page.evaluate(() => STORY_EMVORI.script.stops[0]);
-    check(st.beats.length === 3 && st.beats.map(b => b.text).join('') === st.text && st.text === 'Lang geleden kende Emvori vrede.\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.',
-      `${label}: its three fragments together are the official words`);
-    const a = await opening(page);
-    check(a.split && a.below && a.covered && a.gaps === 0 && !a.valleyShown, `${label}: the picture above, the words under it, no bare edge, nothing of the valley (${JSON.stringify(a)})`);
+  const swipe = page => page.evaluate(() => { const box = sortiaIntro, target = document.querySelector('.si-world');
+    const t = (type, x) => box.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })], changedTouches: [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })] }));
+    t('touchstart', 300); for (const x of [290, 260, 230, 200]) t('touchmove', x); t('touchend', 200); });
+  const checkScene = async (page, sc, label, device, extra) => {
+    const st = await page.evaluate(i => STORY_EMVORI.script.stops[i], sc.stop);
+    check(st.title === sc.title && st.beats.length === sc.fragments && st.beats.map(b => b.text).join('') === st.text && st.text === sc.text, `${label}: its ${sc.fragments} fragments together are the official words`);
+    await page.waitForFunction(ids => ids.every(id => Intro.panorama.planes().find(p => p.id === id).loaded), ['far', 'mid', 'front'].map(i => `emvori-${sc.set}-${i}`), { timeout: 20000 });
+    const a = await scene(page, sc);
+    check(a.split && a.below && a.covered && a.gaps === 0 && !a.others.length, `${label}: the picture above, the words under it, no bare edge, nothing of another scene (${JSON.stringify(a)})`);
     if (!extra.reducedMotion) {
       // told a fragment at a time while the camera travels; it has room for all of it below the picture
-      const told = await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 20000 }).then(() => true, () => false);
-      const b = await opening(page);
-      check(told && b.below && b.footIn && b.x > a.start, `${label}: all three fragments told, under the picture, the camera on its way (${b.x.toFixed(1)} from ${a.start.toFixed(1)})`);
+      const told = await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 25000 }).then(() => true, () => false);
+      const b = await scene(page, sc);
+      check(told && b.below && b.footIn && b.x > a.start, `${label}: all fragments told, under the picture, the camera on its way (${b.x.toFixed(1)} from ${a.start.toFixed(1)})`);
     } else {
       await page.waitForTimeout(600);
-      const b = await opening(page);
+      const b = await scene(page, sc);
       check(b.copy === st.text && Math.abs(b.x - b.start) < 0.5 && b.footIn, `${label}: told whole at once, the camera not travelling`);
     }
     // the camera held at its start, middle and end: each plane's left edge in the picture's pixels as the package's
     // x = start + (camera - start) * factor (within a css pixel on screen: the planes are placed on whole device pixels)
     const rows = [];
     for (const u of [0, 0.5, 1]) {
-      await page.evaluate(u => { const c = Intro.panorama.stop(0); Intro.panorama.halt(); Intro.panorama.place({ ...c, x: c.x + (c.looks.end.x - c.x) * u }); }, u);
-      rows.push(await opening(page));
+      await page.evaluate(([u, i]) => { const c = Intro.panorama.stop(i); Intro.panorama.halt(); Intro.panorama.place({ ...c, x: c.x + (c.looks.end.x - c.x) * u }); }, [u, sc.stop]);
+      rows.push(await scene(page, sc));
     }
-    const f0 = rows[0].front, ratio = (k, f) => Math.max(...rows.map(r => Math.abs(r[k] - (f0 + (r.front - f0) * f)) * r.h / 2048));
-    check(Math.abs(f0 - 220) < 2.5 && Math.abs(rows[2].front - 620) < 2.5, `${label}: the camera from x 220 to 620 of the picture (${f0.toFixed(1)} to ${rows[2].front.toFixed(1)})`);
+    const f0 = rows[0].front, ratio = (k, f) => Math.max(...rows.map(r => Math.abs(r[k] - (f0 + (r.front - f0) * f)) * r.h / sc.h));
+    check(Math.abs(f0 - sc.from) < 2.5 && Math.abs(rows[2].front - sc.to) < 2.5, `${label}: the camera from x ${sc.from} to ${sc.to} of the picture (${f0.toFixed(1)} to ${rows[2].front.toFixed(1)})`);
     check(rows.every(r => r.covered), `${label}: every plane where it should be, no bare edge at start, middle and end`);
+    if (sc.faces) check(rows.every(r => r.view[0] <= sc.faces[0] && r.view[1] >= sc.faces[1] && r.top <= 90), `${label}: both faces in view all the way (${rows.map(r => r.view.map(Math.round).join('-'))})`);
     if (extra.reducedMotion) check(ratio('far', 1) < 1 && ratio('mid', 1) < 1, `${label}: the planes moving as one picture`);
-    else check(ratio('far', 0.2) < 1 && ratio('mid', 0.55) < 1, `${label}: far at 0.2, valley at 0.55, the family on their rock at 1 (${ratio('far', 0.2).toFixed(2)}, ${ratio('mid', 0.55).toFixed(2)})`);
+    else check(ratio('far', 0.2) < 1 && ratio('mid', 0.55) < 1, `${label}: far at 0.2, the middle at 0.55, the figures on their rock at 1 (${ratio('far', 0.2).toFixed(2)}, ${ratio('mid', 0.55).toFixed(2)})`);
     if (device.hasTouch) {
       // a swipe looks around (at half the finger's pace) and the camera stays there
-      await page.evaluate(() => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(0)); });
-      const before = await opening(page);
-      await page.evaluate(() => { const box = sortiaIntro, target = document.querySelector('.si-world');
-        const t = (type, x) => box.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })], changedTouches: [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })] }));
-        t('touchstart', 300); for (const x of [290, 260, 230, 200]) t('touchmove', x); t('touchend', 200); });
-      await page.waitForTimeout(900);
-      const after = await opening(page), scale = await page.evaluate(() => Intro.panorama.scale);
-      check(Math.abs((after.x - before.x) - 50 / scale) < 1 && after.copy === st.text, `${label}: a swipe looks around calmly, at half the finger's 100 px, and the camera stays (${(after.x - before.x).toFixed(1)} of ${(50 / scale).toFixed(1)})`);
+      await page.evaluate(i => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(i)); }, sc.stop);
+      const before = await scene(page, sc);
+      await swipe(page); await page.waitForTimeout(900);
+      const after = await scene(page, sc), scale = await page.evaluate(() => Intro.panorama.scale), want = Math.min(50 / scale, before.end - before.x);
+      check(Math.abs((after.x - before.x) - want) < 1 && after.copy === st.text && after.title === sc.title, `${label}: a swipe looks around calmly, at half the finger's 100 px, and the camera stays (${(after.x - before.x).toFixed(1)} of ${want.toFixed(1)})`);
     }
-    // on through black to stop 02, the valley's layout back; and back again
+  };
+  for (const [name, device, extra] of [['375x667', { ...SCREENS[1][1], viewport: { width: 375, height: 667 } }, {}], ['390x844', { ...SCREENS[1][1], viewport: { width: 390, height: 844 } }, {}],
+    ['428x926', { ...SCREENS[1][1], viewport: { width: 428, height: 926 } }, {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
+    await checkScene(page, SCENES[0], `EMVORI opening, ${name}`, device, extra);
+    // on through black to stop 02, its own three planes, the opening gone; and back again
     await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'Tyvu', null, { timeout: 10000 }); await settledStory(page);
-    const two = await page.evaluate(() => ({ split: document.querySelector('.si-col').classList.contains('si-split'), h: document.querySelector('.si-world').clientHeight, H: document.querySelector('.si-col').clientHeight,
-      off: ['far', 'mid', 'front'].every(i => getComputedStyle(document.querySelector(`.sp-plane[data-id="emvori-opening-${i}"]`)).opacity === '0'), gaps: Intro.panorama.gaps().length }));
-    check(!two.split && two.h === two.H && two.off && two.gaps === 0, `${label}: stop 02 over the whole column again, the opening gone (${JSON.stringify(two)})`);
+    check(await page.evaluate(() => ['far', 'mid', 'front'].every(i => getComputedStyle(document.querySelector(`.sp-plane[data-id="emvori-opening-${i}"]`)).opacity === '0')), `EMVORI stop 02, ${name}: the opening gone`);
+    await checkScene(page, SCENES[1], `EMVORI stop 02, ${name}`, device, extra);
     await page.click('#siBack'); await page.waitForFunction(() => siTitle.textContent === 'Emvori', null, { timeout: 10000 }); await settledStory(page);
-    const back = await opening(page);
-    check(back.split && back.covered && back.below, `${label}: back to the opening through black, as it was`);
-    check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
+    const back = await scene(page, SCENES[0]);
+    check(back.split && back.covered && back.below && !back.others.length, `EMVORI opening, ${name}: back to the opening through black, as it was`);
+    check(!errors.length, `EMVORI 01 and 02, ${name}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
   // (on past the opening: Continue until stop 02 is there, each move waited for)
   const pastOpening = async page => {
     for (let i = 0; i < 4 && await page.evaluate(() => siTitle.textContent) !== 'Tyvu'; i++) { await page.click('#siNext'); await page.waitForTimeout(300); await settledStory(page); }
+    // (stop 02 told in fragments: once it has begun, Continue tells the rest at once, so the next Continue moves on)
+    await page.waitForFunction(() => siCopy.textContent.length > 0, null, { timeout: 10000 });
+    if (await page.evaluate(() => siCopy.textContent !== STORY_EMVORI.script.stops[1].text)) await page.click('#siNext');
+    await page.waitForFunction(() => siCopy.textContent === STORY_EMVORI.script.stops[1].text, null, { timeout: 10000 });
   };
 
   // EMVORI stop 03, Drie geschenken: told sentence by sentence, the camera from the hawk to the lion, the raven and back;

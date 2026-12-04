@@ -21,7 +21,9 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `opening-three-layers/` | The owner's three-plane opening for stop 01: `assets/far.webp` (sky and far mountains, opaque, 1774 x 887), `assets/mid.webp` (the green valley, river, villages, see-through, 1774 x 887), `assets/foreground.webp` (the four on their terrace, rock and shadows one plane, see-through, 4096 x 2048), `Layer_Manifest.json` (one 4096 x 2048 rectangle for all three, factors 0.2, 0.55, 1, camera x 220 to 620), its prompt, QA, reference page and the 36-second preview. Kept exactly as delivered. |
 | `sprites/ui/story/emvori/opening-far.webp`, `opening-mid.webp`, `opening-front.webp` | The package's three files, byte for byte (no derivative). |
 | `stop-02-characters/EMVORI_Stop_02_Homecoming_Terrace_5334x3200.webp` | The owner's high-resolution homecoming for stop 02 (Tyvu and Narevima on their terrace): 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews (the JPEGs are viewing references only). |
-| `sprites/ui/story/emvori/homecoming-left.webp`, `homecoming-right.webp` | What the game shows of it: cut like the family. |
+| `sprites/ui/story/emvori/homecoming-left.webp`, `homecoming-right.webp` | What the game showed of it until stop 02's three planes replaced it: cut like the family. No longer in the manifest; kept so the change can be undone. |
+| `stop-02-three-layers/` | The owner's three-plane homecoming for stop 02: `assets/far.png` (sky and far mountains, opaque), `assets/mid.png` (the valley, ridges, river, waterfall, villages, see-through), `assets/foreground.png` (Narevima and Tyvu with their rock, see-through), all 1780 x 883, `Layer_Manifest.json` (factors 0.2, 0.55, 1, camera x 180 to 260), its prompt, QA, reference page, storyboard and preview. Kept exactly as delivered. The layers are derived from the approved 1022 x 508 storyboard; the hidden landscape behind the figures was painted in. |
+| `sprites/ui/story/emvori/homecoming-far.webp`, `homecoming-mid.webp`, `homecoming-front.webp` | The package's three PNGs as lossless WebP (every pixel the same, 4.5 MB together against 8). |
 | `shared-foreground/EMVORI_Shared_Foreground_5334x3200.webp` | The owner's high-resolution foreground shared by stops 01 and 02: 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews. The earlier 1620 x 971 foreground is kept in `stop-01/` for the record. |
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
 | `stop-03-characters/` | The owner's stop-03 package (Drie geschenken): `EMVORI_Stop_03_Animal_Gifts_5334x3200.webp` (all four on the terrace; Narevima gives Tyvu the hawk, Dazek with Borzun the lion, Esku with Kesru the raven; RGBA, lossless, on the same canvas), its handoff, manifest, QA, animal crops and previews. Kept exactly as delivered; the JPEGs are references only. |
@@ -50,7 +52,7 @@ once.
 | Depth | What | Pace |
 |---|---|---|
 | Background | The valley | A slower depth (factor 0.92), as the family's package asks: registered exactly at each stop, a little behind between them; its transform carries straight on from stop 01 to stop 02 |
-| Main | Stop 01's family, or stop 02's homecoming, with their terrace | On the valley's own canvas: the same scale, origin and aspect. The only plane that changes between stop 01 and 02: the one fades out as the other fades in (900 ms; at once with reduced motion) |
+| Main | Each stop's own terrace from stop 03 on (stops 01 and 02 are scenes of their own, below) | On the valley's own canvas: the same scale, origin and aspect |
 | Foreground | The leaves, flowers and rocks | A little ahead of the camera between the stops (factor 1.1); exactly as composed at each stop |
 
 **The new valley and the old figures.** The new valley keeps the composition of the earlier one, so the figures and
@@ -63,17 +65,14 @@ foreground of stop 01 fall in place:
 | Stop | Camera on | Words |
 |---|---|---|
 | 01, the family at peace | Its own picture (see below): x 220 to 620 of its pixels as it's told | The official words of stop 01, unchanged, in the package's three fragments |
-| 02, Tyvu's homecoming | x 0.45 of the valley: the same camera | Not written yet; a placeholder line says so |
+| 02, Tyvu's homecoming | Its own picture (see below): x 180 to 260 of its pixels as it's told | The official words of stop 02, in two fragments |
 | 03, Drie geschenken (the gifts) | x 0.69 on the hawk, Narevima and Tyvu; x 0.28 (Dazek and the lion) at "Borzun"; x 0.43 (Esku and the raven) at "Kesru"; back to 0.69 at the last sentence | The official words, sentence by sentence |
 | 04, Vrijlaten (the release) | x 0.705 for the talk, then x 0.775 as Tyvu raises his arm | The official words, sentence by sentence (see below) |
 | 05, Terugkeer (the return) | x 0.775, where stop 04 ended; in to Tyvu and Narevima at the question, to her smile at the end | The official words, sentence by sentence; the hawk named only here |
 | 06, Drie banden (three bonds) | x 0.2765 on Dazek and the lion; in to Esku and the cage at the second sentence (up to 1.4x); the sky above Tyvu (x 0.75) at the third | The official words, sentence by sentence |
 
-**Stop 02's camera.** On a phone the view shows about a third of the valley's width: x 0.28 to 0.62 at camera 0.45,
-so both faces are in view: Tyvu at 0.39 and Narevima at 0.59.
-
 **Loading.**
-- At stop 01 the next stop's pictures are fetched and decoded too, so the homecoming is ready before Continue.
+- At each stop the next stop's pictures are fetched and decoded too, so stop 02 is ready before Continue.
 - The opening's three files are 6.7 MB to download (the terrace alone 4.6 MB, lossless as delivered), about 46 MB once
   decoded; they're let go from stop 03 on. Watch how the phone copes.
 
@@ -94,8 +93,8 @@ units: 724 / 2048 a pixel).
   the picture, so a screen too wide for that travels less (a 540 x 261 column: not at all). Each plane's left edge is
   `220 + (camera - 220) × factor`, measured within a pixel of the 4096 on five screens.
 - **The words** are the official three fragments, unchanged, told one after the other (the story's own pace: the
-  second after 3.2 s, the third after 6.2 s more, then 3.5 s to read), as the camera travels from 220 to 620 over those
-  12.9 s, eased softly at both ends. The preview's 36-second sweep is only the reference for that movement.
+  second after 3.2 s, the third after 6.2 s more, then 5.5 s to read), as the camera travels from 220 to 620 over those
+  14.9 s, eased softly at both ends. The preview's 36-second sweep is only the reference for that movement.
 - **On a phone the picture stays clear of the words**: the picture above (as tall as the screen leaves once room is kept
   for all three fragments, at most 1.22 times the column's width, at least 224 px), the title, words and Continue under
   it on the ground's colour. Only the wordmark and Skip intro lie over its sky. The same on a computer, in the story's
@@ -106,6 +105,31 @@ units: 724 / 2048 a pixel).
 - **Reduced motion**: all three fragments at once, the camera still at 220, and a swipe moves the three planes as one
   picture (no depth).
 - Continue while it's told shows all of it (the camera goes on travelling); Continue again goes on through black.
+
+## Stop 02: Tyvu's homecoming, three planes
+
+The owner's package (`stop-02-three-layers/`): one scene of its own, right after the opening's, reached through black
+from and to it. Its three planes share one 1780 x 883 rectangle (1459.5 x 724 world units: 724 / 883 a pixel).
+
+| Plane | File | Depth |
+|---|---|---|
+| Far: sky, clouds and far mountains (opaque) | `homecoming-far.webp` | keeps behind at 0.2 |
+| Middle: the green ridges, cliffs, river, waterfall, aqueduct and villages | `homecoming-mid.webp` | 0.55 |
+| Front: Narevima and Tyvu with their rock | `homecoming-front.webp` | 1: the two never move apart from their rock |
+
+- **The camera** is the view's left edge: x 180 of the picture at the start, 260 at the end, as in the package; each
+  plane's left edge is `180 + (camera - 180) × factor`.
+- **Both faces stay in view** (Narevima's at about x 400 to 535, Tyvu's at 755 to 900): the picture is at most 0.95
+  times the column's width tall (`split: { max: 0.95 }`), as in the package's preview, so even a 320-px phone shows
+  x 180 to 1392 at the start and 259 to 1471 at the end. The words are under the picture, as at stop 01.
+- **The words** are the official ones in two fragments, the second after 6.5 s, then 6.9 s to read, as the camera
+  travels from 180 to 260 over those 13.4 s, eased softly at both ends.
+- **A swipe** looks around between 180 and 260 as at stop 01 and stays; a swipe on from 260 goes on to stop 03, back
+  from 180 to stop 01.
+- **Reduced motion**: both fragments at once, the camera still at 180, the planes as one picture.
+- **Checked**: the cut-out edges of the middle and front layers at the camera's two ends (where the planes are furthest
+  apart, 64 and 36 pixels): no halo, no seam, nothing bare behind the figures. On a window only 390 px high the words
+  scroll by 170 px under the picture, as at stop 01.
 
 ## Stop 03: Drie geschenken
 

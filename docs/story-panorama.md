@@ -151,7 +151,7 @@ own camera, as EMVORI's opening: x 220 to 620 of its pixels); held within its `f
 travels less. A beat's `travel: true` makes its `look` a slow travel across the picture while the stop is told (eased
 softly at both ends): shown all at once (Continue), the stop leaves the camera on its way; with reduced motion there's
 none. `split: true` keeps the picture clear of the words: the picture above (`--si-pic`: as tall as the screen leaves
-once room is kept for all of its words, at most 1.22 times the column's width, at least 224 px), the title, words and
+once room is kept for all of its words, at most 1.22 times the column's width, or `split: { max }` times it, at least 224 px), the title, words and
 way on under it on the ground's colour (`css/intro.css`, `.si-split`); laid out again only while the story is black, so
 it goes with `cut`. `explore: true` makes a swipe look around the stop instead of turning: the camera follows the
 finger at half its pace between the stop's own framings (a little stiff past them, never past its picture) and stays
