@@ -327,6 +327,9 @@ const StoryPanorama = (() => {
       need(around, 0, ks);
       for (const p of flights()) if (ks.includes(p.def.stop)) loadBirds(p);
       const to = cams[clamp(i, 0, cams.length - 1)];
+      // (a wipe's rock fetched ahead, without touching the rock on screen; an overhead's pictures)
+      for (const k of ks) if (stops[k] && stops[k].wipe) new Image().src = pictureUrl(stops[k].wipe.src);
+      if (ks.some(k => stops[k] && stops[k].overhead)) loadOver();
       if (ks.some(k => stops[k] && stops[k].sweep)) return Promise.all([need(cam ? [cam, lerpCam(cam, to, 0.5), to] : [to], wait, [state, i]), loadRock(i)]);
       return need(cam ? [cam, lerpCam(cam, to, 0.5), to] : [to], wait, [state, i]);
     }
@@ -348,6 +351,7 @@ const StoryPanorama = (() => {
       if (cam) cam = at >= 0 ? cams[at] : { ...cam };
       lay(cam ? cam.zoom * extra : 1);
       if (canvas) { canvas.width = Math.round(colW * dpr); canvas.height = Math.round(colH * dpr); }
+      drawOver(); // (the overhead fitted to the picture's new size)
     }
     // the planes laid out at zoom z (css px per world unit: s0 * z)
     function lay(z) {
@@ -452,6 +456,7 @@ const StoryPanorama = (() => {
           && (!d.beat || beats.has(d.beat)) && (!d.untilBeat || !beats.has(d.untilBeat));
         p.el.style.opacity = on && (!d.after || p.landed || p.el.style.opacity === '1') ? '1' : '0';
       }
+      if (stops.some(st => st && st.overhead)) { const o = overOf(); showOver(state === o.stop && beats.has('release'), still()); }
     }
     const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), smooth = t => t * t * (3 - 2 * t);
     function cue(name, to, ms, ease) {
@@ -463,6 +468,13 @@ const StoryPanorama = (() => {
       // pose: a settled bird of the stop shown in another of its poses (to), in the same place
       if (name === 'pose') { for (const p of flights()) if (p.def.stop === state) { p.pose = to; drawBird(p); } return Promise.resolve(true); }
       if (name === 'fly') { beats.add('fly'); showStates(); const ps = flights().filter(p => p.def.stop === state && p.visible); return Promise.all(ps.map(fly)); }
+      // release: the stop's wipe (its rock across the picture), and under it its second state (beat release: the
+      // overhead, flown from there; still with reduced motion), then to() (the words)
+      if (name === 'release') {
+        const i = state;
+        return wipe(i, () => { if (state !== i) return; beats.add('release'); showStates(); if (over && over.stop === i) flyOver(still() ? over.d.still : undefined); if (typeof to === 'function') to(); });
+      }
+      if (name === 'end' && stops[state] && stops[state].overhead) { hideRock(); beats.add('release'); showStates(); flyOver(still() ? over.d.still : 1); return Promise.resolve(true); }
       if (name === 'end') {
         if (at('raise')) { beats.add('raise'); showStates(); }
         const t = to ? at(to) : at('raise');
@@ -480,8 +492,8 @@ const StoryPanorama = (() => {
     // edges. Half way, while that middle covers the whole picture, the story changes (onCover: the stop's planes changed
     // at once), so two states of the scene are never seen together. Not with reduced motion (no rock: the change at once).
     let rock = null, sweepReq = 0, sweepId = 0;
-    function rockOf(i) {
-      const sw = stops[i] && stops[i].sweep;
+    function rockOf(i, key = 'sweep') {
+      const sw = stops[i] && stops[i][key];
       if (!sw) return null;
       if (!rock) {
         const box = document.createElement('div'), fill = document.createElement('i'), img = document.createElement('img');
@@ -505,10 +517,10 @@ const StoryPanorama = (() => {
     }
     // (flip: the rock's picture mirrored, its opaque middle with it)
     const solidOf = sw => { const [a, b] = sw.solid || [0, 1]; return sw.flip ? [1 - b, 1 - a] : [a, b]; };
-    const loadRock = i => { const r = rockOf(i); return r ? r.ready : Promise.resolve(true); };
+    const loadRock = (i, key) => { const r = rockOf(i, key); return r ? r.ready : Promise.resolve(true); };
     // the rock at p (0: just outside the right edge, 1: just outside the left; dir -1 the other way), in css px
     function drawRock(sw, p, dir) {
-      const [fw, fh] = sw.size, k = Math.max(colW * 1.7 / fw, colH / fh), w = fw * k, h = fh * k, [a, b] = solidOf(sw);
+      const [fw, fh] = sw.size, k = Math.max(colW * (sw.wide || 1.7) / fw, colH / fh), w = fw * k, h = fh * k, [a, b] = solidOf(sw);
       const x = dir > 0 ? colW + 20 - (colW + w + 40) * p : -w - 20 + (colW + w + 40) * p;
       Object.assign(rock.box.style, { display: p > 0 && p < 1 ? '' : 'none', width: `${w}px`, height: `${h}px`, transform: `translate3d(${x.toFixed(2)}px, ${((colH - h) / 2).toFixed(2)}px, 0)` });
       Object.assign(rock, { p, x, w, covered: x + a * w <= 0 && x + b * w >= colW && h >= colH });
@@ -532,7 +544,106 @@ const StoryPanorama = (() => {
         sweepReq = requestAnimationFrame(step);
       });
     }
-    function hideRock() { cancelAnimationFrame(sweepReq); sweepId++; if (rock) { rock.box.style.display = 'none'; rock.p = -1; rock.covered = false; } }
+    function hideRock() { cancelAnimationFrame(sweepReq); sweepId++; wiping = false; if (rock) { rock.box.style.display = 'none'; rock.p = -1; rock.covered = false; } }
+    // ---- a wipe (a stop's wipe: { ms, src, size, solid, fill, wide }): the same near rock crossing the picture from
+    // right to left over ms (smoothstep), the camera going on as it was, and the stop's second state (onCover: the
+    // overhead, the words) brought in while the rock's opaque middle covers the whole picture (wide: the rock at least
+    // that many times the picture's width, so its cover lasts a few frames even on a short crossing). Not with reduced
+    // motion: the change at once.
+    let wiping = false;
+    function wipe(i, onCover) {
+      cancelAnimationFrame(sweepReq);
+      const sid = ++sweepId, sw = stops[i] && stops[i].wipe, r = sw && rockOf(i, 'wipe'), t0 = performance.now(), ms = (sw && sw.ms) || 2000;
+      if (!sw || still()) { onCover(); return Promise.resolve(true); }
+      let changed = false;
+      wiping = true;
+      return new Promise(done => {
+        const step = now => {
+          if (sid !== sweepId) return done(false);
+          const t = clamp((now - t0) / ms, 0, 1), e = smooth(t);
+          drawRock(sw, e, 1);
+          if (!changed && e >= 0.5 && (r.covered || !r.img.naturalWidth)) { changed = true; onCover(); }
+          if (t < 1) sweepReq = requestAnimationFrame(step); else { if (!changed) onCover(); drawRock(sw, 1, 1); wiping = false; done(true); }
+        };
+        sweepReq = requestAnimationFrame(step);
+      });
+    }
+
+    // ---- an overhead (a stop's overhead): the view from straight above, laid over the whole picture (in the picture's
+    // own place, not the world's: it doesn't follow the camera), from the beat 'release' of its stop on, a composition
+    // in a reference picture (ref: [w, h] px, cover-fitted to the picture, centred): the ground (terrain: from, to its
+    // top left, width), mist moving with it and drifting a little (mist, mistDrift), clouds drifting faster across it
+    // (clouds, cloudsDrift), each centred at its at, its file's own pixels in the reference's, and the bird above them
+    // (hawk: its pivot, place from and to, scale from and to, a small arc and bank), all along p 0 to 1 over ms (linear),
+    // held at its end. Its pictures are fetched with its stop's. With reduced motion: still, at p, faded in.
+    const SPECS = ['terrain', 'mist', 'clouds', 'hawk'];
+    let over = null;
+    function overOf() {
+      const k = stops.findIndex(st => st && st.overhead);
+      if (k < 0) return null;
+      if (!over) {
+        const d = stops[k].overhead, box = document.createElement('div');
+        box.className = 'sp-overhead'; box.setAttribute('aria-hidden', 'true'); box.style.display = 'none';
+        const mk = src => { const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.decoding = 'async'; img.dataset.src = src; box.append(img); return img; };
+        const parts = { terrain: mk(d.terrain.src), mist: d.mist.map(x => mk(x.src)), clouds: d.clouds.map(x => mk(x.src)), hawk: mk(d.hawk.src) };
+        host.append(box);
+        over = { stop: k, d, box, parts, p: 0, req: 0, ready: null, shown: false };
+      }
+      return over;
+    }
+    function loadOver() {
+      const o = overOf();
+      if (!o) return Promise.resolve(true);
+      if (!o.ready) o.ready = Promise.all([...o.box.querySelectorAll('img')].map(img => new Promise(done => {
+        img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => done(true));
+        img.onerror = () => { console.warn(`Story panorama: ${img.dataset.src} did not load`); done(false); };
+        img.src = pictureUrl(img.dataset.src);
+      }))).then(() => { drawOver(); return true; });
+      return o.ready;
+    }
+    function drawOver() {
+      const o = over;
+      if (!o || !o.shown) return;
+      const d = o.d, p = clamp(o.p, 0, 1), [rw, rh] = d.ref, S = Math.max(colW / rw, colH / rh), ox = (colW - rw * S) / 2, oy = (colH - rh * S) / 2;
+      const at = (img, x, y, k, extra = '') => { img.style.transform = `translate3d(${(ox + x * S).toFixed(2)}px, ${(oy + y * S).toFixed(2)}px, 0) scale(${(k * S).toFixed(5)})${extra}`; };
+      const lerp = (a, b) => a + (b - a) * p, t = d.terrain, tx = lerp(t.from[0], t.to[0]), ty = lerp(t.from[1], t.to[1]);
+      at(o.parts.terrain, tx, ty, t.width / t.size[0]);
+      d.mist.forEach((m, n) => at(o.parts.mist[n], m.at[0] + tx + d.mistDrift[0] * p - m.size[0] / 2, m.at[1] + ty + d.mistDrift[1] * p - m.size[1] / 2, 1));
+      d.clouds.forEach((c, n) => at(o.parts.clouds[n], c.at[0] + d.cloudsDrift[0] * p - c.size[0] / 2, c.at[1] + d.cloudsDrift[1] * p - c.size[1] / 2, 1));
+      const h = d.hawk, x = lerp(h.from[0], h.to[0]) + h.arc[0] * Math.sin(p * Math.PI), y = lerp(h.from[1], h.to[1]) + h.arc[1] * Math.sin(2 * p * Math.PI);
+      const k = lerp(h.scale[0], h.scale[1]), angle = h.angle + h.bank * Math.sin(p * Math.PI);
+      // (turned about its pivot; the reference's angle counts anticlockwise, css's clockwise)
+      // (the bird keeps to the reference's height: in a picture much wider than it, cut at top and bottom, it flies
+      // a little smaller, so it stays whole in view and clear of the title over the picture's top)
+      const Sh = colH / rh, oxh = (colW - rw * Sh) / 2, oyh = (colH - rh * Sh) / 2;
+      o.parts.hawk.style.transform = `translate3d(${(oxh + x * Sh).toFixed(2)}px, ${(oyh + y * Sh).toFixed(2)}px, 0) scale(${(k * Sh).toFixed(5)})` +
+        ` rotate(${(-angle).toFixed(3)}deg) translate(${-h.pivot[0]}px, ${-h.pivot[1]}px)`;
+    }
+    // shown or not (its stop, from its beat release), and flown from where it is to the end over what's left of ms
+    function showOver(on, fade) {
+      const o = overOf();
+      if (!o) return;
+      if (!on) { cancelAnimationFrame(o.req); o.p = 0; }
+      if (on === o.shown) return;
+      o.shown = on;
+      o.box.style.transition = on && fade ? 'opacity 700ms ease' : '';
+      if (on) { o.box.style.display = ''; if (fade) { o.box.style.opacity = '0'; o.box.getBoundingClientRect(); } o.box.style.opacity = '1'; drawOver(); }
+      else { o.box.style.display = 'none'; o.box.style.opacity = '1'; }
+    }
+    function flyOver(at) {
+      const o = overOf();
+      if (!o) return Promise.resolve(true);
+      cancelAnimationFrame(o.req);
+      if (Number.isFinite(at)) { o.p = clamp(at, 0, 1); drawOver(); return Promise.resolve(true); }
+      const t0 = performance.now(), from = o.p, ms = (o.d.ms || 6000) * (1 - from);
+      return new Promise(done => {
+        const step = now => {
+          o.p = from + (1 - from) * clamp((now - t0) / (ms || 1), 0, 1); drawOver();
+          if (o.p < 1 && o.shown) o.req = requestAnimationFrame(step); else done(true);
+        };
+        o.req = requestAnimationFrame(step);
+      });
+    }
 
     // the camera drawn: each depth moved (and zoomed) by one transform
     function render() {
@@ -715,7 +826,7 @@ const StoryPanorama = (() => {
       // the camera doesn't move for it)
       // (landed: the camera is at stop i, still; a plane marked after shows only then, and stays while the story is on)
       state(i, landed) {
-        if (i !== state) { beats.clear(); for (const p of flights()) { cancelAnimationFrame(p.req); p.at = 0; p.pose = null; } } // (another stop: its beats told again)
+        if (i !== state) { if (wiping) hideRock(); beats.clear(); for (const p of flights()) { cancelAnimationFrame(p.req); p.at = 0; p.pose = null; } } // (another stop: its beats told again)
         state = i;
         look();
         for (const L of layers) for (const p of L.planes) p.landed = landed;
@@ -737,7 +848,12 @@ const StoryPanorama = (() => {
       // the sweep's rock now (for checking: where it is, how wide, whether its opaque middle covers the whole picture)
       get rock() { return rock ? { p: rock.p, x: rock.x, w: rock.w, covered: rock.covered, shown: rock.box.style.display !== 'none', loaded: !!rock.img.naturalWidth } : null; },
       // the rock held at p, as a sweep would show it (for checking)
-      rockAt(i, p, dir = 1) { const r = rockOf(i); if (r) drawRock(stops[i].sweep, p, dir); },
+      rockAt(i, p, dir = 1, key = 'sweep') { const r = rockOf(i, key); if (r) drawRock(stops[i][key], p, dir); },
+      // the overhead now (for checking), and held at p
+      get overhead() { const o = over; if (!o) return null; const b = o.parts.hawk.getBoundingClientRect(), t = o.parts.terrain.getBoundingClientRect();
+        return { p: o.p, shown: o.shown && o.box.style.display !== 'none', loaded: [...o.box.querySelectorAll('img')].every(i => i.naturalWidth > 0),
+          hawk: { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height }, terrain: { left: t.left, top: t.top, right: t.right, bottom: t.bottom } }; },
+      overheadAt(p) { const o = overOf(); if (o) { showOver(true); flyOver(p); } },
       get devOn() { return devOn; },
       gaps: () => gaps(m, stops, colW, colH, { overscroll: opts.overscroll, opening: opts.openingZoom, band: opts.band && opts.band() }),
       // the planes (ids) a stop shows, in every depth

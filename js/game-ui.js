@@ -2885,11 +2885,14 @@ const Intro = (() => {
     if (told && told.stop === i) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
     tellStop();
     told = { stop: i, n: 0, timer: 0, resume, look: null, done: false };
-    if (still()) return tellAll(i), true;
+    // (with reduced motion all of it at once; a stop marked stillBeats is told a sentence at a time all the same, each
+    // change a still picture)
+    if (still() && !pick().script.stops[i].stillBeats) return tellAll(i), true;
     const next = () => {
       if (!told || told.stop !== i) return;
       const b = list[told.n++];
-      $('siCopy').textContent = toldText(i);
+      // (a sentence told under the rock, cue release: shown only once the rock covers the picture and it has changed)
+      $('siCopy').textContent = b.cue === 'release' ? list.slice(0, told.n - 1).map(x => x.text).join('') : toldText(i);
       if (b.cue === 'raise') told.look = 'raise';
       // (no camera move once you've looked around the picture yourself: the camera is yours)
       const me = told, moved = b.look !== undefined && !told.manual ? (told.look = b.look, pano.cue('look', b.look, b.ms, b.travel ? 'smooth' : undefined)) : Promise.resolve(true);
@@ -2900,7 +2903,8 @@ const Intro = (() => {
           $('sortiaIntro').classList.add('si-flight');
           pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));
         });
-      } else if (b.cue) pano.cue(b.cue);
+      } else if (b.cue === 'release') pano.cue('release', () => { if (told === me) $('siCopy').textContent = toldText(i); });
+      else if (b.cue) pano.cue(b.cue);
       if (told.n < list.length) { const w = list[told.n].wait; told.timer = setTimeout(next, Number.isFinite(w) ? w : readMs(b.text)); return; }
       told.done = true;
       if (told.resume) told.timer = setTimeout(() => { if (told && told.stop === i && at === i) autoplay(); }, (list[list.length - 1].hold || 0));

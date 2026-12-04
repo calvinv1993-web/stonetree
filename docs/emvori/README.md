@@ -31,7 +31,8 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
 | `stop-03-characters/` | The owner's stop-03 package (Drie geschenken): `EMVORI_Stop_03_Animal_Gifts_5334x3200.webp` (all four on the terrace; Narevima gives Tyvu the hawk, Dazek with Borzun the lion, Esku with Kesru the raven; RGBA, lossless, on the same canvas), its handoff, manifest, QA, animal crops and previews. Kept exactly as delivered; the JPEGs are references only. |
 | `sprites/ui/story/emvori/gifts-left.webp`, `gifts-right.webp` | What the game shows of it: cut like the family, each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
-| `stop-04/` | The owner's stop-04 package (Vrijlaten): the release terrace `EMVORI_Stop_04_Release_Terrace_5334x3200.webp` (RGBA, on the same canvas), the hawk's two poses in `flight/` (takeoff and glide, 1536 x 1024), the ridge mask (701 x 500), `Flight_Path.json` (61 samples, pivots, pose switch at 0.42, mask from 0.62), its handoff, QA and previews. Kept exactly as delivered. The motion preview GIF is a reference only. |
+| `stop-04-release-overhead/` | The owner's approved stop-04 package (Laat hem vrij): its README and prompt, `Sequence_Manifest.json` (the terrace's camera 683 to 834 of its pixels, the rock 2.83 to 4.87 s and the change at 3.85 s, the overhead's layout, the two narration cues), `render_preview.py`, `QA_Report.json` and its PNGs in `assets/` (sha256 as in the manifest). The approved preview `EMVORI_Stop_04_Approved_Preview.mp4` is kept beside them locally only (`*.mp4` is ignored). |
+| `stop-04/` | The earlier stop-04 package, no longer shown (Vrijlaten): the release terrace `EMVORI_Stop_04_Release_Terrace_5334x3200.webp` (RGBA, on the same canvas), the hawk's two poses in `flight/` (takeoff and glide, 1536 x 1024), the ridge mask (701 x 500), `Flight_Path.json` (61 samples, pivots, pose switch at 0.42, mask from 0.62), its handoff, QA and previews. Kept exactly as delivered. The motion preview GIF is a reference only. |
 | `sprites/ui/story/emvori/release-left.webp`, `release-right.webp` | What the game shows of the release terrace: cut like the family, then each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
 | `sprites/ui/story/emvori/hawk-takeoff.webp`, `hawk-glide.webp` | The hawk's poses at 1024 x 683 and 512 x 341 (big enough for the size they fly at). |
 | `sprites/ui/story/emvori/hawk-ridge-mask.png` | The ridge mask as an alpha mask over the flight's box (the canvas from x 3000 to 5334, y 0 to 1600), 583 x 400: clear where the mountain stands in front of the hawk. |
@@ -165,27 +166,39 @@ there; where the far distance and the valley would show their own right edge the
 
 The earlier gifts picture (`gifts-left`/`gifts-right`) is now only behind stop 04's talk, until "Ik hief mijn arm".
 
-## Stop 04: Vrijlaten
+## Stop 04: Vrijlaten, the release from above
 
-The valley and the foreground stay; the middle plane is the release terrace. Its words come one sentence at a time:
-1. the question, 2. Narevima's answer, 3. "Ik hief mijn arm.": the camera glides right to the release framing,
-4. "De havik vloog over de vallei": the hawk flies off (6.5 s), 5. "en verdween achter de bergen." when it reaches the
-ridge (0.62 of its flight), where the mask hides it behind the mountain. The hawk isn't named yet (that's stop 05).
+The owner's approved package (`stop-04-release-overhead/`: its preview, `Sequence_Manifest.json`, renderer and
+pictures, kept as delivered). A scene of its own, reached through black from stop 03 and on to stop 05 through black:
+its terrace plate (`release-terrace.webp`, 1774 x 887, Narevima and Tyvu on the right, the hawk on his right hand),
+placed in the world right after the gifts. Its words are told one sentence at a time under the picture, in one fixed
+place (split), the question kept first:
+1. "'Moet ik hem opsluiten om hem bij me te houden?' vroeg ik.": the camera starts easing right across the terrace
+   (from the middle of the preview's first view, x 1149 of the plate, to 1380, Narevima and Tyvu; 8.2 s in all,
+   smoothstep). The hawk stays on Tyvu's hand: the plate is a still painting.
+2. Narevima's answer, 3.4 s later, as the camera goes on.
+3. 3.78 s later the near rock (the same as between stops 01 to 03, at least twice the picture's width, its opaque
+   backing behind its middle) crosses from right to left in 2.04 s, as the preview's. Half way, while its opaque middle
+   covers the whole picture, the view from above comes in and, at the same moment, "Ik hief mijn arm. De havik vloog
+   over de vallei en verdween achter de bergen." The takeoff happens behind the rock: no new arm movement or takeoff is
+   drawn.
 
-- **One hawk only.** The hawk on the arm is the takeoff pose held at the start of the path; it flies off without jesses
-  in two poses (takeoff, then glide from 0.42), shrinking as the path says, and is gone at the end. No second hawk is
-  ever left behind, and nothing is morphed or animated beyond the two poses.
-- **While it flies** the SORTIA wordmark and the dark shade at the top fade out, since the hawk crosses the top of the
-  screen.
-- **Continue** while it's told shows all of it at once (the hawk gone); Continue again goes on to Sister Ama. Back
-  tells it again from the start. Reduced motion shows all of it at once.
-- **Memory.** Stop 03 and 04 each hold the valley and the foreground (about 69 MB each decoded), the gifts and the
-  release (38 MB each, at 75 %) and the pictures next door: at stop 03 the homecoming (68), at stop 04 Sister Ama's (29).
-  About 280 MB at most, as before; the family is let go from stop 03 on, the homecoming from stop 04.
+**The view from above** is the preview's own composition (`render_preview.py`), laid over the whole picture: its
+720 x 684 picture cover-fitted to ours and centred. The ridges and the river valley (`release-over-terrain`) slide
+slowly under the hawk with the mist on them (four wisps drifting a little more), two cloud wisps drift fast across
+below him, and the hawk (`release-over-hawk`: his back and wings, seen from above) glides from lower
+left to upper right, a little smaller as he climbs, with a slight arc and bank; 5.96 s, then held to be read (3 s), then
+on to stop 05 through black. The hawk keeps to the reference's height (so in a picture much wider than tall, cut at
+top and bottom, he flies a little smaller) and stays whole in view on every screen: measured 35–45 % of the picture's
+width on phones, tablets and a desktop (145–176 px on a 390 x 844 iPhone, 168–204 px at 1440 x 900), 15 % on a phone
+turned sideways (844 x 390, a picture only 224 px tall).
 
-**The talk on stop 03's picture.** Through the talk, the gifts stay: the hawk perched on Tyvu's arm. At "Ik hief mijn
-arm" the gifts fade into the release terrace (450 ms, the two differ only in Tyvu's arm) as the flying hawk fades in
-just off the hand: one hawk, never one left on the arm.
+- **Continue** while it's told shows all of it at once: the view from above at its end. **Back** goes to stop 03
+  through black (no overhead left); stop 04 is told again when you come back.
+- **Reduced motion**: still pictures, the sentences still one at a time: the terrace at Narevima and Tyvu, then, with
+  the last sentence, the view from above faded in (0.7 s), still (the hawk half way along his path). No rock.
+- **Pictures**: all lossless WebP made from the package's PNGs, pixel for pixel; the earlier stop 04 (release-left and
+  -right, the hawk's takeoff and glide over the valley) is no longer shown, its files kept.
 
 ## Stop 05: Terugkeer
 
@@ -250,7 +263,7 @@ Sharpness, as magnification on the iPhone:
 ## Still to come
 
 - The rest of the narration revised to the approved relationships (stop 05 still says "Mijn zuster glimlachte").
-- Frames of the arm being raised, and a wing cycle (only two poses are delivered).
+- A wing cycle for the hawk (stops 04 to 06 have painted poses only).
 - Memory and frame rate measured on a real iPhone.
 - Stops 05 and 06: painted key poses only (no wing beat, no continuous landing). Stop 07 isn't delivered yet.
 - The game's name on screen: the wordmark still says SORTIA.

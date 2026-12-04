@@ -1,0 +1,209 @@
+{
+  "project": "EMVORI — The Broken Seal",
+  "stop": 4,
+  "title": "Laat hem vrij",
+  "reference": {
+    "width": 720,
+    "height": 1200,
+    "picture_height": 684,
+    "fps": 30,
+    "duration_seconds": 9.81
+  },
+  "terrace": {
+    "image": "assets/terrace.png",
+    "crop_left_native_px": [
+      683,
+      834
+    ]
+  },
+  "wipe": {
+    "image": "assets/rock.png",
+    "start": 2.83,
+    "switch_under_cover": 3.85,
+    "end": 4.87,
+    "right_and_left_margin_px": 18,
+    "opaque_alpha_threshold": 235
+  },
+  "overhead": {
+    "terrain": "assets/overhead-terrain.png",
+    "hawk": "assets/overhead-hawk.png",
+    "hawk_pivot_native_px": [
+      887,
+      415
+    ],
+    "layout_multiplier": 1.5,
+    "terrain_width_layout_px": 648,
+    "terrain_start_layout_px": [
+      -56,
+      -478
+    ],
+    "terrain_end_layout_px": [
+      -130,
+      -168
+    ],
+    "hawk_start_layout_px": [
+      165,
+      294
+    ],
+    "hawk_end_layout_px": [
+      297,
+      160
+    ],
+    "hawk_scale": [
+      0.085,
+      0.07
+    ],
+    "hawk_arc": {
+      "x_px": 9,
+      "y_px": 4,
+      "base_angle_deg": -29,
+      "bank_deg": 7
+    },
+    "mist": [
+      {
+        "image": "assets/mist-01.png",
+        "origin": [
+          125,
+          600
+        ]
+      },
+      {
+        "image": "assets/mist-02.png",
+        "origin": [
+          413,
+          716
+        ]
+      },
+      {
+        "image": "assets/mist-03.png",
+        "origin": [
+          459,
+          475
+        ]
+      },
+      {
+        "image": "assets/mist-04.png",
+        "origin": [
+          173,
+          338
+        ]
+      }
+    ],
+    "mist_drift_layout_px": [
+      18,
+      7
+    ],
+    "clouds": [
+      {
+        "image": "assets/clouds-01.png",
+        "origin": [
+          38,
+          81
+        ]
+      },
+      {
+        "image": "assets/clouds-02.png",
+        "origin": [
+          425,
+          -117
+        ]
+      }
+    ],
+    "clouds_drift_layout_px": [
+      -142,
+      475
+    ]
+  },
+  "reference_narration": [
+    {
+      "seconds": 0,
+      "text": "‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’"
+    },
+    {
+      "seconds": 3.85,
+      "text": "Ik hief mijn arm. De havik vloog over de vallei en verdween achter de bergen."
+    }
+  ],
+  "asset_records": [
+    {
+      "path": "assets/clouds-01.png",
+      "native_size": [
+        488,
+        334
+      ],
+      "sha256": "1bda141233c411a99dfcda82e66f0313a81022e3d72bb6d06821361052a3d59e"
+    },
+    {
+      "path": "assets/clouds-02.png",
+      "native_size": [
+        442,
+        298
+      ],
+      "sha256": "fd55db2abbbd33b79aefffb0affb3ecd2f5a26dcd4ac85996806d0a4b52aeef5"
+    },
+    {
+      "path": "assets/mist-01.png",
+      "native_size": [
+        279,
+        192
+      ],
+      "sha256": "ec72b33db64fdfd94a5e5ca25e0d2d28c4256594959e709b9fe8c6a407a9da48"
+    },
+    {
+      "path": "assets/mist-02.png",
+      "native_size": [
+        297,
+        208
+      ],
+      "sha256": "f4b12df7e13bf7e3c7c2e6467774744185945dfda461bd634d76edf0b161808a"
+    },
+    {
+      "path": "assets/mist-03.png",
+      "native_size": [
+        224,
+        152
+      ],
+      "sha256": "d0b46f085214f8e0236bea10d2c0dbd5a90e05a93c05db824e6eb66dfbc0c394"
+    },
+    {
+      "path": "assets/mist-04.png",
+      "native_size": [
+        232,
+        162
+      ],
+      "sha256": "f54da92f0b0b670407bde084f8f8334bc77c400d73a14c0523dcfb58d96886b6"
+    },
+    {
+      "path": "assets/overhead-hawk.png",
+      "native_size": [
+        1774,
+        887
+      ],
+      "sha256": "f3d74a22280c87eed643916258160d250a44ebb4a5afc23803a42fc04a99aae8"
+    },
+    {
+      "path": "assets/overhead-terrain.png",
+      "native_size": [
+        1024,
+        1536
+      ],
+      "sha256": "40d799a5c2f6b89b85b0b9c8ea306e1cf033fca1781474fc80172fd0831e5fc5"
+    },
+    {
+      "path": "assets/rock.png",
+      "native_size": [
+        1774,
+        887
+      ],
+      "sha256": "22195ba59edf48139b8cdc05296d183cbe586fb3df56b157556b0090cfe1d8d8"
+    },
+    {
+      "path": "assets/terrace.png",
+      "native_size": [
+        1774,
+        887
+      ],
+      "sha256": "5fa190941d552590c5c774afc0352c3d58ea18686e1acf5a594b8857aa05f7eb"
+    }
+  ]
+}

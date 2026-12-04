@@ -1,0 +1,9 @@
+Werk in calvinv1993-web/stonetree. Lees AGENTS.md en de goedgekeurde beeld- en verhaalrichting. Bekijk EMVORI_Stop_04_Approved_Preview.mp4 en Sequence_Manifest.json. Dit pakket is de goedgekeurde visuele richting voor stop 04. Werk voort op de implementatie van 01–03.
+
+Integreer stop 04 in de bestaande EMVORI-intro. Kader Narevima en Tyvu rechts, met de havik nog op Tyvu’s rechterhand. Laat het panorama rustig naar rechts bewegen. Laat de rots daarna van rechts naar links bewegen. Wissel van beeld zodra de rots het volledige beeld bedekt. Gebruik de bovenaanzichtlagen na die wissel. De havik glijdt al wanneer hij tevoorschijn komt. Houd de bergkammen, langzame nevel en sneller voorbijtrekkende wolkenslierten onder hem zichtbaar. Gebruik de goedgekeurde illustratie rechtstreeks en bedenk geen nieuwe vogelafzet of armbeweging.
+
+Behoud de goedgekeurde Nederlandse vertelling. De preview begint bij Narevima’s antwoord. Behoud vooraf de bestaande vraag ‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik. Synchroniseer de rots en het bovenaanzicht met de bestaande vertelling. De tijden in het manifest zijn referentietijden voor deze montage. Houd de tekst leesbaar op een vaste plek.
+
+Behoud de bestaande bediening en ondersteun reduced motion. Gebruik daar rustige stilstaande kaders bij de tekstwissel. Houd de spelwijzigingen beperkt tot de intro. Bewaar de masterbestanden en maak alleen waar nodig mobiele afgeleiden. Controleer het volledige rotsmasker, beeldranden, herkenbare vogelgrootte, teksten, bediening en vloeiendheid in een echte browser op desktop en mobiele formaten. Draai de bestaande intro- en panoramatests en meld apart of de PWA op een fysieke iPhone is getest.
+
+Lever een concept-PR op een aparte implementatiebranch met een preview en de testresultaten. Stop na stop 04. Merge of publiceer niets.

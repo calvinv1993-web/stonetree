@@ -169,6 +169,16 @@ of the stop left stay readable in their place until the camera lands. The two ke
 the words (room kept for the longer of their words). Autoplay goes straight on through it; reduced motion: no rock, at
 once.
 
+A stop with `wipe: { ms, src, size, solid, fill, wide }` has the same rock cross it without moving the camera's way: the
+beat with `cue: 'release'` starts it, and while its opaque middle covers the whole picture (`wide`: the rock at least that
+many times the picture's width, so the cover lasts a few frames on a short crossing) the stop's second state comes (beat
+`release`) and that beat's words are shown, not before. With `overhead: { ms, ref, terrain, mist, mistDrift, clouds,
+cloudsDrift, hawk, still }` that state is a view from above over the whole picture (in the picture's place, not the
+world's): a composition in a `ref` picture of [w, h] px, cover-fitted and centred, its ground, mist, clouds and bird moved
+along p 0 to 1 over `ms` (EMVORI's stop 04, as its package's renderer); Continue shows it at its end, reduced motion at
+`still`, faded in. `stillBeats: true` tells a stop a sentence at a time even with reduced motion (each change a still
+picture).
+
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.
 

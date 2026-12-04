@@ -1,0 +1,31 @@
+{
+  "approved_video_sha256": "f4c5a35233953ccdf52a31b5e15ce74bba30839b2cbdc6da0abb3d89e1184151",
+  "video": {
+    "codec_name": "h264",
+    "width": 720,
+    "height": 1200,
+    "r_frame_rate": "30/1",
+    "duration": "9.800000",
+    "nb_frames": "294"
+  },
+  "offline_checks": {
+    "approved_mp4_identical_to_original": true,
+    "review_renderer_matches_approved_preencode_frames": [
+      0,
+      60,
+      98,
+      105,
+      115,
+      116,
+      132,
+      147,
+      180,
+      240,
+      290,
+      293
+    ],
+    "rock_is_fully_opaque_at_switch_and_adjacent_reference_frames": true,
+    "no_uncovered_pixels_in_either_picture_on_all_reference_frames": true
+  },
+  "scope": "Offline checks at reference framing. This package has not been integrated into the game or tested in a browser or on a physical iPhone/PWA."
+}
