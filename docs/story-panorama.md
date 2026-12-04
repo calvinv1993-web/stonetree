@@ -72,7 +72,7 @@ A plane:
 | `clip` | `[x, y, w, h]`: only this part of the plane is shown (world units), e.g. where a scene of its own lies over it |
 | `fromStop`, `untilStop` | a plane of one state of a scene (stop indices): shown only from / up to that stop of the story, fading in and out where it lies (none with reduced motion); the camera doesn't move for it |
 | `drift` | `{ x, y, stop, reach }`: a small shift of its own, at most `x` and `y` world units: none at that stop (its index), growing smoothly as the camera moves away, full from `reach` units on (default: the nearest other stop), never more wherever the camera goes; none with reduced motion. For a view through a window: the frame stays, the view behind moves |
-| `depth` | `{ factor, stop }`: a depth of its own for a scene of its own (EMVORI's opening: three planes on one picture's rectangle). With the camera at that stop it shows as placed; as the camera moves across the stop's framings (its `at` and `looks`) it keeps behind by `factor` (0.2: a fifth of the way), `x = at + (camera - at) × factor`; outside that range it moves no further. None with reduced motion: there its planes move as one picture. The gap check knows it |
+| `depth` | `{ factor, stop }`: a depth of its own for a scene of its own (EMVORI's opening: three planes on one picture's rectangle). With the camera at that stop it shows as placed; as the camera moves across the stop's framings (its `at` and `looks`) it keeps behind by `factor` (0.2: a fifth of the way), `x = at + (camera - at) × factor`; outside that range it moves no further. `through: k`: a scene the camera slides through over several stops (EMVORI's 01 and 02) keeps the one start and spans the framings of stops `stop` to `k`. None with reduced motion: there its planes move as one picture. The gap check knows it |
 | `instant` | changed at once, never faded (a scene reached only through black) |
 | `beat`, `untilBeat` | with `fromStop`/`untilStop`: shown only once that sentence's cue has come at that stop (`beat`), or only until it has (`untilBeat`); fading in 450 ms |
 
@@ -157,6 +157,16 @@ it goes with `cut`. `explore: true` makes a swipe look around the stop instead o
 finger at half its pace between the stop's own framings (a little stiff past them, never past its picture) and stays
 where it's left; the words go on being told but the camera is yours, and the story waits for Continue. A swipe on from
 its far end (or back from its start) turns as ever.
+
+A stop with `sweep: { ms, src, size, solid, fill }` is joined to the stop before it in one scene, without a cut (EMVORI's
+02 after 01): going on, the camera slides there over `ms` (eased softly at both ends) while a near rock (`src`, `size` its
+file's pixels) crosses the picture from right to left, at least 1.7 times the picture's width and as tall as it, an
+opaque backing (`fill`) behind its middle (`solid`: the share of its width from and to). Half way, while that middle
+covers the whole picture, the story changes to the stop (the planes of its state, `instant`, at once), so two versions of
+a figure are never seen together; back the same way, the rock left to right, to where the stop before ended. The words
+of the stop left stay readable in their place until the camera lands. The two keep one picture height and one place for
+the words (room kept for the longer of their words). Autoplay goes straight on through it; reduced motion: no rock, at
+once.
 
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.

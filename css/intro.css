@@ -40,6 +40,11 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .sp-plane.sp-flight img.sp-bird { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; }
 .sp-plane.sp-flight.sp-masked { -webkit-mask-image: var(--sp-mask); mask-image: var(--sp-mask); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 @media (prefers-reduced-motion: reduce) { .sp-plane.sp-state, .sp-plane.sp-flight { transition: none; } }
+/* a sweep's near rock (js/story-panorama.js sweep): over every depth, crossing the picture while the story changes behind
+   it; an opaque backing behind its middle so nothing shows through its painted edges */
+.sp-sweep { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; will-change: transform; }
+.sp-sweep img, .sp-sweep-fill { position: absolute; top: 0; height: 100%; }
+.sp-sweep img { left: 0; width: 100%; }
 /* the development view (?storydev, or Shift+D): the planes' edges and magnification, the stops' frames, bare spots */
 .sp-dev { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 .sp-hud { position: absolute; z-index: 4; left: 8px; top: calc(70px + env(safe-area-inset-top)); max-width: calc(100% - 16px); max-height: 46%; overflow: hidden; margin: 0;
@@ -75,6 +80,7 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 @keyframes si-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(1024px, 0, 0); } }
 #siCopy, #siTitle { transition: opacity 160ms ease; }
 #sortiaIntro.moving #siTitle, #sortiaIntro.moving #siCopy { opacity: .35; } /* (the words wait, dimmed, while the camera moves) */
+#sortiaIntro.si-sweep #siTitle, #sortiaIntro.si-sweep #siCopy { opacity: 1; } /* (but stay readable on the way through one valley) */
 .si-shade { z-index: -1; background: linear-gradient(180deg, transparent 59%, #0b12195e 68%, #0b1219ee 83%, var(--si-ground) 100%); }
 .si-shade::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0b1219b0, transparent 19%); transition: opacity .8s ease; } /* (the top's shade, under the wordmark) */
 /* a bird flying through the top of the picture (story-emvori.js, stop 04): the wordmark and the top's shade step aside

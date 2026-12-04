@@ -2918,8 +2918,15 @@ const Intro = (() => {
   // a stop reached through black (the script's cut), and how long the picture takes to fade out and in (css/intro.css:
   // 550 and 750 ms)
   const cutAt = i => !!pick().script.stops[Math.min(i, NAME)].cut, CUT_OUT = 550 + 200, CUT_IN = 750; // (out, then a moment all black)
+  // two stops beside each other in one scene, joined by the later one's sweep (EMVORI's 01 and 02): the camera slides from
+  // the one to the other behind a near rock, never through black
+  const joined = (a, b) => Math.abs(a - b) === 1 && Math.max(a, b) <= NAME && !!pick().script.stops[Math.max(a, b)].sweep;
+  const cutBetween = (a, b) => !joined(a, b) && (cutAt(a) || cutAt(b));
+  // (the stops of one scene joined by sweeps, the one at i among them: they keep one picture height and one place for
+  // their words)
+  const joinedGroup = i => { const ss = pick().script.stops; let a = i, b = i; while (a > 0 && joined(a - 1, a)) a--; while (b < NAME && joined(b, b + 1)) b++; return ss.slice(a, b + 1); };
   // the last stop the camera may glide to from the start, the stop before the first cut (autoplay goes on from it by one)
-  const glideEnd = start => { const k = pick().script.stops.findIndex((st, i) => i > start && st.cut); return k > start ? k - 1 : NAME; };
+  const glideEnd = start => { const k = pick().script.stops.findIndex((st, i) => i > start && (st.cut || st.sweep)); return k > start ? k - 1 : NAME; };
   // the weather in front as the camera moves: each stop's snow and mist (shown or not), faded between stops by where the
   // camera is across; the snow and mist tiles drift with the camera, each at its own share of it (data-f), within one
   // tile of their pattern (data-tile), so they never run out
@@ -2970,9 +2977,12 @@ const Intro = (() => {
     copy.style.minHeight = '';
     if (on) {
       const was = copy.textContent;
-      copy.textContent = st.text; content.style.alignSelf = 'start';
-      // (measured with the stop's own words in, not the ones still shown from the stop before)
-      const full = copy.offsetHeight, rest = Math.max(560, $('sortiaIntro').clientHeight) - content.offsetHeight;
+      content.style.alignSelf = 'start';
+      // (measured with the stop's own words in, not the ones still shown from the stop before; with the longest words of
+      // the stops joined to it, so the picture and the words keep their place from the one to the other)
+      let full = 0, tall = 0;
+      for (const other of joinedGroup(Math.min(i, NAME))) { copy.textContent = other.text; full = Math.max(full, copy.offsetHeight); tall = Math.max(tall, content.offsetHeight); }
+      const rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
       copy.textContent = was; copy.style.minHeight = `${full}px`;
       content.style.alignSelf = '';
       col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * (st.split.max || 1.22), rest)))}px`);
@@ -3010,7 +3020,7 @@ const Intro = (() => {
     at = i;
     const turn = ++landing;
     pano.halt();
-    box.classList.remove('si-cut', 'si-waking');
+    box.classList.remove('si-cut', 'si-waking', 'si-sweep');
     if (from === to && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) { words(true); return; }
     const land = () => {
       if (turn !== landing) return;
@@ -3020,14 +3030,30 @@ const Intro = (() => {
     };
     // (another state of the same place, as the seal whole and broken: the camera stays, its picture fades to the other
     // (decoded first) while the words change)
-    if (from !== to && !(cutAt(from) || cutAt(to)) && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) {
+    if (from !== to && !cutBetween(from, to) && !joined(from, to) && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) {
       box.classList.add('moving');
       pano.prepare(to).then(() => { if (turn !== landing) return; pano.state(to); setTimeout(land, still() ? 0 : 320); });
       return;
     }
     // (into or out of a scene of its own across a hard edge, as Sister Ama's room: no glide; the picture fades to black,
     // the camera and the scene change while it's black, the new one fades in: losing consciousness and waking)
-    if (from !== to && (cutAt(from) || cutAt(to))) {
+    // (to the stop beside it in the same scene, as EMVORI's 01 and 02: the camera slides on through the valley while a near
+    // rock crosses the picture; under it, once it covers all of it, the scene's foreground changes. The words of the stop
+    // left stay as they are, readable in their place, until the camera lands. Back the same way, to where it set off.
+    // With reduced motion: there at once)
+    if (from !== to && joined(from, to)) {
+      const dest = to < from && pano.stop(to).looks && pano.stop(to).looks.end ? pano.stop(to).looks.end : target;
+      split(to);
+      if (still()) { pano.place(dest); pano.state(to); land(); return; }
+      box.classList.add('moving', 'si-sweep');
+      pano.prepare(to).then(() => {
+        if (turn !== landing) return;
+        pano.sweep(Math.max(from, to), dest, to > from ? 1 : -1, () => { if (turn === landing) pano.state(to); })
+          .then(ok => { if (ok && turn === landing) { box.classList.remove('si-sweep'); land(); } });
+      });
+      return;
+    }
+    if (from !== to && cutBetween(from, to)) {
       box.classList.add('moving');
       if (still()) { split(to); pano.place(spot(to)); pano.state(to); land(); return; }
       pano.prepare(to).then(() => {
@@ -3067,6 +3093,7 @@ const Intro = (() => {
     if (!moving() || at >= NAME) return;
     const start = at;
     // Carry automatic playback across separate scenes as well; a manual action still cancels it.
+    if (joined(start, start + 1)) { go(start + 1, true); return; } // (on through the same valley: its words have had their hold)
     if (cutAt(start) || cutAt(start + 1)) { autoWait = setTimeout(() => go(start + 1, true), AUTO_WAIT); return; }
     autoWait = setTimeout(() => {
       const t0 = performance.now(), end = glideEnd(start), span = AUTO_MS * (end - start) / NAME;
@@ -3100,7 +3127,7 @@ const Intro = (() => {
     const done = opts && opts.onDone, box = $('sortiaIntro'); opts = null;
     pano.halt();
     clearTimeout(leaveTimer);
-    box.classList.remove('moving', 'si-cut', 'si-waking');
+    box.classList.remove('moving', 'si-cut', 'si-waking', 'si-sweep');
     if (onward && !still()) {
       leavingUntil = performance.now() + LEAVE_MS;
       box.classList.add('si-leaving');
@@ -3166,7 +3193,8 @@ const Intro = (() => {
     // most OVERSCROLL); let go far or fast enough and it lands on the next stop or the one before, else it glides back.
     // Up and down scroll.
     box.addEventListener('touchstart', e => {
-      drag = at <= NAME && e.touches.length === 1 && !e.target.closest('input, button, select, summary')
+      // (not while the camera slides behind the rock to the stop beside it: the scene changes under the rock only)
+      drag = at <= NAME && e.touches.length === 1 && !e.target.closest('input, button, select, summary') && !box.classList.contains('si-sweep')
         ? { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t: performance.now(), base: 0, on: false } : null;
     }, { passive: true });
     box.addEventListener('touchmove', e => {
@@ -3191,7 +3219,7 @@ const Intro = (() => {
       // (towards another state of the same place: the camera stays; letting go turns to it)
       const next = at + (dx < 0 ? 1 : -1), here = spot(at);
       if (next >= 0 && next <= NAME && Math.abs(spot(next).x - here.x) < 0.5 && Math.abs(spot(next).y - here.y) < 0.5) return;
-      if (next >= 0 && next <= NAME && (cutAt(next) || cutAt(at))) return; // (nor towards a scene reached through black)
+      if (next >= 0 && next <= NAME && (cutBetween(next, at) || joined(next, at))) return; // (nor towards a scene reached through black, or behind a rock)
       const s = pano.scale, lo = Math.min(spot(0).x, spot(NAME).x), hi = Math.max(spot(0).x, spot(NAME).x), most = OVERSCROLL / s;
       let to = drag.base - dx / s;
       if (to < lo) to = lo - Math.min(most, (lo - to) * 0.35); else if (to > hi) to = hi + Math.min(most, (to - hi) * 0.35); // (stiff past the ends)

@@ -44,10 +44,13 @@ const StoryPanorama = (() => {
   // A plane of a scene with depths of its own (depth: { factor, stop }, as EMVORI's opening: three planes on one picture's
   // rectangle): it shows as placed with the camera at its stop, and as the camera moves across that stop's framings (its
   // at and looks) it keeps behind by its factor (0.2: a fifth of the way), as x = at + (camera - at) * factor; outside
-  // that range it moves no further (so it never strays into a scene beside it). World units across.
+  // that range it moves no further (so it never strays into a scene beside it). A scene the camera slides through over
+  // several stops (through: the last of them, as EMVORI's stops 01 and 02) keeps the one start and spans all their
+  // framings. World units across.
   function depthShift(d, cams, cam) {
     if (!d || !cam || !cams.length) return 0;
-    const c = cams[clamp(d.stop, 0, cams.length - 1)], xs = [c, ...Object.values(c.looks || {})].map(f => f.x);
+    const c = cams[clamp(d.stop, 0, cams.length - 1)], last = clamp(Number.isFinite(d.through) ? d.through : d.stop, d.stop, cams.length - 1);
+    const xs = cams.slice(clamp(d.stop, 0, cams.length - 1), last + 1).flatMap(k => [k, ...Object.values(k.looks || {})]).map(f => f.x);
     return (clamp(cam.x, Math.min(...xs), Math.max(...xs)) - c.x) * (1 - d.factor);
   }
   // a cover rect where its plane has drifted to, for the camera at cam
@@ -84,6 +87,7 @@ const StoryPanorama = (() => {
         if (!p.src && p.kind !== 'fill') out.push(`${where}: src is missing`);
         if (![p.x, p.y, p.w, p.h].every(Number.isFinite) || !(p.w > 0) || !(p.h > 0)) out.push(`${where}: x, y, w and h must be numbers, w and h above 0`);
         if (p.depth && !(p.depth.factor > 0 && p.depth.factor <= 1 && Number.isFinite(p.depth.stop))) out.push(`${where}: depth needs a factor above 0, at most 1, and a stop`);
+        if (p.depth && p.depth.through !== undefined && !(Number.isFinite(p.depth.through) && p.depth.through >= p.depth.stop)) out.push(`${where}: depth.through must be a stop at or after its stop`);
       });
     }
     return out;
@@ -318,6 +322,7 @@ const StoryPanorama = (() => {
       need(around, 0, ks);
       for (const p of flights()) if (ks.includes(p.def.stop)) loadBirds(p);
       const to = cams[clamp(i, 0, cams.length - 1)];
+      if (ks.some(k => stops[k] && stops[k].sweep)) return Promise.all([need(cam ? [cam, lerpCam(cam, to, 0.5), to] : [to], wait, [state, i]), loadRock(i)]);
       return need(cam ? [cam, lerpCam(cam, to, 0.5), to] : [to], wait, [state, i]);
     }
     // the pictures of states two stops away or more let go (a phone keeps only what it may show next); fetched again
@@ -462,6 +467,65 @@ const StoryPanorama = (() => {
       return Promise.resolve(true);
     }
 
+    // ---- a sweep (a stop's sweep: { ms, src, size, solid, fill }): the way to that stop from the one before (and back)
+    // through one scene, without a cut. The camera slides there over ms (smoothstep) while a near rock (src, size its
+    // file's pixels) crosses the picture with it, right to left going on and left to right going back, from just outside
+    // the picture to just outside the other side; at least 1.7 times the picture's width and as tall as it. Behind its
+    // middle (solid: the share of its width from and to) an opaque backing (fill), so nothing shows through its painted
+    // edges. Half way, while that middle covers the whole picture, the story changes (onCover: the stop's planes changed
+    // at once), so two states of the scene are never seen together. Not with reduced motion (no rock: the change at once).
+    let rock = null, sweepReq = 0, sweepId = 0;
+    function rockOf(i) {
+      const sw = stops[i] && stops[i].sweep;
+      if (!sw) return null;
+      if (!rock) {
+        const box = document.createElement('div'), fill = document.createElement('i'), img = document.createElement('img');
+        box.className = 'sp-sweep'; box.setAttribute('aria-hidden', 'true'); box.style.display = 'none';
+        fill.className = 'sp-sweep-fill'; img.alt = ''; img.draggable = false; img.decoding = 'async';
+        box.append(fill, img); host.append(box);
+        rock = { box, fill, img, src: null, ready: null, p: -1, covered: false, x: 0, w: 0 };
+      }
+      if (rock.src !== sw.src) {
+        rock.src = sw.src;
+        rock.ready = new Promise(done => {
+          rock.img.onload = () => (rock.img.decode ? rock.img.decode().catch(() => {}) : Promise.resolve()).then(() => done(true));
+          rock.img.onerror = () => { console.warn(`Story panorama: ${sw.src} did not load`); done(false); };
+          rock.img.src = pictureUrl(sw.src);
+        });
+      }
+      const [a, b] = sw.solid || [0, 1];
+      rock.fill.style.cssText = `left:${a * 100}%;right:${(1 - b) * 100}%;background:${sw.fill || 'transparent'}`;
+      return rock;
+    }
+    const loadRock = i => { const r = rockOf(i); return r ? r.ready : Promise.resolve(true); };
+    // the rock at p (0: just outside the right edge, 1: just outside the left; dir -1 the other way), in css px
+    function drawRock(sw, p, dir) {
+      const [fw, fh] = sw.size, k = Math.max(colW * 1.7 / fw, colH / fh), w = fw * k, h = fh * k, [a, b] = sw.solid || [0, 1];
+      const x = dir > 0 ? colW + 20 - (colW + w + 40) * p : -w - 20 + (colW + w + 40) * p;
+      Object.assign(rock.box.style, { display: p > 0 && p < 1 ? '' : 'none', width: `${w}px`, height: `${h}px`, transform: `translate3d(${x.toFixed(2)}px, ${((colH - h) / 2).toFixed(2)}px, 0)` });
+      Object.assign(rock, { p, x, w, covered: x + a * w <= 0 && x + b * w >= colW && h >= colH });
+    }
+    function sweep(i, to, dir, onCover) {
+      cancelAnimationFrame(glideReq); cancelAnimationFrame(sweepReq);
+      const id = ++glideId, sid = ++sweepId, sw = stops[i].sweep, r = rockOf(i), from = cam || to, t0 = performance.now(), ms = sw.ms || 6000;
+      let changed = false;
+      return new Promise(done => {
+        const step = now => {
+          if (id !== glideId || sid !== sweepId) return done(false);
+          const t = clamp((now - t0) / ms, 0, 1), e = smooth(t); // (a frame's time may be a moment before the start)
+          cam = t < 1 ? lerpCam(from, to, e) : to;
+          if (r) drawRock(sw, e, dir);
+          // (the change under the rock: its middle over the whole picture, from half way on; a rock that couldn't be shown
+          // still changes it half way)
+          if (!changed && e >= 0.5 && (!r || r.covered || !r.img.naturalWidth)) { changed = true; onCover(); }
+          render();
+          if (t < 1) sweepReq = requestAnimationFrame(step); else { if (!changed) onCover(); if (r) drawRock(sw, 1, dir); settle(); done(true); }
+        };
+        sweepReq = requestAnimationFrame(step);
+      });
+    }
+    function hideRock() { cancelAnimationFrame(sweepReq); sweepId++; if (rock) { rock.box.style.display = 'none'; rock.p = -1; rock.covered = false; } }
+
     // the camera drawn: each depth moved (and zoomed) by one transform
     function render() {
       if (!cam) return;
@@ -517,7 +581,7 @@ const StoryPanorama = (() => {
         glideReq = requestAnimationFrame(step);
       });
     }
-    const halt = () => { glideId++; cancelAnimationFrame(glideReq); };
+    const halt = () => { glideId++; cancelAnimationFrame(glideReq); hideRock(); };
     // the opening's zoom: from z down to the camera's own over ms, after delay (0 ms: at once); not with reduced motion
     function openingZoom(z, ms = 0, delay = 0) {
       cancelAnimationFrame(zoomReq); clearTimeout(zoomTimer); zoomReq = 0;
@@ -658,6 +722,13 @@ const StoryPanorama = (() => {
       // the pictures let go (once the story is over): fetched again if it's shown again
       release() { for (const L of layers) for (const p of L.planes) if (p.img) { p.img.onload = p.img.onerror = null; p.img.removeAttribute('src'); p.ready = null; } },
       place, glide, halt, prepare, openingZoom, dev, look,
+      // the way between stop i and the stop before it through one scene (stop i's sweep; dir 1 on, -1 back), the camera
+      // to c, the story changed under the rock by onCover; resolves true when there, false if another move took over
+      sweep: (i, c, dir, onCover) => sweep(i, c || cams[clamp(i, 0, cams.length - 1)], dir, onCover),
+      // the sweep's rock now (for checking: where it is, how wide, whether its opaque middle covers the whole picture)
+      get rock() { return rock ? { p: rock.p, x: rock.x, w: rock.w, covered: rock.covered, shown: rock.box.style.display !== 'none', loaded: !!rock.img.naturalWidth } : null; },
+      // the rock held at p, as a sweep would show it (for checking)
+      rockAt(i, p, dir = 1) { const r = rockOf(i); if (r) drawRock(stops[i].sweep, p, dir); },
       get devOn() { return devOn; },
       gaps: () => gaps(m, stops, colW, colH, { overscroll: opts.overscroll, opening: opts.openingZoom, band: opts.band && opts.band() }),
       // the planes (ids) a stop shows, in every depth
