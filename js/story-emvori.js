@@ -7,9 +7,9 @@
 // covering each change (docs/emvori/continuous-01-02 and continuous-01-03, after the owner's three-plane opening,
 // docs/emvori/opening-three-layers): see EMVORI_OPEN below. Stop 04 is a scene of its own beside it, through black (its
 // terrace, the rock again, and under it the view from above: docs/emvori/stop-04-release-overhead; see EMVORI_TERRACE
-// below). (Earlier pictures of stops 01 to 04, family-left/right, homecoming-left/right, homecoming-far/mid/front,
+// below), and stop 05 another, beside it, under a cloud. (Earlier pictures of stops 01 to 04, family-left/right, homecoming-left/right, homecoming-far/mid/front,
 // gifts-left/right, release-left/right, hawk-takeoff and hawk-glide, are no longer shown; the files are kept.)
-// One valley behind the stops from 05 on: the owner's EMVORI_Shared_Valley (5334 x 3200, lossless, kept unchanged in
+// One valley behind stop 06: the owner's EMVORI_Shared_Valley (5334 x 3200, lossless, kept unchanged in
 // docs/emvori/source), shown from a derivative in two halves (sprites/ui/story/emvori/valley-left and valley-right, WebP
 // at quality 90, 2699 x 3200 each, overlapping 64 of its pixels: one picture of 17 million pixels is more than an iPhone
 // decodes safely at once). Placed at 724 / 3200 = 0.22625 world units a pixel, so the valley is 1206.8175 x 724. In
@@ -17,19 +17,13 @@
 // docs/emvori/shared-foreground), on the same canvas, cut the same way (foreground-left and foreground-right). The
 // middle planes of the later stops are on the valley's own canvas too, cut edge to edge at x 2667 (see-through halves
 // drawn twice would show a line). The valley is a slower depth (factor 0.92) and the foreground a faster one (1.1).
-// Stop 05, the return (docs/emvori/stop-05: the owner's package, its masters unchanged): that evening. Its pictures are
-// the owner's evening grade (Evening_Grade.json, the exact formula, applied once to derivatives made ahead, never in
-// the page): the valley, the foreground, the return terrace (EMVORI_Stop_05_Return_Base: all four, the hawk taken off
-// the arm) and the hawk's poses, all at three quarters of their size (the words and the rest of the page ungraded).
-// At "Die avond" the evening planes come in over the day's (1.6 s, the world exactly where it was), and the same hawk
-// comes back over the ridge from the right, by himself, along the package's path (Return_Sequence.json: the glide
-// mirrored, small and behind the ridge's mask at first, then the compact touchdown pose), to land on Tyvu's bracer at
-// the package's foot anchor [3845, 1420] as "Hij landde op mijn arm" is told. Then the poses as the words say: preening,
-// looking up at Tyvu; the camera eases in to the two of them at the question and to Narevima's smile at the end. Only
-// here is the hawk named: Aevro.
-// Stop 06, three bonds (docs/emvori/stop-06: the owner's package, its master unchanged): the same evening (its grade
-// applied ahead, as stop 05's; the evening valley and foreground simply stay, no second dusk), and its own middle plane,
-// EMVORI_Stop_06_Three_Bonds (Dazek's calm command to Borzun, Esku holding Kesru in a closed cage, Tyvu's hand empty),
+// Stop 05, the return: reached from stop 04's view from above under a cloud (docs/emvori/stop-04-05-cloud; see
+// EMVORI_CLOUD below), the evening a finished plate of its own, its dusk painted in and the hawk already on Tyvu's arm.
+// (Stop 05's earlier pictures, the graded return terrace and the hawk's return flight and poses, evening-return-left/right
+// and evening-hawk-glide/touchdown/preen/look, are no longer shown; the files are kept, as is docs/emvori/stop-05.)
+// Stop 06, three bonds (docs/emvori/stop-06: the owner's package, its master unchanged), through black from stop 05:
+// the evening valley and foreground (the owner's evening grade, Evening_Grade.json, applied once to derivatives made
+// ahead), and its own middle plane, EMVORI_Stop_06_Three_Bonds (Dazek's calm command to Borzun, Esku holding Kesru in a closed cage, Tyvu's hand empty),
 // shown at three quarters. One stop, three sentences: the camera on Dazek and the lion, then eased in to Esku, the cage
 // and the raven, then over to the open sky above Tyvu, where Aevro (the painted glide, nothing more) glides off along
 // the package's path and behind the ridge (its mask from p 0.5), only during that last sentence.
@@ -91,20 +85,29 @@ const EMVORI_OVER = {
   hawk: { src: 'ui/story/emvori/release-over-hawk.webp', size: [1774, 887], pivot: [887, 415], from: [165 * 1.5, 294 * 1.5], to: [297 * 1.5, 160 * 1.5],
     scale: [0.085 * 1.5, 0.07 * 1.5], arc: [9 * 1.5, 4 * 1.5], angle: -29, bank: 7 },
 };
-// stop 05 opens on Tyvu's arm, where the earlier stop 04 ended (the package's portrait camera 0.775)
-const EMVORI_RELEASE = 0.775;
-const EMVORI_RETURN_MS = 8000;
+// 04 -> 05, the evening (docs/emvori/stop-04-05-cloud: the owner's package, its PNGs unchanged): a white cloud comes from
+// where the hawk flew, upper right, and drifts on down to the lower left at one size over the view from above, while it
+// still flies (the cloud sets off 3.06 s into it, the preview's 9.81 - 2.90 - 3.85); under it, once it covers the whole
+// picture, the evening: the package's finished plate, its dusk painted in, the hawk already on Tyvu's arm (no flight, no
+// landing), a scene of its own straight after the terrace. The cloud as the manifest prescribes it (made ahead by
+// tests/emvori-cloud.py: its alpha made opaque, turned 62 degrees), at 1.76 times its pixels in the preview's 720 x 684
+// picture, centred at (360 + 0.63 q, 342 - q), q 1980 to -1980 (smoothstep over 5.7 s, after 0.05 s); it covers every
+// pixel of that picture from q 170 to -750 (measured from its alpha: the share 0.458 to 0.689 of its way), and the change
+// comes from half way on (q 0, 2.9 s in, as the preview's). The evening shown full height, its view's left edge eased from
+// x 821 to 833 of its pixels as it's revealed (the preview's crop, 934 of them wide: its centre 1288 to 1300).
+const EMVORI_EVENING_X = EMVORI_TERRACE_X + 1774 * EMVORI_TERRACE_K;
+const EMVORI_EVENING = x => EMVORI_EVENING_X + x * EMVORI_TERRACE_K; // (a place in the evening plate's own pixels)
+const EMVORI_CLOUD_MS = 5700, EMVORI_CLOUD_AT = 3060, EMVORI_REVEAL_MS = 4300;
+const EMVORI_CLOUD = { src: 'ui/story/emvori/evening-cloud.webp', size: [1618, 1983], scale: 1.76, ref: [720, 684], delay: 50, ms: EMVORI_CLOUD_MS,
+  from: [360 + 0.63 * 1980, 342 - 1980], to: [360 - 0.63 * 1980, 342 + 1980], cover: [0.458, 0.689] };
 const EMVORI_FREE_MS = 6000; // stop 06: Aevro gliding off over the ridge
 // stop 06's free flight (Three_Bonds_Sequence.json, 41 samples, in the valley's pixels): [body x, body y, the picture's width]
 const EMVORI_FREE_PATH = [[4050.0,250.0,480.0],[4081.491,235.656,453.221],[4112.566,221.617,427.026],[4143.218,207.967,401.483],[4173.441,194.792,376.66],[4203.226,182.179,352.627],[4232.568,170.213,329.453],[4261.458,158.98,307.204],[4289.89,148.565,285.952],[4317.857,139.055,265.763],[4345.351,130.534,246.707],[4372.366,123.089,228.852],[4398.894,116.806,212.267],[4424.929,111.769,197.021],[4450.463,108.066,183.182],[4475.489,105.781,170.819],[4500.0,105.0,160.0],[4524.078,105.084,150.296],[4547.802,105.332,141.204],[4571.158,105.742,132.684],[4594.132,106.311,124.694],[4616.712,107.035,117.194],[4638.884,107.911,110.142],[4660.635,108.936,103.499],[4681.953,110.106,97.223],[4702.822,111.418,91.274],[4723.232,112.87,85.611],[4743.167,114.457,80.192],[4762.616,116.176,74.978],[4781.565,118.025,69.928],[4800.0,120.0,65.0],[4817.965,123.291,60.198],[4835.507,128.91,55.561],[4852.621,136.584,51.102],[4869.302,146.041,46.835],[4885.545,157.01,42.772],[4901.344,169.218,38.928],[4916.695,182.393,35.315],[4931.591,196.263,31.947],[4946.028,210.556,28.838],[4960.0,225.0,26.0]];
 // stop 06's framings (the package's portrait crops): Dazek's hand and the lion, Esku with the cage, the sky above Tyvu
-const EMVORI_DAZEK = 1475 / 5334, EMVORI_TYVU = 4000 / 5334; // stop 05: the hawk's return, from over the ridge to his feet on the bracer
-// the return's path (Return_Sequence.json, up to the landing at its p 0.82, made 0 to 1): [p, body x, body y, the
-// picture's width, its pose: g(lide) or t(ouchdown)], in the valley's pixels
-const EMVORI_RETURN_PATH = [[0.0,4960.0,225.0,26.0,'g'],[0.0203,4940.0,201.2,31.9,'g'],[0.0406,4919.4,177.5,37.9,'g'],[0.061,4898.0,155.2,43.9,'g'],[0.0813,4875.9,135.2,50.0,'g'],[0.1016,4853.0,118.7,56.2,'g'],[0.122,4829.4,106.8,62.4,'g'],[0.1423,4805.0,100.5,68.7,'g'],[0.1626,4779.9,98.7,75.1,'g'],[0.1829,4754.2,97.2,81.4,'g'],[0.2033,4727.9,95.8,87.8,'g'],[0.2236,4701.0,94.6,94.2,'g'],[0.2439,4673.3,93.5,100.6,'g'],[0.2642,4645.0,92.6,107.1,'g'],[0.2845,4615.8,91.8,113.7,'g'],[0.3049,4585.9,91.2,120.4,'g'],[0.3252,4555.0,90.7,127.2,'g'],[0.3455,4523.3,90.3,134.1,'g'],[0.3659,4490.6,90.1,141.2,'g'],[0.3862,4456.9,90.0,148.5,'g'],[0.4065,4420.6,92.1,155.9,'g'],[0.4268,4379.1,100.1,163.4,'g'],[0.4472,4333.9,113.5,170.9,'g'],[0.4675,4286.2,131.7,178.5,'g'],[0.4878,4237.4,154.1,186.3,'g'],[0.5081,4189.0,180.0,194.3,'g'],[0.5285,4142.2,208.8,202.7,'g'],[0.5488,4098.6,239.9,211.3,'g'],[0.5691,4059.4,272.5,220.4,'g'],[0.5894,4026.1,306.1,229.9,'g'],[0.6098,4000.0,340.0,240.0,'g'],[0.6301,3978.2,377.7,250.7,'g'],[0.6504,3957.2,422.6,262.2,'g'],[0.6707,3937.3,474.0,274.5,'g'],[0.6911,3918.9,531.2,287.4,'g'],[0.7114,3902.4,593.5,300.9,'g'],[0.7317,3888.1,660.2,315.0,'g'],[0.752,3876.6,730.7,329.5,'g'],[0.7724,3868.1,804.2,344.6,'g'],[0.7927,3845.0,1058.0,532.0,'t'],[0.813,3845.0,1093.5,532.0,'t'],[0.8333,3845.0,1129.0,532.0,'t'],[0.8537,3845.0,1164.5,532.0,'t'],[0.874,3845.0,1200.0,532.0,'t'],[0.8943,3845.0,1235.5,532.0,'t'],[0.9146,3845.0,1270.9,532.0,'t'],[0.935,3845.0,1306.4,532.0,'t'],[0.9553,3845.0,1341.9,532.0,'t'],[0.9756,3845.0,1377.4,532.0,'t'],[1.0,3845.0,1420.0,532.0,'t']]; // the flight, p 0 to 1 (the ridge starts to hide it at p 0.62, 4.0 s in)
+const EMVORI_DAZEK = 1475 / 5334, EMVORI_TYVU = 4000 / 5334;
 const STORY_EMVORI = {
   manifest: {
-    world: [EMVORI_TERRACE_X + 1774 * EMVORI_TERRACE_K, 724],
+    world: [EMVORI_EVENING_X + 1774 * EMVORI_TERRACE_K, 724],
     view: 724,
     parallax: 'stops',
     layers: {
@@ -114,9 +117,9 @@ const STORY_EMVORI = {
       background: { factor: 0.92, planes: [
         { id: 'emvori-valley-left', src: 'ui/story/emvori/valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
         { id: 'emvori-valley-right', src: 'ui/story/emvori/valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 1, cover: true },
-        // stop 05's evening: the same valley, graded, coming in over the day's
-        { id: 'emvori-evening-valley-left', src: 'ui/story/emvori/evening-valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 2, cover: true, fromStop: 4, untilStop: 5, fade: 1600 },
-        { id: 'emvori-evening-valley-right', src: 'ui/story/emvori/evening-valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 2, cover: true, fromStop: 4, untilStop: 5, fade: 1600 },
+        // stop 06's evening: the same valley, graded (stop 05's own evening is a plate of its own: see EMVORI_EVENING)
+        { id: 'emvori-evening-valley-left', src: 'ui/story/emvori/evening-valley-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 2, cover: true, fromStop: 5, untilStop: 5, fade: 1600 },
+        { id: 'emvori-evening-valley-right', src: 'ui/story/emvori/evening-valley-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 2, cover: true, fromStop: 5, untilStop: 5, fade: 1600 },
         // stop 06's Aevro gliding off freely (only in its last sentence), in stop 04's box over the valley and with its
         // ridge mask, from p 0.5
         { kind: 'flight', id: 'emvori-free', stop: 5, show: 'fly', x: 3000 * EMVORI_K, y: 0, w: 2334 * EMVORI_K, h: 1600 * EMVORI_K, z: 3,
@@ -149,24 +152,12 @@ const STORY_EMVORI = {
         // the gifts, reached through black; the view from above is laid over it under the rock (the stop's overhead)
         { id: 'emvori-release-terrace', src: 'ui/story/emvori/release-terrace.webp', x: EMVORI_TERRACE_X, y: 0, w: 1774 * EMVORI_TERRACE_K, h: 724, z: 3,
           cover: true, fromStop: 3, untilStop: 3, instant: true },
-        // stop 05's return terrace, in the evening (all four; no hawk on the arm: he comes back as a bird of his own)
-        { id: 'emvori-evening-return-left', src: 'ui/story/emvori/evening-return-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 4, untilStop: 4, fade: 1600 },
-        { id: 'emvori-evening-return-right', src: 'ui/story/emvori/evening-return-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 4, untilStop: 4, fade: 1600 },
+        // stop 05's evening (the hawk on Tyvu's arm), reached under the cloud from the view from above
+        { id: 'emvori-evening-perched', src: 'ui/story/emvori/evening-perched.webp', x: EMVORI_EVENING_X, y: 0, w: 1774 * EMVORI_TERRACE_K, h: 724, z: 3,
+          cover: true, fromStop: 4, untilStop: 4, instant: true },
         // stop 06's three bonds, in the same evening
         { id: 'emvori-evening-bonds-left', src: 'ui/story/emvori/evening-bonds-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 5, untilStop: 5 },
         { id: 'emvori-evening-bonds-right', src: 'ui/story/emvori/evening-bonds-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 5, untilStop: 5 },
-        // the hawk coming back (stop 05), on the middle plane's own transform so that, settled, he never leaves the arm
-        // (the camera stands still while he flies, where every depth lies as placed); in a box over the valley's pixels
-        // x 3000 to 5334, y 0 to 2000; the ridge's mask (the package's, over this box) only while he's still far, up to
-        // the package's p 0.25. His poses are painted: never cycled, one shown at a time
-        { kind: 'flight', id: 'emvori-return', stop: 4, show: 'start', stay: true, endPose: 'look', x: 3000 * EMVORI_K, y: 0, w: 2334 * EMVORI_K, h: 2000 * EMVORI_K, z: 3,
-          unit: EMVORI_K, ms: EMVORI_RETURN_MS, poses: ['glide', 'touchdown'],
-          sprites: { glide: { src: 'ui/story/emvori/evening-hawk-glide.webp', size: [1536, 1024], pivot: [736, 520] },
-            touchdown: { src: 'ui/story/emvori/evening-hawk-touchdown.webp', size: [1024, 1536], pivot: [425, 992] },
-            preen: { src: 'ui/story/emvori/evening-hawk-preen.webp', size: [1024, 1536], pivot: [425, 992] },
-            look: { src: 'ui/story/emvori/evening-hawk-look.webp', size: [1024, 1536], pivot: [425, 992] } },
-          path: EMVORI_RETURN_PATH.map(([p, x, y, w, pose]) => ({ p, x, y, w, pose: pose === 'g' ? 'glide' : 'touchdown' })),
-          mask: { src: 'ui/story/emvori/evening-ridge-mask.png', until: Math.round(0.25 / 0.82 * 1000) / 1000 } },
         // Sister Ama's room, as in js/story-manifest.js, moved to follow the valley
         { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
           cover: true, drift: { x: 5.43, y: 3.62, stop: 6 } },
@@ -177,9 +168,9 @@ const STORY_EMVORI = {
       foreground: { factor: 1.1, planes: [
         { id: 'emvori-foreground-left', src: 'ui/story/emvori/foreground-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3, untilStop: 3, fade: 1600 },
         { id: 'emvori-foreground-right', src: 'ui/story/emvori/foreground-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3, untilStop: 3, fade: 1600 },
-        // stop 05's evening: the same foreground, graded
-        { id: 'emvori-evening-foreground-left', src: 'ui/story/emvori/evening-foreground-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3, fromStop: 4, untilStop: 5, fade: 1600 },
-        { id: 'emvori-evening-foreground-right', src: 'ui/story/emvori/evening-foreground-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3, fromStop: 4, untilStop: 5, fade: 1600 },
+        // stop 06's evening: the same foreground, graded
+        { id: 'emvori-evening-foreground-left', src: 'ui/story/emvori/evening-foreground-left.webp', x: 0, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3, fromStop: 5, untilStop: 5, fade: 1600 },
+        { id: 'emvori-evening-foreground-right', src: 'ui/story/emvori/evening-foreground-right.webp', x: 2635 * EMVORI_K, y: 0, w: 2699 * EMVORI_K, h: 724, z: 3, fromStop: 5, untilStop: 5, fade: 1600 },
       ] },
     },
   },
@@ -230,7 +221,7 @@ const STORY_EMVORI = {
       // 04, the release (the approved words, the question first), told a sentence at a time on the picture above, the
       // words under it (split): the camera easing right to Narevima and Tyvu over the question and the answer, then the
       // rock (wipe) and under it the view from above (overhead) and the last sentence (cue release). Through black from
-      // stop 03 and on to stop 05 (cut). With reduced motion, still pictures (stillBeats): the two on the terrace, then,
+      // stop 03, and on to stop 05 under a cloud (stop 05's). With reduced motion, still pictures (stillBeats): the two on the terrace, then,
       // as the last sentence comes, the view from above faded in, still.
       { title: 'Vrijlaten', at: [EMVORI_TERRACE(1149), 362], looks: { end: [EMVORI_TERRACE(1380), 362] }, frame: [EMVORI_TERRACE_X, 0, 1774 * EMVORI_TERRACE_K, 724],
         cut: true, split: true, stillBeats: true, snow: false, mist: false,
@@ -241,29 +232,27 @@ const STORY_EMVORI = {
           { text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.', look: 'end', ms: EMVORI_ASK_MS + EMVORI_ANSWER_MS, travel: true },
           { text: '\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’', wait: EMVORI_ASK_MS },
           { text: '\n\nIk hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.', cue: 'release', wait: EMVORI_ANSWER_MS - EMVORI_WIPE_MS / 2,
-            hold: EMVORI_WIPE_MS / 2 + EMVORI_OVER_MS + 3000 },
+            hold: EMVORI_WIPE_MS / 2 + EMVORI_CLOUD_AT }, // (on to 05 while the hawk still flies: the cloud from his way)
         ] },
-      // 05, the return (the official words, unchanged), told a sentence at a time: the evening comes in and the hawk flies
-      // back at the first sentence, lands as the second begins, preens, looks up before he's named; the camera eases in
-      // to Tyvu and Narevima at the question (on a phone, where the view is already that close, it only moves a little)
-      // and to her smile at the end. Through black from stop 04 (a scene of its own), the evening coming in over the day
-      { title: 'Terugkeer', at: [EMVORI_RELEASE * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
-        looks: { naming: { fit: [2780 * EMVORI_K, 500 * EMVORI_K, 1800 * EMVORI_K, 1100 * EMVORI_K], max: 1.33 },
-          smile: { fit: [2600 * EMVORI_K, 700 * EMVORI_K, 1000 * EMVORI_K, 600 * EMVORI_K], max: 1.35 } },
+      // 05, the return (the official words, unchanged), told a sentence at a time: reached from the view from above under
+      // a cloud (cloud: from the hawk's way, upper right, to the lower left; back the other way), the evening already there
+      // beneath it, the hawk on Tyvu's arm, the first sentence told as it changes; the view eased a little right as the
+      // cloud goes (the preview's). The picture's height and the words' place as at stop 04 (split). Through black on to 06.
+      { title: 'Terugkeer', at: [EMVORI_EVENING(1288), 362], looks: { end: [EMVORI_EVENING(1300), 362] }, frame: [EMVORI_EVENING_X, 0, 1774 * EMVORI_TERRACE_K, 724],
+        split: true, snow: false, mist: false, cloud: EMVORI_CLOUD,
         text: 'Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm en begon zijn veren glad te strijken.\n\n‘Heeft hij al een naam?’ vroeg ze.\n\nIk schudde mijn hoofd. De havik keek even naar me op.\n\n‘Aevro,’ zei ik.\n\nMijn zuster glimlachte.',
         beats: [
-          { text: 'Die avond zat Narevima naast me toen hij terugkeerde.', cue: 'fly' },
-          { text: ' Hij landde op mijn arm', wait: EMVORI_RETURN_MS },
-          { text: ' en begon zijn veren glad te strijken.', pose: 'preen', wait: 1400 },
-          { text: '\n\n‘Heeft hij al een naam?’ vroeg ze.', look: 'naming', ms: 3200, wait: 3400 },
+          { text: 'Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm', look: 'end', ms: EMVORI_REVEAL_MS, travel: true },
+          { text: ' en begon zijn veren glad te strijken.', wait: EMVORI_REVEAL_MS },
+          { text: '\n\n‘Heeft hij al een naam?’ vroeg ze.', wait: 3400 },
           { text: '\n\nIk schudde mijn hoofd.' },
-          { text: ' De havik keek even naar me op.', pose: 'look', wait: 1800 },
+          { text: ' De havik keek even naar me op.', wait: 1800 },
           { text: '\n\n‘Aevro,’ zei ik.', wait: 2800 },
-          { text: '\n\nMijn zuster glimlachte.', look: 'smile', ms: 3600, wait: 2800, hold: 5000 },
+          { text: '\n\nMijn zuster glimlachte.', wait: 2800, hold: 5000 },
         ] },
       // 06, three bonds (the official words, unchanged), a sentence at a time: the camera on Dazek and the lion, eased in
       // to Esku and the closed cage, then to the sky above Tyvu as Aevro glides off
-      { title: 'Drie banden', at: [EMVORI_DAZEK * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
+      { title: 'Drie banden', at: [EMVORI_DAZEK * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], cut: true, snow: false, mist: false,
         looks: { esku: { fit: [1750 * EMVORI_K, 550 * EMVORI_K, 1150 * EMVORI_K, 1533 * EMVORI_K], max: 1.4 }, tyvu: [EMVORI_TYVU * EMVORI_W, 362] },
         text: 'Dazek verlangde gehoorzaamheid van Borzun. Esku hield Kesru gevangen om diens vermogens te onderzoeken. Ik liet Aevro gaan waar hij wilde.',
         beats: [

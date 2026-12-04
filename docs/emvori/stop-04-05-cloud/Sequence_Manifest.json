@@ -1,0 +1,64 @@
+{
+  "scope": "End of stop 04 through the opening still of stop 05",
+  "reference": {
+    "frame_px": [
+      720,
+      1200
+    ],
+    "picture_px": [
+      720,
+      684
+    ],
+    "fps": 30,
+    "duration_s": 7.2,
+    "scene_switch_s": 2.9
+  },
+  "source": "Reuse stop 04 overhead animation. Its time in the transition is 9.81 - 2.90 + transitionElapsed.",
+  "cloud": {
+    "asset": "assets/cloud.png",
+    "trajectory": "upper right to lower left at constant scale",
+    "prepare": "Set alpha >=232 to 255. Rotate 62 degrees counterclockwise, expanding bounds. Set post-rotation alpha >=249 to 255. Scale rotated bounds by 1.76.",
+    "progress": "f = smoothstep(clamp((t - 0.05)/5.70, 0, 1)); q = 1980 * (1 - 2*f)",
+    "center_px": "(360 + 0.63*q, 342 - q)",
+    "switch_only_during_full_coverage": true
+  },
+  "evening": {
+    "asset": "assets/evening-perched.png",
+    "crop_left_native_px": [
+      821,
+      833
+    ],
+    "vertical": "full height",
+    "easing": "smoothstep",
+    "hawk": "already perched",
+    "lighting": "baked into the illustration"
+  },
+  "caption_on_reveal": "Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm.",
+  "qa": {
+    "mp4_sha256": "164a5a1692999ef8d57d923eb1169dc64c03ff5deb087a9569eec90d7f570680",
+    "cloud_alpha_255_at_all_visible_pixels_on_frames": [
+      86,
+      87,
+      88
+    ],
+    "game_browser_iphone": "pending"
+  },
+  "assets": [
+    {
+      "path": "assets/cloud.png",
+      "size_px": [
+        1774,
+        887
+      ],
+      "sha256": "9f567f0a4c3d2de3c4d51346317cce3bcd28091f17bf8282b58a777e4a6ce046"
+    },
+    {
+      "path": "assets/evening-perched.png",
+      "size_px": [
+        1774,
+        887
+      ],
+      "sha256": "5d132c31b7fdd7567e1c7bb945edcf2c399c1fd777003bb45801609824d8445e"
+    }
+  ]
+}

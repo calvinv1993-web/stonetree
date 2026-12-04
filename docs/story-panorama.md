@@ -179,6 +179,15 @@ along p 0 to 1 over `ms` (EMVORI's stop 04, as its package's renderer); Continue
 `still`, faded in. `stillBeats: true` tells a stop a sentence at a time even with reduced motion (each change a still
 picture).
 
+A stop with `cloud: { src, size, scale, ref, delay, ms, from, to, cover }` is reached from the stop before (and left
+back to it) under a cloud: two scenes, the camera not travelling. The cloud moves in the `ref` picture's place over the
+whole picture (cover-fitted and centred, as an overhead): from its centre at `from` to `to`, at one size (`scale` times
+its file's `size`), after `delay`, over `ms` (smoothstep); back the other way. While it covers every pixel of the `ref`
+picture (`cover`: the share of its way, from and to, measured from its alpha) and from half way on, the camera is put
+at the other stop and its planes change at once. That stop's words are told from there, while the cloud drifts off.
+The two keep one picture height and one place for the words; the room counts only the cloud stop's first sentence (what's
+told as it passes). Autoplay goes straight on through it; reduced motion: no cloud, at once (EMVORI's 04 to 05).
+
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.
 

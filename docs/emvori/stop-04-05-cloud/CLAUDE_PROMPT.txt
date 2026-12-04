@@ -1,0 +1,7 @@
+Werk in calvinv1993-web/stonetree. Lees AGENTS.md en gebruik de bestaande implementatie van stop 04 als basis. Bekijk EMVORI_Stop_05_Nieuw_Schemerlicht.mp4 en Sequence_Manifest.json uit dit pakket. Dit is de goedgekeurde overgang 04 → 05.
+
+Laat de witte wolk uit de vliegrichting van de havik komen, rechtsboven, en schuin naar linksonder bewegen. Gebruik een vaste schaal zoals in de referentie. Wissel van beeld zodra de wolk het volledige beeld bedekt. Gebruik daarna assets/evening-perched.png op de meegeleverde kadrering. Het schemerlicht zit in de illustratie. De havik zit vanaf het eerste avondbeeld al op Tyvu’s arm. Voeg geen aanvlieg- of landingsanimatie toe.
+
+Gebruik de goedgekeurde Nederlandse vertelling en behoud de vaste tekstpositie en bestaande introbediening. Ondersteun reduced motion. Controleer in een echte browser de bewegingsrichting, volledige wolkbedekking, mobiele framing en terugnavigatie. Meld apart of de PWA op een fysieke iPhone is getest.
+
+Lever een concept-PR op een aparte implementatiebranch, met preview en testresultaten. Deze stap eindigt bij de onthulling van het avondbeeld. Merge of publiceer niets.

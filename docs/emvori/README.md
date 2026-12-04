@@ -31,6 +31,7 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
 | `stop-03-characters/` | The owner's stop-03 package (Drie geschenken): `EMVORI_Stop_03_Animal_Gifts_5334x3200.webp` (all four on the terrace; Narevima gives Tyvu the hawk, Dazek with Borzun the lion, Esku with Kesru the raven; RGBA, lossless, on the same canvas), its handoff, manifest, QA, animal crops and previews. Kept exactly as delivered; the JPEGs are references only. |
 | `sprites/ui/story/emvori/gifts-left.webp`, `gifts-right.webp` | What the game shows of it: cut like the family, each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
+| `stop-04-05-cloud/` | The owner's approved package for 04 -> 05 (the cloud and the evening): its prompt, README, `Sequence_Manifest.json` (the cloud's preparation, path and timing, the evening's crop, the caption) and its two PNGs in `assets/`. The approved MP4 is kept beside them locally only (`*.mp4` is ignored). |
 | `stop-04-release-overhead/` | The owner's approved stop-04 package (Laat hem vrij): its README and prompt, `Sequence_Manifest.json` (the terrace's camera 683 to 834 of its pixels, the rock 2.83 to 4.87 s and the change at 3.85 s, the overhead's layout, the two narration cues), `render_preview.py`, `QA_Report.json` and its PNGs in `assets/` (sha256 as in the manifest). The approved preview `EMVORI_Stop_04_Approved_Preview.mp4` is kept beside them locally only (`*.mp4` is ignored). |
 | `stop-04/` | The earlier stop-04 package, no longer shown (Vrijlaten): the release terrace `EMVORI_Stop_04_Release_Terrace_5334x3200.webp` (RGBA, on the same canvas), the hawk's two poses in `flight/` (takeoff and glide, 1536 x 1024), the ridge mask (701 x 500), `Flight_Path.json` (61 samples, pivots, pose switch at 0.42, mask from 0.62), its handoff, QA and previews. Kept exactly as delivered. The motion preview GIF is a reference only. |
 | `sprites/ui/story/emvori/release-left.webp`, `release-right.webp` | What the game shows of the release terrace: cut like the family, then each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
@@ -200,31 +201,47 @@ turned sideways (844 x 390, a picture only 224 px tall).
 - **Pictures**: all lossless WebP made from the package's PNGs, pixel for pixel; the earlier stop 04 (release-left and
   -right, the hawk's takeoff and glide over the valley) is no longer shown, its files kept.
 
-## Stop 05: Terugkeer
+## Stop 05: Terugkeer, under a cloud from the view from above
 
-**The evening.** The package's grade (`Evening_Grade.json`, its exact formula on sRGB values, alpha kept) is applied
-once, ahead of time, to the evening's own derivatives (`python3 tests/emvori-evening.py`). The page never recolours anything, and the words and the rest of the page stay as they are. At stop 05
-the evening valley, foreground and return terrace fade in over the day's (1.6 s) with the camera exactly where stop 04
-ended: the world doesn't move, only the light changes.
+The owner's approved package for 04 -> 05 (`stop-04-05-cloud/`: its prompt, README, `Sequence_Manifest.json`, the
+approved MP4 and its two PNGs, kept unchanged) gives the way from stop 04's view from above to stop 05's evening.
 
-**The hawk comes back** by himself along the package's path, up to its landing at p 0.82 (8 s):
-- the glide, mirrored, small, behind the ridge's mask up to the package's p 0.25, flying left;
-- the compact touchdown pose from p 0.65, coming straight down onto the bracer;
-- his feet at the package's anchor [3845, 1420], measured on screen within 1 px, as "Hij landde op mijn arm" appears.
+**The cloud** comes from where the hawk flew, upper right, and drifts at one size down to the lower left over the view
+from above while the hawk is still flying. In the story playing by itself it sets off 3.06 s into his flight, as the
+preview does (9.81 - 2.90 - 3.85). It is laid out exactly as the manifest says, in the preview's 720 x 684 picture
+(cover-fitted to ours and centred, as the view from above):
+- the cloud is made ahead by `python3 tests/emvori-cloud.py` and only the cloud: alpha 232 and over made opaque, turned
+  62 degrees anticlockwise, alpha 249 and over opaque again;
+- it is shown at 1.76 times its pixels, centred at (360 + 0.63 q, 342 - q), with q going from 1980 to -1980
+  (smoothstep over 5.7 s, after 0.05 s);
+- checked against the MP4 frame by frame: the same cloud in the same place.
 
-Then, as the words say: preening ("en begon zijn veren glad te strijken"), looking up ("De havik keek even naar me
-op"), still looking as Tyvu names him ("‘Aevro,’ zei ik."). One hawk all the way: one pose shown at a time, never
-cycled; he's drawn on the middle plane's own transform, so he never leaves the arm when the camera moves.
+**The change** comes only while the cloud covers every pixel of the picture:
+- measured from its alpha, that is from q 170 to -750 (0.458 to 0.689 of its way, 2.74 to 3.68 s);
+- the change comes from half way on, at 2.9 s as in the preview;
+- a cover-fitted picture of any shape shows only part of the reference picture, so the cover holds on every screen.
+  The browser test checks it again from the cloud's own pixels, on a phone, a 320 px phone and a desktop, both ways.
 
-**The camera** eases in after the landing:
-- at the question to the two of them (on a phone, where the view is already that close, it only moves a little; on
-  a wider column it comes in up to 1.33x);
-- at "Mijn zuster glimlachte" gently in to Narevima's smile (1.35x), then holds.
+**The evening** is the package's finished plate (`evening-perched`, lossless WebP pixel for pixel; its dusk painted in),
+a scene of its own beside the terrace:
+- the hawk is already on Tyvu's arm in its first frame: no bird flies or lands;
+- "Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm" is told as it changes;
+- the view's left edge eases from 821 to 833 of its pixels as the cloud goes (the preview's crop).
 
-The title is "Terugkeer", so the name isn't given away before Tyvu says it.
+The picture's height and the words' place stay as at stop 04 throughout:
+- the room for the words is the longest told while the cloud passes: all of stop 04 and stop 05's first sentence;
+- stop 04's layout is unchanged;
+- stop 05's later sentences (after the reveal, not part of this step) make the page longer on a phone or a desktop:
+  Continue is then below the screen, a scroll away.
 
-**Memory.** All of EMVORI's planes are now at 75 % (2000 to 2024 x 2400 a half, about 19 MB each decoded): sharp on
-an iPhone (0.83x to 0.93x) and about 300 MB at most, at stop 05.
+**Back** goes the other way, the cloud from lower left to upper right, to the terrace (stop 04 told again).
+
+**Reduced motion**: no cloud; the evening at once, its words whole.
+
+**On to stop 06** through black.
+
+The earlier stop 05 (the graded return terrace, the hawk flying back and landing, preening and looking up, the camera in to
+the two) is no longer shown; its files are kept, with its package in `stop-05/`.
 
 ## Stop 06: Drie banden
 
@@ -265,6 +282,7 @@ Sharpness, as magnification on the iPhone:
 - The rest of the narration revised to the approved relationships (stop 05 still says "Mijn zuster glimlachte").
 - A wing cycle for the hawk (stops 04 to 06 have painted poses only).
 - Memory and frame rate measured on a real iPhone.
-- Stops 05 and 06: painted key poses only (no wing beat, no continuous landing). Stop 07 isn't delivered yet.
+- Stop 05 after the evening's reveal (its later sentences on the one evening plate; they push Continue below the screen
+  on a phone and a desktop) and stop 06: painted key poses only. Stop 07 isn't delivered yet.
 - The game's name on screen: the wordmark still says SORTIA.
 - Whether, and when, EMVORI replaces the current story.

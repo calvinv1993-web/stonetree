@@ -327,10 +327,12 @@ const StoryPanorama = (() => {
       need(around, 0, ks);
       for (const p of flights()) if (ks.includes(p.def.stop)) loadBirds(p);
       const to = cams[clamp(i, 0, cams.length - 1)];
-      // (a wipe's rock fetched ahead, without touching the rock on screen; an overhead's pictures)
+      // (a wipe's rock fetched ahead, without touching the rock on screen; an overhead's pictures; a cloud's)
       for (const k of ks) if (stops[k] && stops[k].wipe) new Image().src = pictureUrl(stops[k].wipe.src);
+      for (const k of ks) if (stops[k] && stops[k].cloud && k !== i) loadCloud(k); // (a cloud to the stop beside it, ready)
       if (ks.some(k => stops[k] && stops[k].overhead)) loadOver();
       if (ks.some(k => stops[k] && stops[k].sweep)) return Promise.all([need(cam ? [cam, lerpCam(cam, to, 0.5), to] : [to], wait, [state, i]), loadRock(i)]);
+      if (stops[i] && stops[i].cloud) return Promise.all([need([to], wait, [state, i]), loadCloud(i)]);
       return need(cam ? [cam, lerpCam(cam, to, 0.5), to] : [to], wait, [state, i]);
     }
     // the pictures of states two stops away or more let go (a phone keeps only what it may show next); fetched again
@@ -569,6 +571,62 @@ const StoryPanorama = (() => {
       });
     }
 
+    // ---- a cloud (a stop's cloud: { src, size, scale, ref, delay, ms, from, to, cover }): the way to that stop from the
+    // one before (and back) between two scenes, without a cut and without the camera travelling: a near cloud drifting
+    // across the whole picture in a reference picture's own place (ref: [w, h] px, cover-fitted to the picture, centred,
+    // as an overhead), its centre from (just outside, where the bird flew to) to (just outside the other side), at one
+    // size (scale: the file's pixels, size, in the reference's), after delay, over ms (smoothstep); back the other way.
+    // While it covers every pixel of the reference picture (cover: the share of the way, from and to, measured from its
+    // file's alpha), and from half way on, the scene changes beneath it (onCover: the camera put at the other stop and
+    // its planes changed at once), so the two are never seen together. A cloud that couldn't be shown changes it half way.
+    // Not with reduced motion (the change at once: the caller's).
+    let cloud = null, cloudReq = 0, cloudId = 0;
+    function cloudOf(i) {
+      const d = stops[i] && stops[i].cloud;
+      if (!d) return null;
+      if (!cloud) {
+        const box = document.createElement('div'), img = document.createElement('img');
+        box.className = 'sp-cloud'; box.setAttribute('aria-hidden', 'true'); box.style.display = 'none';
+        img.alt = ''; img.draggable = false; img.decoding = 'async'; box.append(img); host.append(box);
+        cloud = { box, img, src: null, ready: null, f: -1, covered: false };
+      }
+      if (cloud.src !== d.src) {
+        cloud.src = d.src;
+        cloud.ready = new Promise(done => {
+          cloud.img.onload = () => (cloud.img.decode ? cloud.img.decode().catch(() => {}) : Promise.resolve()).then(() => done(true));
+          cloud.img.onerror = () => { console.warn(`Story panorama: ${d.src} did not load`); done(false); };
+          cloud.img.src = pictureUrl(d.src);
+        });
+      }
+      return cloud;
+    }
+    const loadCloud = i => { const c = cloudOf(i); return c ? c.ready : Promise.resolve(true); };
+    // the cloud at f along its way (0: where it sets off going on, 1: where it ends; dir -1 the other way), in css px
+    function drawCloud(d, f, dir) {
+      const [rw, rh] = d.ref, S = Math.max(colW / rw, colH / rh), ox = (colW - rw * S) / 2, oy = (colH - rh * S) / 2, g = dir > 0 ? f : 1 - f;
+      const x = d.from[0] + (d.to[0] - d.from[0]) * g, y = d.from[1] + (d.to[1] - d.from[1]) * g, k = d.scale * S;
+      Object.assign(cloud.box.style, { display: f > 0 && f < 1 ? '' : 'none',
+        transform: `translate3d(${(ox + x * S - d.size[0] * k / 2).toFixed(2)}px, ${(oy + y * S - d.size[1] * k / 2).toFixed(2)}px, 0) scale(${k.toFixed(5)})` });
+      Object.assign(cloud, { f, covered: g >= d.cover[0] && g <= d.cover[1] && !!cloud.img.naturalWidth });
+    }
+    function cross(i, dir, onCover) {
+      cancelAnimationFrame(cloudReq);
+      const id = ++cloudId, d = stops[i] && stops[i].cloud, c = cloudOf(i), t0 = performance.now(), delay = d ? d.delay || 0 : 0, ms = d ? d.ms || 5000 : 0;
+      if (!d) { onCover(); return Promise.resolve(true); }
+      let changed = false;
+      return new Promise(done => {
+        const step = now => {
+          if (id !== cloudId) return done(false);
+          const t = clamp((now - t0 - delay) / ms, 0, 1), f = smooth(t);
+          drawCloud(d, f, dir);
+          if (!changed && f >= 0.5 && (c.covered || !c.img.naturalWidth)) { changed = true; onCover(); }
+          if (t < 1) cloudReq = requestAnimationFrame(step); else { if (!changed) onCover(); drawCloud(d, 1, dir); done(true); }
+        };
+        cloudReq = requestAnimationFrame(step);
+      });
+    }
+    function hideCloud() { cancelAnimationFrame(cloudReq); cloudId++; if (cloud) { cloud.box.style.display = 'none'; cloud.f = -1; cloud.covered = false; } }
+
     // ---- an overhead (a stop's overhead): the view from straight above, laid over the whole picture (in the picture's
     // own place, not the world's: it doesn't follow the camera), from the beat 'release' of its stop on, a composition
     // in a reference picture (ref: [w, h] px, cover-fitted to the picture, centred): the ground (terrain: from, to its
@@ -701,7 +759,7 @@ const StoryPanorama = (() => {
         glideReq = requestAnimationFrame(step);
       });
     }
-    const halt = () => { glideId++; cancelAnimationFrame(glideReq); hideRock(); };
+    const halt = () => { glideId++; cancelAnimationFrame(glideReq); hideRock(); hideCloud(); };
     // the opening's zoom: from z down to the camera's own over ms, after delay (0 ms: at once); not with reduced motion
     function openingZoom(z, ms = 0, delay = 0) {
       cancelAnimationFrame(zoomReq); clearTimeout(zoomTimer); zoomReq = 0;
@@ -849,6 +907,12 @@ const StoryPanorama = (() => {
       get rock() { return rock ? { p: rock.p, x: rock.x, w: rock.w, covered: rock.covered, shown: rock.box.style.display !== 'none', loaded: !!rock.img.naturalWidth } : null; },
       // the rock held at p, as a sweep would show it (for checking)
       rockAt(i, p, dir = 1, key = 'sweep') { const r = rockOf(i, key); if (r) drawRock(stops[i][key], p, dir); },
+      // the way between stop i and the stop before it through a cloud (stop i's cloud; dir 1 on, -1 back), the scene
+      // changed under it by onCover; resolves true once it's gone, false if another move took over
+      cross: (i, dir, onCover) => cross(i, dir, onCover),
+      // the cloud now (for checking: where along its way, whether it covers the whole picture), and held at f
+      get cloud() { if (!cloud) return null; const r = cloud.box.getBoundingClientRect(); return { f: cloud.f, covered: cloud.covered, shown: cloud.box.style.display !== 'none', loaded: !!cloud.img.naturalWidth, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; },
+      cloudAt(i, f, dir = 1) { const c = cloudOf(i); if (c) drawCloud(stops[i].cloud, f, dir); },
       // the overhead now (for checking), and held at p
       get overhead() { const o = over; if (!o) return null; const b = o.parts.hawk.getBoundingClientRect(), t = o.parts.terrain.getBoundingClientRect();
         return { p: o.p, shown: o.shown && o.box.style.display !== 'none', loaded: [...o.box.querySelectorAll('img')].every(i => i.naturalWidth > 0),

@@ -2924,13 +2924,14 @@ const Intro = (() => {
   const cutAt = i => !!pick().script.stops[Math.min(i, NAME)].cut, CUT_OUT = 550 + 200, CUT_IN = 750; // (out, then a moment all black)
   // two stops beside each other in one scene, joined by the later one's sweep (EMVORI's 01 and 02): the camera slides from
   // the one to the other behind a near rock, never through black
-  const joined = (a, b) => Math.abs(a - b) === 1 && Math.max(a, b) <= NAME && !!pick().script.stops[Math.max(a, b)].sweep;
+  // (or by its cloud, EMVORI's 04 and 05: two scenes, one passing into the other behind a cloud, the camera not travelling)
+  const joined = (a, b) => Math.abs(a - b) === 1 && Math.max(a, b) <= NAME && !!(pick().script.stops[Math.max(a, b)].sweep || pick().script.stops[Math.max(a, b)].cloud);
   const cutBetween = (a, b) => !joined(a, b) && (cutAt(a) || cutAt(b));
   // (the stops of one scene joined by sweeps, the one at i among them: they keep one picture height and one place for
   // their words)
   const joinedGroup = i => { const ss = pick().script.stops; let a = i, b = i; while (a > 0 && joined(a - 1, a)) a--; while (b < NAME && joined(b, b + 1)) b++; return ss.slice(a, b + 1); };
   // the last stop the camera may glide to from the start, the stop before the first cut (autoplay goes on from it by one)
-  const glideEnd = start => { const k = pick().script.stops.findIndex((st, i) => i > start && (st.cut || st.sweep)); return k > start ? k - 1 : NAME; };
+  const glideEnd = start => { const k = pick().script.stops.findIndex((st, i) => i > start && (st.cut || st.sweep || st.cloud)); return k > start ? k - 1 : NAME; };
   // the weather in front as the camera moves: each stop's snow and mist (shown or not), faded between stops by where the
   // camera is across; the snow and mist tiles drift with the camera, each at its own share of it (data-f), within one
   // tile of their pattern (data-tile), so they never run out
@@ -2983,9 +2984,13 @@ const Intro = (() => {
       const was = copy.textContent;
       content.style.alignSelf = 'start';
       // (measured with the stop's own words in, not the ones still shown from the stop before; with the longest words of
-      // the stops joined to it, so the picture and the words keep their place from the one to the other)
+      // the stops joined to it, so the picture and the words keep their place from the one to the other; of a stop
+      // reached under a cloud, a scene of its own, only what's told as the cloud passes: its first sentence)
       let full = 0, tall = 0;
-      for (const other of joinedGroup(Math.min(i, NAME))) { copy.textContent = other.text; full = Math.max(full, copy.offsetHeight); tall = Math.max(tall, content.offsetHeight); }
+      for (const other of joinedGroup(Math.min(i, NAME))) {
+        copy.textContent = other.cloud && other.beats ? other.beats[0].text : other.text;
+        full = Math.max(full, copy.offsetHeight); tall = Math.max(tall, content.offsetHeight);
+      }
       const rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
       copy.textContent = was; copy.style.minHeight = `${full}px`;
       content.style.alignSelf = '';
@@ -3049,6 +3054,16 @@ const Intro = (() => {
       const dest = to < from && pano.stop(to).looks && pano.stop(to).looks.end ? pano.stop(to).looks.end : target;
       split(to);
       if (still()) { pano.place(dest); pano.state(to); land(); return; }
+      // (through a cloud: the camera put at the other stop beneath it once it covers the picture, and that stop's words
+      // told from there, as the cloud drifts on off the picture)
+      if (pick().script.stops[Math.max(from, to)].cloud) {
+        box.classList.add('moving', 'si-sweep');
+        pano.prepare(to).then(() => {
+          if (turn !== landing) return;
+          pano.cross(Math.max(from, to), to > from ? 1 : -1, () => { if (turn !== landing) return; pano.place(dest); pano.state(to); box.classList.remove('si-sweep'); land(); });
+        });
+        return;
+      }
       box.classList.add('moving', 'si-sweep');
       pano.prepare(to).then(() => {
         if (turn !== landing) return;
