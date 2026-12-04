@@ -1,0 +1,107 @@
+{
+  "world": [
+    4096,
+    2048
+  ],
+  "duration": 64.342,
+  "fragments": [
+    "Lang geleden kende Emvori vrede.",
+    "Mijn broers, Narevima en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden.",
+    "Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.",
+    "Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen.",
+    "Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren.",
+    "Als dank schonk ze me een havik.",
+    "Dazek had van haar een leeuw gekregen, Borzun.",
+    "Esku een raaf, Kesru.",
+    "Ieder dier droeg iets van haar levenskracht."
+  ],
+  "onsets": [
+    0,
+    3.2,
+    9.4,
+    20,
+    27,
+    40.426,
+    49.474,
+    57.742,
+    60.942
+  ],
+  "assets": [
+    "assets/far.webp",
+    "assets/mid.webp",
+    "assets/opening.webp",
+    "assets/homecoming.png",
+    "assets/gifts.png",
+    "assets/rock.png"
+  ],
+  "factors": [
+    0.2,
+    0.55,
+    1
+  ],
+  "camera_keyframes": [
+    [
+      0,
+      220
+    ],
+    [
+      14,
+      620
+    ],
+    [
+      20,
+      1700
+    ],
+    [
+      34.426,
+      1950
+    ],
+    [
+      40.426,
+      2110
+    ],
+    [
+      49.474,
+      2790
+    ],
+    [
+      57.742,
+      3720
+    ],
+    [
+      64.342,
+      3880
+    ]
+  ],
+  "reference_camera": 220,
+  "homecoming_offset": 1400,
+  "cover_interval": [
+    14,
+    20
+  ],
+  "foreground_switch": 17,
+  "stage": "Motion and style prototype",
+  "notes": [
+    "The opening sky and green valley are reused byte-for-byte, with one continuous camera and stable picture area.",
+    "Homecoming foreground is regenerated to match the opening style and placed at x offset 1400.",
+    "One rock crossing temporarily covers the scene; foreground state changes under the opaque central backing.",
+    "The first narration references Narevima by name to reflect the approved lover relationship. Other text is carried from the previous draft.",
+    "This prototype does not establish a final full-intro rewritten narration.",
+    "Three persistent world depth planes plus a temporary near foreground occluder.",
+    "The interactive drag scrubs the continuous sequence in this review tool.",
+    "Actual browser and iPhone checks remain to be completed."
+  ],
+  "gift_offset": 1950,
+  "cuts": [
+    [
+      14,
+      17,
+      20
+    ],
+    [
+      34.426,
+      37.426,
+      40.426
+    ]
+  ]
+}

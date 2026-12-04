@@ -1,0 +1,106 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EMVORI - Doorlopende proef — stop 01 tot en met 03</title><style>
+:root{color-scheme:dark;--ink:#f4eedf;--gold:#c7ac76;--muted:#a9b5b3;--bg:#10232a}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg)}body{font-family:Arial,Helvetica,sans-serif;color:var(--ink)}button,select,input{font:inherit}button,select{color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.app{height:100svh;min-height:500px;display:flex;flex-direction:column;overflow:hidden}.toolbar{flex:0 0 clamp(40px,10.25vw,72px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3.8vw,27px);gap:8px;background:#10232a;font-size:clamp(10px,2.55vw,18px);letter-spacing:.1em;color:var(--muted)}.toolbar strong{color:var(--gold);font-weight:500;white-space:nowrap}.toolbar select{width:clamp(132px,35vw,245px);min-height:32px;background:transparent;border:0;text-align:right;font-size:clamp(11px,2.8vw,20px);color:var(--ink);letter-spacing:0}.toolbar option{background:var(--bg)}.body{flex:1;min-height:0;display:flex;flex-direction:column}.scene{position:relative;overflow:hidden;flex:0 1 min(56svh,121.95vw);min-height:120px;background:#263f46}.scene img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;pointer-events:none}.occluder{position:absolute;inset:0 auto 0 0;width:120%;height:100%;background:#29312f;clip-path:polygon(5% 0,95% 0,100% 35%,97% 70%,100% 100%,0 100%,3% 60%,0 20%);pointer-events:none;will-change:transform;visibility:hidden}.state-cover{position:absolute;inset:0;background:#111b20;opacity:0;pointer-events:none}.reader{flex:1;min-height:clamp(300px,76.9vw,554px);display:flex;flex-direction:column;padding:clamp(17px,4.35vw,31px) clamp(22px,5.64vw,40px) max(clamp(12px,3.1vw,22px),env(safe-area-inset-bottom));background:linear-gradient(130deg,#172e34,#10232a 75%);border-top:1px solid #c7ac7644}.label{margin:0 0 clamp(15px,3.85vw,27px);font-size:clamp(10px,2.55vw,18px);letter-spacing:.18em;color:var(--gold);text-transform:uppercase}#narration{font-family:Georgia,'Times New Roman',serif;font-size:clamp(18px,4.72vw,34px);line-height:1.5;margin:0;letter-spacing:.005em;max-width:42ch;text-wrap:pretty}.controls{margin-top:auto;padding-top:clamp(13px,3.3vw,24px)}.scrub{display:flex;align-items:center;gap:12px;font-size:clamp(10px,2.55vw,18px);color:var(--muted)}input[type=range]{accent-color:var(--gold);flex:1;min-width:0;height:22px;margin:0;cursor:pointer}.buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.transport{display:flex;gap:clamp(12px,3.1vw,22px);align-items:center}.transport button{min-width:clamp(44px,11.3vw,80px);height:clamp(44px,11.3vw,80px);border:0;background:none;color:var(--ink);font-size:clamp(25px,6.4vw,46px);line-height:1}.transport .play{font-size:clamp(15px,3.85vw,27px);letter-spacing:.08em}.play svg{width:clamp(18px,4.7vw,34px);height:clamp(18px,4.7vw,34px);fill:currentColor;display:block;margin:auto}.speed{background:transparent;color:var(--gold);border:1px solid #c7ac7666;border-radius:4px;padding:8px;min-height:40px;font-size:clamp(12px,3.1vw,22px)}.speed option{background:var(--bg)}.status{font-size:clamp(10px,2.55vw,18px);color:var(--muted);max-width:22ch;line-height:1.35}#loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);z-index:4;font-size:16px}#loading[hidden]{display:none}
+@media(max-height:700px) and (max-width:600px){.reader{padding-top:14px;min-height:300px}.label{margin-bottom:10px}#narration{font-size:18px;line-height:1.43}.controls{padding-top:8px}.buttons{margin-top:0}}
+@media(min-width:650px) and (min-aspect-ratio:6/5){.app{min-height:320px}.toolbar{flex-basis:44px;font-size:12px}.toolbar select{font-size:13px;width:280px}.body{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,32vw,460px)}.scene{width:100%;height:100%;min-height:0}.reader{min-height:0;height:100%;border-top:0;border-left:1px solid #c7ac7644;padding:30px}.label{font-size:11px;margin-bottom:24px}#narration{font-size:21px}.scrub,.status{font-size:11px}.transport button{min-width:44px;height:44px;font-size:28px}.transport .play{font-size:15px}.speed{font-size:13px}.controls{padding-top:20px}}
+@media(max-height:600px) and (min-aspect-ratio:6/5){.toolbar{flex-basis:36px}.reader{padding:18px}.label{margin-bottom:12px}#narration{font-size:18px;line-height:1.43}.controls{padding-top:8px}.status{font-size:10px}}
+@media(max-width:649px) and (max-height:520px){.app{min-height:0;overflow:auto}.body{display:grid;grid-template-columns:1fr 1fr}.scene{height:100%;min-height:0}.reader{min-height:0;padding:12px}.label{margin-bottom:6px}#narration{min-height:0;font-size:16px}.controls{padding-top:2px}.transport{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.toolbar button{background:transparent;border:1px solid #c7ac7666;border-radius:4px;padding:7px 10px;color:#f3eee1;font-size:inherit;min-height:32px}.scene{touch-action:pan-y}.scene img{pointer-events:none}.toolbar strong{font-size:clamp(10px,2.4vw,16px)}
+.reader{min-height:290px}#narration{min-height:8em} .scene{flex:0 1 min(50svh,95vw)}.status{max-width:18ch}
+@media(min-width:650px) and (min-aspect-ratio:6/5){.reader{min-height:0}#narration{min-height:0}}
+
+#rockGroup{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}#rockGroup img{width:100%;height:100%;inset:0}.rock-backing{position:absolute;left:15%;right:15%;top:0;bottom:0;background:#687065}
+</style></head><body><main class="app"><header class="toolbar"><strong>EMVORI · DOORLOPENDE PROEF</strong><button id="depth" aria-pressed="true">Diepte aan</button></header><div class="body"><section class="scene" aria-label="Three-layer panorama; drag to explore"><img id="far" alt="Distant sky and mountains"><img id="mid" alt="Valley, river and settlements"><img id="front" alt="Dazek, Esku, Narevima en Tyvu op de rots"><img id="home" alt="Narevima luistert naar Tyvu"><img id="gifts" alt="Narevima en Tyvu met de havik, Dazek met Borzun en Esku met Kesru"><div id="rockGroup" aria-hidden="true"><div class="rock-backing"></div><img id="rock" alt=""></div><div id="loading">Scène laden…</div></section><section class="reader"><p class="label">The Broken Seal</p><p id="narration"></p><div class="controls"><div class="scrub"><span id="time">0:00</span><input id="seek" type="range" min="0" max="64.342" step="0.01" value="0" aria-label="Camera position"><span>1:04</span></div><div class="buttons"><div class="transport"><button id="reset" aria-label="Replay">↺</button><button id="play" class="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3L22 12L6 21Z"/></svg></button><button id="next" aria-label="Next text">›</button></div><span class="status">Sleep om te kijken</span></div></div></section></div></main><script type="application/json" id="data">{"world": [4096, 2048], "duration": 64.342, "fragments": ["Lang geleden kende Emvori vrede.", "Mijn broers, Narevima en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden.", "Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.", "Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen.", "Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren.", "Als dank schonk ze me een havik.", "Dazek had van haar een leeuw gekregen, Borzun.", "Esku een raaf, Kesru.", "Ieder dier droeg iets van haar levenskracht."], "onsets": [0, 3.2, 9.4, 20, 27, 40.426, 49.474, 57.742, 60.942], "assets": ["assets/far.webp", "assets/mid.webp", "assets/opening.webp", "assets/homecoming.png", "assets/gifts.png", "assets/rock.png"], "factors": [0.2, 0.55, 1], "camera_keyframes": [[0, 220], [14, 620], [20, 1700], [34.426, 1950], [40.426, 2110], [49.474, 2790], [57.742, 3720], [64.342, 3880]], "reference_camera": 220, "homecoming_offset": 1400, "cover_interval": [14, 20], "foreground_switch": 17, "stage": "Motion and style prototype", "notes": ["The opening sky and green valley are reused byte-for-byte, with one continuous camera and stable picture area.", "Homecoming foreground is regenerated to match the opening style and placed at x offset 1400.", "One rock crossing temporarily covers the scene; foreground state changes under the opaque central backing.", "The first narration references Narevima by name to reflect the approved lover relationship. Other text is carried from the previous draft.", "This prototype does not establish a final full-intro rewritten narration.", "Three persistent world depth planes plus a temporary near foreground occluder.", "The interactive drag scrubs the continuous sequence in this review tool.", "Actual browser and iPhone checks remain to be completed."], "gift_offset": 1950, "cuts": [[14, 17, 20], [34.426, 37.426, 40.426]]}</script><script>
+'use strict';
+const data=JSON.parse(document.querySelector('#data').textContent);
+const scene=document.querySelector('.scene');
+const pictures=['far','mid','front','home','gifts','rock'].map(id=>document.getElementById(id));
+const rockGroup=document.querySelector('#rockGroup');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let time=0,playing=false,previous=0,ready=false,depth=true;
+const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+const smooth=value=>{value=clamp(value,0,1);return value*value*(3-2*value);};
+data.assets.forEach((src,i)=>{pictures[i].src=src;});
+function cameraAt(t){
+  const keys=data.camera_keyframes;
+  for(let i=1;i<keys.length;i++){
+    const [end,target]=keys[i],[start,from]=keys[i-1];
+    if(t<=end)return from+(target-from)*smooth((t-start)/(end-start));
+  }
+  return keys[keys.length-1][1];
+}
+function fragmentAt(t){
+  let index=0;
+  for(let i=1;i<data.onsets.length;i++)if(t>=data.onsets[i])index=i;
+  return index;
+}
+function draw(){
+  if(!ready)return;
+  const width=scene.clientWidth,height=scene.clientHeight;
+  const scale=reduced.matches?Math.min(width/4096,height/2048):Math.max(width/4096,height/2048);
+  const viewWidth=width/scale;
+  const limit=Math.max(0,4096-viewWidth);
+  const start=Math.min(220,limit);
+  const authored=cameraAt(time);
+  const [cutStart,cutMiddle,cutEnd]=data.cuts[1];
+  const before=clamp(authored,start,limit);
+  const after=clamp(authored,data.gift_offset,data.gift_offset+limit);
+  const blend=smooth((time-cutStart)/(cutEnd-cutStart));
+  const camera=reduced.matches?0:before+(after-before)*blend;
+  const stage=time>=cutMiddle?2:time>=data.cuts[0][1]?1:0;
+  const centerX=reduced.matches?(width-4096*scale)/2:0;
+  const y=(height-2048*scale)/2;
+  const positions=[];
+  pictures.slice(0,5).forEach((image,i)=>{
+    const factor=i<2&&depth&&!reduced.matches?data.factors[i]:1;
+    const offset=i===4?data.gift_offset:i===3?data.homecoming_offset:0;
+    const projected=start+(camera-start)*factor;
+    const left=reduced.matches?offset:i<2
+      ?clamp(projected,0,limit)
+      :clamp(projected,offset,offset+limit);
+    const requestedLeft=i===3&&!reduced.matches?clamp(projected,0,offset+limit):left;
+    image.style.width=`${4096*scale}px`;
+    image.style.height=`${2048*scale}px`;
+    image.style.transform=`translate(${centerX+(offset-requestedLeft)*scale}px,${y}px)`;
+    positions.push({factor,left:requestedLeft,offset});
+  });
+  pictures.slice(2,5).forEach((image,index)=>{image.style.visibility=index===stage?'visible':'hidden';});
+  const cut=data.cuts.find(([from,,to])=>time>=from&&time<=to);
+  const active=!reduced.matches&&Boolean(cut);
+  rockGroup.style.visibility=active?'visible':'hidden';
+  const rockScale=Math.max(width*1.7/1774,height/887);
+  const rockWidth=1774*rockScale,rockHeight=887*rockScale;
+  const progress=cut?smooth((time-cut[0])/(cut[2]-cut[0])):0;
+  const rockX=width+20-(width+rockWidth+40)*progress;
+  rockGroup.style.width=`${rockWidth}px`;
+  rockGroup.style.height=`${rockHeight}px`;
+  pictures[5].style.transform=cut===data.cuts[1]?'scaleX(-1) translateX(-100%)':'';
+  rockGroup.style.transform=`translate(${rockX}px,${(height-rockHeight)/2}px)`;
+  const covered=active&&rockX+.15*rockWidth<=0&&rockX+.85*rockWidth>=width;
+  document.querySelector('#narration').textContent=reduced.matches?data.fragments.slice(...[[0,3],[3,5],[5,9]][stage]).join(' '):data.fragments[fragmentAt(time)];
+  document.querySelector('#seek').value=time;
+  document.querySelector('#time').textContent=`${Math.floor(time/60)}:${String(Math.floor(time)%60).padStart(2,'0')}`;
+  document.querySelector('#play').setAttribute('aria-label',playing?'Pause':'Play');
+  document.querySelector('#play').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M6 4H10V20H6ZM14 4H18V20H14Z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 3L22 12L6 21Z"/></svg>';
+  window.previewState={time,camera,scale,limit,positions,stage,covered,rock:{x:rockX,width:rockWidth,active},reduced:reduced.matches};
+}
+function setTime(value){time=clamp(value,0,data.duration);playing=false;previous=0;draw();}
+function play(){if(time>=data.duration)time=0;playing=!playing;previous=0;draw();}
+document.querySelector('#play').onclick=play;
+document.querySelector('#reset').onclick=()=>setTime(0);
+document.querySelector('#seek').oninput=event=>setTime(+event.target.value);
+document.querySelector('#next').onclick=()=>setTime(reduced.matches?((time<20?20:time<40.426?40.426:data.duration)):(data.onsets.find(value=>value>time+.001)??data.duration));
+document.querySelector('#depth').onclick=()=>{depth=!depth;document.querySelector('#depth').textContent=depth?'Diepte aan':'Diepte uit';document.querySelector('#depth').setAttribute('aria-pressed',String(depth));draw();};
+let drag=null;
+scene.onpointerdown=event=>{if(!ready)return;playing=false;drag={x:event.clientX,time};scene.setPointerCapture(event.pointerId);};
+scene.onpointermove=event=>{if(!drag)return;time=clamp(drag.time+(drag.x-event.clientX)/scene.clientWidth*12,0,data.duration);draw();};
+scene.onpointerup=scene.onpointercancel=()=>{drag=null;};
+new ResizeObserver(draw).observe(scene);
+reduced.addEventListener('change',draw);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;previous=0;}});
+function tick(now){if(playing&&ready){if(previous)time=Math.min(data.duration,time+Math.min(.1,(now-previous)/1000));if(time>=data.duration)playing=false;draw();}previous=now;requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+Promise.all(pictures.map(image=>image.decode())).then(()=>{ready=true;document.querySelector('#loading').hidden=true;draw();}).catch(()=>{document.querySelector('#loading').textContent='De beeldlagen konden niet worden geladen.';});
+window.EMVORI={setTime,play,state:()=>window.previewState,ready:()=>ready};
+</script></body></html>
