@@ -1,0 +1,59 @@
+{
+  "scene": 2,
+  "title": "Tyvu — coming home",
+  "source": "Scene 02 from EMVORI_Complete_Animatic_Review.zip, approved storyboard image embedded in HTML",
+  "source_native_size": [
+    1022,
+    508
+  ],
+  "source_sha256": "ca2842c083b97682bcbfe8b0f3e5a97e166930d677b677b2d2af59da24cff1d5",
+  "world": [
+    1780,
+    883
+  ],
+  "camera_reference": 180,
+  "camera_bounds": [
+    180,
+    260
+  ],
+  "duration_seconds": 13.426,
+  "fragments": [
+    "Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen.",
+    "Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren."
+  ],
+  "fragment_change_seconds": 6.486,
+  "layers": [
+    {
+      "file": "assets/far.png",
+      "factor": 0.2,
+      "native_size": [
+        1780,
+        883
+      ]
+    },
+    {
+      "file": "assets/mid.png",
+      "factor": 0.55,
+      "native_size": [
+        1780,
+        883
+      ]
+    },
+    {
+      "file": "assets/foreground.png",
+      "factor": 1,
+      "native_size": [
+        1780,
+        883
+      ]
+    }
+  ],
+  "production_notes": [
+    "Foreground alpha extraction and hidden landscape reconstruction use image generation. They are derived assets, not a byte-identical decomposition.",
+    "No claim of native 4K. The approved source is a storyboard crop.",
+    "The foreground keeps characters, supporting rock and contact shadows on one plane.",
+    "No independent character animation or particle effects.",
+    "Reduced motion shows both text fragments and moves all planes together.",
+    "Actual iPhone/PWA performance has not been measured."
+  ]
+}

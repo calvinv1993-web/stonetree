@@ -1,0 +1,130 @@
+{
+  "alpha": [
+    {
+      "file": "far.png",
+      "size": [
+        1780,
+        883
+      ],
+      "mode": "RGB",
+      "alpha_min_max": [
+        255,
+        255
+      ],
+      "transparent_pixels": 0
+    },
+    {
+      "file": "mid.png",
+      "size": [
+        1780,
+        883
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_pixels": 421027
+    },
+    {
+      "file": "foreground.png",
+      "size": [
+        1780,
+        883
+      ],
+      "mode": "RGBA",
+      "alpha_min_max": [
+        0,
+        255
+      ],
+      "transparent_pixels": 635995
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": [
+        375,
+        667
+      ],
+      "estimated_picture": [
+        375,
+        333.5
+      ],
+      "camera_bounds": [
+        180,
+        260
+      ],
+      "layer_bounds_within_image": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "estimated_picture": [
+        390,
+        370.5
+      ],
+      "camera_bounds": [
+        180,
+        260
+      ],
+      "layer_bounds_within_image": true
+    },
+    {
+      "viewport": [
+        428,
+        926
+      ],
+      "estimated_picture": [
+        428,
+        406.59999999999997
+      ],
+      "camera_bounds": [
+        180,
+        260
+      ],
+      "layer_bounds_within_image": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "estimated_picture": [
+        514,
+        354
+      ],
+      "camera_bounds": [
+        180,
+        260
+      ],
+      "layer_bounds_within_image": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "estimated_picture": [
+        980,
+        856
+      ],
+      "camera_bounds": [
+        180,
+        260
+      ],
+      "layer_bounds_within_image": true
+    }
+  ],
+  "geometry_method": "Analytic bounds using expected reference picture rectangles; actual browser layout unverified.",
+  "browser_tests_passed": false,
+  "browser_blocker": "Chromium executable unavailable; download requests returned HTTP 403.",
+  "video": "Reference video renders the same layers and camera factors at 24 fps. Video text is outside the picture.",
+  "actual_iphone_pwa_tested": false,
+  "source_text_verified": true,
+  "visual_notes": [
+    "Hidden background areas reconstructed. Foreground extraction is generated and may change fine painted details.",
+    "Portrait framing widened after inspecting the first video composite."
+  ]
+}

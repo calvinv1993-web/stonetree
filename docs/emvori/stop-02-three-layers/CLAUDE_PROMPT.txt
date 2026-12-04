@@ -1,0 +1,7 @@
+Review this isolated stop-02 package before integration. Read README.md and Layer_Manifest.json, compare Approved_Storyboard_Reference.jpg with the moving preview, and inspect QA_Report.json.
+
+Use the existing EMVORI intro code in js/story-emvori.js and the existing panorama engine. Integrate only stop 02 after the approved three-plane stop 01. Use the supplied layer factors, shared world coordinates, camera bounds and official words. Keep both faces visible on phones, and the text outside the illustration. Keep character figures, rock and contact shadows on one plane. The same three-plane behavior and exploration gesture as the approved opening applies here. Use the existing intro navigation and reading behavior. Respect reduced motion.
+
+The assets derive from the approved storyboard composition. Hidden terrain was reconstructed and alpha extraction was generated, so compare character edges, faces and landmarks visually. These are native 1780 x 883 derived layers from a 1022 x 508 storyboard crop. Report those limits accurately. Run repository-required checks and existing panorama tests. Measure actual iPhone/PWA performance before making device-performance claims.
+
+Commit a focused reversible change for review.
