@@ -67,6 +67,20 @@ const EMVORI_OPEN = EMVORI_AMA + 407.48, EMVORI_OPEN_K = 724 / 2048, EMVORI_OPEN
 const EMVORI_OPEN_WAITS = [3200, 6200], EMVORI_OPEN_HOLD = 4600, EMVORI_OPEN_MS = 3200 + 6200 + 4600;
 const EMVORI_HOME_X = EMVORI_OPEN + 1400 * EMVORI_OPEN_K, EMVORI_SWEEP_MS = 6000;
 const EMVORI_HOME_WAIT = 7000, EMVORI_HOME_HOLD = 7426, EMVORI_HOME_MS = 7000 + 7426;
+// Then on to stop 03 the same way (docs/emvori/continuous-01-03, its manifest's second cut, 34.4 to 40.4 s): the same rock,
+// mirrored, crossing as the camera slides on from 1950 to 2110, the foreground changed under it half way; stop 03's
+// foreground, the three gifts (a new painting, 1774 x 887: Narevima and Tyvu with the hawk on the left, Dazek and Borzun
+// in the middle, Esku and Kesru on the right; kept pixel for pixel as lossless WebP), on the same rectangle moved x 1950
+// on, past the opening's own edge (the world reaches that far; the far distance and the valley, where they'd show their
+// own edge, keep with the camera). Its camera, timed as the manifest's (each way a smoothstep, its fragments at 0, 9.048,
+// 17.316 and 20.516 s): on the hawk with Narevima and Tyvu as the first is told, arriving at Dazek and Borzun as he's
+// named, at Esku and Kesru as he's named, then a little on until the end. Framed on the figures' middles (the sequence's
+// x, its 4096 pixels: Narevima, the hawk and Tyvu 2925, Dazek and the lion 4450, Esku and the raven 5450, the end 5530),
+// not on the manifest's left edges (2110, 2790, 3720, 3880), which on a phone's narrower view left the lion's head and
+// the raven out; a wide screen, which sees the whole family, travels less.
+const EMVORI_SEQ = x => EMVORI_OPEN + x * EMVORI_OPEN_K; // (a place in the continuous sequence's pixels)
+const EMVORI_GIFT_X = EMVORI_SEQ(1950);
+const EMVORI_GIFT_WAITS = [9048, 8268, 3200], EMVORI_GIFT_END = 6600, EMVORI_GIFT_HOLD = 6600 - 3200 + 3000;
 // stop 03: the framings of its gifts, as the package's portrait views: the hawk with Narevima and Tyvu (0.69, a little left of the
 // package's 0.73, so Narevima's face is in view on a phone), Dazek and the
 // lion, Esku and the raven
@@ -88,7 +102,7 @@ const EMVORI_RETURN_PATH = [[0.0,4960.0,225.0,26.0,'g'],[0.0203,4940.0,201.2,31.
 const EMVORI_HAWK_PATH = [[3969.0,596.0,1152.0],[3969.3,584.1,1120.3],[3970.2,572.0,1088.4],[3971.6,559.7,1056.3],[3973.6,547.1,1024.1],[3976.1,534.4,991.7],[3979.0,521.5,959.1],[3982.4,508.4,926.4],[3986.2,495.1,893.4],[3990.4,481.6,860.3],[3995.0,467.9,827.1],[3999.8,454.0,793.6],[4005.0,440.0,760.0],[4013.7,425.5,725.0],[4028.5,410.3,687.9],[4048.6,394.6,649.2],[4073.1,378.5,609.5],[4101.0,362.1,569.4],[4131.7,345.6,529.4],[4164.0,329.1,490.3],[4197.2,312.8,452.4],[4230.4,296.7,416.6],[4262.8,281.0,383.2],[4293.3,265.8,352.9],[4321.2,251.3,326.3],[4345.6,237.6,303.9],[4366.8,224.2,285.1],[4387.1,210.0,267.3],[4406.5,195.2,250.5],[4425.2,180.2,234.6],[4443.4,165.1,219.6],[4461.2,150.4,205.5],[4478.5,136.3,192.2],[4495.7,123.2,179.7],[4512.7,111.2,167.9],[4529.7,100.8,157.0],[4546.9,92.1,146.7],[4564.2,85.6,137.2],[4581.9,81.4,128.3],[4600.0,80.0,120.0],[4618.6,80.4,112.3],[4637.4,81.6,105.0],[4656.5,83.4,98.1],[4675.6,85.9,91.7],[4694.8,88.8,85.7],[4713.8,92.3,80.0],[4732.6,96.1,74.7],[4751.0,100.2,69.8],[4769.1,104.6,65.1],[4786.6,109.1,60.8],[4803.6,114.1,56.7],[4820.4,120.6,52.8],[4836.9,128.4,48.9],[4853.2,137.3,45.3],[4869.3,147.4,41.8],[4885.1,158.5,38.5],[4900.6,170.5,35.5],[4915.9,183.2,32.7],[4930.9,196.6,30.1],[4945.6,210.6,27.9],[4960.0,225.0,26.0]];
 const STORY_EMVORI = {
   manifest: {
-    world: [EMVORI_OPEN + EMVORI_OPEN_W, 724],
+    world: [EMVORI_GIFT_X + EMVORI_OPEN_W, 724],
     view: 724,
     parallax: 'stops',
     layers: {
@@ -120,20 +134,27 @@ const STORY_EMVORI = {
         // stops 01 and 02, one valley: three planes on one rectangle, each with its own depth (depth.factor, from stop 01's
         // camera, all the way to stop 02's end: through): the sky and far mountains (opaque) and the green valley with its
         // river and villages, at both stops; in front the four (Dazek, Esku, Narevima, Tyvu) on their terrace at stop 01,
-        // Narevima and Tyvu on their rock at stop 02 (moved x 1400 on, cut at the scene's edge), changed at once (instant)
+        // Narevima and Tyvu on their rock at stop 02 (moved x 1400 on), changed at once (instant)
         // while the near rock covers the whole picture (the stop's sweep), never both at a time
         { id: 'emvori-opening-far', src: 'ui/story/emvori/opening-far.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 1, cover: true,
-          untilStop: 1, instant: true, depth: { factor: 0.2, stop: 0, through: 1 } },
+          untilStop: 2, instant: true, depth: { factor: 0.2, stop: 0, through: 2 } },
         { id: 'emvori-opening-mid', src: 'ui/story/emvori/opening-mid.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 2,
-          untilStop: 1, instant: true, depth: { factor: 0.55, stop: 0, through: 1 } },
+          untilStop: 2, instant: true, depth: { factor: 0.55, stop: 0, through: 2 } },
         { id: 'emvori-opening-front', src: 'ui/story/emvori/opening-front.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
           untilStop: 0, instant: true },
         { id: 'emvori-homecoming-front', src: 'ui/story/emvori/continuous-homecoming.webp', x: EMVORI_HOME_X, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
-          fromStop: 1, untilStop: 1, instant: true, clip: [EMVORI_OPEN, 0, EMVORI_OPEN_W, 724] },
-        // stop 03's gifts: all four, the lion, the raven and the hawk on Tyvu's arm (at three quarters of its pixels: 2000
-        // x 2400 a half, on the same canvas), through stop 04's talk until "Ik hief mijn arm"
-        { id: 'emvori-gifts-left', src: 'ui/story/emvori/gifts-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 3, untilBeat: 'raise' },
-        { id: 'emvori-gifts-right', src: 'ui/story/emvori/gifts-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 2, untilStop: 3, untilBeat: 'raise' },
+          fromStop: 1, untilStop: 1, instant: true, hold: true },
+        // stop 03's three gifts, moved x 1950 on (beyond the opening's rectangle: the world goes on there), changed the
+        // same way under the rock. Both foregrounds keep with the camera rather than show their own edge (hold: a wide
+        // view, at stop 02 or on the way, would otherwise see the ground of their rock end in a straight line), as the
+        // sequence's own preview holds them
+        { id: 'emvori-continuous-gifts', src: 'ui/story/emvori/continuous-gifts.webp', x: EMVORI_GIFT_X, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
+          fromStop: 2, untilStop: 2, instant: true, hold: true },
+        // the earlier gifts picture (the owner's stop-03 package): all four, the lion, the raven and the hawk on Tyvu's arm
+        // (at three quarters of its pixels: 2000 x 2400 a half, on the same canvas), now only behind stop 04's talk, until
+        // "Ik hief mijn arm" (stop 03 itself is in the continuous valley above)
+        { id: 'emvori-gifts-left', src: 'ui/story/emvori/gifts-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 3, untilStop: 3, untilBeat: 'raise' },
+        { id: 'emvori-gifts-right', src: 'ui/story/emvori/gifts-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 3, untilStop: 3, untilBeat: 'raise' },
         // stop 04's release: all four, the lion and the raven, Tyvu's arm raised, no hawk on it (as the gifts), from
         // "Ik hief mijn arm"
         { id: 'emvori-release-left', src: 'ui/story/emvori/release-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 3, untilStop: 3, beat: 'raise' },
@@ -192,7 +213,7 @@ const STORY_EMVORI = {
       // sliding on from stop 01 without a break (sweep: the near rock crossing the picture, the foreground changed under
       // it; back the same way), then travelling slowly from x 1700 to 1950 as it's told; the picture's height and the
       // words' place as at stop 01 (split: room kept for the longer of the two stops' words); a swipe to look around.
-      // Through black on to the valley.
+      // On to stop 03 the same way (its sweep).
       { title: 'Tyvu', at: [EMVORI_OPEN + 1700 * EMVORI_OPEN_K, 362], edge: 'left', looks: { end: [EMVORI_OPEN + 1950 * EMVORI_OPEN_K, 362] },
         frame: [EMVORI_OPEN, 0, EMVORI_OPEN_W, 724], cut: true, split: true, explore: true, snow: false, mist: false,
         sweep: { ms: EMVORI_SWEEP_MS, src: 'ui/story/emvori/continuous-rock.webp', size: [1774, 887], solid: [0.15, 0.85], fill: '#687065' },
@@ -201,16 +222,20 @@ const STORY_EMVORI = {
           { text: 'Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen.', look: 'end', ms: EMVORI_HOME_MS, travel: true },
           { text: ' Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren.', wait: EMVORI_HOME_WAIT, hold: EMVORI_HOME_HOLD },
         ] },
-      // 03, the three gifts (the official words, unchanged), told a sentence at a time: the camera on the hawk, then
-      // gently to the lion and to the raven as they're named, and back to the hawk (each look over ms)
-      { title: 'Drie geschenken', at: [EMVORI_HAWK * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
-        looks: { lion: [EMVORI_LION * EMVORI_W, 362], raven: [EMVORI_RAVEN * EMVORI_W, 362], hawk: [EMVORI_HAWK * EMVORI_W, 362] },
+      // 03, the three gifts (the words of the continuous sequence's manifest, in its four fragments): in the same valley,
+      // the camera sliding on from stop 02 without a break (sweep: the same rock, mirrored, the foreground changed under
+      // it; back the same way), then travelling as it's told, the hawk with Narevima and Tyvu, Dazek and Borzun, Esku and
+      // Kesru each in view in turn as they're named; the picture's height and the words' place as at stops 01 and 02. A
+      // swipe to look around. Through black on to stop 04 (cut).
+      { title: 'Drie geschenken', at: [EMVORI_SEQ(2925), 362], looks: { borzun: [EMVORI_SEQ(4450), 362], kesru: [EMVORI_SEQ(5450), 362], end: [EMVORI_SEQ(5530), 362] },
+        frame: [EMVORI_GIFT_X, 0, EMVORI_OPEN_W, 724], cut: true, split: true, explore: true, snow: false, mist: false,
+        sweep: { ms: EMVORI_SWEEP_MS, src: 'ui/story/emvori/continuous-rock.webp', size: [1774, 887], solid: [0.15, 0.85], fill: '#687065', flip: true },
         text: 'Als dank schonk ze me een havik.\n\nDazek had van haar een leeuw gekregen, Borzun. Esku een raaf, Kesru. Ieder dier droeg iets van haar levenskracht.',
         beats: [
-          { text: 'Als dank schonk ze me een havik.' },
-          { text: '\n\nDazek had van haar een leeuw gekregen, Borzun.', look: 'lion', ms: 2800, wait: 3200 },
-          { text: ' Esku een raaf, Kesru.', look: 'raven', ms: 2000, wait: 4600 },
-          { text: ' Ieder dier droeg iets van haar levenskracht.', look: 'hawk', ms: 3000, wait: 3400, hold: 4500 },
+          { text: 'Als dank schonk ze me een havik.', look: 'borzun', ms: EMVORI_GIFT_WAITS[0], travel: true },
+          { text: '\n\nDazek had van haar een leeuw gekregen, Borzun.', look: 'kesru', ms: EMVORI_GIFT_WAITS[1], travel: true, wait: EMVORI_GIFT_WAITS[0] },
+          { text: ' Esku een raaf, Kesru.', look: 'end', ms: EMVORI_GIFT_END, travel: true, wait: EMVORI_GIFT_WAITS[1] },
+          { text: ' Ieder dier droeg iets van haar levenskracht.', wait: EMVORI_GIFT_WAITS[2], hold: EMVORI_GIFT_HOLD },
         ] },
       // 04, the release (the official words, unchanged), told a sentence at a time: the beats together are its text
       { title: 'Vrijlaten', at: [EMVORI_TALK * EMVORI_W, 362], then: [EMVORI_RELEASE * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,

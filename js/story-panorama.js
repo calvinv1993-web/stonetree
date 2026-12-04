@@ -24,7 +24,7 @@ const StoryPanorama = (() => {
   const coverRects = p => {
     if (!p.cover) return [];
     const list = p.cover === true ? [[p.x, p.y, p.w, p.h]] : Array.isArray(p.cover[0]) ? p.cover : [p.cover];
-    return list.map(([x, y, w, h]) => ({ x, y, w, h, drift: p.drift, depth: p.depth })).filter(r => r.w > 0 && r.h > 0);
+    return list.map(([x, y, w, h]) => ({ x, y, w, h, drift: p.drift, depth: p.depth, plane: p })).filter(r => r.w > 0 && r.h > 0);
   };
   // A plane's own drift (drift in the manifest) for the camera at cam, the stops at cams: [x, y] world units
   function driftAt(d, cams, cam, m, colW, s0) {
@@ -53,11 +53,16 @@ const StoryPanorama = (() => {
     const xs = cams.slice(clamp(d.stop, 0, cams.length - 1), last + 1).flatMap(k => [k, ...Object.values(k.looks || {})]).map(f => f.x);
     return (clamp(cam.x, Math.min(...xs), Math.max(...xs)) - c.x) * (1 - d.factor);
   }
+  // ...but never so far that the plane (p: x, w) no longer fills the view across (vl to vr, world units), when it's wide
+  // enough to: past that it keeps with the camera, held at its own edge (EMVORI's far distance and valley behind stop
+  // 03's gifts, beyond the opening's rectangle; and with reduced motion, where the planes don't keep behind at all)
+  const heldShift = (p, dz, vl, vr) => (p.w >= vr - vl ? clamp(dz, vr - (p.x + p.w), vl - p.x) : dz);
   // a cover rect where its plane has drifted to, for the camera at cam
   const drifted = (r, cams, cam, m, colW, s0) => {
     if (!r.drift && !r.depth) return r;
-    const [dx, dy] = driftAt(r.drift, cams, cam, m, colW, s0);
-    return { x: r.x + dx + depthShift(r.depth, cams, cam), y: r.y + dy, w: r.w, h: r.h };
+    const [dx, dy] = driftAt(r.drift, cams, cam, m, colW, s0), hw = colW / (2 * s0 * cam.zoom);
+    const dz = r.depth ? heldShift(r.plane || r, depthShift(r.depth, cams, cam), cam.x - hw, cam.x + hw) : 0;
+    return { x: r.x + dx + dz, y: r.y + dy, w: r.w, h: r.h };
   };
   const inRect = (r, x, y) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
   // a picture's address: a path under sprites/ gets its own version (sprites/versions.js), as every picture in the game
@@ -467,11 +472,11 @@ const StoryPanorama = (() => {
       return Promise.resolve(true);
     }
 
-    // ---- a sweep (a stop's sweep: { ms, src, size, solid, fill }): the way to that stop from the one before (and back)
+    // ---- a sweep (a stop's sweep: { ms, src, size, solid, fill, flip }): the way to that stop from the one before (and back)
     // through one scene, without a cut. The camera slides there over ms (smoothstep) while a near rock (src, size its
     // file's pixels) crosses the picture with it, right to left going on and left to right going back, from just outside
     // the picture to just outside the other side; at least 1.7 times the picture's width and as tall as it. Behind its
-    // middle (solid: the share of its width from and to) an opaque backing (fill), so nothing shows through its painted
+    // middle (solid: the share of its width from and to) an opaque backing (fill; flip: the picture mirrored), so nothing shows through its painted
     // edges. Half way, while that middle covers the whole picture, the story changes (onCover: the stop's planes changed
     // at once), so two states of the scene are never seen together. Not with reduced motion (no rock: the change at once).
     let rock = null, sweepReq = 0, sweepId = 0;
@@ -493,14 +498,17 @@ const StoryPanorama = (() => {
           rock.img.src = pictureUrl(sw.src);
         });
       }
-      const [a, b] = sw.solid || [0, 1];
+      const [a, b] = solidOf(sw);
+      rock.img.style.transform = sw.flip ? 'scaleX(-1)' : '';
       rock.fill.style.cssText = `left:${a * 100}%;right:${(1 - b) * 100}%;background:${sw.fill || 'transparent'}`;
       return rock;
     }
+    // (flip: the rock's picture mirrored, its opaque middle with it)
+    const solidOf = sw => { const [a, b] = sw.solid || [0, 1]; return sw.flip ? [1 - b, 1 - a] : [a, b]; };
     const loadRock = i => { const r = rockOf(i); return r ? r.ready : Promise.resolve(true); };
     // the rock at p (0: just outside the right edge, 1: just outside the left; dir -1 the other way), in css px
     function drawRock(sw, p, dir) {
-      const [fw, fh] = sw.size, k = Math.max(colW * 1.7 / fw, colH / fh), w = fw * k, h = fh * k, [a, b] = sw.solid || [0, 1];
+      const [fw, fh] = sw.size, k = Math.max(colW * 1.7 / fw, colH / fh), w = fw * k, h = fh * k, [a, b] = solidOf(sw);
       const x = dir > 0 ? colW + 20 - (colW + w + 40) * p : -w - 20 + (colW + w + 40) * p;
       Object.assign(rock.box.style, { display: p > 0 && p < 1 ? '' : 'none', width: `${w}px`, height: `${h}px`, transform: `translate3d(${x.toFixed(2)}px, ${((colH - h) / 2).toFixed(2)}px, 0)` });
       Object.assign(rock, { p, x, w, covered: x + a * w <= 0 && x + b * w >= colW && h >= colH });
@@ -542,10 +550,11 @@ const StoryPanorama = (() => {
           if (p.glow) continue;
           const on = hit({ x: p.def.x - 8, y: p.def.y - 8, w: p.def.w + 16, h: p.def.h + 16 }, near);
           if (on !== p.shown) { p.shown = on; p.el.style.display = on ? '' : 'none'; }
-          if ((p.def.drift || p.def.look || p.def.depth) && on) {
+          if ((p.def.drift || p.def.look || p.def.depth || p.def.hold) && on) {
             const [dx, dy] = drift(p.def.drift), l = p.def.look, active = l && l.stop === state && !still();
-            // (a scene's own depth: not with reduced motion, where its planes move as one picture)
-            const dz = p.def.depth && !still() ? depthShift(p.def.depth, cams, cam) : 0;
+            // (a scene's own depth: not with reduced motion, where its planes move as one picture; held so it fills the view)
+            // (hold: a plane that keeps with the camera rather than show its own edge, as a scene's foreground beside the next)
+            const dz = p.def.depth || p.def.hold ? heldShift(p.def, p.def.depth && !still() ? depthShift(p.def.depth, cams, cam) : 0, c.x - colW / 2 / s, c.x + colW / 2 / s) : 0;
             p.el.style.translate = `${(dx + dz + (active ? lookX * l.x : 0)) * s0 * lz}px ${(dy + (active ? lookY * l.y : 0)) * s0 * lz}px`;
           }
         }

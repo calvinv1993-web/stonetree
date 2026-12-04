@@ -25,6 +25,7 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `stop-02-three-layers/` | The owner's three-plane homecoming for stop 02: `assets/far.png` (sky and far mountains, opaque), `assets/mid.png` (the valley, ridges, river, waterfall, villages, see-through), `assets/foreground.png` (Narevima and Tyvu with their rock, see-through), all 1780 x 883, `Layer_Manifest.json` (factors 0.2, 0.55, 1, camera x 180 to 260), its prompt, QA, reference page, storyboard and preview. Kept exactly as delivered. The layers are derived from the approved 1022 x 508 storyboard; the hidden landscape behind the figures was painted in. |
 | `sprites/ui/story/emvori/homecoming-far.webp`, `homecoming-mid.webp`, `homecoming-front.webp` | The package's three PNGs as lossless WebP (every pixel the same). Shown until the continuous valley replaced them (below); no longer in the manifest, kept so the change can be undone. |
 | `continuous-01-02/` | The owner's continuous sequence for stops 01 and 02, the original archive in five parts (join and check it as its README says): the opening's far, valley and foreground byte for byte, a new homecoming foreground (Narevima and Tyvu on their rock, 1774 x 887, see-through), the near rock that covers the change (`rock.png`, 1774 x 887), `Sequence_Manifest.json` (camera 220 to 620 to 1700 to 1950, the homecoming at x 1400 of the 4096, the rock from 14 to 20 s, the change at 17 s, the five Dutch fragments), its prompt, QA, reference page and preview. Kept as delivered. |
+| `continuous-01-03/` | The owner's continuous sequence on to stop 03: its README, `Sequence_Manifest.json` (the camera on from 1950 through 2110, 2790, 3720 to 3880, the gifts at x 1950 of the 4096, the second rock from 34.4 to 40.4 s, the change at 37.4 s, the nine Dutch fragments), the reference page (`index.html`) and its assets: the opening's far, valley and foreground and the homecoming and rock byte for byte or pixel for pixel, and the new gifts foreground (`gifts.png`, 1774 x 887, see-through). Kept as delivered; `review/` holds the integration's screenshots and recordings. |
 | `sprites/ui/story/emvori/continuous-homecoming.webp`, `continuous-rock.webp` | The package's two PNGs as lossless WebP (every pixel the same, 0.8 and 2.0 MB). |
 | `shared-foreground/EMVORI_Shared_Foreground_5334x3200.webp` | The owner's high-resolution foreground shared by stops 01 and 02: 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews. The earlier 1620 x 971 foreground is kept in `stop-01/` for the record. |
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
@@ -115,7 +116,7 @@ units: 724 / 2048 a pixel).
 The owner's continuous sequence (`continuous-01-02/`): stop 02 is in stop 01's own scene. The far distance and the
 valley stay as they are, the same files at the same place, held at 0.2 and 0.55 from the one camera (its start 220) all
 the way; only the foreground changes, from the four on their terrace to Narevima and Tyvu on their rock
-(`continuous-homecoming.webp`, on the same 4096 x 2048 rectangle moved x 1400 on, cut at the scene's edge).
+(`continuous-homecoming.webp`, on the same 4096 x 2048 rectangle moved x 1400 on; where a wide view would see its rock end, it keeps with the camera instead: `hold`).
 
 - **The way there** (Continue once stop 01 is told, a swipe on from its end, or by itself after its 4.6 s hold): the
   camera slides on from 620 to 1700 over 6 s, eased softly at both ends, never back, while a near rock
@@ -130,23 +131,39 @@ the way; only the foreground changes, from the four on their terrace to Narevima
   read: 14.4 s), held in the picture (a 320-px phone: still at 1283; a 540 x 261 column shows the whole width). Both
   faces stay in view (Narevima's at about x 2393, Tyvu's at 2924 of the 4096).
 - **Back** (back, or a swipe back from 1700): the same way, the rock left to right, to 620, where stop 01 ended; stop
-  01's words are told again. On to stop 03 through black, as before.
+  01's words are told again. On to stop 03 the same way (below).
 - **A swipe** looks around between 1700 and 1950 as at stop 01.
 - **Reduced motion**: no rock and no slide: stop 02's picture, words and camera at once, each stop's words whole.
 
-## Stop 03: Drie geschenken
+## Stop 03: Drie geschenken, on through the same valley
 
-The valley and the foreground stay; the middle plane is the gifts. Its words come one sentence at a time, and the camera
-eases (in and out, 2 to 3 s) from one gift to the next as it's named:
-1. "Als dank schonk ze me een havik.": on the hawk, with Narevima's and Tyvu's faces (0.69: a little left of the
-   package's 0.73, which cut Narevima's face off on a phone);
-2. "Dazek had van haar een leeuw gekregen, Borzun.": to Dazek and the lion (0.28);
-3. "Esku een raaf, Kesru.": to Esku and the raven (0.43);
-4. "Ieder dier droeg iets van haar levenskracht.": back to the hawk, ready for the release.
+The owner's continuous sequence (`continuous-01-03/`): stop 03 is in the same scene as stops 01 and 02. The far distance
+and the valley stay, the same files, still at 0.2 and 0.55 from the one camera (start 220); only the foreground changes
+again, from Narevima and Tyvu on their rock to the three gifts (`continuous-gifts.webp`, 1774 x 887, kept pixel for pixel
+as lossless WebP: Narevima and Tyvu with the hawk on the left, Dazek and Borzun in the middle, Esku and Kesru on the
+right), on the same 4096 x 2048 rectangle moved x 1950 on. That reaches past the opening's own edge, so the world goes on
+there; where the far distance and the valley would show their own right edge they keep with the camera instead
+(`depth` planes never show past their edge, `docs/story-panorama.md`).
 
-On every screen the story is a column at most 540 px wide, so a desktop shows about a third of the valley as a phone
-does, and each gift gets its own framing there too. The hawk isn't named and doesn't fly here. Continue while it's told
-shows all of it at once, on the hawk; reduced motion too.
+- **The way there** (Continue once stop 02 is told, a swipe on from its end, or by itself after its hold): the camera
+  slides on from where stop 02 ended to stop 03's first framing over 6 s, eased softly at both ends, never back, while
+  the same near rock, mirrored (`flip`), crosses the picture from right to left. Half way, while its opaque middle
+  covers the whole picture, Narevima and Tyvu on their rock go and the gifts come, at once: never both. No black. On a
+  phone that's a short, slow slide (1950 to about 2090 of the view's left edge); a wide screen, which sees most of the
+  picture, slides further in the same 6 s.
+- **The picture's height and the words' place** stay as at stops 01 and 02 (room kept for the longest of the three
+  stops' words).
+- **At stop 03** the four fragments come at the manifest's times (0, 9.05, 17.32, 20.52 s), and the camera, each way a
+  smoothstep as the manifest's, starts on the hawk with Narevima and Tyvu, arrives at Dazek and Borzun as Borzun is
+  named, at Esku and Kesru as Kesru is named, then drifts a little on to the end (6.6 s), held 3 s more for reading.
+  It's framed on the figures' middles (x 2925, 4450, 5450 and 5530 of the sequence's 4096 pixels) rather than the
+  manifest's left edges (2110, 2790, 3720, 3880): on a phone's narrower picture those left the lion's head and the raven
+  out. On a wide screen, which sees the whole family, the camera travels less.
+- **Back**: the same way, the rock left to right, to where stop 02 ended. **On** to stop 04 through black, as before.
+- **A swipe** looks around between the stop's framings.
+- **Reduced motion**: no rock and no slide: the picture, the words and the camera at once.
+
+The earlier gifts picture (`gifts-left`/`gifts-right`) is now only behind stop 04's talk, until "Ik hief mijn arm".
 
 ## Stop 04: Vrijlaten
 

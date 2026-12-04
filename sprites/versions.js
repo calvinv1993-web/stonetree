@@ -522,6 +522,7 @@ const SPRITE_HASHES = {
   "ui/story/demo/main-2-top.png":"9e6054ea84",
   "ui/story/demo/main-3-low.png":"00d7000ef8",
   "ui/story/demo/main-3-top.png":"89ed1b2ad8",
+  "ui/story/emvori/continuous-gifts.webp":"03feee1b80",
   "ui/story/emvori/continuous-homecoming.webp":"986d0e3980",
   "ui/story/emvori/continuous-rock.webp":"a238ca8e70",
   "ui/story/emvori/evening-bonds-left.webp":"be1b1333ec",
