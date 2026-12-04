@@ -1,0 +1,53 @@
+{
+  "three_independent_planes": true,
+  "factors": [
+    0.2,
+    0.55,
+    1
+  ],
+  "world": [
+    4096,
+    2048
+  ],
+  "native_dimensions": [
+    [
+      1774,
+      887
+    ],
+    [
+      1774,
+      887
+    ],
+    [
+      4096,
+      2048
+    ]
+  ],
+  "visible_foreground_RGB_matches_original": true,
+  "registration_inliers": 2167,
+  "responsive_layouts": 42,
+  "flat_comparison_verified": true,
+  "drag_and_reduced_motion_verified": true,
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1560
+      }
+    ],
+    "format": {
+      "duration": "39.000000",
+      "size": "7855455"
+    }
+  },
+  "device_performance_tested": false,
+  "game_code_changed": false,
+  "notes": [
+    "36-second camera sweep is an inspection benchmark, not revised full-intro timing.",
+    "Video has a final composed still hold.",
+    "Background reconstruction is native1774x887; foreground visible RGB is4096x2048."
+  ]
+}

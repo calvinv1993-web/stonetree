@@ -1,0 +1,55 @@
+{
+  "world": [
+    4096,
+    2048
+  ],
+  "layers": [
+    {
+      "id": "D",
+      "file": "assets/far.webp",
+      "native_size": [
+        1774,
+        887
+      ],
+      "factor": 0.2
+    },
+    {
+      "id": "M",
+      "file": "assets/mid.webp",
+      "native_size": [
+        1774,
+        887
+      ],
+      "factor": 0.55
+    },
+    {
+      "id": "F",
+      "file": "assets/foreground.webp",
+      "native_size": [
+        4096,
+        2048
+      ],
+      "factor": 1
+    }
+  ],
+  "foreground_rgb": "Unchanged original4096x2048 artwork; generated alpha extraction registered with affine transform. Mask registration resolution1774x887.",
+  "registration": [
+    [
+      0.9989080763481123,
+      0.00025842909311252736,
+      0.2316651761320181
+    ],
+    [
+      -0.00025842909311252736,
+      0.9989080763481123,
+      0.8663452966697793
+    ]
+  ],
+  "inliers": 2167,
+  "reference_camera": 220,
+  "camera_bounds": [
+    220,
+    620
+  ],
+  "note": "Background plates stay at their native generated resolution; no claim that these are native4K backgrounds."
+}

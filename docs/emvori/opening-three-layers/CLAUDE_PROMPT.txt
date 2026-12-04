@@ -1,0 +1,13 @@
+Use this package to integrate ONLY the first EMVORI opening scene. Inspect index.html, Layer_Manifest.json and the preview MP4 first. This is a true three-plane replacement for the older flat opening. Do not modify the world renderer, account flow, game controls, quests or unrelated intro scenes.
+
+Use the supplied assets directly. Their native pixel sizes differ, but every layer maps to the SAME 4096x2048 world rectangle. Scale each image to that shared rectangle; do not use its native pixel width as its world size. Keep aspect ratios uniform.
+
+The reference camera x is 220. With depth enabled, use x=220+(cameraX-220)*factor for each layer: far 0.20, middle 0.55, foreground 1.00. The preview camera travels 220..620 over36 seconds with smooth easing, bounded by the visible world limits. If the viewport is too wide for that travel, reduce/clamp the range; do not expose image edges. Never animate the people independently from their rock and shadows. Do not add old portraits, fake depth-map warping, glow, particles, camera shake or repetitive zoom.
+
+The HTML is a visual/motion reference. Its depth comparison, replay and scrub controls are review tools; connect the real intro's navigation rather than shipping review UI into the game. Keep the official three narration fragments unchanged, readable and outside the illustration. Respect reduced motion. Do not automatically start the next scene, invent story content or regenerate approved character designs.
+
+Before reporting completion, inspect all three text fragments and camera start/middle/end on 375x667,390x844,428x926 and landscape. Verify the three planes move at the recorded ratios, the family stays planted, no cutout holes or duplicated figures appear, and the supporting terrace stays attached. Test on the actual iPhone/PWA and measure frame pacing and memory before claiming device performance. Preserve a reversible change and report only the intro files changed.
+
+This benchmark does not establish a new named location or final geographic map. Background native resolution is 1774x887; foreground visible RGB derives from the 4096x2048 original. Do not claim that every layer is a native 4K painting.
+
+The 36-second motion sweep is for visual inspection. It does not silently replace the approved full-intro timing. Retain the approved narrative pacing when integrating, rescaling the camera path while preserving layer ratios and readable holds.
