@@ -72,6 +72,8 @@ A plane:
 | `clip` | `[x, y, w, h]`: only this part of the plane is shown (world units), e.g. where a scene of its own lies over it |
 | `fromStop`, `untilStop` | a plane of one state of a scene (stop indices): shown only from / up to that stop of the story, fading in and out where it lies (none with reduced motion); the camera doesn't move for it |
 | `drift` | `{ x, y, stop, reach }`: a small shift of its own, at most `x` and `y` world units: none at that stop (its index), growing smoothly as the camera moves away, full from `reach` units on (default: the nearest other stop), never more wherever the camera goes; none with reduced motion. For a view through a window: the frame stays, the view behind moves |
+| `depth` | `{ factor, stop }`: a depth of its own for a scene of its own (EMVORI's opening: three planes on one picture's rectangle). With the camera at that stop it shows as placed; as the camera moves across the stop's framings (its `at` and `looks`) it keeps behind by `factor` (0.2: a fifth of the way), `x = at + (camera - at) × factor`; outside that range it moves no further. None with reduced motion: there its planes move as one picture. The gap check knows it |
+| `instant` | changed at once, never faded (a scene reached only through black) |
 | `beat`, `untilBeat` | with `fromStop`/`untilStop`: shown only once that sentence's cue has come at that stop (`beat`), or only until it has (`untilBeat`); fading in 450 ms |
 
 A flight: `{ kind: 'flight', id, stop, show, x, y, w, h, z, unit, ms, switchAt, poses, sprites, path, mask }`, a bird
@@ -143,6 +145,18 @@ they're `text` exactly): each shows after the one before has had time to be read
 fade while it flies); Continue while it's told shows all of it at once (cue `end`: the camera at `then`, the flights
 gone), Continue again goes on. Reduced motion shows all of it at once. Pictures of a state (`fromStop`/`untilStop`) are
 fetched only for the stops either side and let go further away.
+
+A stop can have `edge: 'left'`: its `at` and `looks` give where the view's left edge is, not its middle (a picture's
+own camera, as EMVORI's opening: x 220 to 620 of its pixels); held within its `frame` all the same, so a wide screen
+travels less. A beat's `travel: true` makes its `look` a slow travel across the picture while the stop is told (eased
+softly at both ends): shown all at once (Continue), the stop leaves the camera on its way; with reduced motion there's
+none. `split: true` keeps the picture clear of the words: the picture above (`--si-pic`: as tall as the screen leaves
+once room is kept for all of its words, at most 1.22 times the column's width, at least 224 px), the title, words and
+way on under it on the ground's colour (`css/intro.css`, `.si-split`); laid out again only while the story is black, so
+it goes with `cut`. `explore: true` makes a swipe look around the stop instead of turning: the camera follows the
+finger at half its pace between the stop's own framings (a little stiff past them, never past its picture) and stays
+where it's left; the words go on being told but the camera is yours, and the story waits for Continue. A swipe on from
+its far end (or back from its start) turns as ever.
 
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.

@@ -17,7 +17,9 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `stop-01/` | The owner's stop-01 package: its handoff, layer manifest, the prompts, the reference renderer (not used by the game) and the approved composition. |
 | `sprites/ui/story/emvori/valley-left.webp`, `valley-right.webp` | What the game shows of the valley: a derivative of the master, two halves of 2699 x 3200, overlapping 64 of its pixels, WebP at quality 90 (about 3 MB each). |
 | `stop-01-characters/EMVORI_Stop_01_Family_Terrace_5334x3200.webp` | The owner's high-resolution family and terrace for stop 01: 5334 x 3200, RGBA, lossless, on the valley's own canvas. Kept exactly as delivered (sha256 in its `Production_Manifest.json`), with its handoff, prompt and preview. The earlier 1620 x 971 middle layer it replaces is kept in `stop-01/` for the record. |
-| `sprites/ui/story/emvori/family-left.webp`, `family-right.webp` | What the game shows of the family: two halves of 2667 x 3200 meeting edge to edge at x 2667 (not overlapping: a see-through edge drawn twice would show as a line), WebP at quality 90 with its transparency exact (alpha checked pixel for pixel). |
+| `sprites/ui/story/emvori/family-left.webp`, `family-right.webp` | What the game showed of the family until the three-plane opening replaced it: two halves of 2667 x 3200 meeting edge to edge at x 2667, WebP 90, transparency exact. No longer in the manifest; kept so the change can be undone. |
+| `opening-three-layers/` | The owner's three-plane opening for stop 01: `assets/far.webp` (sky and far mountains, opaque, 1774 x 887), `assets/mid.webp` (the green valley, river, villages, see-through, 1774 x 887), `assets/foreground.webp` (the four on their terrace, rock and shadows one plane, see-through, 4096 x 2048), `Layer_Manifest.json` (one 4096 x 2048 rectangle for all three, factors 0.2, 0.55, 1, camera x 220 to 620), its prompt, QA, reference page and the 36-second preview. Kept exactly as delivered. |
+| `sprites/ui/story/emvori/opening-far.webp`, `opening-mid.webp`, `opening-front.webp` | The package's three files, byte for byte (no derivative). |
 | `stop-02-characters/EMVORI_Stop_02_Homecoming_Terrace_5334x3200.webp` | The owner's high-resolution homecoming for stop 02 (Tyvu and Narevima on their terrace): 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews (the JPEGs are viewing references only). |
 | `sprites/ui/story/emvori/homecoming-left.webp`, `homecoming-right.webp` | What the game shows of it: cut like the family. |
 | `shared-foreground/EMVORI_Shared_Foreground_5334x3200.webp` | The owner's high-resolution foreground shared by stops 01 and 02: 5334 x 3200, RGBA, lossless, on the same canvas. Kept exactly as delivered, with its handoff, manifests and previews. The earlier 1620 x 971 foreground is kept in `stop-01/` for the record. |
@@ -60,29 +62,50 @@ foreground of stop 01 fall in place:
 
 | Stop | Camera on | Words |
 |---|---|---|
-| 01, the family at peace | x 0.45 of the valley | The official words of stop 01, unchanged |
+| 01, the family at peace | Its own picture (see below): x 220 to 620 of its pixels as it's told | The official words of stop 01, unchanged, in the package's three fragments |
 | 02, Tyvu's homecoming | x 0.45 of the valley: the same camera | Not written yet; a placeholder line says so |
 | 03, Drie geschenken (the gifts) | x 0.69 on the hawk, Narevima and Tyvu; x 0.28 (Dazek and the lion) at "Borzun"; x 0.43 (Esku and the raven) at "Kesru"; back to 0.69 at the last sentence | The official words, sentence by sentence |
 | 04, Vrijlaten (the release) | x 0.705 for the talk, then x 0.775 as Tyvu raises his arm | The official words, sentence by sentence (see below) |
 | 05, Terugkeer (the return) | x 0.775, where stop 04 ended; in to Tyvu and Narevima at the question, to her smile at the end | The official words, sentence by sentence; the hawk named only here |
 | 06, Drie banden (three bonds) | x 0.2765 on Dazek and the lion; in to Esku and the cage at the second sentence (up to 1.4x); the sky above Tyvu (x 0.75) at the third | The official words, sentence by sentence |
 
-**One camera for stops 01 and 02.** The valley and the foreground stay exactly where they are between the two stops,
-and only the middle plane changes. Checked on five screens: the camera, the depths' transforms and the valley's and
-foreground's places on screen are identical at both stops.
-
-On a phone the view shows about a third of the valley's width: x 0.28 to 0.62 at camera 0.45. The camera is chosen so
-that:
-- at stop 01, Esku, Narevima and Tyvu are in view, and Dazek (at 0.29) is at the left edge;
-- at stop 02, both faces are in view: Tyvu at 0.39 and Narevima at 0.59.
-
-Stop 02 needs the camera at 0.45 or further right. Stop 01 was at 0.38: that's where it gave way.
+**Stop 02's camera.** On a phone the view shows about a third of the valley's width: x 0.28 to 0.62 at camera 0.45,
+so both faces are in view: Tyvu at 0.39 and Narevima at 0.59.
 
 **Loading.**
 - At stop 01 the next stop's pictures are fetched and decoded too, so the homecoming is ready before Continue.
-- In the test, stop 01's pictures were ready 1.4 to 2.1 s after Begin the story, on this computer.
-- All of EMVORI's pictures together are about 16 MB to download, eight halves of about 34 MB each once decoded.
-  Watch how the phone copes.
+- The opening's three files are 6.7 MB to download (the terrace alone 4.6 MB, lossless as delivered), about 46 MB once
+  decoded; they're let go from stop 03 on. Watch how the phone copes.
+
+## Stop 01: the opening, three planes
+
+The owner's package (`opening-three-layers/`) replaces the earlier flat opening: one scene of its own, placed in the
+panorama's world right after Sister Ama's room and reached through black (`cut`) from and to the valley, as her room
+is. Its three planes share one 4096 x 2048 rectangle, each file scaled to it whatever its own size (1448 x 724 world
+units: 724 / 2048 a pixel).
+
+| Plane | File | Depth |
+|---|---|---|
+| Far: sky and far mountains (opaque) | `opening-far.webp`, 1774 x 887 | keeps behind at 0.2 |
+| Middle: the green valley, river, waterfalls, bridges, villages | `opening-mid.webp`, 1774 x 887 | 0.55 |
+| Front: Dazek, Esku, Narevima and Tyvu with their whole terrace, rock and shadows | `opening-front.webp`, 4096 x 2048 | 1: moves with the camera, so the four never move apart from their rock |
+
+- **The camera** is the view's left edge, as in the package: x 220 of the picture at the start, 620 at the end; held in
+  the picture, so a screen too wide for that travels less (a 540 x 261 column: not at all). Each plane's left edge is
+  `220 + (camera - 220) × factor`, measured within a pixel of the 4096 on five screens.
+- **The words** are the official three fragments, unchanged, told one after the other (the story's own pace: the
+  second after 3.2 s, the third after 6.2 s more, then 3.5 s to read), as the camera travels from 220 to 620 over those
+  12.9 s, eased softly at both ends. The preview's 36-second sweep is only the reference for that movement.
+- **On a phone the picture stays clear of the words**: the picture above (as tall as the screen leaves once room is kept
+  for all three fragments, at most 1.22 times the column's width, at least 224 px), the title, words and Continue under
+  it on the ground's colour. Only the wordmark and Skip intro lie over its sky. The same on a computer, in the story's
+  540-px column.
+- **A swipe** looks around: the camera follows the finger calmly, at half its pace, between 220 and 620 (a little stiff
+  past them, never past the picture), and stays where it's left; the fragments go on being told, but the story then
+  waits for Continue. A swipe on from 620 goes on to stop 02.
+- **Reduced motion**: all three fragments at once, the camera still at 220, and a swipe moves the three planes as one
+  picture (no depth).
+- Continue while it's told shows all of it (the camera goes on travelling); Continue again goes on through black.
 
 ## Stop 03: Drie geschenken
 

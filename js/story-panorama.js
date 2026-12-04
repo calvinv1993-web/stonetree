@@ -24,7 +24,7 @@ const StoryPanorama = (() => {
   const coverRects = p => {
     if (!p.cover) return [];
     const list = p.cover === true ? [[p.x, p.y, p.w, p.h]] : Array.isArray(p.cover[0]) ? p.cover : [p.cover];
-    return list.map(([x, y, w, h]) => ({ x, y, w, h, drift: p.drift })).filter(r => r.w > 0 && r.h > 0);
+    return list.map(([x, y, w, h]) => ({ x, y, w, h, drift: p.drift, depth: p.depth })).filter(r => r.w > 0 && r.h > 0);
   };
   // A plane's own drift (drift in the manifest) for the camera at cam, the stops at cams: [x, y] world units
   function driftAt(d, cams, cam, m, colW, s0) {
@@ -41,8 +41,21 @@ const StoryPanorama = (() => {
     const reach = d.reach || (others.length ? Math.min(...others) : colW / s0), ease = u => Math.sin(clamp(u, -1, 1) * Math.PI / 2);
     return [(d.x || 0) * ease((cam.x - home.x) / reach), (d.y || 0) * ease((cam.y - home.y) / (d.reach || m.view / 2))];
   }
+  // A plane of a scene with depths of its own (depth: { factor, stop }, as EMVORI's opening: three planes on one picture's
+  // rectangle): it shows as placed with the camera at its stop, and as the camera moves across that stop's framings (its
+  // at and looks) it keeps behind by its factor (0.2: a fifth of the way), as x = at + (camera - at) * factor; outside
+  // that range it moves no further (so it never strays into a scene beside it). World units across.
+  function depthShift(d, cams, cam) {
+    if (!d || !cam || !cams.length) return 0;
+    const c = cams[clamp(d.stop, 0, cams.length - 1)], xs = [c, ...Object.values(c.looks || {})].map(f => f.x);
+    return (clamp(cam.x, Math.min(...xs), Math.max(...xs)) - c.x) * (1 - d.factor);
+  }
   // a cover rect where its plane has drifted to, for the camera at cam
-  const drifted = (r, cams, cam, m, colW, s0) => { if (!r.drift) return r; const [dx, dy] = driftAt(r.drift, cams, cam, m, colW, s0); return { x: r.x + dx, y: r.y + dy, w: r.w, h: r.h }; };
+  const drifted = (r, cams, cam, m, colW, s0) => {
+    if (!r.drift && !r.depth) return r;
+    const [dx, dy] = driftAt(r.drift, cams, cam, m, colW, s0);
+    return { x: r.x + dx + depthShift(r.depth, cams, cam), y: r.y + dy, w: r.w, h: r.h };
+  };
   const inRect = (r, x, y) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
   // a picture's address: a path under sprites/ gets its own version (sprites/versions.js), as every picture in the game
   const pictureUrl = src => {
@@ -70,6 +83,7 @@ const StoryPanorama = (() => {
         if (p.kind === 'flight') { if (!(p.path && p.path.length > 1 && p.sprites && Number.isFinite(p.stop) && p.unit > 0)) out.push(`${where}: a flight needs path, sprites, stop and unit`); return; }
         if (!p.src && p.kind !== 'fill') out.push(`${where}: src is missing`);
         if (![p.x, p.y, p.w, p.h].every(Number.isFinite) || !(p.w > 0) || !(p.h > 0)) out.push(`${where}: x, y, w and h must be numbers, w and h above 0`);
+        if (p.depth && !(p.depth.factor > 0 && p.depth.factor <= 1 && Number.isFinite(p.depth.stop))) out.push(`${where}: depth needs a factor above 0, at most 1, and a stop`);
       });
     }
     return out;
@@ -85,6 +99,9 @@ const StoryPanorama = (() => {
       const [fx, fy, fw, fh] = st.frame || [0, 0, W, H];
       let zoom = Math.max(st.zoom > 0 ? st.zoom : 1, st.frame ? Math.max(colW / (s0 * fw), colH / (s0 * fh)) : 0);
       const at = st.at || [fx + fw / 2, fy + fh / 2];
+      // edge: 'left', its at and looks give where the view's left edge is, not its middle (as a picture's own camera,
+      // EMVORI's opening: x 220 to 620 of its pixels); held within the frame all the same
+      const ex = (z, x) => (st.edge === 'left' ? x + colW / (2 * s0 * z) : x);
       // below: how far (world units) the view may reach under the frame, where the words' dark shade covers the screen
       // and the scene's fill (a plane) carries its picture's dark foot on
       const below = st.below || 0, held = (z, x, y) => {
@@ -117,11 +134,11 @@ const StoryPanorama = (() => {
       // max nor further than the stop), and then: [x, y], the one the cue raise goes to; at each, as at a stop, every
       // depth shows its pictures exactly as placed
       const lookCam = v => {
-        if (Array.isArray(v)) return held(v[2] > 0 ? Math.max(zoom, v[2]) : zoom, v[0], v[1]);
+        if (Array.isArray(v)) { const z = v[2] > 0 ? Math.max(zoom, v[2]) : zoom; return held(z, ex(z, v[0]), v[1]); }
         const [x, y, w, h] = v.fit, z = clamp(Math.min(colW / (s0 * w), colH / (s0 * h)), zoom, Math.max(zoom, v.max || zoom));
         return held(z, x + w / 2, y + h / 2);
       };
-      const c = held(zoom, at[0], at[1]), looks = { ...(st.looks || {}), ...(st.then ? { raise: st.then } : {}) };
+      const c = held(zoom, ex(zoom, at[0]), at[1]), looks = { ...(st.looks || {}), ...(st.then ? { raise: st.then } : {}) };
       if (Object.keys(looks).length) c.looks = Object.fromEntries(Object.entries(looks).map(([k, v]) => [k, lookCam(v)]));
       return c;
     });
@@ -426,12 +443,13 @@ const StoryPanorama = (() => {
         p.el.style.opacity = on && (!d.after || p.landed || p.el.style.opacity === '1') ? '1' : '0';
       }
     }
-    const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    function cue(name, to, ms) {
+    const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), smooth = t => t * t * (3 - 2 * t);
+    function cue(name, to, ms, ease) {
       const c = cams[clamp(state, 0, cams.length - 1)], at = k => c && c.looks && c.looks[k];
       if (name === 'raise') { beats.add('raise'); showStates(); return at('raise') ? glide(at('raise'), still() ? 0 : 1100) : Promise.resolve(true); }
       // look: the camera eased to another framing of the stop (to: its name, or none for the stop's own), gently, over ms
-      if (name === 'look') { const t = to ? at(to) : c; return t ? glide(t, still() ? 0 : ms || 2000, easeInOut) : Promise.resolve(true); }
+      // (ease 'smooth': a slow travel, setting off and arriving more softly still)
+      if (name === 'look') { const t = to ? at(to) : c; return t ? glide(t, still() ? 0 : ms || 2000, ease === 'smooth' ? smooth : easeInOut) : Promise.resolve(true); }
       // pose: a settled bird of the stop shown in another of its poses (to), in the same place
       if (name === 'pose') { for (const p of flights()) if (p.def.stop === state) { p.pose = to; drawBird(p); } return Promise.resolve(true); }
       if (name === 'fly') { beats.add('fly'); showStates(); const ps = flights().filter(p => p.def.stop === state && p.visible); return Promise.all(ps.map(fly)); }
@@ -460,9 +478,11 @@ const StoryPanorama = (() => {
           if (p.glow) continue;
           const on = hit({ x: p.def.x - 8, y: p.def.y - 8, w: p.def.w + 16, h: p.def.h + 16 }, near);
           if (on !== p.shown) { p.shown = on; p.el.style.display = on ? '' : 'none'; }
-          if ((p.def.drift || p.def.look) && on) {
+          if ((p.def.drift || p.def.look || p.def.depth) && on) {
             const [dx, dy] = drift(p.def.drift), l = p.def.look, active = l && l.stop === state && !still();
-            p.el.style.translate = `${(dx + (active ? lookX * l.x : 0)) * s0 * lz}px ${(dy + (active ? lookY * l.y : 0)) * s0 * lz}px`;
+            // (a scene's own depth: not with reduced motion, where its planes move as one picture)
+            const dz = p.def.depth && !still() ? depthShift(p.def.depth, cams, cam) : 0;
+            p.el.style.translate = `${(dx + dz + (active ? lookX * l.x : 0)) * s0 * lz}px ${(dy + (active ? lookY * l.y : 0)) * s0 * lz}px`;
           }
         }
       }

@@ -3,7 +3,9 @@
 // development view). The format is js/story-manifest.js's and js/story-script.js's (docs/story-panorama.md); what it
 // holds and why is in docs/emvori/README.md.
 //
-// One valley behind the first two stops: the owner's EMVORI_Shared_Valley (5334 x 3200, lossless, kept unchanged in
+// Stop 01 is a scene of its own since the owner's three-plane opening (docs/emvori/opening-three-layers): see
+// EMVORI_OPEN below. (Stop 01's earlier family on the valley, family-left and family-right, is no longer shown.)
+// One valley behind the stops from 02 on: the owner's EMVORI_Shared_Valley (5334 x 3200, lossless, kept unchanged in
 // docs/emvori/source), shown from a derivative in two halves (sprites/ui/story/emvori/valley-left and valley-right, WebP
 // at quality 90, 2699 x 3200 each, overlapping 64 of its pixels: one picture of 17 million pixels is more than an iPhone
 // decodes safely at once). Placed at 724 / 3200 = 0.22625 world units a pixel, so the valley is 1206.8175 x 724.
@@ -56,7 +58,16 @@
 const EMVORI_K = 724 / 3200; // world units a pixel of the valley
 const EMVORI_W = 5334 * EMVORI_K; // the valley's width: 1206.8175
 const EMVORI_AMA = EMVORI_W; // where Sister Ama's room begins (straight after the valley)
-const EMVORI_CAM = 0.45; // where across the valley stops 01 and 02 look (a share of its width)
+const EMVORI_CAM = 0.45; // where across the valley stop 02 looks (a share of its width)
+// stop 01, the opening (docs/emvori/opening-three-layers: the owner's package, its files used as they are): a scene of
+// its own, reached through black, right after Sister Ama's room. Its three planes share one 4096 x 2048 picture
+// rectangle (each scaled to it, whatever its file's own size), here 1448 x 724 world units; its camera (the view's left
+// edge) goes from x 220 to 620 of those pixels, the far plane keeping behind at 0.2, the valley at 0.55, the family on
+// their terrace at 1 (Layer_Manifest.json)
+const EMVORI_OPEN = EMVORI_AMA + 407.48, EMVORI_OPEN_K = 724 / 2048, EMVORI_OPEN_W = 4096 * EMVORI_OPEN_K;
+// the camera's travel over stop 01's telling (ms; the preview's 36-second sweep, fitted to the story's own pace: it
+// arrives as the stop ends)
+const EMVORI_OPEN_WAITS = [3200, 6200], EMVORI_OPEN_HOLD = 5500, EMVORI_OPEN_MS = 3200 + 6200 + 5500;
 // stop 03: the framings of its gifts, as the package's portrait views: the hawk with Narevima and Tyvu (0.69, a little left of the
 // package's 0.73, so Narevima's face is in view on a phone), Dazek and the
 // lion, Esku and the raven
@@ -78,7 +89,7 @@ const EMVORI_RETURN_PATH = [[0.0,4960.0,225.0,26.0,'g'],[0.0203,4940.0,201.2,31.
 const EMVORI_HAWK_PATH = [[3969.0,596.0,1152.0],[3969.3,584.1,1120.3],[3970.2,572.0,1088.4],[3971.6,559.7,1056.3],[3973.6,547.1,1024.1],[3976.1,534.4,991.7],[3979.0,521.5,959.1],[3982.4,508.4,926.4],[3986.2,495.1,893.4],[3990.4,481.6,860.3],[3995.0,467.9,827.1],[3999.8,454.0,793.6],[4005.0,440.0,760.0],[4013.7,425.5,725.0],[4028.5,410.3,687.9],[4048.6,394.6,649.2],[4073.1,378.5,609.5],[4101.0,362.1,569.4],[4131.7,345.6,529.4],[4164.0,329.1,490.3],[4197.2,312.8,452.4],[4230.4,296.7,416.6],[4262.8,281.0,383.2],[4293.3,265.8,352.9],[4321.2,251.3,326.3],[4345.6,237.6,303.9],[4366.8,224.2,285.1],[4387.1,210.0,267.3],[4406.5,195.2,250.5],[4425.2,180.2,234.6],[4443.4,165.1,219.6],[4461.2,150.4,205.5],[4478.5,136.3,192.2],[4495.7,123.2,179.7],[4512.7,111.2,167.9],[4529.7,100.8,157.0],[4546.9,92.1,146.7],[4564.2,85.6,137.2],[4581.9,81.4,128.3],[4600.0,80.0,120.0],[4618.6,80.4,112.3],[4637.4,81.6,105.0],[4656.5,83.4,98.1],[4675.6,85.9,91.7],[4694.8,88.8,85.7],[4713.8,92.3,80.0],[4732.6,96.1,74.7],[4751.0,100.2,69.8],[4769.1,104.6,65.1],[4786.6,109.1,60.8],[4803.6,114.1,56.7],[4820.4,120.6,52.8],[4836.9,128.4,48.9],[4853.2,137.3,45.3],[4869.3,147.4,41.8],[4885.1,158.5,38.5],[4900.6,170.5,35.5],[4915.9,183.2,32.7],[4930.9,196.6,30.1],[4945.6,210.6,27.9],[4960.0,225.0,26.0]];
 const STORY_EMVORI = {
   manifest: {
-    world: [EMVORI_AMA + 407.48, 724],
+    world: [EMVORI_OPEN + EMVORI_OPEN_W, 724],
     view: 724,
     parallax: 'stops',
     layers: {
@@ -107,10 +118,16 @@ const STORY_EMVORI = {
           path: EMVORI_HAWK_PATH.map(([x, y, w]) => ({ x, y, w })), mask: { src: 'ui/story/emvori/hawk-ridge-mask.png', from: 0.62 } },
       ] },
       main: { factor: 1, planes: [
-        // stop 01's four on their terrace (Dazek, Esku, Narevima, Tyvu), on the valley's own canvas, in its two halves:
-        // only at stop 01
-        { id: 'emvori-family-left', src: 'ui/story/emvori/family-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, untilStop: 0 },
-        { id: 'emvori-family-right', src: 'ui/story/emvori/family-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, untilStop: 0 },
+        // stop 01, the opening: three planes on one rectangle, each with its own depth (depth.factor, from the stop's own
+        // camera): the sky and far mountains (opaque), the green valley with its river and villages, and the four (Dazek,
+        // Esku, Narevima, Tyvu) on their terrace, their rock and shadows one plane with them. Only at stop 01; changed
+        // only while the story is black
+        { id: 'emvori-opening-far', src: 'ui/story/emvori/opening-far.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 1, cover: true,
+          untilStop: 0, instant: true, depth: { factor: 0.2, stop: 0 } },
+        { id: 'emvori-opening-mid', src: 'ui/story/emvori/opening-mid.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 2,
+          untilStop: 0, instant: true, depth: { factor: 0.55, stop: 0 } },
+        { id: 'emvori-opening-front', src: 'ui/story/emvori/opening-front.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
+          untilStop: 0, instant: true },
         // stop 02's homecoming (Tyvu and Narevima on their terrace), on the same canvas: only at stop 02
         { id: 'emvori-homecoming-left', src: 'ui/story/emvori/homecoming-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 1, untilStop: 1 },
         { id: 'emvori-homecoming-right', src: 'ui/story/emvori/homecoming-right.webp', x: 2667 * EMVORI_K, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 1, untilStop: 1 },
@@ -159,12 +176,19 @@ const STORY_EMVORI = {
   script: {
     opening: { zoom: 1.09, ms: 10000, delay: 1400 },
     stops: [
-      // 01, the family at peace (the official words of stop 01, unchanged). Stops 01 and 02 share this camera (EMVORI_CAM):
-      // on a phone it shows about a third of the valley's width, x 0.28 to 0.62, so Esku, Narevima and Tyvu at stop 01 and
-      // both faces at stop 02 (Tyvu at 0.39, Narevima at 0.59) are in view; Dazek, at 0.29, at its left edge
-      { title: 'Emvori', at: [EMVORI_CAM * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
-        text: 'Lang geleden kende Emvori vrede.\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.' },
-      // 02, Tyvu's homecoming: the same place and camera, only the middle plane changing (its words are to follow)
+      // 01, the family at peace (the official words, unchanged, in the package's three fragments): the picture above, its
+      // words under it (split), told a fragment at a time while the camera travels slowly from x 220 to 620 (its view's
+      // left edge, held in the picture: a wide screen travels less); a swipe looks around between those two (explore),
+      // and at the end goes on. Reached through black (cut), from and to the valley.
+      { title: 'Emvori', at: [EMVORI_OPEN + 220 * EMVORI_OPEN_K, 362], edge: 'left', looks: { end: [EMVORI_OPEN + 620 * EMVORI_OPEN_K, 362] },
+        frame: [EMVORI_OPEN, 0, EMVORI_OPEN_W, 724], cut: true, split: true, explore: true, snow: false, mist: false,
+        text: 'Lang geleden kende Emvori vrede.\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.',
+        beats: [
+          { text: 'Lang geleden kende Emvori vrede.', look: 'end', ms: EMVORI_OPEN_MS, travel: true },
+          { text: '\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden.', wait: EMVORI_OPEN_WAITS[0] },
+          { text: ' Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.', wait: EMVORI_OPEN_WAITS[1], hold: EMVORI_OPEN_HOLD },
+        ] },
+      // 02, Tyvu's homecoming: over the valley (its words are to follow)
       { title: 'Tyvu', at: [EMVORI_CAM * EMVORI_W, 362], frame: [0, 0, EMVORI_W, 724], snow: false, mist: false,
         text: '(De vertelling van stop 02, Tyvu’s thuiskomst, volgt nog.)' },
       // 03, the three gifts (the official words, unchanged), told a sentence at a time: the camera on the hawk, then

@@ -61,16 +61,77 @@ let URL;
     await page.waitForSelector('#sgChars:not([hidden])'); await page.click('#sgNewGo');
     await page.waitForSelector('#sortiaIntro:not([hidden])', { timeout: 30000 });
     check(await page.evaluate(() => siTitle.textContent === 'Emvori' && Intro.panorama.count === STORY_EMVORI.script.stops.length), 'the switch in the app: EMVORI\'s opening without ?emvori');
-    // stops 01 and 02: one place, the valley and the foreground still, only the middle plane changing
-    const rects = () => page.evaluate(() => ({ cam: JSON.stringify(Intro.panorama.camera), still: [...document.querySelectorAll('.sp-plane')].filter(e => /valley|foreground/.test(e.dataset.id)).map(e => JSON.stringify(e.getBoundingClientRect())).join(),
-      middle: [...document.querySelectorAll('.sp-plane')].filter(e => /family|homecoming/.test(e.dataset.id)).map(e => `${e.dataset.id}:${e.style.opacity}`).join() }));
-    const a = await rects();
-    await page.click('#siNext'); await page.waitForTimeout(2500);
-    const b = await rects();
-    check(a.cam === b.cam && a.still === b.still, 'EMVORI stops 01 and 02: the valley and the foreground stay where they are');
-    check(/family-left:1/.test(a.middle) && /homecoming-left:0/.test(a.middle) && /family-left:0/.test(b.middle) && /homecoming-left:1/.test(b.middle), `EMVORI stops 01 and 02: only the middle plane changes (${a.middle} / ${b.middle})`);
     await context.close();
   }
+
+  // EMVORI stop 01, the opening (docs/emvori/opening-three-layers): three planes on one 4096 x 2048 rectangle, each at its
+  // own depth from the stop's camera (0.2, 0.55, 1), the camera travelling from x 220 to 620 of its pixels as it's told
+  // in three fragments; the picture above, the words under it; a swipe looks around and stays; through black to stop 02
+  const opening = page => page.evaluate(() => {
+    const r = id => document.querySelector(`.sp-plane[data-id="emvori-opening-${id}"]`).getBoundingClientRect(), w = document.querySelector('.si-world').getBoundingClientRect();
+    const left = id => { const k = r(id); return (w.left - k.left) / (k.width / 4096); }, far = r('far'), front = r('front');
+    return { h: w.height, far: left('far'), mid: left('mid'), front: left('front'), x: Intro.panorama.camera.x, start: Intro.panorama.stop(0).x, end: Intro.panorama.stop(0).looks.end.x,
+      covered: far.left <= w.left + 0.5 && far.right >= w.right - 0.5 && far.top <= w.top + 0.5 && far.bottom >= w.bottom - 0.5 && front.bottom >= w.bottom - 0.5,
+      below: siTitle.getBoundingClientRect().top >= w.bottom - 0.5, footIn: siFoot.getBoundingClientRect().bottom <= innerHeight + 0.5, copy: siCopy.textContent,
+      split: document.querySelector('.si-col').classList.contains('si-split'), gaps: Intro.panorama.gaps().length, valleyShown: [...document.querySelectorAll('.sp-plane')].some(e => /valley/.test(e.dataset.id) && e.style.display !== 'none' && e.getBoundingClientRect().right > w.left && e.getBoundingClientRect().left < w.right) };
+  });
+  const settledStory = page => page.waitForFunction(() => !['moving', 'si-cut', 'si-waking'].some(c => sortiaIntro.classList.contains(c)), null, { timeout: 10000 });
+  for (const [name, device, extra] of [['375x667', { ...SCREENS[1][1], viewport: { width: 375, height: 667 } }, {}], ['390x844', { ...SCREENS[1][1], viewport: { width: 390, height: 844 } }, {}],
+    ['428x926', { ...SCREENS[1][1], viewport: { width: 428, height: 926 } }, {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
+    const label = `EMVORI opening, ${name}`, st = await page.evaluate(() => STORY_EMVORI.script.stops[0]);
+    check(st.beats.length === 3 && st.beats.map(b => b.text).join('') === st.text && st.text === 'Lang geleden kende Emvori vrede.\n\nMijn broers, mijn zuster en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.',
+      `${label}: its three fragments together are the official words`);
+    const a = await opening(page);
+    check(a.split && a.below && a.covered && a.gaps === 0 && !a.valleyShown, `${label}: the picture above, the words under it, no bare edge, nothing of the valley (${JSON.stringify(a)})`);
+    if (!extra.reducedMotion) {
+      // told a fragment at a time while the camera travels; it has room for all of it below the picture
+      const told = await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 20000 }).then(() => true, () => false);
+      const b = await opening(page);
+      check(told && b.below && b.footIn && b.x > a.start, `${label}: all three fragments told, under the picture, the camera on its way (${b.x.toFixed(1)} from ${a.start.toFixed(1)})`);
+    } else {
+      await page.waitForTimeout(600);
+      const b = await opening(page);
+      check(b.copy === st.text && Math.abs(b.x - b.start) < 0.5 && b.footIn, `${label}: told whole at once, the camera not travelling`);
+    }
+    // the camera held at its start, middle and end: each plane's left edge in the picture's pixels as the package's
+    // x = start + (camera - start) * factor (within a css pixel on screen: the planes are placed on whole device pixels)
+    const rows = [];
+    for (const u of [0, 0.5, 1]) {
+      await page.evaluate(u => { const c = Intro.panorama.stop(0); Intro.panorama.halt(); Intro.panorama.place({ ...c, x: c.x + (c.looks.end.x - c.x) * u }); }, u);
+      rows.push(await opening(page));
+    }
+    const f0 = rows[0].front, ratio = (k, f) => Math.max(...rows.map(r => Math.abs(r[k] - (f0 + (r.front - f0) * f)) * r.h / 2048));
+    check(Math.abs(f0 - 220) < 2.5 && Math.abs(rows[2].front - 620) < 2.5, `${label}: the camera from x 220 to 620 of the picture (${f0.toFixed(1)} to ${rows[2].front.toFixed(1)})`);
+    check(rows.every(r => r.covered), `${label}: every plane where it should be, no bare edge at start, middle and end`);
+    if (extra.reducedMotion) check(ratio('far', 1) < 1 && ratio('mid', 1) < 1, `${label}: the planes moving as one picture`);
+    else check(ratio('far', 0.2) < 1 && ratio('mid', 0.55) < 1, `${label}: far at 0.2, valley at 0.55, the family on their rock at 1 (${ratio('far', 0.2).toFixed(2)}, ${ratio('mid', 0.55).toFixed(2)})`);
+    if (device.hasTouch) {
+      // a swipe looks around (at half the finger's pace) and the camera stays there
+      await page.evaluate(() => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(0)); });
+      const before = await opening(page);
+      await page.evaluate(() => { const box = sortiaIntro, target = document.querySelector('.si-world');
+        const t = (type, x) => box.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })], changedTouches: [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })] }));
+        t('touchstart', 300); for (const x of [290, 260, 230, 200]) t('touchmove', x); t('touchend', 200); });
+      await page.waitForTimeout(900);
+      const after = await opening(page), scale = await page.evaluate(() => Intro.panorama.scale);
+      check(Math.abs((after.x - before.x) - 50 / scale) < 1 && after.copy === st.text, `${label}: a swipe looks around calmly, at half the finger's 100 px, and the camera stays (${(after.x - before.x).toFixed(1)} of ${(50 / scale).toFixed(1)})`);
+    }
+    // on through black to stop 02, the valley's layout back; and back again
+    await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'Tyvu', null, { timeout: 10000 }); await settledStory(page);
+    const two = await page.evaluate(() => ({ split: document.querySelector('.si-col').classList.contains('si-split'), h: document.querySelector('.si-world').clientHeight, H: document.querySelector('.si-col').clientHeight,
+      off: ['far', 'mid', 'front'].every(i => getComputedStyle(document.querySelector(`.sp-plane[data-id="emvori-opening-${i}"]`)).opacity === '0'), gaps: Intro.panorama.gaps().length }));
+    check(!two.split && two.h === two.H && two.off && two.gaps === 0, `${label}: stop 02 over the whole column again, the opening gone (${JSON.stringify(two)})`);
+    await page.click('#siBack'); await page.waitForFunction(() => siTitle.textContent === 'Emvori', null, { timeout: 10000 }); await settledStory(page);
+    const back = await opening(page);
+    check(back.split && back.covered && back.below, `${label}: back to the opening through black, as it was`);
+    check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+  // (on past the opening: Continue until stop 02 is there, each move waited for)
+  const pastOpening = async page => {
+    for (let i = 0; i < 4 && await page.evaluate(() => siTitle.textContent) !== 'Tyvu'; i++) { await page.click('#siNext'); await page.waitForTimeout(300); await settledStory(page); }
+  };
 
   // EMVORI stop 03, Drie geschenken: told sentence by sentence, the camera from the hawk to the lion, the raven and back;
   // then stop 04, Vrijlaten: the hawk on the arm through the talk, flying off in two poses and gone behind the ridge
@@ -84,7 +145,7 @@ let URL;
     const scene = () => page.evaluate(() => ({ x: Intro.panorama.camera.x / 1206.8175, copy: siCopy.textContent, gaps: Intro.panorama.gaps().length,
       mid: [...document.querySelectorAll('.sp-plane')].filter(e => /gifts|release|homecoming|family/.test(e.dataset.id) && e.style.opacity === '1').map(e => e.dataset.id.replace('emvori-', '')).join(),
       birds: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none').length }));
-    await page.click('#siNext'); await page.waitForTimeout(1500); await page.click('#siNext');
+    await pastOpening(page); await page.click('#siNext');
     await page.waitForFunction(() => siTitle.textContent === 'Drie geschenken' && !sortiaIntro.classList.contains('moving'), null, { timeout: 10000 });
     await page.waitForTimeout(1200);
     const a = await scene();
@@ -129,7 +190,7 @@ let URL;
       check(raised.mid === 'release-left,release-right', `${name}: once the arm is raised, only the release terrace: no second hawk (${raised.mid})`);
       await page.click('#siNext');
       await page.waitForFunction(() => siTitle.textContent === 'Terugkeer', null, { timeout: 10000 });
-      check(await page.evaluate(() => Intro.panorama.planes().filter(p => /family|homecoming/.test(p.id)).every(p => !p.loaded)), `${name}: at stop 05 the family and the homecoming let go`);
+      check(await page.evaluate(() => Intro.panorama.planes().filter(p => /opening|homecoming/.test(p.id)).every(p => !p.loaded)), `${name}: at stop 05 the opening and the homecoming let go`);
     }
     check(!errors.length, `${name}: stop 04 without errors (${errors.join(' | ')})`);
     await context.close();
@@ -144,7 +205,8 @@ let URL;
       `${name}: stop 05's sentences together are its official words`);
     check(await page.evaluate(() => (ss => ss.slice(0, ss.findIndex(s => s.title === 'Terugkeer')).every(s => !/Aevro/.test(`${s.title} ${s.text || ''}`)))(STORY_EMVORI.script.stops)), `${name}: Aevro is named nowhere before stop 05`);
     // (Continue: on, and at stops 03 and 04 first all their words at once; with reduced motion they're whole already)
-    for (let k = 0; k < (extra.reducedMotion ? 3 : 5); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
+    await pastOpening(page);
+    for (let k = 0; k < (extra.reducedMotion ? 2 : 4); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
     await page.click('#siNext');
     await page.waitForFunction(() => siTitle.textContent === 'Terugkeer', null, { timeout: 10000 });
     const now = () => page.evaluate(() => { const h = Intro.panorama.flight('emvori-return'), on = id => getComputedStyle(document.querySelector(`.sp-plane[data-id="${id}"]`)).opacity;
@@ -193,7 +255,8 @@ let URL;
     const st = await page.evaluate(() => STORY_EMVORI.script.stops.find(s => s.title === 'Drie banden'));
     check(st.beats.map(b => b.text).join('') === st.text && st.text === 'Dazek verlangde gehoorzaamheid van Borzun. Esku hield Kesru gevangen om diens vermogens te onderzoeken. Ik liet Aevro gaan waar hij wilde.',
       `${name}: stop 06's sentences together are its official words`);
-    for (let k = 0; k < (extra.reducedMotion ? 4 : 7); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
+    await pastOpening(page);
+    for (let k = 0; k < (extra.reducedMotion ? 3 : 6); k++) { await page.click('#siNext'); await page.waitForTimeout(1500); }
     const evening = await page.evaluate(() => getComputedStyle(document.querySelector('.sp-plane[data-id="emvori-evening-valley-left"]')).opacity);
     await page.click('#siNext');
     await page.waitForFunction(() => siTitle.textContent === 'Drie banden', null, { timeout: 10000 });

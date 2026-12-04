@@ -2855,6 +2855,10 @@ const Intro = (() => {
   // the steps: a card for every stop but the last, the name (when asked), Sister Ama's lines
   let at = 0, opts = null, name = '', drag = null, landing = 0, pano = null, story = null, NAME = 0;
   const OVERSCROLL = 48; // css px: how far a drag may pull past either end (the panorama keeps that much room)
+  const EXPLORE = 0.5; // a stop to look around in (the script's explore): the camera's pace for a finger's
+  const explores = () => at <= NAME && !!pick().script.stops[at].explore;
+  // (where its camera may be: between its own framings, its at and its looks)
+  const exploreRange = () => { const c = pano.stop(at), xs = [c, ...Object.values(c.looks || {})].map(f => f.x); return [Math.min(...xs), Math.max(...xs)]; };
   const pick = () => story || (story = storyPicked());
   const ama = () => pick().script.ama;
   const steps = () => opts && opts.askName ? NAME + 1 + ama().talk.length : NAME + ama().talk.length;
@@ -2868,7 +2872,9 @@ const Intro = (() => {
   // Continue while it's told shows it all at once (the cue end); it's told again only when you come back to it from
   // another stop. With reduced motion: all of it, at its end, at once.
   let told = null; // { stop, n, timer, resume, look (the framing the camera is on), done }
-  const lastLook = list => list.reduce((l, b) => (b.look !== undefined ? b.look : b.cue === 'raise' ? 'raise' : l), null);
+  // (a travel, the camera's slow way across the picture while the stop is told, is no framing the words need: shown all at
+  // once, the stop leaves the camera on its way)
+  const lastLook = list => list.reduce((l, b) => (b.look !== undefined && !b.travel ? b.look : b.cue === 'raise' ? 'raise' : l), null);
   const beatsOf = i => { const st = i < NAME && pick().script.stops[i]; return st && st.beats ? st.beats : null; };
   const toldText = i => beatsOf(i).slice(0, told && told.stop === i ? told.n : 1).map(b => b.text).join('');
   const readMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
@@ -2885,7 +2891,8 @@ const Intro = (() => {
       const b = list[told.n++];
       $('siCopy').textContent = toldText(i);
       if (b.cue === 'raise') told.look = 'raise';
-      const me = told, moved = b.look !== undefined ? (told.look = b.look, pano.cue('look', b.look, b.ms)) : Promise.resolve(true);
+      // (no camera move once you've looked around the picture yourself: the camera is yours)
+      const me = told, moved = b.look !== undefined && !told.manual ? (told.look = b.look, pano.cue('look', b.look, b.ms, b.travel ? 'smooth' : undefined)) : Promise.resolve(true);
       if (b.pose) pano.cue('pose', b.pose); // (a settled bird in another of its poses)
       if (b.cue === 'fly') { // (once the camera is there; the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
         moved.then(ok => {
@@ -2951,6 +2958,28 @@ const Intro = (() => {
     if (!settling) pano.openingZoom(on && o && o.zoom ? o.zoom : 1, o ? o.ms : 0, o ? o.delay : 0); // (the zoom settles on by itself)
     if (on) openingTimer = setTimeout(() => opening(false, true), OPENING_MS);
   }
+  // A stop that keeps its picture clear of its words (the script's split, EMVORI's opening): the picture above, its words
+  // under it on the ground's colour. The picture as tall as the screen leaves once room is kept for all its words (told
+  // or not, so nothing moves as they come), at most 1.22 times the column's width (so enough of its width is in view) and
+  // at least 224 px; laid out again as it changes (between stops only while the story is black).
+  let splitOn = false;
+  function split(i) {
+    const st = pick().script.stops[Math.min(i, NAME)], col = $('sortiaIntro').querySelector('.si-col'), on = !!(st && st.split && i <= NAME);
+    const copy = $('siCopy'), content = col.querySelector('.si-content');
+    col.classList.toggle('si-split', on);
+    copy.style.minHeight = '';
+    if (on) {
+      const was = copy.textContent;
+      copy.textContent = st.text; content.style.alignSelf = 'start';
+      const full = copy.offsetHeight;
+      copy.textContent = was; copy.style.minHeight = `${full}px`;
+      const rest = Math.max(560, $('sortiaIntro').clientHeight) - content.offsetHeight;
+      content.style.alignSelf = '';
+      col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * 1.22, rest)))}px`);
+    } else col.style.removeProperty('--si-pic');
+    if (on || on !== splitOn) pano.relayout();
+    splitOn = on;
+  }
   // the words and controls of the step now: changed once the camera has landed
   function words(focus) {
     const col = $('sortiaIntro').querySelector('.si-col'), k = kind(at), stops = pick().script.stops, card = k === 'card' && stops[at];
@@ -3000,7 +3029,7 @@ const Intro = (() => {
     // the camera and the scene change while it's black, the new one fades in: losing consciousness and waking)
     if (from !== to && (cutAt(from) || cutAt(to))) {
       box.classList.add('moving');
-      if (still()) { pano.place(target); pano.state(to); land(); return; }
+      if (still()) { split(to); pano.place(spot(to)); pano.state(to); land(); return; }
       pano.prepare(to).then(() => {
         if (turn !== landing) return;
         box.classList.add('si-cut');
@@ -3014,7 +3043,7 @@ const Intro = (() => {
         }, delay);
         afterVeil(1, CUT_OUT, () => {
           if (turn !== landing) return;
-          pano.place(target); pano.state(to, true); words(false);
+          split(to); pano.place(spot(to)); pano.state(to, true); words(false);
           box.classList.add('si-waking'); box.classList.remove('si-cut');
           getComputedStyle(veil).opacity;
           afterVeil(0, CUT_IN, () => { box.classList.remove('si-waking'); land(); });
@@ -3088,13 +3117,17 @@ const Intro = (() => {
     welcome(true);
     $('siName').value = ''; $('siHint').textContent = ''; $('siName').setAttribute('aria-invalid', 'false');
     $('sortiaIntro').hidden = false;
+    tellStop(); told = null;
     words(false); // (first: the camera keeps what must be seen above the words)
+    split(0);
     pano.relayout(); // (laid out now it can be measured)
     pano.state(0);
     pano.place(spot(0));
     opening(moving());
     pano.prepare(0, 0);
-    autoplay();
+    // (a first stop told a sentence at a time: from when its words come in, after the opening; then on as ever)
+    if (beatsOf(0)) autoWait = setTimeout(() => { if (at === 0 && !told) tell(0, true); }, moving() ? 5400 : 0);
+    else autoplay();
   }
   function setup() {
     const box = $('sortiaIntro'), input = $('siName'), { manifest, script } = pick();
@@ -3139,7 +3172,22 @@ const Intro = (() => {
     box.addEventListener('touchmove', e => {
       if (!drag) return;
       const dx = e.touches[0].clientX - drag.x0, dy = e.touches[0].clientY - drag.y0;
-      if (!drag.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) { if (Math.abs(dy) > 12) drag = null; return; } stopAuto(); opening(false); drag.on = true; drag.base = pano.camera.x; landing++; pano.halt(); box.classList.remove('moving'); words(false); }
+      if (!drag.on) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) { if (Math.abs(dy) > 12) drag = null; return; }
+        stopAuto(); opening(false); drag.on = true; landing++;
+        // (a stop to look around in: still told, but the camera is yours from now on, and it waits for you to go on)
+        if (explores()) { if (!told || told.stop !== at) tell(at, false); Object.assign(told, { resume: false, manual: true, look: null }); drag.explore = true; }
+        pano.halt(); drag.base = pano.camera.x; box.classList.remove('moving'); words(false);
+      }
+      // (a stop to look around in, as EMVORI's opening: the camera follows the finger calmly, at half its pace, between
+      // the stop's own framings (a little stiff past them), never past its picture)
+      if (drag.explore) {
+        const [lo, hi] = exploreRange(), s = pano.scale, most = OVERSCROLL / s, [fx, , fw] = pick().script.stops[at].frame, hw = box.querySelector('.si-world').clientWidth / 2 / s;
+        let to = drag.base - dx * EXPLORE / s;
+        if (to < lo) to = lo - Math.min(most, (lo - to) * 0.35); else if (to > hi) to = hi + Math.min(most, (to - hi) * 0.35);
+        pano.place({ ...pano.stop(at), x: Math.max(fx + hw, Math.min(fx + fw - hw, to)) });
+        return;
+      }
       // (towards another state of the same place: the camera stays; letting go turns to it)
       const next = at + (dx < 0 ? 1 : -1), here = spot(at);
       if (next >= 0 && next <= NAME && Math.abs(spot(next).x - here.x) < 0.5 && Math.abs(spot(next).y - here.y) < 0.5) return;
@@ -3155,12 +3203,23 @@ const Intro = (() => {
       const d = drag; drag = null;
       if (!d.on) return;
       const dx = cx - d.x0, fast = Math.abs(dx) / Math.max(1, performance.now() - d.t) > 0.45;
+      // (looking around: the camera stays where you leave it, back within the framings if pulled past them; a swipe on from
+      // its far end (or back from its start) turns to the next stop (or the one before))
+      if (d.explore) {
+        const [lo, hi] = exploreRange(), x = pano.camera.x, far = !cancelled && (Math.abs(dx) >= 55 || (fast && Math.abs(dx) > 20));
+        if (far && dx < 0 && d.base >= hi - 0.5) { turn(1); return; }
+        if (far && dx > 0 && d.base <= lo + 0.5 && at > 0) { turn(-1); return; }
+        if (x < lo - 0.5 || x > hi + 0.5) pano.glide({ ...pano.stop(at), x: Math.max(lo, Math.min(hi, x)) }, still() ? 0 : 420);
+        return;
+      }
       if (!cancelled && (Math.abs(dx) >= 55 || (fast && Math.abs(dx) > 20))) turn(dx < 0 ? 1 : -1);
       else go(at); // (back to where it was)
     };
     box.addEventListener('touchend', e => release(e.changedTouches[0].clientX, false), { passive: true });
     box.addEventListener('touchcancel', () => release(drag ? drag.x0 : 0, true), { passive: true });
-    addEventListener('resize', () => { if (box.hidden) return; pano.relayout(); if (!auto && !drag) { pano.halt(); pano.place(spot(at)); } });
+    addEventListener('resize', () => { if (box.hidden) return; split(at); pano.relayout(); if (!auto && !drag) { pano.halt(); pano.place(spot(at)); } });
+    // (the words' room measured again once the fonts are in)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!box.hidden && splitOn) { split(at); if (!auto && !drag && !(told && told.stop === at)) pano.place(spot(at)); } });
     addEventListener('keydown', e => {
       if (box.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === 'D' && e.shiftKey && !e.target.closest('input, textarea')) { pano.dev(!pano.devOn); e.preventDefault(); return; } // (the development view)
