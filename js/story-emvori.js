@@ -42,6 +42,13 @@ const EMVORI_ROCKS = [['rock-1a', 0, 606, 393, 118], ['rock-1b', 725, 601, 754, 
 // as tall as the picture
 const EMVORI_STONE_K = 724 / 901, EMVORI_STONE = i => ({ id: `emvori-panorama-rock-${i}`, src: 'ui/story/emvori/panorama/stone-occluder.webp',
   x: i * EMVORI_STRIP - 250 * EMVORI_STONE_K, y: 0, w: 450 * EMVORI_STONE_K, h: 724, z: 5, depth: { factor: EMVORI_PACE.stone, anchor: i * EMVORI_STRIP } });
+// The golden dragon over the town (docs/emvori/dragon: the owner's package, its PNGs as delivered): a scene of its own,
+// after the seventh part, through black, beside the way (so nothing of it shows from Sister Ama's room). Three planes,
+// back to front far, mid, near, at one scale (a world unit a pixel of its 2172 x 724 reference), each where the package
+// puts it, x = start - camera * factor with the camera at the view's left edge (depth: { edge }): far at -200 (0.9), mid
+// at 0 (1), near at -200 (1.1). The camera travels the scene from its left end to its right, at an even pace.
+const EMVORI_DRAGON = EMVORI_AMA + 1000, EMVORI_DRAGON_MS = 9000;
+const EMVORI_DRAGON_PLANES = [['far', -200, 2572, 0.9], ['mid', 0, 2172, 1], ['near', -200, 2572, 1.1]];
 // The seven parts: their title, words, and the places (panorama.json's x) the camera goes past while they're told
 const EMVORI_PARTS = [
   ['Emvori in vrede', [0.135, 0.46], 'Lang geleden kende Emvori vrede. Samen met Narevima schiepen mijn broers en ik die wereld. Ik was Tyvu, de jongste.'],
@@ -57,7 +64,7 @@ const EMVORI_PARTS = [
 const EMVORI_READ = text => Math.round(Math.max(5500, text.length * 50) / 100) * 100;
 const STORY_EMVORI = {
   manifest: {
-    world: [EMVORI_AMA + 407.48, 724],
+    world: [EMVORI_DRAGON + 2372, 724],
     view: 724,
     layers: {
       background: { factor: 1, planes: EMVORI_FAR.map(([x, w], i) => ({ id: `emvori-far-0${i + 1}`, src: `${EMVORI_DEPTH}/far-0${i + 1}.webp`,
@@ -66,9 +73,13 @@ const STORY_EMVORI = {
         ...[1, 2, 3, 4, 5].map(n => ({ id: `emvori-mid-0${n}`, src: `${EMVORI_DEPTH}/mid-0${n}.webp`, x: (n - 1) * EMVORI_STRIP, y: 0, w: EMVORI_STRIP, h: 724, z: 1 })),
         // Sister Ama's room, as in js/story-manifest.js, moved to follow the way
         { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
-          cover: true, drift: { x: 5.43, y: 3.62, stop: EMVORI_PARTS.length } },
+          cover: true, drift: { x: 5.43, y: 3.62, stop: EMVORI_PARTS.length + 1 } },
         { id: 'ama-temple', src: 'ui/story/ama/02-ama-tempel.png', x: EMVORI_AMA, y: 0, w: 407.48, h: 724, z: 2,
           cover: [[EMVORI_AMA, 0, 343, 724], [EMVORI_AMA + 343, 246.61, 64.48, 477.39], [EMVORI_AMA + 343, 0, 64.48, 27.83]] },
+        // the golden dragon's three planes (in the main depth, ordered by z: far, mid, near)
+        ...EMVORI_DRAGON_PLANES.map(([n, x, w, factor], i) => ({ id: `emvori-dragon-${n}`, src: `ui/story/emvori/dragon/${n}.png`,
+          x: EMVORI_DRAGON + x, y: 0, w, h: 724, z: 10 + i, ...(n === 'far' ? { cover: true } : {}),
+          ...(factor === 1 ? {} : { depth: { factor, anchor: EMVORI_DRAGON, edge: true } }) })),
       ] },
       foreground: { factor: 1, planes: [
         ...EMVORI_ROCKS.map(([id, x, y, w, h]) => ({ id: `emvori-${id}`, src: `${EMVORI_DEPTH}/${id}.webp`, x, y, w, h, z: 1,
@@ -88,6 +99,9 @@ const STORY_EMVORI = {
           snow: false, mist: false, text, places: xs.map(EMVORI_X),
           beats: [{ text }, { text: '', look: 'way', travel: 'steady', ms, wait: 250, hold: ms + 350 }] };
       }),
+      { title: 'De gouden draak', cut: true, at: [EMVORI_DRAGON, 362], looks: { way: [EMVORI_DRAGON + 2172, 362] },
+        frame: [EMVORI_DRAGON, 0, 2172, 724], split: true, snow: false, mist: false, text: '',
+        beats: [{ text: '' }, { text: '', look: 'way', travel: 'steady', ms: EMVORI_DRAGON_MS, wait: 250, hold: EMVORI_DRAGON_MS + 350 }] },
       { title: 'Sister Ama', cut: true, at: [EMVORI_AMA + 203.74, 0], frame: [EMVORI_AMA, 0, 407.48, 724], snow: false, mist: false },
     ],
     ama: STORY_SCRIPT.ama,

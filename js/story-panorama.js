@@ -51,8 +51,11 @@ const StoryPanorama = (() => {
   // shows as placed with the camera on its anchor (world x), and keeps its factor's pace with the camera all the way:
   // x = anchor + (camera - anchor) * factor, never held (the planes beside it, or the strips' rock at their seams, cover
   // where it leaves off).
-  function depthShift(d, cams, cam) {
-    if (d && cam && Number.isFinite(d.anchor)) return (cam.x - d.anchor) * (1 - d.factor);
+  // With edge: true the anchor is where the view's left edge is, not its middle (hw: half the view's width, world units),
+  // as a package that gives each plane's x as start - camera * factor, the camera at the view's left edge (EMVORI's
+  // golden dragon): every screen then sees the planes as placed with its left edge on the anchor.
+  function depthShift(d, cams, cam, hw = 0) {
+    if (d && cam && Number.isFinite(d.anchor)) return (cam.x - (d.edge ? hw : 0) - d.anchor) * (1 - d.factor);
     if (!d || !cam || !cams.length) return 0;
     const c = cams[clamp(d.stop, 0, cams.length - 1)], last = clamp(Number.isFinite(d.through) ? d.through : d.stop, d.stop, cams.length - 1);
     const xs = cams.slice(clamp(d.stop, 0, cams.length - 1), last + 1).flatMap(k => [k, ...Object.values(k.looks || {})]).map(f => f.x);
@@ -66,7 +69,7 @@ const StoryPanorama = (() => {
   const drifted = (r, cams, cam, m, colW, s0) => {
     if (!r.drift && !r.depth) return r;
     const [dx, dy] = driftAt(r.drift, cams, cam, m, colW, s0), hw = colW / (2 * s0 * cam.zoom);
-    const dz = !r.depth ? 0 : Number.isFinite(r.depth.anchor) ? depthShift(r.depth, cams, cam) : heldShift(r.plane || r, depthShift(r.depth, cams, cam), cam.x - hw, cam.x + hw);
+    const dz = !r.depth ? 0 : Number.isFinite(r.depth.anchor) ? depthShift(r.depth, cams, cam, hw) : heldShift(r.plane || r, depthShift(r.depth, cams, cam), cam.x - hw, cam.x + hw);
     return { x: r.x + dx + dz, y: r.y + dy, w: r.w, h: r.h };
   };
   const inRect = (r, x, y) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -230,8 +233,14 @@ const StoryPanorama = (() => {
         for (const r of coverRects(p)) covers.push({ depth, factor: layer.factor, r });
       }
     }
+    // (between two neighbouring stops the camera may glide; not between two scenes apart from each other, a cut's frame
+    // not touching the other's, where it goes through black: EMVORI's golden dragon beside Sister Ama's room)
+    const frameOf = c => stops[cams.indexOf(c)] && stops[cams.indexOf(c)].frame, apart = (a, b) => {
+      const fa = frameOf(a), fb = frameOf(b), [l, r] = a.x <= b.x ? [fa, fb] : [fb, fa];
+      return !!(l && r) && (stops[cams.indexOf(a)].cut || stops[cams.indexOf(b)].cut) && l[0] + l[2] < r[0] - 1e-6;
+    };
     const samples = [];
-    for (let i = 0; i + 1 < byX.length; i++) for (let k = 0; k < 16; k++) samples.push(camAtX(cams, byX[i].x + (byX[i + 1].x - byX[i].x) * k / 16));
+    for (let i = 0; i + 1 < byX.length; i++) if (!apart(byX[i], byX[i + 1])) for (let k = 0; k < 16; k++) samples.push(camAtX(cams, byX[i].x + (byX[i + 1].x - byX[i].x) * k / 16));
     samples.push(...cams.flatMap(framings));
     const first = byX[0], last = byX[byX.length - 1], edge = c => colW / (2 * s0 * c.zoom); // (a drag never pulls the view past the world)
     samples.push({ ...first, x: Math.max(Math.min(first.x, edge(first)), first.x - overscroll / (s0 * first.zoom)) },
@@ -735,7 +744,7 @@ const StoryPanorama = (() => {
             // (a scene's own depth: not with reduced motion, where its planes move as one picture; held so it fills the view)
             // (hold: a plane that keeps with the camera rather than show its own edge, as a scene's foreground beside the next)
             const anchored = p.def.depth && Number.isFinite(p.def.depth.anchor);
-            const dz = anchored ? (still() ? 0 : depthShift(p.def.depth, cams, cam))
+            const dz = anchored ? (still() ? 0 : depthShift(p.def.depth, cams, cam, colW / 2 / s))
               : p.def.depth || p.def.hold ? heldShift(p.def, p.def.depth && !still() ? depthShift(p.def.depth, cams, cam) : 0, c.x - colW / 2 / s, c.x + colW / 2 / s) : 0;
             p.el.style.translate = `${(dx + dz + (active ? lookX * l.x : 0)) * s0 * lz}px ${(dy + (active ? lookY * l.y : 0)) * s0 * lz}px`;
           }

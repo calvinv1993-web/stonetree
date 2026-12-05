@@ -40,9 +40,19 @@ The owner's package `EMVORI_Panorama_Claude.zip` (in `handoff/emvori/`, unpacked
 - **Moving.** Continue, the arrow keys and a swipe go straight on to the next part (back to the one before), also while
   the camera travels.
 - **By itself**: each part takes as long as its words take to read (50 ms a character, at least 5.5 s). Measured on an
-  iPhone-sized screen: Sister Ama 56.9 s after the story starts (the first words show 6.2 s in, after the opening glide).
+  iPhone-sized screen: the golden dragon 56.9 s after the story starts (the first words show 6.2 s in, after the opening
+  glide), Sister Ama about 11 s later.
 - **Reduced motion**: every plane where it was painted (the five strips as they are), the camera straight to each part.
-- **The end.** After the seventh part, Sister Ama's room through black, then the name and Choose Your Path, as in the
+- **The golden dragon** (`docs/emvori/dragon`: the owner's package, its README and `reference.png`; the three PNGs in
+  `sprites/ui/story/emvori/dragon`, as delivered): after the seventh part, through black, a scene of its own beside the
+  way. Far (sky, clouds, mountains, opaque, from -200, 0.9), mid (the town, the dragon, the father and son on the roof,
+  transparent round them, from 0, 1) and near (the chimney and the parapet, from -200, 1.1), back to front at one scale,
+  each at `x = start - camera x factor` with the camera at the view's left edge (`depth: { factor, anchor, edge: true }`),
+  so with the view's left edge on the scene's they lie exactly as `reference.png`. The camera travels it from its left end
+  to its right in 9 s at an even pace, clamped to the scene at both ends; no words, only its title. Reduced motion: as
+  painted. Checked: every frame of the travel on an iPhone 13 and at 1440 x 900 (`tests/story-panorama.test.js`), and
+  composed in Python every 8 units across the whole range for views 655 to 2172 units wide: no gap, no file edge in view.
+- **The end.** After the seventh part and the golden dragon, Sister Ama's room through black, then the name and Choose Your Path, as in the
   story the game tells now (Skip intro goes there too).
 
 What's described from "What's here" on is the earlier preview (stops 01 to 06 in scenes of their own): no longer shown,

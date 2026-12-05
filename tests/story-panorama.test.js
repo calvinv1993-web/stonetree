@@ -132,17 +132,18 @@ let URL;
     // the script: seven parts, at most seven, each one page of words, their places the package's own, in order
     const data = await page.evaluate(() => STORY_EMVORI.script.stops.map((s, i) => ({ title: s.title, text: s.text, places: s.places, beats: (s.beats || []).length,
       x: s.at[0], way: s.looks && s.looks.way && s.looks.way[0], ms: s.beats && s.beats[1] && s.beats[1].ms })));
-    const parts = data.slice(0, -1), words = parts.map(p => p.text).join(' ');
-    check(data.length === 8 && data[7].title === 'Sister Ama' && parts.every(p => p.beats === 2 && p.text.length <= 160), `${label}: seven short parts, then Sister Ama`);
+    const parts = data.slice(0, 7), words = parts.map(p => p.text).join(' ');
+    check(data.length === 9 && data[7].title === 'De gouden draak' && data[8].title === 'Sister Ama' && parts.every(p => p.beats === 2 && p.text.length <= 160),
+      `${label}: seven short parts, the golden dragon, then Sister Ama`);
     check(JSON.stringify(parts.flatMap(p => p.places)) === JSON.stringify(PLACES.map(x => x * S)) && parts.every((p, i) => p.x === p.places[0]
       && p.way === (i + 1 < parts.length ? parts[i + 1].places[0] : p.places[p.places.length - 1])),
       `${label}: every place of panorama.json passed in order, each part travelling from its first to where the next begins`);
     check(/Aevro/.test(words) && /vrij/.test(words) && /keerde hij terug/.test(words) && /Borzun/.test(words) && /Kesru/.test(words) && /koos/.test(words)
       && /stierf/.test(words) && /vloek/.test(words) && /zegel/.test(words) && /gebroken/.test(words),
       `${label}: Aevro's free return, Borzun and Kesru, Tyvu's choice, Narevima's death, the curse and the broken seal`);
-    // (playing by itself: the opening's 5.4 s, each part's travel and its moment either side, a moment and black to Sister Ama)
-    const auto = 5400 + parts.reduce((t, p) => t + 250 + p.ms + 350, 0) + 2500 + 1500;
-    check(auto <= 60000, `${label}: playing by itself, under a minute to Sister Ama (${(auto / 1000).toFixed(1)} s)`);
+    // (playing by itself: the opening's 5.4 s, each part's travel and its moment either side: the seven parts in under a minute)
+    const auto = 5400 + parts.reduce((t, p) => t + 250 + p.ms + 350, 0);
+    check(auto <= 60000, `${label}: playing by itself, the seven parts in under a minute (${(auto / 1000).toFixed(1)} s)`);
     const planes = await page.evaluate(() => Object.fromEntries(Intro.panorama.planes().map(p => { const d = Object.values(STORY_EMVORI.manifest.layers).flatMap(l => l.planes).find(q => q.id === p.id);
       return [p.id, { x: d.x, factor: d.depth ? d.depth.factor : 1, anchor: d.depth ? d.depth.anchor : 0 }]; })));
     const geo = await page.evaluate(() => ({ gaps: Intro.panorama.gaps().length, depths: [...document.querySelectorAll('.sp-layer')].map(l => l.dataset.depth) }));
@@ -203,23 +204,28 @@ let URL;
     check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
-  // the last part's Continue goes on to Sister Ama (through black), as Skip intro does
+  // the last part's Continue goes on to the golden dragon (through black), and its Continue to Sister Ama
   {
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&emvori', { reducedMotion: 'reduce' });
     for (let i = 0; i < 12 && await page.evaluate(() => siTitle.textContent) !== 'Het gebroken zegel'; i++) { await page.click('#siNext'); await page.waitForTimeout(80); await settledStory(page); }
+    await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'De gouden draak', null, { timeout: 15000 }).catch(() => {});
+    check(await page.evaluate(() => siTitle.textContent === 'De gouden draak'), 'EMVORI panorama: Continue on the last part goes on to the golden dragon');
+    await settledStory(page);
     await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 15000 }).catch(() => {});
-    check(await page.evaluate(() => siTitle.textContent === 'Sister Ama' && !siBack.hidden), 'EMVORI panorama: Continue on the last part goes on to Sister Ama, back still possible');
+    check(await page.evaluate(() => siTitle.textContent === 'Sister Ama' && !siBack.hidden), 'EMVORI panorama: and its Continue on to Sister Ama, back still possible');
     check(!errors.length, `EMVORI panorama to Sister Ama: no errors (${errors.join(' | ')})`);
     await context.close();
   }
-  // playing by itself on an iPhone: every part in order, the camera never resting on the way, Sister Ama in under a minute
+  // playing by itself on an iPhone: every part in order, the seven in under a minute, then the golden dragon and Sister Ama
   {
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&emvori&autoplay');
     const log = await page.evaluate(() => new Promise(done => { const t0 = performance.now(), out = []; let last = '';
       const tick = () => { if (siTitle.textContent !== last) { last = siTitle.textContent; out.push([performance.now() - t0, last]); }
         if (last === 'Sister Ama' || performance.now() - t0 > 80000) return done(out); requestAnimationFrame(tick); }; tick(); }));
     const ama = log.find(([, t]) => t === 'Sister Ama');
-    check(log.length === 8 && !!ama && ama[0] < 60000, `EMVORI panorama, playing by itself: seven parts, then Sister Ama after ${ama ? (ama[0] / 1000).toFixed(1) : '?'} s (${log.map(([t, n]) => `${n} ${(t / 1000).toFixed(1)}`).join(', ')})`);
+    const dragon = log.find(([, t]) => t === 'De gouden draak');
+    check(log.length === 9 && !!dragon && dragon[0] < 60000 && !!ama && ama[0] < 75000,
+      `EMVORI panorama, playing by itself: seven parts in ${dragon ? (dragon[0] / 1000).toFixed(1) : '?'} s, the golden dragon, Sister Ama after ${ama ? (ama[0] / 1000).toFixed(1) : '?'} s (${log.map(([t, n]) => `${n} ${(t / 1000).toFixed(1)}`).join(', ')})`);
     check(!errors.length, `EMVORI panorama, playing by itself: no errors (${errors.join(' | ')})`);
     await context.close();
   }
@@ -453,6 +459,32 @@ let URL;
     await context.close();
   }
 
+  // the golden dragon (docs/emvori/dragon): far, mid and near each where the package puts them, x = start - camera * factor
+  // with the camera at the view's left edge, every frame of its travel from the scene's left end to its right, on a phone
+  // and a wide screen; with reduced motion as painted (the reference)
+  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
+    const label = `EMVORI golden dragon, ${name}`, still = !!extra.reducedMotion;
+    for (let i = 0; i < 14 && await page.evaluate(() => siTitle.textContent) !== 'De gouden draak'; i++) { await page.click('#siNext'); await page.waitForTimeout(80); await settledStory(page); }
+    await page.evaluate(still => { window.dragonRec = []; const defs = Object.values(STORY_EMVORI.manifest.layers).flatMap(l => l.planes).filter(p => /emvori-dragon/.test(p.id));
+      const o = defs.find(d => /-mid$/.test(d.id)).x; // (the scene's left edge)
+      const f = () => { const s = Intro.panorama.scale, w = document.querySelector('.si-world').getBoundingClientRect(), hw = w.width / 2 / s, x = Intro.panorama.camera.x;
+        if (siTitle.textContent === 'De gouden draak' && !sortiaIntro.classList.contains('si-cut') && !sortiaIntro.classList.contains('si-waking'))
+          dragonRec.push({ x, l: x - hw - o, r: x + hw - o, off: defs.map(d => { const e = document.querySelector(`[data-id="${d.id}"]`), k = d.depth ? d.depth.factor : 1;
+            const want = d.x + (still ? 0 : (x - hw - o) * (1 - k)) - (x - hw); // (where it should be, world units from the view's left edge)
+            return e && e.style.display !== 'none' ? Math.abs((e.getBoundingClientRect().left - w.left) / s - want) * s : null; }) });
+        window.dragonReq = requestAnimationFrame(f); }; f(); }, still);
+    await page.waitForFunction(() => Math.abs(Intro.panorama.camera.x - Intro.panorama.stop(7).looks.way.x) < 0.5 || dragonRec.length && dragonRec[dragonRec.length - 1].r > 2171.5,
+      null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(200);
+    const rec = await page.evaluate(() => { cancelAnimationFrame(dragonReq); return dragonRec; });
+    const worst = Math.max(...rec.flatMap(r => r.off.filter(v => v !== null)));
+    check(rec.length > (still ? 1 : 100) && worst < 1.5, `${label}: far, mid and near where the package puts them, every frame (${rec.length} frames, at most ${worst.toFixed(2)} px off)`);
+    check(Math.abs(rec[0].l) < 0.5 && (still || Math.abs(rec[rec.length - 1].r - 2172) < 0.5) && rec.every((r, i) => !i || r.x >= rec[i - 1].x - 1e-6),
+      `${label}: from the scene's left end${still ? '' : ' to its right end'}, only rightward (${rec[0].l.toFixed(1)} to ${rec[rec.length - 1].r.toFixed(1)})`);
+    check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
+    await context.close();
+  }
   // to Sister Ama through black: the picture fades out, the camera and the scene change while it's black, her room fades
   // in; the camera never seen gliding across the landscape's end; the same going back; at once with reduced motion; a
   // swipe towards her doesn't move the camera
