@@ -1,7 +1,7 @@
 'use strict';
 // A new character's welcome from the first page to the world, in a real browser, on four phone widths, a tablet and a
-// computer: the gate (loading, then Create account: its checks), the opening (four story cards, each its own picture),
-// Sister Ama, who knows the name, and her talk, the
+// computer: the gate (loading, then Create account: its checks), the opening (EMVORI: the golden dragon, then through
+// black the first fire), the
 // path (one at a time, confirmed), then the game: the welcome gone, the guide and the first quest as for any new
 // character, nothing made twice; and after a reload the same character, as chosen, with no welcome again.
 //   node tests/onboarding.test.js [screenshot-folder]
@@ -21,7 +21,7 @@ const shots = process.argv[2];
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 const SCREENS = [['320', phone(320, 568)], ['375', phone(375, 667)], ['390', phone(390, 844)], ['430', phone(430, 932)],
   ['tablet', phone(820, 1180)], ['desktop', { viewport: { width: 1440, height: 900 } }]];
-const CARDS = ['The Seal', 'The Broken Seal', 'The Hollow Host', 'Bastion Holds the Crossing', 'The Road to Oakvale', 'The Last Crossing', 'The False Signal'];
+const STOPS = ['De gouden draak', 'De eerste vuurstoot'];
 let failed = 0, passed = 0;
 const check = (ok, what) => { if (ok) passed++; else { failed++; console.log(`  FAIL ${what}`); } };
 
@@ -85,36 +85,25 @@ const fits = page => page.evaluate(() => {
     check(await page.evaluate(() => { const a = JSON.parse(localStorage.getItem('tilequest.account')); return a.name === 'Lickii tester' && a.characters.join() === 'Lickii tester' && !/secret12/.test(localStorage.getItem('tilequest.account')); }),
       `${name}: the account is kept, with its character, its password only as a hash`);
 
-    // the opening: the story cards, each its own picture; Continue and back, a sideways swipe and the arrow keys go
-    // through them; nothing past the sides, the way on in sight (a short screen may scroll up and down to it)
-    const W = device.viewport.width, H = device.viewport.height;
-    // (the words change once the camera has landed)
+    // the opening: the golden dragon, then the first fire, each its own picture; Continue and back, a sideways swipe and
+    // the arrow keys go through them; nothing past the sides, the way on in sight (a short screen may scroll up and down to it)
     const title = async () => { await page.waitForFunction(() => !sortiaIntro.classList.contains('moving'), null, { timeout: 5000 }).catch(() => {}); return page.evaluate(() => siTitle.textContent); };
-    const shown = () => page.evaluate(() => ({ art: siTitle.textContent, x: Math.round(parseFloat(document.querySelector('.si-world').style.getPropertyValue('--si-x'))),
-      pano: [...document.querySelectorAll('.si-layer img[src]')].filter(i => i.complete && i.naturalWidth > 0).length >= 2,
+    const shown = () => page.evaluate(() => ({ art: siTitle.textContent,
+      pano: [...document.querySelectorAll('.si-layer img[src]')].filter(i => i.complete && i.naturalWidth > 0).length >= 1,
       sides: document.documentElement.scrollWidth <= innerWidth && sortiaIntro.scrollWidth <= sortiaIntro.clientWidth,
       way: (() => { const b = [...sortiaIntro.querySelectorAll('.si-fwd')].find(e => e.offsetParent); const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth + 0.5; })() }));
-    const seen = [], xs = [];
-    await page.waitForFunction(() => { const imgs = [...document.querySelectorAll('.si-layer img[src]')]; return imgs.length >= 2 && imgs.every(i => i.complete); }, null, { timeout: 15000 }).catch(() => {});
-    for (let i = 0; i < CARDS.length; i++) {
-      const g = await shown(); seen.push(g.art); xs.push(g.x);
-      check(g.pano, `${name}: card ${i + 1}: the panorama's layers behind it`);
-      check(g.sides && g.way, `${name}: card ${i + 1}: nothing past the sides, the way on 44px (${JSON.stringify(g)})`);
+    const seen = [];
+    await page.waitForFunction(() => { const imgs = [...document.querySelectorAll('.si-layer img[src]')]; return imgs.length >= 3 && imgs.every(i => i.complete); }, null, { timeout: 15000 }).catch(() => {});
+    for (let i = 0; i < STOPS.length; i++) {
+      const g = await shown(); seen.push(g.art);
+      check(g.pano, `${name}: stop ${i + 1}: its picture behind it`);
+      check(g.sides && g.way, `${name}: stop ${i + 1}: nothing past the sides, the way on 44px (${JSON.stringify(g)})`);
       await step(`story${i + 1}`);
-      if (i < CARDS.length - 1) { await page.click('#siNext'); await page.waitForFunction(t => siTitle.textContent !== t && !sortiaIntro.classList.contains('moving'), seen[i], { timeout: 5000 }).catch(() => {}); }
+      if (i < STOPS.length - 1) { await page.click('#siNext'); await page.waitForFunction(t => siTitle.textContent !== t && !sortiaIntro.classList.contains('moving'), seen[i], { timeout: 5000 }).catch(() => {}); }
     }
-    check(seen.join() === CARDS.join(), `${name}: the cards in order (${seen})`);
-    check(xs.every((v, i) => i === 0 || v >= xs[i - 1]) && xs[xs.length - 1] > xs[0], `${name}: the camera moves along the panorama, left to right (${xs})`);
-    await page.click('#siBack'); check(await title() === 'The Last Crossing', `${name}: back goes back`);
-    await page.keyboard.press('ArrowRight'); check(await title() === 'The False Signal', `${name}: the arrow key goes on`);
-    await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); check(await title() === 'The Road to Oakvale', `${name}: and back`);
-    await page.click('#siSkip'); await title();
-    check(await page.evaluate(() => siTitle.textContent === 'Sister Ama' && siForm.hidden), `${name}: Skip intro: Sister Ama, who knows your name from the account`);
-    await step('ama1');
-    check(await page.evaluate(() => /^“Lickii tester, the guards/.test(siCopy.textContent)), `${name}: Sister Ama talks, your name in her words`);
-    await page.click('#siNext'); check(await page.evaluate(() => /a goblin was holding the lantern/.test(siCopy.textContent)), `${name}: the second line`);
-    await page.click('#siNext'); check(await page.evaluate(() => /three kinds of defenders/.test(siCopy.textContent) && siNextLabel.textContent === 'Choose Your Path'), `${name}: the third, and Choose Your Path`);
-    await step('ama');
+    check(seen.join() === STOPS.join(), `${name}: the stops in order (${seen})`);
+    await page.click('#siBack'); check(await title() === STOPS[0], `${name}: back goes back`);
+    await page.keyboard.press('ArrowRight'); check(await title() === STOPS[1], `${name}: the arrow key goes on`);
     await page.click('#siNext');
     await page.waitForTimeout(600);
 

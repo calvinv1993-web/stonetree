@@ -434,7 +434,6 @@ function renderMenu() {
     row(['Speed meter', h('small', {}, speedMeter.on ? 'On: frames a second and stalls, top left' : 'Off: for finding out where the game stalls')], toggle(speedMeter.on), () => { setSpeedMeter(!speedMeter.on); renderMenu(); }),
     ...(!Net.online ? [row(['Performance test', h('small', {}, 'Two minutes on a fixed route, to measure and compare')], h('span', {}, '›'), () => Bench.ask())] : []), // (bench.js: playing alone only)
     row('Chat', h('span', {}, '›'), () => { closeSheet(); setChat(true, true); }),
-    row(['EMVORI intro (preview)', h('small', {}, emvoriPreview() ? 'On: a new character sees EMVORI\'s opening' : 'Off: a new character sees the story as it is')], toggle(emvoriPreview()), () => { emvoriPreview(!emvoriPreview()); renderMenu(); }),
     h('div', { className: 'menu-head' }, 'Auto-heal'),
     h('div', { className: 'menu-sub' }, h('span', {}, 'Drink a potion by itself ', h('small', {}, 'below this much health or mana, from your backpack'))),
     autoHealControls(),

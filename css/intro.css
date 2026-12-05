@@ -1,8 +1,6 @@
-/* SORTIA's opening (game-ui.js Intro), after the owner's package (docs/sortia/intro: intro.css, intro.js): four story
-   cards (The Broken Seal, The Hollow Host, The Last Crossing, The False Signal), then Sister Ama: your name, and three
-   lines of talk before Choose Your Path. One panorama behind them all (built of layers: sprites/ui/intro/layers/), the camera moving
-   along it from scene to scene, over the whole column, darkening to the ground at its foot, where its title (Cinzel), words (Inter) and way on are real HTML;
-   the SORTIA wordmark at the top. A column as wide as a phone (540px at most); a short screen scrolls up and down. */
+/* SORTIA's opening (game-ui.js Intro): EMVORI's stops (js/story-intro.js), the golden dragon and the first fire, each
+   on the panorama (js/story-panorama.js) above its title and way on, real HTML on the ground's colour; the SORTIA wordmark
+   at the top. A column as wide as a phone (540px at most); a short screen scrolls up and down. */
 
 #sortiaIntro {
   --si-ground: #0b1219; --si-gold: #efd09a; --si-paper: #f4eee3; --si-soft: #c2bbaf; --si-line: #d6b48147;
@@ -23,77 +21,17 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .si-col { position: relative; isolation: isolate; overflow: hidden; width: min(100%, 540px); margin: 0 auto; display: grid; grid-template-rows: auto 1fr auto;
   min-height: max(560px, 100vh); min-height: max(560px, 100svh); background: var(--si-ground); font: 400 15px / 1.52 var(--si-sans); touch-action: pan-y; }
 .si-shade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-/* the panorama (js/story-panorama.js): up to three depths of pictures, each moved (and, in the opening, zoomed) by the
-   one camera as a whole, so nothing is redrawn; the pictures at their files' own resolution. In front of it, each at its
-   own pace for depth: a mist low over the river, far snow and near snow. Only moving and fading, on the graphics chip. */
+/* the panorama (js/story-panorama.js): up to three depths of pictures, each moved by the one camera as a whole, so
+   nothing is redrawn; the pictures at their files' own resolution. Only moving and fading, on the graphics chip. */
 .si-world { position: absolute; z-index: -5; inset: 0; overflow: hidden; pointer-events: none; }
 .sp-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .sp-plane { position: absolute; pointer-events: none; user-select: none; }
 .sp-plane img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; pointer-events: none; image-rendering: auto; }
 .sp-plane img:not([src]) { visibility: hidden; }
-/* (a plane of one state of a scene, e.g. the seal whole or broken: it fades in and out where it lies) */
-.sp-plane.sp-state { transition: opacity 900ms ease; }
-.sp-plane.sp-state.sp-beat { transition-duration: 450ms; } /* (a pose changing at a cue: a short dissolve, the camera already moving) */
-/* a flight (story-panorama.js fly): its bird drawn by a transform, at its picture's width; behind the ridge from the
-   flight's mask on, the box masked by --sp-mask (see-through where the mountain stands in front) */
-.sp-plane.sp-flight { overflow: visible; transition: opacity 450ms ease; }
-.sp-plane.sp-flight img.sp-bird { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; }
-.sp-plane.sp-flight.sp-masked { -webkit-mask-image: var(--sp-mask); mask-image: var(--sp-mask); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-@media (prefers-reduced-motion: reduce) { .sp-plane.sp-state, .sp-plane.sp-flight { transition: none; } }
-/* a sweep's near rock (js/story-panorama.js sweep): over every depth, crossing the picture while the story changes behind
-   it; an opaque backing behind its middle so nothing shows through its painted edges */
-.sp-sweep { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; will-change: transform; }
-.sp-sweep img, .sp-sweep-fill { position: absolute; top: 0; height: 100%; }
-.sp-sweep img { left: 0; width: 100%; }
-/* a stop's overhead (EMVORI stop 04): the view from above over the whole picture, its pictures placed by the panorama */
-.sp-overhead { position: absolute; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
-.sp-cloud { position: absolute; left: 0; top: 0; z-index: 45; pointer-events: none; transform-origin: 0 0; will-change: transform; }
-.sp-cloud img { display: block; max-width: none; }
-.sp-overhead img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; }
-/* the development view (?storydev, or Shift+D): the planes' edges and magnification, the stops' frames, bare spots */
-.sp-dev { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
-.sp-hud { position: absolute; z-index: 4; left: 8px; top: calc(70px + env(safe-area-inset-top)); max-width: calc(100% - 16px); max-height: 46%; overflow: hidden; margin: 0;
-  padding: 6px 8px; background: #000c; color: #e8f0ff; font: 10px / 1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; pointer-events: none; border-radius: 4px; }
-/* a light: where the manifest puts it (left, top: its middle; width: its size) */
-.si-glow { position: absolute; z-index: 40; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255, 214, 140, .8) 0, rgba(255, 168, 70, .34) 34%, rgba(255, 140, 50, 0) 70%); mix-blend-mode: screen;
-  animation: si-flicker 2.9s var(--gd, 0s) infinite; will-change: opacity, transform; }
-.si-glow.si-dim { opacity: .55; background: radial-gradient(circle, rgba(255, 196, 120, .4) 0, rgba(255, 160, 70, .14) 40%, rgba(255, 140, 50, 0) 70%); }
-.si-glow.si-candle { animation-duration: 2.1s; }
-@keyframes si-flicker {
-  0%, 100% { opacity: .92; transform: translate(-50%, -50%) scale(1); }
-  12% { opacity: .78; transform: translate(-50%, -50%) scale(.95); }
-  27% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
-  41% { opacity: .84; transform: translate(-50%, -50%) scale(.98); }
-  58% { opacity: .97; transform: translate(-50%, -50%) scale(1.03); }
-  73% { opacity: .74; transform: translate(-50%, -50%) scale(.94); }
-  86% { opacity: .95; transform: translate(-50%, -50%) scale(1.02); }
-}
-/* (the layers in front: a little larger than the column, by one tile of their pattern; the camera shifts them within that
-   tile, so they never run out; inside, the snow falls and the mist drifts) */
-.si-fx { position: absolute; top: -256px; left: -256px; right: -256px; bottom: -256px; pointer-events: none; will-change: transform; }
-.si-fx > i { position: absolute; inset: 0; will-change: transform; }
-.si-mist { z-index: -4; left: -1024px; right: -1024px; }
-.si-mist > i { top: calc(256px + 44%); bottom: auto; height: 32%; background: url(../sprites/ui/intro/mist.webp) 0 50% / 1024px 100% repeat-x; opacity: .85;
-  animation: si-drift 70s linear infinite; }
-.si-snow-far { z-index: -3; }
-.si-snow-far > i { background: url(../sprites/ui/intro/snow-far.webp) 0 0 / 256px 256px repeat; opacity: .6; animation: si-fall 16s linear infinite; }
-.si-snow-near { z-index: -2; }
-.si-snow-near > i { background: url(../sprites/ui/intro/snow-near.webp) 0 0 / 256px 256px repeat; opacity: .5; animation: si-fall-near 10s linear infinite; }
-@keyframes si-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-64px, 256px, 0); } }
-@keyframes si-fall-near { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-128px, 256px, 0); } }
-@keyframes si-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(1024px, 0, 0); } }
 #siCopy, #siTitle { transition: opacity 160ms ease; }
 #sortiaIntro.moving #siTitle, #sortiaIntro.moving #siCopy { opacity: .35; } /* (the words wait, dimmed, while the camera moves) */
-#sortiaIntro.si-sweep #siTitle, #sortiaIntro.si-sweep #siCopy { opacity: 1; } /* (but stay readable on the way through one valley) */
 .si-shade { z-index: -1; background: linear-gradient(180deg, transparent 59%, #0b12195e 68%, #0b1219ee 83%, var(--si-ground) 100%); }
 .si-shade::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0b1219b0, transparent 19%); transition: opacity .8s ease; } /* (the top's shade, under the wordmark) */
-/* a bird flying through the top of the picture (story-emvori.js, stop 04): the wordmark and the top's shade step aside
-   while it flies, and come back once it's gone */
-#sortiaIntro .si-mark { transition: opacity .8s ease; }
-#sortiaIntro.si-flight .si-mark, #sortiaIntro.si-flight .si-shade::before { opacity: 0; }
-.si-col[data-screen="ama"] .si-shade { background: linear-gradient(#0b121999, transparent 18%), linear-gradient(180deg, transparent 49%, #0b12193d 57%, #0b1219e8 72%, var(--si-ground) 100%); }
-.si-col[data-screen="ama"] .si-shade::before { display: none; } /* (her screen's own top shade is in its background) */
 
 .si-head { position: relative; display: grid; place-items: center; min-height: 76px;
   padding: calc(22px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
@@ -107,7 +45,6 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 #sortiaIntro h2:focus { outline: none; }
 .si-copy { margin: 12px 0 18px; max-width: 42ch; line-height: 1.55; text-wrap: pretty; }
 .si-col[data-screen="story"] .si-copy { min-block-size: 9.3em; }
-.si-copy { white-space: pre-line; } /* (a blank line in the words, a card's too, is kept: EMVORI's stop 01 has one) */
 .si-foot { border-top: 1px solid var(--si-line); padding-top: 9px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #sortiaIntro .si-back { min-width: 44px; margin-inline-start: -11px; color: #dec79e; }
 #sortiaIntro .si-back:disabled { visibility: hidden; }
@@ -116,45 +53,30 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .si-dots span[aria-current="step"] { width: 20px; background: #e0ba7e; }
 #sortiaIntro .si-fwd { gap: 9px; color: var(--si-gold); font: 600 15px / 1.2 var(--si-serif); text-align: right; white-space: nowrap; }
 .si-arrow { font: 400 16px / 1 var(--si-sans); }
-.si-col[data-screen="ama"] .si-foot { justify-content: flex-end; }
-
-/* your name: a field with its label, what's wrong with it said right under it, and the way on */
-.si-form { display: grid; gap: 10px; margin-top: 1px; }
-.si-form label { font-size: 12px; color: var(--si-soft); }
-#sortiaIntro .si-form input { width: 100%; height: 48px; margin: 0; border: 1px solid #b8915d90; border-radius: 3px; background: #101b22dc; color: var(--si-paper);
-  font-size: 16px; padding: 0 13px; box-shadow: none; }
-#sortiaIntro .si-form input::placeholder { color: #b1a79d; }
-#sortiaIntro .si-form input[aria-invalid="true"] { border-color: #d0705c; }
-.si-hint { margin: -4px 0 0; font-size: 13px; color: #f0a594; }
-.si-hint:empty { display: none; }
-.si-form .si-fwd { justify-self: end; }
 
 /* the dramatic opening (game-ui.js Intro: si-opening, OPENING_MS): black; the wordmark rises out of it; then the
-   panorama opens from the dark, settling as it comes (a slow pull back: the story script's opening zoom, done by the
-   panorama's camera), the snow and lanterns with it; last the words and the way on. The camera's drift along the story follows. Not with reduced motion. */
+   picture opens from the dark; last the words and the way on. Not with reduced motion. */
 .si-veil { position: absolute; inset: 0; z-index: -1; background: #000; opacity: 0; pointer-events: none; }
 #sortiaIntro.si-opening .si-veil { animation: si-unveil 4.6s 1.6s cubic-bezier(.45, 0, .2, 1) both; }
 #sortiaIntro.si-opening .si-mark { animation: si-mark-in 2.4s .5s ease-out both; }
 #sortiaIntro.si-opening :is(.si-content, .si-skip) { animation: si-words-in 1.6s 5.4s ease-out both; }
-/* leaving by Choose Your Path: the story stays still and darkens (only a thin veil fading in: nothing of the panorama
-   moves or is drawn again) while the vocation screen slides in over it (css/sortia.css) */
+/* leaving, on to what comes next: the story stays still and darkens (only a thin veil fading in: nothing of the panorama
+   moves or is drawn again) while the next screen slides in over it (css/sortia.css) */
 #sortiaIntro.si-leaving { pointer-events: none; }
 #sortiaIntro.si-leaving .si-veil { animation: si-leave 800ms ease-out both; }
 /* to and from a scene reached through black (Intro: the script's cut, CUT_OUT and CUT_IN): the picture fades to black,
    the camera and the scene change unseen, then it fades in */
 .si-veil { transition: opacity 750ms ease-out; }
 #sortiaIntro.si-cut .si-veil { opacity: 1; transition: opacity 550ms ease-in; }
-#sortiaIntro.si-cut .si-fx { opacity: 0 !important; transition: opacity 550ms ease-in; } /* (the weather in front goes dark too) */
-#sortiaIntro.si-waking .si-fx { transition: opacity 750ms ease-out; }
 @keyframes si-leave { from { opacity: 0; } to { opacity: .6; } }
 @keyframes si-unveil { from { opacity: 1; } to { opacity: 0; } }
 @keyframes si-mark-in { from { opacity: 0; transform: translateY(10px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes si-words-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (min-height: 800px) { .si-content { padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 15px)); } }
-@media (prefers-reduced-motion: reduce) { #siCopy, #siTitle { transition: none; } .si-glow, .si-fx > i, #sortiaIntro.si-opening *, #sortiaIntro.si-leaving .si-veil { animation: none; } .si-veil, .si-fx { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { #siCopy, #siTitle { transition: none; } #sortiaIntro.si-opening *, #sortiaIntro.si-leaving .si-veil { animation: none; } .si-veil { transition: none !important; } }
 
-/* a stop that keeps its picture clear of its words (game-ui.js Intro split; EMVORI's opening): the picture above, as tall
+/* a stop that keeps its picture clear of its words (game-ui.js Intro split): the picture above, as tall
    as --si-pic (worked out by the story: the room its words need kept below), the wordmark and Skip intro over its sky; its
    title, words and way on under it on the ground's colour, the way on at the foot of the screen. Only the top's shade
    over the picture, none over its foot. */

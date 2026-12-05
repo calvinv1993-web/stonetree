@@ -2836,228 +2836,105 @@ const ParchmentPanel = (() => {
 
 // a story picture's address, by its own version (only the pictures that changed are fetched again after an update)
 const storyArt = image => { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES[`ui/story/${image}.webp`]; return `sprites/ui/story/${image}.webp${h ? `?h=${h}` : ''}`; };
-// ---- the opening: SORTIA's story, then Sister Ama (docs/sortia/intro: the owner's package, intro.js its words) ------------
-// One panorama behind it all (js/story-panorama.js; its pictures in js/story-manifest.js, its stops, titles and words in
-// js/story-script.js; ?storydemo shows the placeholder demonstration of js/story-demo.js, ?storydev the development view,
-// also Shift+D while the story is open). The camera goes from stop to stop; at each, its card's title and words over
-// its part of the picture, then at the last stop Sister Ama: your name (offline; online it's known from the login), and
-// her lines ending in Choose Your Path, which opens the vocation screen. A swipe drags the camera with the finger and
-// lands on the next stop (or back); Continue and the arrow keys glide the same camera; Skip intro goes straight to Sister
-// Ama. The words stay where they are and change as the camera lands. Its lanterns flicker (glows in the manifest); mist
-// and snow drift in front, each at its own pace, as each stop asks. Browser tests go straight on unless they ask for it
-// with ?story.
-// (?emvori, or the switch in the phone's Menu, Game: EMVORI's opening in preview, js/story-emvori.js. The app on a phone's
-// home screen always opens the plain address, so there the switch is the way in; it's kept in tilequest.storyPreview.)
-const emvoriPreview = on => { try { if (on !== undefined) { if (on) localStorage.setItem('tilequest.storyPreview', 'emvori'); else localStorage.removeItem('tilequest.storyPreview'); } return localStorage.getItem('tilequest.storyPreview') === 'emvori'; } catch (e) { return false; } };
-const storyPicked = () => (/[?&]storydemo\b/.test(location.search) && typeof STORY_DEMO !== 'undefined') ? STORY_DEMO
-  : ((/[?&]emvori\b/.test(location.search) || emvoriPreview()) && typeof STORY_EMVORI !== 'undefined') ? STORY_EMVORI : { manifest: STORY_MANIFEST, script: STORY_SCRIPT };
+// ---- the opening: EMVORI (js/story-intro.js: its two stops; docs/emvori/README.md) -------------------------------------
+// One panorama behind it (js/story-panorama.js), its camera going from stop to stop through black: the golden dragon over
+// the town (the camera travelling the scene), then the first fire over the roof (drawn on a canvas of its own,
+// js/story-fire.js). Playing by itself it goes on from the one to the other and, after the fire, on to what comes next
+// (the new character's path; offline without a name, Sister Ama asks it first). Continue, a sideways swipe and the arrow
+// keys go on at once (back to the one before); Skip intro goes straight on. With reduced motion every stop is a still
+// picture and waits for Continue. Browser tests go straight on unless they ask for it with ?story.
 const Intro = (() => {
-  // the steps: a card for every stop but the last, the name (when asked), Sister Ama's lines
-  let at = 0, opts = null, name = '', drag = null, landing = 0, pano = null, story = null, NAME = 0;
-  const OVERSCROLL = 48; // css px: how far a drag may pull past either end (the panorama keeps that much room)
-  const EXPLORE = 0.5; // a stop to look around in (the script's explore): the camera's pace for a finger's
-  const explores = () => at <= NAME && !!pick().script.stops[at].explore;
-  // (where its camera may be: between its own framings, its at and its looks)
-  const exploreRange = () => { const c = pano.stop(at), xs = [c, ...Object.values(c.looks || {})].map(f => f.x); return [Math.min(...xs), Math.max(...xs)]; };
-  const pick = () => story || (story = storyPicked());
-  const ama = () => pick().script.ama;
-  const steps = () => opts && opts.askName ? NAME + 1 + ama().talk.length : NAME + ama().talk.length;
-  const kind = i => i < NAME ? 'card' : opts.askName && i === NAME ? 'name' : 'talk';
-  const talkLine = i => ama().talk[i - NAME - (opts.askName ? 1 : 0)];
+  let at = 0, opts = null, landing = 0, pano = null, LAST = 0, swipe = null;
+  const stops = () => STORY_INTRO.script.stops;
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const spot = i => { const c = pano.stop(Math.min(i, NAME)), l = told && told.stop === i && told.look; return (l && c.looks && c.looks[l]) || c; };
-  // A card told a sentence at a time (its stop's beats: { text, cue, look, ms, pose, wait, hold }): the first at once as the
-  // camera lands, each next after the one before has been read (wait, ms, or by its length), each with its cue for the
-  // panorama (raise, fly: see StoryPanorama cue) or a look (the camera eased to that framing of the stop over ms).
-  // Continue while it's told shows it all at once (the cue end); it's told again only when you come back to it from
-  // another stop. With reduced motion: all of it, at its end, at once.
-  let told = null; // { stop, n, timer, resume, look (the framing the camera is on), done }
-  // (a travel, the camera's slow way across the picture while the stop is told, is no framing the words need: shown all at
-  // once, the stop leaves the camera on its way)
-  const lastLook = list => list.reduce((l, b) => (b.look !== undefined && !b.travel ? b.look : b.cue === 'raise' ? 'raise' : l), null);
-  const beatsOf = i => { const st = i < NAME && pick().script.stops[i]; return st && st.beats ? st.beats : null; };
-  // (a beat marked page starts a page of its own: the words before it go, so only the page told now shows. A stop told in
-  // pages, EMVORI's panorama, is told a page at a time even with reduced motion; Continue turns to the next page at once,
-  // back to the one before, and coming back to it from the stop after shows its last page)
-  const pageStart = (list, n) => { let k = Math.max(0, n - 1); while (k > 0 && !list[k].page) k--; return k; };
-  const paged = i => { const list = beatsOf(i); return !!list && list.some(b => b.page); };
-  const shownText = (list, n) => list.slice(pageStart(list, n), n).map(b => b.text).join('');
-  const toldText = i => shownText(beatsOf(i), told && told.stop === i ? told.n : 1);
-  // (the stop's longest page, or all of its words: what its room under the picture is kept for)
-  const pageBack = () => !!told && told.stop === at && !!told.next && paged(at) && pageStart(beatsOf(at), told.n) > 0; // (a page before this one?)
-  const backOff = () => { $('siBack').disabled = at === 0 && !pageBack(); }; // (back: off on the very first page)
-  const pagesOf = st => { if (!st.beats || !st.beats.some(b => b.page)) return [st.text]; const out = []; st.beats.forEach((b, n) => { if (!n || b.page) out.push(''); out[out.length - 1] += b.text; }); return out; };
+  const moving = () => !still() && !(navigator.webdriver && !/[?&]autoplay\b/.test(location.search));
+  // where the camera is at a stop: its framing, or the one its beats moved it to (a look)
+  const spot = i => { const c = pano.stop(i), l = told && told.stop === i && told.look; return (l && c.looks && c.looks[l]) || c; };
+  // A stop told a beat at a time (its beats: { text, look, travel, ms, wait, hold }): the first as the camera lands, each
+  // next after its wait, a look easing the camera to that framing of the stop over ms (travel 'steady': at an even pace);
+  // after the last beat's hold, on to the next stop when playing by itself. With reduced motion all of it at once, at its end
+  // (a travel, the camera's slow way across the picture, is no framing the words need: the camera stays where it set off).
+  let told = null; // { stop, n, timer, resume, look, done }
+  const beatsOf = i => stops()[i] && stops()[i].beats || null;
+  const toldText = i => beatsOf(i).slice(0, told && told.stop === i ? told.n : 1).map(b => b.text).join('');
   const readMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
-  function tellStop() { if (told) clearTimeout(told.timer); $('sortiaIntro').classList.remove('si-flight'); }
+  function tellStop() { if (told) clearTimeout(told.timer); }
   function tell(i, resume) {
     const list = beatsOf(i);
     if (!list) return false;
-    // (come back to from the stop after: its last page shown, the pages before it still a turn back)
-    const back = told && told.stop === i && paged(i) && !told.next ? told : null;
-    if (told && told.stop === i && !back) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
+    if (told && told.stop === i) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
     tellStop();
-    told = back || { stop: i, n: 0, timer: 0, resume, look: null, done: false };
-    // (with reduced motion all of it at once; a stop marked stillBeats is told a sentence at a time all the same, each
-    // change a still picture)
-    if (still() && !pick().script.stops[i].stillBeats && !paged(i)) return tellAll(i), true;
+    told = { stop: i, n: 0, timer: 0, resume, look: null, done: false };
+    if (still()) return tellAll(i), true;
     const next = () => {
       if (!told || told.stop !== i) return;
       const b = list[told.n++];
-      // (a sentence told under the rock, cue release: shown only once the rock covers the picture and it has changed)
-      $('siCopy').textContent = b.cue === 'release' ? shownText(list, told.n - 1) : toldText(i);
-      backOff();
-      if (b.cue === 'raise') told.look = 'raise';
-      // (no camera move once you've looked around the picture yourself: the camera is yours)
-      const me = told, moved = b.look !== undefined && !told.manual ? (told.look = b.look, pano.cue('look', b.look, b.ms, b.travel ? (b.travel === 'steady' ? 'steady' : 'smooth') : undefined)) : Promise.resolve(true);
-      if (b.pose) pano.cue('pose', b.pose); // (a settled bird in another of its poses)
-      if (b.cue === 'fly') { // (once the camera is there; the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
-        moved.then(ok => {
-          if (!ok || told !== me) return; // (Continue took over: all of it shown at once)
-          $('sortiaIntro').classList.add('si-flight');
-          pano.cue('fly').then(() => setTimeout(() => { if (told && told.stop === i) $('sortiaIntro').classList.remove('si-flight'); }, 400));
-        });
-      } else if (b.cue === 'release') pano.cue('release', () => { if (told === me) $('siCopy').textContent = toldText(i); });
-      else if (b.cue) pano.cue(b.cue);
+      $('siCopy').textContent = toldText(i);
+      if (b.look !== undefined) { told.look = b.look; pano.cue('look', b.look, b.ms, b.travel === 'steady' ? 'steady' : b.travel ? 'smooth' : undefined); }
       if (told.n < list.length) { const w = list[told.n].wait; told.timer = setTimeout(next, Number.isFinite(w) ? w : readMs(b.text)); return; }
       told.done = true;
-      if (told.resume) told.timer = setTimeout(() => { if (told && told.stop === i && at === i) autoplay(); }, (list[list.length - 1].hold || 0));
+      if (told.resume) told.timer = setTimeout(() => { if (told && told.stop === i && at === i) autoplay(); }, list[list.length - 1].hold || 0);
     };
-    told.next = next;
-    if (back) { $('siCopy').textContent = toldText(i); backOff(); } else next();
+    next();
     return true;
-  }
-  // (a stop told in pages: the next page now, or back to the one before, the camera to that page's framing)
-  function turnPage(d) {
-    const i = told.stop, list = beatsOf(i);
-    clearTimeout(told.timer);
-    const lookAt = n => list.slice(0, n).reduce((l, b) => (b.look !== undefined ? b.look : l), null);
-    // (a page without a framing of its own: the camera back to the page's framing, after a swipe that turned it)
-    if (d > 0) { const own = list[told.n].look !== undefined; told.next(); if (!own) pano.cue('look', lookAt(told.n), 600); return; }
-    told.n = pageStart(list, told.n); told.done = false;
-    const look = lookAt(told.n);
-    told.look = look; pano.cue('look', look, 1200);
-    $('siCopy').textContent = toldText(i); backOff();
-    const w = list[told.n].wait; told.timer = setTimeout(told.next, Number.isFinite(w) ? w : readMs(list[told.n - 1].text));
   }
   function tellAll(i) {
     tellStop();
     const list = beatsOf(i), resume = told && told.resume;
-    told = { stop: i, n: list.length, timer: 0, resume, look: lastLook(list), done: true };
+    told = { stop: i, n: list.length, timer: 0, resume, look: list.reduce((l, b) => (b.look !== undefined && !b.travel ? b.look : l), null), done: true };
     $('siCopy').textContent = toldText(i);
     pano.cue('end', told.look);
   }
-  // a stop reached through black (the script's cut), and how long the picture takes to fade out and in (css/intro.css:
-  // 550 and 750 ms)
-  const cutAt = i => !!pick().script.stops[Math.min(i, NAME)].cut, CUT_OUT = 550 + 200, CUT_IN = 750; // (out, then a moment all black)
-  // two stops beside each other in one scene, joined by the later one's sweep (EMVORI's 01 and 02): the camera slides from
-  // the one to the other behind a near rock, never through black
-  // (or by its cloud, EMVORI's 04 and 05: two scenes, one passing into the other behind a cloud, the camera not travelling)
-  const joined = (a, b) => Math.abs(a - b) === 1 && Math.max(a, b) <= NAME && !!(pick().script.stops[Math.max(a, b)].sweep || pick().script.stops[Math.max(a, b)].cloud);
-  const cutBetween = (a, b) => !joined(a, b) && (cutAt(a) || cutAt(b));
-  // (the stops of one scene joined by sweeps, the one at i among them: they keep one picture height and one place for
-  // their words)
-  // (or a stop that goes straight on from the one before on the same picture, the script's continues: EMVORI's 03 and 04)
-  const continued = (a, b) => b === a + 1 && b <= NAME && !!pick().script.stops[b].continues;
-  const linked = (a, b) => joined(a, b) || continued(a, b);
-  const joinedGroup = i => { const ss = pick().script.stops; let a = i, b = i; while (a > 0 && linked(a - 1, a)) a--; while (b < NAME && linked(b, b + 1)) b++; return ss.slice(a, b + 1); };
-  // the last stop the camera may glide to from the start, the stop before the first cut (autoplay goes on from it by one)
-  const glideEnd = start => { const k = pick().script.stops.findIndex((st, i) => i > start && (st.cut || st.sweep || st.cloud)); return k > start ? k - 1 : NAME; };
-  // the weather in front as the camera moves: each stop's snow and mist (shown or not), faded between stops by where the
-  // camera is across; the snow and mist tiles drift with the camera, each at its own share of it (data-f), within one
-  // tile of their pattern (data-tile), so they never run out
-  const weather = (cam, scale) => {
-    const stops = pick().script.stops, xs = stops.map((_, i) => pano.stop(i).x), box = $('sortiaIntro'), px = cam.x * scale;
-    const level = key => {
-      const order = xs.map((x, i) => i).sort((a, b) => xs[a] - xs[b]), v = i => (stops[i][key] === false ? 0 : 1);
-      // Different times at the same place may ask for different weather.
-      const here = Math.min(at, NAME), focus = pano.stop(here);
-      if (Math.abs(cam.x - focus.x) < 0.5 && Math.abs(cam.y - focus.y) < 0.5) return v(here);
-      if (cam.x <= xs[order[0]]) return v(order[0]);
-      for (let k = 0; k + 1 < order.length; k++) {
-        const a = order[k], b = order[k + 1];
-        if (cam.x <= xs[b]) return xs[b] > xs[a] ? v(a) + (v(b) - v(a)) * (cam.x - xs[a]) / (xs[b] - xs[a]) : v(b);
-      }
-      return v(order[order.length - 1]);
-    };
-    const snow = still() ? 0 : level('snow'), mist = level('mist');
-    for (const fx of box.querySelectorAll('.si-fx')) {
-      const tile = +fx.dataset.tile, off = (((px * +fx.dataset.f) % tile) + tile) % tile;
-      fx.style.transform = `translate3d(${(-off).toFixed(1)}px, 0, 0)`;
-      const o = fx.classList.contains('si-mist') ? mist : snow;
-      fx.style.opacity = o.toFixed(3);
-      fx.style.display = o < 0.005 ? 'none' : ''; // (none at all where there's none: nothing left moving unseen)
-    }
-  };
-  // the dramatic opening (css/intro.css si-opening): out of black, the wordmark, then the panorama settling back from a
-  // little closer (the script's opening zoom), then the words; anything of your own shows everything at once
-  const AUTO_MS = 60000, AUTO_WAIT = 2500, OPENING_MS = 7000, RAMP = 0.06;
-  let auto = 0, autoWait = 0, openingTimer = 0;
-  const moving = () => !still() && !(navigator.webdriver && !/[?&]autoplay\b/.test(location.search));
-  function opening(on, settling) {
+  // how long the picture takes to fade out and in at a cut (css/intro.css: 550 and 750 ms)
+  const CUT_OUT = 550 + 200, CUT_IN = 750; // (out, then a moment all black)
+  // the dramatic opening (css/intro.css si-opening): out of black, the wordmark, then the picture; anything of your own
+  // shows everything at once
+  const AUTO_WAIT = 2500, OPENING_MS = 7000;
+  let autoWait = 0, openingTimer = 0;
+  function opening(on) {
     clearTimeout(openingTimer);
     $('sortiaIntro').classList.toggle('si-opening', on);
-    const o = pick().script.opening;
-    if (!settling) pano.openingZoom(on && o && o.zoom ? o.zoom : 1, o ? o.ms : 0, o ? o.delay : 0); // (the zoom settles on by itself)
-    if (on) openingTimer = setTimeout(() => opening(false, true), OPENING_MS);
+    if (on) openingTimer = setTimeout(() => opening(false), OPENING_MS);
   }
-  // A stop that keeps its picture clear of its words (the script's split, EMVORI's opening): the picture above, its words
-  // under it on the ground's colour. The picture as tall as the screen leaves once room is kept for all its words (told
-  // or not, so nothing moves as they come), at most 1.22 times the column's width (split: { max }, another share) (so enough of its width is in view) and
-  // at least 224 px; laid out again as it changes (between stops only while the story is black).
+  // A stop that keeps its picture clear of its words (the stop's split): the picture above, its words under it on the
+  // ground's colour; the picture as tall as the screen leaves once room is kept for the words, at most 1.22 times the
+  // column's width (so enough of its width is in view) and at least 224 px.
   let splitOn = false;
   function split(i) {
-    const st = pick().script.stops[Math.min(i, NAME)], col = $('sortiaIntro').querySelector('.si-col'), on = !!(st && st.split && i <= NAME);
+    const st = stops()[i], col = $('sortiaIntro').querySelector('.si-col'), on = !!(st && st.split);
     const copy = $('siCopy'), content = col.querySelector('.si-content');
     col.classList.toggle('si-split', on);
     copy.style.minHeight = '';
     if (on) {
       const was = copy.textContent;
       content.style.alignSelf = 'start';
-      // (measured with the stop's own words in, not the ones still shown from the stop before; with the longest words of
-      // the stops joined to it, so the picture and the words keep their place from the one to the other; of a stop
-      // reached under a cloud, a scene of its own, only what's told as the cloud passes: its first sentence)
-      let full = 0, tall = 0;
-      for (const other of joinedGroup(Math.min(i, NAME))) {
-        for (const page of other.cloud && other.beats ? [other.beats[0].text] : pagesOf(other)) {
-          copy.textContent = page;
-          full = Math.max(full, copy.offsetHeight); tall = Math.max(tall, content.offsetHeight);
-        }
-      }
-      const rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
+      copy.textContent = (st.beats || []).map(b => b.text).join('') || st.text || '';
+      const full = copy.offsetHeight, tall = content.offsetHeight, rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
       copy.textContent = was; copy.style.minHeight = `${full}px`;
       content.style.alignSelf = '';
-      col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * (st.split.max || 1.22), rest)))}px`);
+      col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * ((st.split && st.split.max) || 1.22), rest)))}px`);
     } else col.style.removeProperty('--si-pic');
     if (on || on !== splitOn) pano.relayout();
     splitOn = on;
   }
-  // the words and controls of the step now: changed once the camera has landed
+  // the words and controls of the stop now: changed once the camera has landed
   function words(focus) {
-    const col = $('sortiaIntro').querySelector('.si-col'), k = kind(at), stops = pick().script.stops, card = k === 'card' && stops[at];
-    col.dataset.screen = k === 'card' ? 'story' : 'ama';
-    $('siTitle').textContent = card ? card.title : stops[NAME].title || 'Sister Ama';
-    $('siCopy').textContent = card ? (card.beats ? toldText(at) : card.text) : k === 'name' ? ama().ask : talkLine(at).replace(/\$name/g, name);
-    $('siForm').hidden = k !== 'name';
-    $('siFoot').hidden = k === 'name';
-    $('siSkip').hidden = k !== 'card';
-    // (Sister Ama's first words still let you go back to the story; once you go on past them, you stay with her)
-    $('siDots').hidden = k !== 'card' && at !== NAME;
-    $('siBack').hidden = k !== 'card' && at !== NAME;
-    backOff();
-    $('siNextLabel').textContent = at === steps() - 1 ? 'Choose Your Path' : 'Continue';
-    [...$('siDots').children].forEach((d, i) => { if (i === at && k === 'card') d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
-    if (focus) (k === 'name' && !touchScreen ? $('siName') : $('siTitle')).focus({ preventScroll: true });
+    const st = stops()[at];
+    $('siTitle').textContent = st.title;
+    $('siCopy').textContent = st.beats ? toldText(at) : st.text;
+    $('siBack').disabled = at === 0;
+    $('siNextLabel').textContent = 'Continue';
+    [...$('siDots').children].forEach((d, i) => { if (i === at) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
+    if (focus) $('siTitle').focus({ preventScroll: true });
     $('sortiaIntro').scrollTop = 0;
   }
-  // to a step: its stop's pictures fetched and decoded first (a moment at most), then the camera glides there (if it's
-  // another), and the words change as it lands; the stops beside it are fetched while it rests
-  // a stop drawn on a canvas of its own over the picture (the script's canvas: the name of its renderer, as EMVORI stop 2's
-  // fire, js/story-fire.js): mounted while the stop before it is shown (its pictures fetched ahead), played from the moment
-  // its scene comes in (in the black of the cut) for as long as it's shown, the fade out to the next included; with reduced
-  // motion the renderer's still moment (1.43 s, its preview's). The scene's picture plane under it shows while it loads.
+  // A stop drawn on a canvas of its own over the picture (the stop's canvas: the name of its renderer, as stop 2's fire,
+  // js/story-fire.js): mounted while the stop before it is shown (its pictures fetched ahead), played from the moment its
+  // scene comes in (in the black of the cut) for as long as it's shown, the fade out to what comes next included; with
+  // reduced motion the renderer's still moment (1.43 s, its preview's). The stop's picture plane under it shows while it loads.
   const canvases = {};
   let live = null;
-  const canvasOf = i => { const st = pick().script.stops[i]; return st && st.canvas && window[st.canvas] ? st.canvas : null; };
+  const canvasOf = i => { const st = stops()[i]; return st && st.canvas && window[st.canvas] ? st.canvas : null; };
   function mountCanvas(name) {
     if (canvases[name]) return canvases[name];
     const el = document.createElement('canvas'), box = $('sortiaIntro').querySelector('.si-world'), base = window[name].pictures || '';
@@ -3087,139 +2964,64 @@ const Intro = (() => {
     });
   }
   function canvasOff() { if (live) { cancelAnimationFrame(live.req); live.c.el.hidden = true; live = null; } }
+  // to a stop: its pictures fetched and decoded first (a moment at most); the picture fades to black, the camera and the
+  // scene change while it's black, the new one fades in, and its beats are told. Past the last: on to what comes next.
   function go(i, resume = false) {
     if (i < 0) return;
-    // (Continue: the rest at once, or the next page; when all its words are shown and only the camera's travel is left,
-    // as EMVORI's panorama, straight on to the next stop)
-    const untold = () => beatsOf(at).slice(told.n).some(b => b.text);
-    if (!resume && i === at + 1 && told && told.stop === at && !told.done && untold()) { stopAuto(); if (paged(at) && told.next) turnPage(1); else tellAll(at); return; }
-    if (!resume && i === at - 1 && pageBack()) { stopAuto(); turnPage(-1); return; } // (back a page)
     stopAuto(); opening(false);
-    if (told && told.stop !== Math.min(i, NAME)) { tellStop(); told = null; }
-    if (i < at && i < NAME && paged(i)) { const list = beatsOf(i); told = { stop: i, n: list.length, timer: 0, resume: false, done: true, look: list.reduce((l, b) => (b.look !== undefined ? b.look : l), null) }; }
-    if (i >= steps()) { close(true); return; }
-    const from = Math.min(at, NAME), to = Math.min(i, NAME), target = spot(to), cam = pano.camera, box = $('sortiaIntro');
+    if (i > LAST) { close(true); return; }
+    if (told && told.stop !== i) { tellStop(); told = null; }
+    const from = at, to = i, box = $('sortiaIntro');
     at = i;
     const turn = ++landing;
     pano.halt();
-    box.classList.remove('si-cut', 'si-waking', 'si-sweep');
-    if (from === to && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) { words(true); return; }
+    box.classList.remove('si-cut', 'si-waking');
     const land = () => {
       if (turn !== landing) return;
       box.classList.remove('moving'); stateTo(to, true); words(true); pano.prepare(to, 0);
-      if (tell(to, resume)) return;
-      if (resume) autoplay();
+      tell(to, resume);
     };
-    // (another state of the same place, as the seal whole and broken: the camera stays, its picture fades to the other
-    // (decoded first) while the words change)
-    if (from !== to && !cutBetween(from, to) && !joined(from, to) && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) {
-      box.classList.add('moving');
-      pano.prepare(to).then(() => { if (turn !== landing) return; stateTo(to); setTimeout(land, still() || continued(from, to) ? 0 : 320); }); // (on the same picture: at once)
-      return;
-    }
-    // (into or out of a scene of its own across a hard edge, as Sister Ama's room: no glide; the picture fades to black,
-    // the camera and the scene change while it's black, the new one fades in: losing consciousness and waking)
-    // (to the stop beside it in the same scene, as EMVORI's 01 and 02: the camera slides on through the valley while a near
-    // rock crosses the picture; under it, once it covers all of it, the scene's foreground changes. The words of the stop
-    // left stay as they are, readable in their place, until the camera lands. Back the same way, to where it set off.
-    // With reduced motion: there at once)
-    if (from !== to && joined(from, to)) {
-      const dest = to < from && pano.stop(to).looks && pano.stop(to).looks.end ? pano.stop(to).looks.end : target;
-      split(to);
-      if (still()) { pano.place(dest); stateTo(to); land(); return; }
-      // (through a cloud: the camera put at the other stop beneath it once it covers the picture, and that stop's words
-      // told from there, as the cloud drifts on off the picture)
-      if (pick().script.stops[Math.max(from, to)].cloud) {
-        box.classList.add('moving', 'si-sweep');
-        pano.prepare(to).then(() => {
-          if (turn !== landing) return;
-          pano.cross(Math.max(from, to), to > from ? 1 : -1, () => { if (turn !== landing) return; pano.place(dest); stateTo(to); box.classList.remove('si-sweep'); land(); });
-        });
-        return;
-      }
-      box.classList.add('moving', 'si-sweep');
-      pano.prepare(to).then(() => {
-        if (turn !== landing) return;
-        pano.sweep(Math.max(from, to), dest, to > from ? 1 : -1, () => { if (turn === landing) stateTo(to); })
-          .then(ok => { if (ok && turn === landing) { box.classList.remove('si-sweep'); land(); } });
-      });
-      return;
-    }
-    if (from !== to && cutBetween(from, to)) {
-      box.classList.add('moving');
-      if (still()) { split(to); pano.place(spot(to)); stateTo(to); land(); return; }
-      pano.prepare(to).then(() => {
-        if (turn !== landing) return;
-        box.classList.add('si-cut');
-        // Start the veil's CSS transition now, before timing its fully black hold.
-        const veil = box.querySelector('.si-veil');
-        getComputedStyle(veil).opacity;
-        const afterVeil = (opacity, delay, done) => setTimeout(function check() {
-          if (turn !== landing) return;
-          if (Math.abs(+getComputedStyle(veil).opacity - opacity) > 0.01) { setTimeout(check, 40); return; }
-          done();
-        }, delay);
-        afterVeil(1, CUT_OUT, () => {
-          if (turn !== landing) return;
-          split(to); pano.place(spot(to)); stateTo(to, true); words(false);
-          box.classList.add('si-waking'); box.classList.remove('si-cut');
-          getComputedStyle(veil).opacity;
-          afterVeil(0, CUT_IN, () => { box.classList.remove('si-waking'); land(); });
-        });
-      });
-      return;
-    }
-    const far = Math.abs(target.x - cam.x) * pano.scale, ms = still() ? 0 : far > box.querySelector('.si-col').clientWidth * 1.6 ? 1000 : 650; // (a stop beside it in 650 ms)
-    if (!ms) { pano.place(target); stateTo(to); land(); return; }
+    if (from === to || still()) { split(to); pano.place(spot(to)); stateTo(to, true); land(); return; }
     box.classList.add('moving');
-    pano.prepare(to).then(() => { if (turn === landing) { stateTo(to); pano.glide(target, ms).then(ok => { if (ok) land(); }); } });
+    pano.prepare(to).then(() => {
+      if (turn !== landing) return;
+      box.classList.add('si-cut');
+      // (the veil's transition started now, before timing its fully black hold)
+      const veil = box.querySelector('.si-veil');
+      getComputedStyle(veil).opacity;
+      const afterVeil = (opacity, delay, done) => setTimeout(function check() {
+        if (turn !== landing) return;
+        if (Math.abs(+getComputedStyle(veil).opacity - opacity) > 0.01) { setTimeout(check, 40); return; }
+        done();
+      }, delay);
+      afterVeil(1, CUT_OUT, () => {
+        split(to); pano.place(spot(to)); stateTo(to, true); words(false);
+        box.classList.add('si-waking'); box.classList.remove('si-cut');
+        getComputedStyle(veil).opacity;
+        afterVeil(0, CUT_IN, () => { box.classList.remove('si-waking'); land(); });
+      });
+    });
   }
-  // The story plays by itself: the camera drifts along all the stops in AUTO_MS (slowly setting off and slowing as it
-  // arrives), each stop's words coming in as the camera nears it, the next stop's pictures fetched on the way; at the
-  // last it stops, and Sister Ama speaks. Anything of your own (Continue, back, a swipe, the arrow keys, Skip intro)
-  // takes over from there. Not with reduced motion (nor in browser tests, unless ?autoplay).
-  const along = k => { const v = 1 / (1 - RAMP); return k < RAMP ? v * k * k / (2 * RAMP) : k > 1 - RAMP ? 1 - v * (1 - k) * (1 - k) / (2 * RAMP) : v * (k - RAMP / 2); };
-  function stopAuto() { clearTimeout(autoWait); cancelAnimationFrame(auto); auto = 0; }
+  // playing by itself: on to the next stop (after the last, on to what comes next) a moment after a stop without beats,
+  // straight on after one with beats (their hold was the moment). Not with reduced motion (nor in browser tests, unless
+  // ?autoplay).
+  function stopAuto() { clearTimeout(autoWait); }
   function autoplay() {
     stopAuto();
-    if (!moving() || at >= NAME) return;
+    if (!moving()) return;
     const start = at;
-    // Carry automatic playback across separate scenes as well; a manual action still cancels it.
-    if (linked(start, start + 1)) { go(start + 1, true); return; } // (on through the same valley: its words have had their hold)
-    if (cutAt(start) || cutAt(start + 1)) { autoWait = setTimeout(() => go(start + 1, true), AUTO_WAIT); return; }
-    autoWait = setTimeout(() => {
-      const t0 = performance.now(), end = glideEnd(start), span = AUTO_MS * (end - start) / NAME;
-      let fetched = -1;
-      const frame = now => {
-        const k = Math.min(1, (now - t0) / span), u = start + along(k) * (end - start);
-        pano.place(pano.along(u));
-        if (Math.floor(u) !== fetched) { fetched = Math.floor(u); pano.prepare(Math.min(NAME, fetched + 1), 0); }
-        const scene = Math.min(end, Math.round(u));
-        if (scene !== at && beatsOf(scene)) { stopAuto(); go(scene, true); return; } // (a stop told a sentence at a time: landed on, told, then on)
-        if (scene !== at) { // (its words: a moment's fade, then the next stop's)
-          at = scene;
-          pano.state(scene, true);
-          const box = $('sortiaIntro');
-          box.classList.add('moving');
-          setTimeout(() => { if (auto || at === NAME) { words(false); box.classList.remove('moving'); } }, 180);
-        }
-        auto = k < 1 ? requestAnimationFrame(frame) : 0;
-        if (!auto && end < NAME) autoWait = setTimeout(() => go(end + 1, true), AUTO_WAIT); // (on through black, after a moment)
-      };
-      auto = requestAnimationFrame(frame);
-    }, $('sortiaIntro').classList.contains('si-opening') ? OPENING_MS : AUTO_WAIT);
+    autoWait = setTimeout(() => { if (at === start && opts) go(start + 1, true); }, beatsOf(start) ? 0 : AUTO_WAIT);
   }
-  // (a card to the one beside it: only among the cards, on to Sister Ama from the last, and back from her first words)
-  const turn = d => { if (d < 0 && pageBack()) { stopAuto(); turnPage(-1); return; } if (at <= NAME && at + d >= 0 && at + d <= NAME) go(at + d); else go(at); };
-  // the end: on with what comes next at once; leaving by Choose Your Path, the story slides away to the left a moment
-  // while the vocation screen slides in over it from the right (askPath, css/sortia.css vs-slide-in), as one move
+  // the end: on with what comes next at once; the story slides away to the left a moment while the next screen slides in
+  // over it from the right (askPath, css/sortia.css vs-slide-in), as one move
   let leaveTimer = 0, leavingUntil = 0;
+  const LEAVE_MS = 800;
   function close(onward) {
-    stopAuto(); opening(false);
+    stopAuto(); opening(false); tellStop(); told = null;
     const done = opts && opts.onDone, box = $('sortiaIntro'); opts = null;
     pano.halt();
     clearTimeout(leaveTimer);
-    box.classList.remove('moving', 'si-cut', 'si-waking', 'si-sweep');
+    box.classList.remove('moving', 'si-cut', 'si-waking');
     canvasOff();
     if (onward && !still()) {
       leavingUntil = performance.now() + LEAVE_MS;
@@ -3228,128 +3030,56 @@ const Intro = (() => {
     } else { box.hidden = true; pano.release(); } // (its pictures let go: the game has the phone's memory to itself)
     if (done) done();
   }
-  const LEAVE_MS = 800;
   function show(o) {
     if (navigator.webdriver && !/[?&](story|gate)\b/.test(location.search)) { if (o.skip) o.skip(); else if (o.onDone) o.onDone(); return; } // (browser tests: straight on)
-    opts = o; name = o.name || ''; at = 0; landing++;
+    opts = o; at = 0; landing++;
     clearTimeout(leaveTimer); leavingUntil = 0; $('sortiaIntro').classList.remove('si-leaving');
     Sound.title.start('story'); // (The Broken Seal, from the gate's music, until you're in the world)
     welcome(true);
-    $('siName').value = ''; $('siHint').textContent = ''; $('siName').setAttribute('aria-invalid', 'false');
     $('sortiaIntro').hidden = false;
     tellStop(); told = null;
     words(false); // (first: the camera keeps what must be seen above the words)
     split(0);
     pano.relayout(); // (laid out now it can be measured)
-    pano.state(0);
+    stateTo(0);
     pano.place(spot(0));
     opening(moving());
     pano.prepare(0, 0);
-    // (a first stop told a sentence at a time: from when its words come in, after the opening; then on as ever)
-    if (beatsOf(0)) autoWait = setTimeout(() => { if (at === 0 && !told) tell(0, true); }, moving() ? 5400 : 0);
-    else autoplay();
+    // (its beats from when the wordmark has had its moment)
+    autoWait = setTimeout(() => { if (at === 0 && !told && opts) tell(0, true); }, moving() ? 5400 : 0);
   }
+  const turn = d => go(at + d);
   function setup() {
-    const box = $('sortiaIntro'), input = $('siName'), { manifest, script } = pick();
-    NAME = script.stops.length - 1;
+    const box = $('sortiaIntro'), { manifest, script } = STORY_INTRO;
+    LAST = script.stops.length - 1;
     { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES['ui/intro/sortia-wordmark.webp']; if (h) box.querySelector('.si-mark').src = `sprites/ui/intro/sortia-wordmark.webp?h=${h}`; }
-    // the panorama, and a dot for every card
-    pano = StoryPanorama.create(box.querySelector('.si-world'), manifest, script.stops, {
-      onFrame: weather, overscroll: OVERSCROLL,
-      // (the part of the screen the words leave free: from under the wordmark to above the title)
-      band: () => { const top = box.querySelector('.si-col').getBoundingClientRect().top, mark = box.querySelector('.si-mark').getBoundingClientRect(), title = $('siTitle').getBoundingClientRect();
-        return mark.height && title.height ? [mark.bottom - top + 8, title.top - top - 16] : null; }, openingZoom: script.opening ? script.opening.zoom : 1, dev: /[?&]storydev\b/.test(location.search),
-    });
-    $('siDots').replaceChildren(...script.stops.slice(0, NAME).map((_, i) => { const d = document.createElement('span'); d.setAttribute('aria-label', `Scene ${i + 1}`); return d; }));
-    $('siSkip').onclick = () => { if (told) { tellStop(); told = null; } go(NAME); }; // (skipping: whatever is being told left untold)
+    // the panorama, and a dot for every stop
+    pano = StoryPanorama.create(box.querySelector('.si-world'), manifest, script.stops);
+    $('siDots').replaceChildren(...script.stops.map((_, i) => { const d = document.createElement('span'); d.setAttribute('aria-label', `Scene ${i + 1}`); return d; }));
+    $('siSkip').onclick = () => close(true);
     $('siBack').onclick = () => turn(-1);
-    $('siNext').onclick = () => go(at + 1);
-    // A scene's own depth shift never moves its camera, characters or bridge, and never competes with a story swipe.
-    box.addEventListener('pointermove', e => {
-      if (box.classList.contains('moving') || (drag && drag.on) || e.target.closest('input, button')) { pano.look(); return; }
-      const r = box.querySelector('.si-col').getBoundingClientRect();
-      pano.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
-    });
-    for (const event of ['pointerleave', 'pointerup', 'pointercancel']) box.addEventListener(event, () => pano.look());
-    // your name: checked as the game always has (nameProblem), what's wrong said by the field; the field stays to fix
-    input.addEventListener('input', () => { $('siHint').textContent = ''; input.setAttribute('aria-invalid', 'false'); });
-    input.addEventListener('keydown', e => e.stopPropagation()); // (the game's keys don't fire while you type)
-    $('siForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const problem = nameProblem(input.value);
-      if (problem !== null) { $('siHint').textContent = problem || 'Enter a character name.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
-      name = capitalize(input.value.trim().replace(/[^\w '-]/g, '').slice(0, 20));
-      if (opts.onName) opts.onName(name);
-      go(at + 1);
-    });
-    // a swipe on a card: once it's clearly sideways the camera follows the finger (a little stiff past either end, at
-    // most OVERSCROLL); let go far or fast enough and it lands on the next stop or the one before, else it glides back.
-    // Up and down scroll.
+    $('siNext').onclick = () => turn(1);
+    // a sideways swipe: far or fast enough, on to the next stop or back to the one before. Up and down scroll.
     box.addEventListener('touchstart', e => {
-      // (not while the camera slides behind the rock to the stop beside it: the scene changes under the rock only)
-      drag = at <= NAME && e.touches.length === 1 && !e.target.closest('input, button, select, summary') && !box.classList.contains('si-sweep')
-        ? { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t: performance.now(), base: 0, on: false } : null;
+      swipe = e.touches.length === 1 && !e.target.closest('input, button, select, summary') ? { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t: performance.now() } : null;
     }, { passive: true });
-    box.addEventListener('touchmove', e => {
-      if (!drag) return;
-      const dx = e.touches[0].clientX - drag.x0, dy = e.touches[0].clientY - drag.y0;
-      if (!drag.on) {
-        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) { if (Math.abs(dy) > 12) drag = null; return; }
-        stopAuto(); opening(false); drag.on = true; landing++;
-        // (a stop to look around in: still told, but the camera is yours from now on, and it waits for you to go on)
-        if (explores()) { if (!told || told.stop !== at) tell(at, false); Object.assign(told, { resume: false, manual: true, look: null }); drag.explore = true; }
-        pano.halt(); drag.base = pano.camera.x; box.classList.remove('moving'); words(false);
-      }
-      // (a stop to look around in, as EMVORI's opening: the camera follows the finger calmly, at half its pace, between
-      // the stop's own framings (a little stiff past them), never past its picture)
-      if (drag.explore) {
-        const [lo, hi] = exploreRange(), s = pano.scale, most = OVERSCROLL / s, [fx, , fw] = pick().script.stops[at].frame, hw = box.querySelector('.si-world').clientWidth / 2 / s;
-        let to = drag.base - dx * EXPLORE / s;
-        if (to < lo) to = lo - Math.min(most, (lo - to) * 0.35); else if (to > hi) to = hi + Math.min(most, (to - hi) * 0.35);
-        pano.place({ ...pano.stop(at), x: Math.max(fx + hw, Math.min(fx + fw - hw, to)) });
-        return;
-      }
-      // (towards another state of the same place: the camera stays; letting go turns to it)
-      const next = at + (dx < 0 ? 1 : -1), here = spot(at);
-      if (next >= 0 && next <= NAME && Math.abs(spot(next).x - here.x) < 0.5 && Math.abs(spot(next).y - here.y) < 0.5) return;
-      if (next >= 0 && next <= NAME && (cutBetween(next, at) || joined(next, at))) return; // (nor towards a scene reached through black, or behind a rock)
-      const s = pano.scale, lo = Math.min(spot(0).x, spot(NAME).x), hi = Math.max(spot(0).x, spot(NAME).x), most = OVERSCROLL / s;
-      let to = drag.base - dx / s;
-      if (to < lo) to = lo - Math.min(most, (lo - to) * 0.35); else if (to > hi) to = hi + Math.min(most, (to - hi) * 0.35); // (stiff past the ends)
-      const cam = pano.atX(to), [min, max] = pano.range(cam.zoom); // (never past the world's edges)
-      pano.place({ ...cam, x: Math.max(Math.min(min, lo), Math.min(Math.max(max, hi), cam.x)) });
+    box.addEventListener('touchend', e => {
+      if (!swipe) return;
+      const s = swipe, dx = e.changedTouches[0].clientX - s.x0, dy = e.changedTouches[0].clientY - s.y0; swipe = null;
+      const fast = Math.abs(dx) / Math.max(1, performance.now() - s.t) > 0.45;
+      if (Math.abs(dx) > Math.abs(dy) * 1.2 && (Math.abs(dx) >= 55 || (fast && Math.abs(dx) > 20))) turn(dx < 0 ? 1 : -1);
     }, { passive: true });
-    const release = (cx, cancelled) => {
-      if (!drag) return;
-      const d = drag; drag = null;
-      if (!d.on) return;
-      const dx = cx - d.x0, fast = Math.abs(dx) / Math.max(1, performance.now() - d.t) > 0.45;
-      // (looking around: the camera stays where you leave it, back within the framings if pulled past them; a swipe on from
-      // its far end (or back from its start) turns to the next stop (or the one before))
-      if (d.explore) {
-        const [lo, hi] = exploreRange(), x = pano.camera.x, far = !cancelled && (Math.abs(dx) >= 55 || (fast && Math.abs(dx) > 20));
-        if (far && dx < 0 && d.base >= hi - 0.5) { turn(1); return; }
-        if (far && dx > 0 && d.base <= lo + 0.5 && at > 0) { turn(-1); return; }
-        if (x < lo - 0.5 || x > hi + 0.5) pano.glide({ ...pano.stop(at), x: Math.max(lo, Math.min(hi, x)) }, still() ? 0 : 420);
-        return;
-      }
-      if (!cancelled && (Math.abs(dx) >= 55 || (fast && Math.abs(dx) > 20))) turn(dx < 0 ? 1 : -1);
-      else go(at); // (back to where it was)
-    };
-    box.addEventListener('touchend', e => release(e.changedTouches[0].clientX, false), { passive: true });
-    box.addEventListener('touchcancel', () => release(drag ? drag.x0 : 0, true), { passive: true });
-    addEventListener('resize', () => { if (box.hidden) return; split(at); pano.relayout(); if (!auto && !drag) { pano.halt(); pano.place(spot(at)); } });
+    box.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
+    addEventListener('resize', () => { if (box.hidden) return; split(at); pano.relayout(); pano.halt(); pano.place(spot(at)); });
     // (the words' room measured again once the fonts are in)
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!box.hidden && splitOn) { split(at); if (!auto && !drag && !(told && told.stop === at)) pano.place(spot(at)); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!box.hidden && splitOn) split(at); });
     addEventListener('keydown', e => {
       if (box.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'D' && e.shiftKey && !e.target.closest('input, textarea')) { pano.dev(!pano.devOn); e.preventDefault(); return; } // (the development view)
-      if (at > NAME) return;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { turn(e.key === 'ArrowLeft' ? -1 : 1); e.preventDefault(); e.stopPropagation(); }
     }, true);
   }
   // the pictures to fetch ahead (the gate does, while it loads): those of the first two stops
-  const pictures = () => StoryPanorama.pictures(pick().manifest, pick().script.stops, 1);
+  const pictures = () => StoryPanorama.pictures(STORY_INTRO.manifest, STORY_INTRO.script.stops, 1);
   return { show, setup, go, pictures, get panorama() { return pano; }, get step() { return at; }, get open() { return !$('sortiaIntro').hidden; },
     get leaving() { return performance.now() < leavingUntil; } };
 })();
@@ -3707,12 +3437,6 @@ const Gate = (() => {
     const el = box();
     if (!el) return;
     el.querySelector('.sg-logo').src = hashed('ui/loading/logo.png');
-    // (three quick taps on the logo, while loading or on the account page: the owner's picture trial, a page of its own:
-    // proef-bastion.html)
-    // (its address carries its pictures' versions: a phone that kept the page before fetches it again when they change)
-    const trialVersion = () => typeof SPRITE_HASHES === 'undefined' ? Date.now() : Object.keys(SPRITE_HASHES).filter(k => k.startsWith('ui/proef/')).map(k => SPRITE_HASHES[k]).join('').slice(0, 40);
-    { let taps = [];
-      for (const logo of el.querySelectorAll('.sg-logo, .sga-mark')) logo.addEventListener('pointerup', () => { const t = performance.now(); taps = [...taps.filter(x => t - x < 1200), t]; if (taps.length >= 3) location.href = `proef-bastion.html?v=${trialVersion()}`; }); }
     $('sgSwitch').onclick = () => {
       if (busy) return;
       setTab(tab === 'create' ? 'login' : 'create');
@@ -3770,19 +3494,17 @@ function showCharacterCreation(onDone, name) { // (name: already chosen, with th
   go.textContent = 'Continue';
   watchName(input, go);
   keepAboveKeyboard(input);
-  // the opening (Intro), your name in it; then your path. Browser tests without ?story: the plain name window, as before.
-  const quick = navigator.webdriver && !/[?&](story|gate)\b/.test(location.search);
-  if (quick) {
+  // the opening (Intro); then your path. Without a name yet (a character from before accounts), Sister Ama asks it first,
+  // in the temple. Browser tests without ?story: straight to her.
+  const askName = () => {
     templeScene(true);
     $('createAma').hidden = false;
     amaSays($('createAma'), AMA_WAKE);
     dialog.hidden = false;
     if (!touchScreen) input.focus();
-  } else {
-    if (name) { input.value = name; Intro.show({ name, onDone: () => done() }); } else {
-      Intro.show({ askName: true, onName: n => { input.value = n; }, onDone: () => done() });
-    }
-  }
+  };
+  if (name) input.value = name;
+  Intro.show({ onDone: () => (name ? done() : askName()) });
   let sent = false; // (once: a double tap makes one character)
   const done = () => {
     if (sent || nameProblem(input.value) !== null) return;

@@ -286,9 +286,6 @@
         <div id="sortiaIntro" class="si" hidden role="dialog" aria-modal="true" aria-labelledby="siTitle">
           <div class="si-col" data-screen="story">
             <div class="si-world" aria-hidden="true"></div>
-            <div class="si-fx si-mist" data-f="0.55" data-tile="1024" aria-hidden="true"><i></i></div>
-            <div class="si-fx si-snow-far" data-f="0.8" data-tile="256" aria-hidden="true"><i></i></div>
-            <div class="si-fx si-snow-near" data-f="1.35" data-tile="256" aria-hidden="true"><i></i></div>
             <div class="si-shade" aria-hidden="true"></div>
             <div class="si-veil" aria-hidden="true"></div>
             <header class="si-head">
@@ -298,15 +295,9 @@
             <section class="si-content">
               <h2 id="siTitle" tabindex="-1"></h2>
               <p id="siCopy" class="si-copy"></p>
-              <form id="siForm" class="si-form" hidden novalidate>
-                <label for="siName">Character name</label>
-                <input id="siName" name="name" type="text" maxlength="20" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="siHint">
-                <p id="siHint" class="si-hint" aria-live="polite"></p>
-                <button class="si-act si-fwd" type="submit">Continue <span class="si-arrow" aria-hidden="true">&rarr;</span></button>
-              </form>
               <nav id="siFoot" class="si-foot" aria-label="Story navigation">
                 <button id="siBack" class="si-act si-back" type="button" aria-label="Previous scene">&larr;</button>
-                <div id="siDots" class="si-dots" role="group" aria-label="Story progress"><span aria-label="Scene 1"></span><span aria-label="Scene 2"></span><span aria-label="Scene 3"></span><span aria-label="Scene 4"></span></div>
+                <div id="siDots" class="si-dots" role="group" aria-label="Story progress"></div>
                 <button id="siNext" class="si-act si-fwd" type="button"><span id="siNextLabel">Continue</span> <span class="si-arrow" aria-hidden="true">&rarr;</span></button>
               </nav>
             </section>
@@ -480,10 +471,7 @@
   <script src="js/game-siege.js?v=ui560"></script>
   <script src="js/game-update.js?v=ui560"></script>
   <script src="js/story-panorama.js?v=ui560"></script>
-  <script src="js/story-manifest.js?v=ui560"></script>
-  <script src="js/story-script.js?v=ui560"></script>
-  <script src="js/story-demo.js?v=ui560"></script>
-  <script src="js/story-emvori.js?v=ui560"></script>
+  <script src="js/story-intro.js?v=ui560"></script>
   <script src="js/story-fire.js?v=ui560"></script>
   <script src="js/game-ui.js?v=ui560"></script>
   <script src="js/net.js?v=ui560"></script>
