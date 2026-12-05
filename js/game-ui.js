@@ -2900,6 +2900,9 @@ const Intro = (() => {
   // ground's colour; the picture as tall as the screen leaves once room is kept for the words, at most 1.22 times the
   // column's width (so enough of its width is in view) and at least 224 px.
   let splitOn = false;
+  // (the wordmark's room at the top of the picture: from the column's top to a little under the wordmark, css px)
+  const headRoom = () => { const box = $('sortiaIntro'), mark = box.querySelector('.si-mark').getBoundingClientRect(), col = box.querySelector('.si-col').getBoundingClientRect();
+    return Math.max(0, Math.round(mark.bottom - col.top + 10)); };
   function split(i) {
     const st = stops()[i], col = $('sortiaIntro').querySelector('.si-col'), on = !!(st && st.split);
     const copy = $('siCopy'), content = col.querySelector('.si-content');
@@ -2912,7 +2915,10 @@ const Intro = (() => {
       const full = copy.offsetHeight, tall = content.offsetHeight, rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
       copy.textContent = was; copy.style.minHeight = `${full}px`;
       content.style.alignSelf = '';
-      col.style.setProperty('--si-pic', `${Math.round(Math.max(224, Math.min(col.clientWidth * ((st.split && st.split.max) || 1.22), rest)))}px`);
+      // (a stop whose picture keeps its own proportions whole, split: { ratio }: as tall as the wordmark's room and the
+      // picture at the column's width, the picture under the wordmark: EMVORI stop 3's 3:1)
+      const pic = st.split.ratio ? headRoom() + col.clientWidth / st.split.ratio : Math.max(224, Math.min(col.clientWidth * (st.split.max || 1.22), rest));
+      col.style.setProperty('--si-pic', `${Math.round(pic)}px`);
     } else col.style.removeProperty('--si-pic');
     if (on || on !== splitOn) pano.relayout();
     splitOn = on;
@@ -2940,7 +2946,8 @@ const Intro = (() => {
     const el = document.createElement('canvas'), box = $('sortiaIntro').querySelector('.si-world'), base = window[name].pictures || '';
     el.className = 'si-canvas'; el.hidden = true; box.appendChild(el);
     const url = file => { const k = base + file, h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES[k]; return `sprites/${k}${h ? `?h=${h}` : ''}`; };
-    canvases[name] = { el, scene: null, ready: window[name].mount(el, { url }).then(scene => (canvases[name].scene = scene)).catch(e => console.warn(name, e.message)) };
+    const top = () => { const st = stops()[at]; return st && st.canvas === name && st.split && st.split.ratio ? headRoom() : 0; }; // (a picture kept whole: under the wordmark)
+    canvases[name] = { el, scene: null, ready: window[name].mount(el, { url, top }).then(scene => (canvases[name].scene = scene)).catch(e => console.warn(name, e.message)) };
     return canvases[name];
   }
   function stateTo(to, ...rest) {
@@ -2957,12 +2964,13 @@ const Intro = (() => {
       const frame = () => {
         if (live !== me) return;
         if (c.el.clientWidth !== me.w || c.el.clientHeight !== me.h) { me.w = c.el.clientWidth; me.h = c.el.clientHeight; c.scene.resize(); }
-        c.scene.renderAt(still() ? 1.43 : (performance.now() - me.t0) / 1000);
+        c.scene.renderAt(still() ? stillAt(name) : (performance.now() - me.t0) / 1000);
         if (!still()) me.req = requestAnimationFrame(frame);
       };
       frame();
     });
   }
+  const stillAt = name => (Number.isFinite(window[name].still) ? window[name].still : 1.43); // (its still moment, with reduced motion)
   function canvasOff() { if (live) { cancelAnimationFrame(live.req); live.c.el.hidden = true; live = null; } }
   // to a stop: its pictures fetched and decoded first (a moment at most); the picture fades to black, the camera and the
   // scene change while it's black, the new one fades in, and its beats are told. Past the last: on to what comes next.

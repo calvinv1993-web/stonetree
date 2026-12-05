@@ -1,6 +1,7 @@
 // The opening (EMVORI, js/story-intro.js on js/story-panorama.js) in a real browser: the golden dragon's three planes
 // where the package puts them every frame of the camera's travel and no bare spot anywhere on four screens; stop 1
-// through black to stop 2; the fire drawn on its canvas, burning on after its impact until the story moves on; Continue,
+// through black to stop 2; the fire drawn on its canvas, burning on after its impact until the story moves on; stop 3,
+// the burning city, its 3:1 picture whole under the wordmark, played to its end and again; Continue,
 // back, the arrow keys, a swipe and Skip intro; reduced motion; played by itself from the gate on to Choose Your Path; and
 // none of the old panorama's files fetched.
 // Run: node tests/story-panorama.test.js   (needs Playwright, as the other browser tests)
@@ -17,7 +18,7 @@ const SCREENS = [
   ['desktop', { viewport: { width: 1440, height: 900 } }],
 ];
 // what the old panorama was made of: none of it may be asked for any more
-const OLD = /story-(manifest|script|demo|emvori)\.js|sprites\/ui\/(proef|intro\/(layers|mist|snow)|story\/(opening|ama|demo|0[1-5]_|emvori\/(?!dragon\/|stop02\/)))/;
+const OLD = /story-(manifest|script|demo|emvori)\.js|sprites\/ui\/(proef|intro\/(layers|mist|snow)|story\/(opening|ama|demo|0[1-5]_|emvori\/(?!dragon\/|stop02\/|stop03\/)))/;
 async function openStory(browser, device, query, extra = {}) {
   const context = await browser.newContext({ ...device, ...extra });
   const page = await context.newPage();
@@ -46,9 +47,10 @@ let URL;
     const data = await page.evaluate(() => ({ stops: STORY_INTRO.script.stops.map(s => [s.title, !!s.cut, s.canvas || '']), planes: Intro.panorama.planes().map(p => p.src),
       dots: siDots.children.length, old: ['STORY_MANIFEST', 'STORY_SCRIPT', 'STORY_DEMO', 'STORY_EMVORI', 'emvoriPreview'].filter(k => k in window), form: !!document.getElementById('siForm'),
       fx: document.querySelectorAll('.si-fx').length, title: siTitle.textContent }));
-    check(JSON.stringify(data.stops) === JSON.stringify([['De gouden draak', true, ''], ['De eerste vuurstoot', true, 'EmvoriStop02']]), `two stops, the golden dragon and the first fire (${JSON.stringify(data.stops)})`);
-    check(data.planes.join() === 'ui/story/emvori/dragon/far.png,ui/story/emvori/dragon/mid.png,ui/story/emvori/dragon/near.png,ui/story/emvori/stop02/reference.png', `its pictures, and only those (${data.planes})`);
-    check(data.dots === 2 && data.title === 'De gouden draak', 'it starts at the golden dragon, a dot for each stop');
+    check(JSON.stringify(data.stops) === JSON.stringify([['De gouden draak', true, ''], ['De eerste vuurstoot', true, 'EmvoriStop02'], ['Boven de brandende stad', true, 'EmvoriStop03']]),
+      `three stops: the golden dragon, the first fire, above the burning city (${JSON.stringify(data.stops)})`);
+    check(data.planes.join() === 'ui/story/emvori/dragon/far.png,ui/story/emvori/dragon/mid.png,ui/story/emvori/dragon/near.png,ui/story/emvori/stop02/reference.png,ui/story/emvori/stop03/reference.png', `its pictures, and only those (${data.planes})`);
+    check(data.dots === 3 && data.title === 'De gouden draak', 'it starts at the golden dragon, a dot for each stop');
     check(!data.old.length && !data.form && !data.fx, `no old story left in the page (${data.old}, name form ${data.form}, weather ${data.fx})`);
     check(!asked.some(u => OLD.test(u)), `no old panorama file fetched (${asked.filter(u => OLD.test(u)).slice(0, 3)})`);
     check(!errors.length, `no errors (${errors.join(' | ')})`);
@@ -135,17 +137,17 @@ let URL;
 
   // stop 2, the first fire (docs/emvori/stop-02-fire, js/story-fire.js): drawn on its canvas from the moment its scene
   // comes in; after the impact the fire stays in the broken roof, its flames and embers moving, every frame until the
-  // story moves on (playing by itself, on to Choose Your Path), on a phone and a wide screen; with reduced motion one
+  // story moves on (playing by itself, on to stop 3), on a phone and a wide screen; with reduced motion one
   // still moment, fire in it
   for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
-    const { context, page, errors } = await openStory(browser, device, extra.reducedMotion ? '&pickpath' : '&autoplay&pickpath', extra);
+    const { context, page, errors } = await openStory(browser, device, extra.reducedMotion ? '' : '&autoplay', extra);
     const label = `first fire, ${name}`, still = !!extra.reducedMotion;
     const fire = await page.evaluate(still => new Promise(done => { const out = [], t0 = performance.now(); Intro.go(1, true);
       const tick = () => { const c = document.querySelector('.si-canvas'), on = !!c && !c.hidden && c.width > 1;
         let lit = 0, sig = 0;
         if (on) { const d = c.getContext('2d', { willReadFrequently: true }).getImageData(Math.round(c.width * 0.3), 0, Math.round(c.width * 0.7), Math.round(c.height * 0.6)).data;
           for (let i = 0; i < d.length; i += 4 * 5) { if (d[i] > 225 && d[i + 1] > 100 && d[i + 2] < 120) lit++; sig = (sig * 31 + d[i] + 3 * d[i + 1]) % 1e9; } }
-        const leaving = sortiaIntro.hidden || sortiaIntro.classList.contains('si-leaving');
+        const leaving = sortiaIntro.hidden || sortiaIntro.classList.contains('si-leaving') || siTitle.textContent === 'Boven de brandende stad';
         out.push({ t: performance.now() - t0, title: siTitle.textContent, on, lit, sig, leaving, cut: sortiaIntro.classList.contains('si-cut'), veil: +getComputedStyle(document.querySelector('.si-veil')).opacity });
         if (leaving || performance.now() - t0 > 20000) return done(out);
         if (still && performance.now() - t0 > 3000) siNext.click(); // (reduced motion doesn't play by itself)
@@ -157,9 +159,70 @@ let URL;
     if (!still) check(after.every((r, i) => !i || r.sig !== after[i - 1].sig), `${label}: its flames and embers moving every moment`);
     else check(after.every(r => r.sig === after[0].sig), `${label}: one still moment`);
     check(fire[fire.length - 1].leaving, `${label}: then the story goes on${still ? ' (Continue)' : ' by itself'}`);
-    await page.waitForSelector('#pathPick:not([hidden])', { timeout: 15000 }).catch(() => {});
-    check(await page.evaluate(() => !pathPick.hidden && !document.querySelector('.si-canvas:not([hidden])')), `${label}: on to Choose Your Path, the canvas put away`);
     check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+
+  // stop 3, above the burning city (docs/emvori/stop-03-city, js/story-city.js): from the fire through black (the scene
+  // starting in the black), its 6.4 s played from its start to its end and then on to Choose Your Path; the approved 3:1
+  // picture whole on the screen, under the wordmark (so the whole dragon is in view: the renderer keeps him within x 64
+  // to 971, y 16 to 467 of its 1440 x 480 all through the shot); the city moving under him; played again from its start
+  // after going back and on; with reduced motion one still moment (3.2 s)
+  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['320 px', SCREENS[1][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, extra.reducedMotion ? '&pickpath' : '&autoplay&pickpath', extra);
+    const label = `burning city, ${name}`, still = !!extra.reducedMotion;
+    // (the renderer's own time, every frame it draws)
+    await page.evaluate(() => { window.cityT = []; const m = EmvoriStop03.mount; EmvoriStop03.mount = (el, o) => m(el, o).then(sc => { const r = sc.renderAt;
+      sc.renderAt = s => { cityT.push({ s, at: performance.now(), veil: +getComputedStyle(document.querySelector('.si-veil')).opacity, title: siTitle.textContent }); return r(s); }; return sc; }); });
+    const geo = () => page.evaluate(() => { const cs = [...document.querySelectorAll('.si-canvas')].filter(c => !c.hidden), c = cs[cs.length - 1];
+      if (!c) return null;
+      const r = c.getBoundingClientRect(), mark = document.querySelector('.si-mark').getBoundingClientRect(), dpr = c.width / r.width;
+      const top = Math.round(mark.bottom - document.querySelector('.si-col').getBoundingClientRect().top + 10), w = Math.min(r.width, (r.height - top) * 3), h = w / 3, x = (r.width - w) / 2;
+      const g = c.getContext('2d', { willReadFrequently: true }), row = y => { const d = g.getImageData(0, Math.round(y * dpr), c.width, 1).data; let v = 0; for (let i = 0; i < d.length; i += 4) v += Math.abs(d[i] - 0x11) + Math.abs(d[i + 1] - 0x1a) + Math.abs(d[i + 2] - 0x22); return v / (d.length / 4); };
+      let sig = 0; const d = g.getImageData(0, Math.round((top + h / 2) * dpr), c.width, 1).data; for (let i = 0; i < d.length; i += 16) sig = (sig * 31 + d[i]) % 1e9;
+      return { canvas: [r.left, r.top, r.width, r.height], top, w, h, x, vw: innerWidth, vh: innerHeight, markBottom: mark.bottom - r.top,
+        band: row(top - 3), first: row(top + 2), last: row(top + h - 2), sig }; });
+    await page.evaluate(() => Intro.go(1, true));
+    if (still) { await settled(page); await page.click('#siNext'); } // (reduced motion doesn't play by itself)
+    await page.waitForFunction(() => siTitle.textContent === 'Boven de brandende stad' && !sortiaIntro.classList.contains('moving'), null, { timeout: 30000 }).catch(() => {});
+    if (still) await page.waitForTimeout(800);
+    const g1 = await geo(); await page.waitForTimeout(still ? 1000 : 1500); const g2 = await geo();
+    check(!!g1 && g1.x >= -0.5 && g1.w >= g1.canvas[2] - 1 && g1.top + g1.h <= g1.canvas[3] + 1 && g1.canvas[0] >= -0.5 && g1.canvas[0] + g1.canvas[2] <= g1.vw + 0.5 && g1.canvas[1] + g1.top + g1.h <= g1.vh,
+      `${label}: the whole 3:1 picture on the screen, as wide as the column (${g1 && `${g1.w.toFixed(0)} x ${g1.h.toFixed(0)} at ${g1.top}`})`);
+    check(!!g1 && g1.markBottom <= g1.top && g1.band < 3 && g1.first > 25 && g1.last > 25, `${label}: under the wordmark, the scene from its top to its foot (band ${g1 && g1.band.toFixed(1)}, rows ${g1 && g1.first.toFixed(0)} ${g1 && g1.last.toFixed(0)})`);
+    check(still ? g1.sig === g2.sig : g1.sig !== g2.sig, `${label}: ${still ? 'one still moment' : 'the city moving under the dragon'}`);
+    if (!still) {
+      await page.waitForFunction(() => sortiaIntro.hidden || sortiaIntro.classList.contains('si-leaving'), null, { timeout: 15000 }).catch(() => {});
+      const t = await page.evaluate(() => { const all = cityT.filter(f => f.title === 'Boven de brandende stad'), first = all[0]; return { first: first && first.s, veil: first && first.veil, last: all[all.length - 1].s, n: all.length }; });
+      check(t.first < 0.1 && t.veil > 0.9, `${label}: from the fire through black, the scene starting from its start in the black (${t.first && t.first.toFixed(2)} s, veil ${t.veil})`);
+      check(t.last > 6.2 && t.last < 6.9 && t.n > 100, `${label}: its 6.4 s played to the end, then the story goes on (${t.last.toFixed(2)} s, ${t.n} frames)`);
+      await page.waitForSelector('#pathPick:not([hidden])', { timeout: 15000 }).catch(() => {});
+      check(await page.evaluate(() => !pathPick.hidden && !document.querySelector('.si-canvas:not([hidden])')), `${label}: on to Choose Your Path, the canvases put away`);
+    } else {
+      check(await page.evaluate(() => cityT.length > 0 && cityT.every(f => f.s === 3.2)), `${label}: the preview's still moment, 3.2 s`);
+      await page.click('#siNext');
+      await page.waitForSelector('#pathPick:not([hidden])', { timeout: 15000 }).catch(() => {});
+      check(await page.evaluate(() => !pathPick.hidden), `${label}: Continue: on to Choose Your Path`);
+    }
+    check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+  // played again: back to the fire and on again, the city from its start; and the whole opening again for a second
+  // character, the city in it again from its start
+  {
+    const { context, page, errors } = await openStory(browser, SCREENS[0][1], '');
+    await page.evaluate(() => { window.cityT = []; const m = EmvoriStop03.mount; EmvoriStop03.mount = (el, o) => m(el, o).then(sc => { const r = sc.renderAt; sc.renderAt = s => { cityT.push(s); return r(s); }; return sc; }); });
+    const at3 = async () => { await page.waitForFunction(() => siTitle.textContent === 'Boven de brandende stad' && !sortiaIntro.classList.contains('moving'), null, { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(2500); };
+    await page.evaluate(() => Intro.go(2)); await at3();
+    const a = await page.evaluate(() => cityT.splice(0));
+    await page.click('#siBack'); await page.waitForFunction(() => siTitle.textContent === 'De eerste vuurstoot' && !sortiaIntro.classList.contains('moving'), null, { timeout: 15000 }).catch(() => {});
+    await page.evaluate(() => cityT.splice(0));
+    check(await page.evaluate(() => document.querySelectorAll('.si-canvas:not([hidden])').length === 1), 'played again: back at the fire, only its canvas shown');
+    await page.click('#siNext'); await at3();
+    const b = await page.evaluate(() => cityT.splice(0));
+    check(a.length > 20 && b.length > 20 && b[0] < 0.1 && b[b.length - 1] > 2 && a[a.length - 1] > 2, `played again: back and on, the city again from its start (${b[0] && b[0].toFixed(2)} to ${b[b.length - 1] && b[b.length - 1].toFixed(2)} s)`);
+    check(b.every((s, i) => !i || s >= b[i - 1]), 'played again: its time only forward');
+    check(!errors.length, `played again: no errors (${errors.join(' | ')})`);
     await context.close();
   }
 
@@ -196,11 +259,11 @@ let URL;
       await page.waitForTimeout(250);
     }
     const ms = Date.now() - t0;
-    check(titles.has('De gouden draak') && titles.has('De eerste vuurstoot') && await page.evaluate(() => !pathPick.hidden),
-      `played by itself, ${name}: the dragon, the fire, then Choose Your Path (${(ms / 1000).toFixed(1)} s)`);
-    check(ms > 15000 && ms < 35000, `played by itself, ${name}: about 25 s from the gate to the path (${(ms / 1000).toFixed(1)} s)`);
+    check(titles.has('De gouden draak') && titles.has('De eerste vuurstoot') && titles.has('Boven de brandende stad') && await page.evaluate(() => !pathPick.hidden),
+      `played by itself, ${name}: the dragon, the fire, the burning city, then Choose Your Path (${(ms / 1000).toFixed(1)} s)`);
+    check(ms > 20000 && ms < 42000, `played by itself, ${name}: about 30 s from the gate to the path (${(ms / 1000).toFixed(1)} s)`);
     check(!asked.some(u => OLD.test(u)), `played by itself, ${name}: no old panorama file fetched (${asked.filter(u => OLD.test(u)).slice(0, 3)})`);
-    check(asked.some(u => /emvori\/stop02\/fire-flow-0\.webp/.test(u)) && asked.some(u => /emvori\/dragon\/near\.png/.test(u)), `played by itself, ${name}: the dragon's and the fire's pictures fetched`);
+    check(asked.some(u => /emvori\/stop02\/fire-flow-0\.webp/.test(u)) && asked.some(u => /emvori\/dragon\/near\.png/.test(u)) && asked.some(u => /emvori\/stop03\/dragon-flight-3\.webp/.test(u)), `played by itself, ${name}: the dragon's and the fire's pictures fetched`);
     check(!errors.length, `played by itself, ${name}: no errors (${errors.join(' | ')})`);
     await context.close();
   }

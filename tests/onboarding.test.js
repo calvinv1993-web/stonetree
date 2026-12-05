@@ -21,7 +21,7 @@ const shots = process.argv[2];
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 const SCREENS = [['320', phone(320, 568)], ['375', phone(375, 667)], ['390', phone(390, 844)], ['430', phone(430, 932)],
   ['tablet', phone(820, 1180)], ['desktop', { viewport: { width: 1440, height: 900 } }]];
-const STOPS = ['De gouden draak', 'De eerste vuurstoot'];
+const STOPS = ['De gouden draak', 'De eerste vuurstoot', 'Boven de brandende stad'];
 let failed = 0, passed = 0;
 const check = (ok, what) => { if (ok) passed++; else { failed++; console.log(`  FAIL ${what}`); } };
 
@@ -102,8 +102,8 @@ const fits = page => page.evaluate(() => {
       if (i < STOPS.length - 1) { await page.click('#siNext'); await page.waitForFunction(t => siTitle.textContent !== t && !sortiaIntro.classList.contains('moving'), seen[i], { timeout: 5000 }).catch(() => {}); }
     }
     check(seen.join() === STOPS.join(), `${name}: the stops in order (${seen})`);
-    await page.click('#siBack'); check(await title() === STOPS[0], `${name}: back goes back`);
-    await page.keyboard.press('ArrowRight'); check(await title() === STOPS[1], `${name}: the arrow key goes on`);
+    await page.click('#siBack'); check(await title() === STOPS[STOPS.length - 2], `${name}: back goes back`);
+    await page.keyboard.press('ArrowRight'); check(await title() === STOPS[STOPS.length - 1], `${name}: the arrow key goes on`);
     await page.click('#siNext');
     await page.waitForTimeout(600);
 

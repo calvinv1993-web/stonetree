@@ -1,9 +1,9 @@
 # EMVORI: SORTIA's opening
 
-A new character's story is EMVORI's opening: two stops, each reached through black, then Choose Your Path (offline,
+A new character's story is EMVORI's opening: three stops, each reached through black, then Choose Your Path (offline,
 without a name yet, Sister Ama first asks it). The stops are in `js/story-intro.js` (`STORY_INTRO`), told by `Intro` in
 `js/game-ui.js` on the panorama of `js/story-panorama.js` (`docs/story-panorama.md`). Played by itself it takes about
-20 s from the gate to the path; Continue, back, a sideways swipe, the arrow keys and Skip intro take over. With reduced
+28 s from the gate to the path; Continue, back, a sideways swipe, the arrow keys and Skip intro take over. With reduced
 motion each stop is a still picture and waits for Continue.
 
 - **The golden dragon** (`docs/emvori/dragon`: the owner's package, its README and `reference.png`; the three PNGs in
@@ -27,6 +27,20 @@ motion each stop is a still picture and waits for Continue.
   Checked in Chromium as an iPhone 13 and at 1440 x 900, sampled every 0.1 s: the canvas drawn from its first moments,
   fire in the roof's hole from the impact on, every frame changing, through the fade out to the path. Not in Safari:
   WebKit couldn't be fetched here.
+- **Stop 3, Boven de brandende stad** (`docs/emvori/stop-03-city`: the owner's package, its README, `stop03.js`,
+  `preview.html`, `preview.mp4` (the approved timing) and `reference.png`; its pictures in `sprites/ui/story/emvori/stop03`,
+  as delivered): after the fire, through black, the golden dragon seen from above at an angle while the burning city
+  slides under him, the smoke drifting under his wings and his shadow gliding over the square, 6.4 s. The package's
+  renderer draws it on a canvas over the picture (`js/story-city.js`, `canvas: 'EmvoriStop03'`), in its order: city, fire
+  glow, shadow, smoke, dragon. Three changes, each marked: the pictures by their own versions; the approved 3:1 picture
+  placed whole under the wordmark (the stop's picture as tall as the wordmark's room plus a third of the column's width,
+  `split: { ratio: 3 }`), so on a phone too the whole dragon, the square and the fires stay in view (the renderer keeps
+  him within x 64 to 971, y 16 to 467 of its 1440 x 480 all through the shot); and the wings, smoke and flicker going on
+  past 6.4 s if it's shown longer (the camera's way held at its end). It starts in the cut's black and the story goes on
+  as it reaches its end. Reduced motion: the preview's still moment, 3.2 s. Checked in Chromium as an iPhone 13, at
+  320 px and at 1440 x 900: the whole 3:1 picture on screen under the wordmark, the scene from its start to its end,
+  played again from its start after going back and on, then Choose Your Path. Not in Safari: WebKit couldn't be fetched
+  here.
 
 ## The earlier opening, removed
 

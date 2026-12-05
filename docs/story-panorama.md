@@ -7,7 +7,7 @@ it and drives the camera; the login before it and Choose Your Path after it are 
 | File | What it holds |
 |---|---|
 | `js/story-intro.js` | `STORY_INTRO`: the pictures (`manifest`) and the stops (`script.stops`) |
-| `js/story-fire.js` | the renderer of stop 2's fire (`EmvoriStop02`), drawn on a canvas of its own over the picture |
+| `js/story-fire.js`, `js/story-city.js` | the renderers of stop 2's fire (`EmvoriStop02`) and stop 3's city (`EmvoriStop03`), each drawn on a canvas of its own over the picture |
 | `tests/story-panorama.test.js` | the browser test (four screens, every frame of the dragon, the fire, the controls, no old files) |
 
 In browser tests the opening is skipped unless the address has `?story` (and plays by itself only with `&autoplay`).
@@ -49,9 +49,10 @@ manifest: {
   for it to fill the screen); `looks`: other framings of the stop, for its beats.
 - `cut`: reached through black (the picture fades out, the camera and the scene change while black, the new one fades
   in). Both of the opening's stops are.
-- `split`: the picture above, its title and the way on under it on the ground's colour.
+- `split`: the picture above, its title and the way on under it on the ground's colour. `split: { ratio }`: the picture
+  kept whole at that width-to-height ratio, as wide as the column, under the wordmark (the renderer is told where: `top()`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,
-  pictures }`), played from the moment the stop's scene comes in until the story leaves it. The stop's own picture plane
+  pictures, still }`), played from the moment the stop's scene comes in until the story leaves it. The stop's own picture plane
   lies under it while it loads.
 - `beats`: `[{ text, look, travel, ms, wait, hold }]`, told one after the other: the first as the camera lands, each next
   after its `wait`; a `look` eases the camera to that framing over `ms` (`travel: 'steady'`: an even pace). After the

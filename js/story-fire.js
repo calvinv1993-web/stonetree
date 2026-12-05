@@ -278,5 +278,5 @@
     return { resize, renderAt, cameraLimit, duration: DURATION, impactTime: IMPACT };
   }
 
-  window.EmvoriStop02 = { mount, pictures: 'ui/story/emvori/stop02/' }; // (where the game keeps its pictures)
+  window.EmvoriStop02 = { mount, pictures: 'ui/story/emvori/stop02/', still: 1.43 }; // (where the game keeps its pictures)
 })();
