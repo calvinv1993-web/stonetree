@@ -48,7 +48,7 @@ manifest: {
 - `at`: where the camera looks; `frame`: the part of the world the view must stay inside (the camera comes close enough
   for it to fill the screen); `looks`: other framings of the stop, for its beats.
 - `cut`: reached through black (the picture fades out, the camera and the scene change while black, the new one fades
-  in). Both of the opening's stops are.
+  in). All of the opening's stops are.
 - `split`: the picture above, its title and the way on under it on the ground's colour. `split: { ratio }`: the picture
   kept whole at that width-to-height ratio, as wide as the column, under the wordmark (the renderer is told where: `top()`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,
