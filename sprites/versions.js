@@ -538,6 +538,7 @@ const SPRITE_HASHES = {
   "ui/story/emvori/evening-perched.webp":"a3036e24eb",
   "ui/story/emvori/evening-return-left.webp":"0a274fdc9f",
   "ui/story/emvori/evening-return-right.webp":"5767a357d0",
+  "ui/story/emvori/evening-return.webp":"631eaab658",
   "ui/story/emvori/evening-ridge-mask.png":"7f8ce6b5ba",
   "ui/story/emvori/evening-valley-left.webp":"f11eb64eb6",
   "ui/story/emvori/evening-valley-right.webp":"15fd03a491",

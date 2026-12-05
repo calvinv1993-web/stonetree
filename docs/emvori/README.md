@@ -31,6 +31,8 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 | `sprites/ui/story/emvori/foreground-left.webp`, `foreground-right.webp` | What the game shows of the foreground: cut like the valley, WebP at quality 90, transparency exact. |
 | `stop-03-characters/` | The owner's stop-03 package (Drie geschenken): `EMVORI_Stop_03_Animal_Gifts_5334x3200.webp` (all four on the terrace; Narevima gives Tyvu the hawk, Dazek with Borzun the lion, Esku with Kesru the raven; RGBA, lossless, on the same canvas), its handoff, manifest, QA, animal crops and previews. Kept exactly as delivered; the JPEGs are references only. |
 | `sprites/ui/story/emvori/gifts-left.webp`, `gifts-right.webp` | What the game shows of it: cut like the family, each half at 75 % (2000 x 2400), WebP 90, transparency exact. |
+| `stop-03-05-approved/` | The owner's approved 03 to 05 (the newest reference for these stops): `CLAUDE_PROMPT.txt`, its README, `Sequence_Manifest.json` (stop 03's camera keyframes on the terrace, the captions' times, stop 04 after the question, the cloud, the evening's crop and caption), `QA_Report.json` and its PNGs in `assets/` (the terrace, rock, overhead and cloud as before; `evening-return.png` new). The approved preview MP4 is kept beside them locally only (`*.mp4` is ignored); `review/` holds the integration's pictures. |
+| `sprites/ui/story/emvori/evening-return.webp` | The approved evening (`evening-return.png`, 1774 x 887) as lossless WebP, pixel for pixel, made by `tests/emvori-cloud.py`. |
 | `stop-04-05-cloud/` | The owner's approved package for 04 -> 05 (the cloud and the evening): its prompt, README, `Sequence_Manifest.json` (the cloud's preparation, path and timing, the evening's crop, the caption) and its two PNGs in `assets/`. The approved MP4 is kept beside them locally only (`*.mp4` is ignored). |
 | `stop-04-release-overhead/` | The owner's approved stop-04 package (Laat hem vrij): its README and prompt, `Sequence_Manifest.json` (the terrace's camera 683 to 834 of its pixels, the rock 2.83 to 4.87 s and the change at 3.85 s, the overhead's layout, the two narration cues), `render_preview.py`, `QA_Report.json` and its PNGs in `assets/` (sha256 as in the manifest). The approved preview `EMVORI_Stop_04_Approved_Preview.mp4` is kept beside them locally only (`*.mp4` is ignored). |
 | `stop-04/` | The earlier stop-04 package, no longer shown (Vrijlaten): the release terrace `EMVORI_Stop_04_Release_Terrace_5334x3200.webp` (RGBA, on the same canvas), the hawk's two poses in `flight/` (takeoff and glide, 1536 x 1024), the ridge mask (701 x 500), `Flight_Path.json` (61 samples, pivots, pose switch at 0.42, mask from 0.62), its handoff, QA and previews. Kept exactly as delivered. The motion preview GIF is a reference only. |
@@ -71,9 +73,9 @@ foreground of stop 01 fall in place:
 |---|---|---|
 | 01, the family at peace | Its own picture (see below): x 220 to 620 of its pixels as it's told | The official words of stop 01, unchanged, in the package's three fragments |
 | 02, Tyvu's homecoming | The same picture as stop 01, reached without a break (see below): x 1700 to 1950 of its pixels as it's told | The words of the continuous sequence, in two fragments |
-| 03, Drie geschenken (the gifts) | x 0.69 on the hawk, Narevima and Tyvu; x 0.28 (Dazek and the lion) at "Borzun"; x 0.43 (Esku and the raven) at "Kesru"; back to 0.69 at the last sentence | The official words, sentence by sentence |
-| 04, Vrijlaten (the release) | x 0.705 for the talk, then x 0.775 as Tyvu raises his arm | The official words, sentence by sentence (see below) |
-| 05, Terugkeer (the return) | x 0.775, where stop 04 ended; in to Tyvu and Narevima at the question, to her smile at the end | The official words, sentence by sentence; the hawk named only here |
+| 03, Drie geschenken (the gifts) | Stop 04's terrace: the hawk with Narevima and Tyvu; Dazek and Borzun; Esku and Kesru; back to Narevima and Tyvu (see below) | The approved words, sentence by sentence |
+| 04, Vrijlaten (the release) | The question in stop 03's last view, then right to Narevima and Tyvu with the answer; the view from above | The approved words, sentence by sentence (see below) |
+| 05, Terugkeer (the return) | The approved evening, under a cloud | The approved words; the hawk named only here |
 | 06, Drie banden (three bonds) | x 0.2765 on Dazek and the lion; in to Esku and the cage at the second sentence (up to 1.4x); the sky above Tyvu (x 0.75) at the third | The official words, sentence by sentence |
 
 **Loading.**
@@ -137,48 +139,48 @@ the way; only the foreground changes, from the four on their terrace to Narevima
 - **A swipe** looks around between 1700 and 1950 as at stop 01.
 - **Reduced motion**: no rock and no slide: stop 02's picture, words and camera at once, each stop's words whole.
 
-## Stop 03: Drie geschenken, on through the same valley
+## Stop 03: Drie geschenken, on stop 04's terrace
 
-The owner's continuous sequence (`continuous-01-03/`): stop 03 is in the same scene as stops 01 and 02. The far distance
-and the valley stay, the same files, still at 0.2 and 0.55 from the one camera (start 220); only the foreground changes
-again, from Narevima and Tyvu on their rock to the three gifts (`continuous-gifts.webp`, 1774 x 887, kept pixel for pixel
-as lossless WebP: Narevima and Tyvu with the hawk on the left, Dazek and Borzun in the middle, Esku and Kesru on the
-right), on the same 4096 x 2048 rectangle moved x 1950 on. That reaches past the opening's own edge, so the world goes on
-there; where the far distance and the valley would show their own right edge they keep with the camera instead
-(`depth` planes never show past their edge, `docs/story-panorama.md`).
+The owner's approved 03 to 05 (`stop-03-05-approved/`, its `Sequence_Manifest.json`): stop 03 and stop 04's question are
+one camera on one picture, stop 04's terrace (`release-terrace.webp`: Dazek and Borzun on the left, Esku and Kesru beside
+them, Narevima and Tyvu with the hawk on the right). It's placed so its first view (x 683 to 1617 of its 1774 pixels,
+centred at 1149.84) lies where the way from stop 02 lands: the sequence's 3030 (it used to be 2925), so that the camera
+only goes on from where stop 02 ends, on every screen. A screen narrower than the preview's view (a phone) keeps
+Narevima's face to Tyvu's, the hawk between them (1085 to 1560 of the plate: the stop's `sees`), so its first view and
+stop 04's question view sit a little further right there (834 to 1560 on a 390 px iPhone).
 
-- **The way there** (Continue once stop 02 is told, a swipe on from its end, or by itself after its hold): the camera
-  slides on from where stop 02 ended to stop 03's first framing over 6 s, eased softly at both ends, never back, while
-  the same near rock, mirrored (`flip`), crosses the picture from right to left. Half way, while its opaque middle
-  covers the whole picture, Narevima and Tyvu on their rock go and the gifts come, at once: never both. No black. On a
-  phone that's a short, slow slide (1950 to about 2090 of the view's left edge); a wide screen, which sees most of the
-  picture, slides further in the same 6 s.
-- **The picture's height and the words' place** stay as at stops 01 and 02 (room kept for the longest of the three
-  stops' words).
-- **At stop 03** the four fragments come at the manifest's times (0, 9.05, 17.32, 20.52 s), and the camera, each way a
-  smoothstep as the manifest's, starts on the hawk with Narevima and Tyvu, arrives at Dazek and Borzun as Borzun is
-  named, at Esku and Kesru as Kesru is named, then drifts a little on to the end (6.6 s), held 3 s more for reading.
-  It's framed on the figures' middles (x 2925, 4450, 5450 and 5530 of the sequence's 4096 pixels) rather than the
-  manifest's left edges (2110, 2790, 3720, 3880): on a phone's narrower picture those left the lion's head and the raven
-  out. On a wide screen, which sees the whole family, the camera travels less.
-- **Back**: the same way, the rock left to right, to where stop 02 ended. **On** to stop 04 through black, as before.
-- **A swipe** looks around between the stop's framings.
-- **Reduced motion**: no rock and no slide: the picture, the words and the camera at once.
+- **The way there** is unchanged: from where stop 02 ended the camera slides on over 6 s while the near rock, mirrored,
+  crosses the picture; under its opaque middle the homecoming goes and the terrace comes, at once. No black.
+- **At stop 03**, as the preview's keyframes (each move a smoothstep), each figure in view before it's named:
 
-The earlier gifts picture (`gifts-left`/`gifts-right`) is now only behind stop 04's talk, until "Ik hief mijn arm".
+| Time | Camera (the terrace's pixels: left, top, width) | Words |
+|---|---|---|
+| 0 | the first view, on the hawk with Narevima and Tyvu | "Als dank schonk ze me een havik." |
+| 3.1 to 7.7 s | down to Dazek and Borzun (182, 295, 575) | "Dazek had van haar een leeuw gekregen, Borzun." at 6.2 s |
+| 9.9 to 12.4 s | to Esku and Kesru (340, 304, 565) | "Esku een raaf, Kesru." at 11.4 s |
+| 15.7 to 20.3 s | back to the first view, Narevima and Tyvu | "Ieder dier droeg iets van haar levenskracht." at 15.8 s |
+| 21 s | held: stop 04 asks its question in this view, no cut | |
+
+  Each crop is shown whole (fitted inside the picture; a wider screen sees more around it, up to 1.7x the stop's zoom).
+- **The picture's height and the words' place** stay the same from stop 01 to stop 05 (room kept for the longest words of
+  the five). Where stop 04 had the lower picture, stops 01 to 03 now have it too: 551 instead of 597 px on a 1440 x 900
+  desktop, 329 instead of 352 at 375 x 667, 224 instead of 233 at 320 x 568 (390, 428 px phones and a tablet unchanged).
+- **Back**: the same way, the rock left to right, to where stop 02 ended.
+- **Reduced motion**: no rock and no slide: the words whole at once, the camera in the question's view.
+
+The three gifts picture of the continuous sequence (`continuous-gifts`) is no longer shown; its files are kept.
 
 ## Stop 04: Vrijlaten, the release from above
 
 The owner's approved package (`stop-04-release-overhead/`: its preview, `Sequence_Manifest.json`, renderer and
-pictures, kept as delivered). A scene of its own, reached through black from stop 03 and on to stop 05 through black:
-its terrace plate (`release-terrace.webp`, 1774 x 887, Narevima and Tyvu on the right, the hawk on his right hand),
-placed in the world right after the gifts. Its words are told one sentence at a time under the picture, in one fixed
-place (split), the question kept first:
-1. "'Moet ik hem opsluiten om hem bij me te houden?' vroeg ik.": the camera starts easing right across the terrace
-   (from the middle of the preview's first view, x 1149 of the plate, to 1380, Narevima and Tyvu; 8.2 s in all,
-   smoothstep). The hawk stays on Tyvu's hand: the plate is a still painting.
-2. Narevima's answer, 3.4 s later, as the camera goes on.
-3. 3.78 s later the near rock (the same as between stops 01 to 03, at least twice the picture's width, its opaque
+pictures, kept as delivered), as the approved 03 to 05 places it: straight on from stop 03 on the same terrace plate
+(`release-terrace.webp`, 1774 x 887), no black (the stop's `continues`), and on to stop 05 under a cloud. Its words are
+told one sentence at a time under the picture, in one fixed place (split), the question kept first:
+1. "'Moet ik hem opsluiten om hem bij me te houden?' vroeg ik.", in exactly stop 03's last view, the camera still. The
+   hawk stays on Tyvu's hand: the plate is a still painting.
+2. Narevima's answer, 4.4 s later (the preview's 21 and 25.4 s), the camera easing right to Narevima and Tyvu as she
+   speaks (to 1380 of the plate, 3.85 s, smoothstep: a little further than the preview's 1301, so a phone keeps Tyvu's face).
+3. 2.83 s after the answer the near rock (the same as between stops 01 to 03, at least twice the picture's width, its opaque
    backing behind its middle) crosses from right to left in 2.04 s, as the preview's. Half way, while its opaque middle
    covers the whole picture, the view from above comes in and, at the same moment, "Ik hief mijn arm. De havik vloog
    over de vallei en verdween achter de bergen." The takeoff happens behind the rock: no new arm movement or takeoff is
@@ -195,7 +197,7 @@ width on phones, tablets and a desktop (145â€“176 px on a 390 x 844 iPhone, 168â
 turned sideways (844 x 390, a picture only 224 px tall).
 
 - **Continue** while it's told shows all of it at once: the view from above at its end. **Back** goes to stop 03
-  through black (no overhead left); stop 04 is told again when you come back.
+  (no overhead left); stop 04 is told again when you come back.
 - **Reduced motion**: still pictures, the sentences still one at a time: the terrace at Narevima and Tyvu, then, with
   the last sentence, the view from above faded in (0.7 s), still (the hawk half way along his path). No rock.
 - **Pictures**: all lossless WebP made from the package's PNGs, pixel for pixel; the earlier stop 04 (release-left and
@@ -222,11 +224,13 @@ preview does (9.81 - 2.90 - 3.85). It is laid out exactly as the manifest says, 
 - a cover-fitted picture of any shape shows only part of the reference picture, so the cover holds on every screen.
   The browser test checks it again from the cloud's own pixels, on a phone, a 320 px phone and a desktop, both ways.
 
-**The evening** is the package's finished plate (`evening-perched`, lossless WebP pixel for pixel; its dusk painted in),
-a scene of its own beside the terrace:
-- the hawk is already on Tyvu's arm in its first frame: no bird flies or lands;
-- "Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm" is told as it changes;
-- the view's left edge eases from 821 to 833 of its pixels as the cloud goes (the preview's crop).
+**The evening** is the approved 03 to 05's finished plate (`evening-return`, lossless WebP pixel for pixel; the earlier
+`evening-perched` is kept, no longer shown), a scene of its own beside the terrace:
+- Narevima and Tyvu in their places on the right, leaning to the hawk; he has already landed, lower on Tyvu's forearm,
+  and is smoothing his feathers: no bird flies or lands;
+- "Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm en begon zijn veren glad te strijken." is
+  told as it changes;
+- the view's left edge eases from 825 to 837 of its pixels over 4.3 s as the cloud goes (the approved crop).
 
 The picture's height and the words' place stay as at stop 04 throughout:
 - the room for the words is the longest told while the cloud passes: all of stop 04 and stop 05's first sentence;

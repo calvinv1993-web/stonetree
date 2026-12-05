@@ -188,6 +188,14 @@ at the other stop and its planes change at once. That stop's words are told from
 The two keep one picture height and one place for the words; the room counts only the cloud stop's first sentence (what's
 told as it passes). Autoplay goes straight on through it; reduced motion: no cloud, at once (EMVORI's 04 to 05).
 
+A stop's `sees: [x0, x1]` is what of the world its view must take in across, at its `at` and its plain looks, where the
+screen is too narrow to show all of it around them: the camera moved over no more than needed (EMVORI's 03 and 04 keep
+Narevima's and Tyvu's faces on a phone).
+
+A stop with `continues: true` goes straight on from the stop before on the same picture: no cut, no rock; the camera
+keeps where the stop before ended (it ends in this stop's first view), the two keep one picture height and one place for
+the words, and autoplay goes on at once (EMVORI's 03 to 04).
+
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.
 

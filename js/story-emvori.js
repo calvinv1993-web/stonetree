@@ -47,31 +47,35 @@ const EMVORI_OPEN_WAITS = [3200, 6200], EMVORI_OPEN_HOLD = 4600, EMVORI_OPEN_MS 
 const EMVORI_HOME_X = EMVORI_OPEN + 1400 * EMVORI_OPEN_K, EMVORI_SWEEP_MS = 6000;
 const EMVORI_HOME_WAIT = 7000, EMVORI_HOME_HOLD = 7426, EMVORI_HOME_MS = 7000 + 7426;
 // Then on to stop 03 the same way (docs/emvori/continuous-01-03, its manifest's second cut, 34.4 to 40.4 s): the same rock,
-// mirrored, crossing as the camera slides on from 1950 to 2110, the foreground changed under it half way; stop 03's
-// foreground, the three gifts (a new painting, 1774 x 887: Narevima and Tyvu with the hawk on the left, Dazek and Borzun
-// in the middle, Esku and Kesru on the right; kept pixel for pixel as lossless WebP), on the same rectangle moved x 1950
-// on, past the opening's own edge (the world reaches that far; the far distance and the valley, where they'd show their
-// own edge, keep with the camera). Its camera, timed as the manifest's (each way a smoothstep, its fragments at 0, 9.048,
-// 17.316 and 20.516 s): on the hawk with Narevima and Tyvu as the first is told, arriving at Dazek and Borzun as he's
-// named, at Esku and Kesru as he's named, then a little on until the end. Framed on the figures' middles (the sequence's
-// x, its 4096 pixels: Narevima, the hawk and Tyvu 2925, Dazek and the lion 4450, Esku and the raven 5450, the end 5530),
-// not on the manifest's left edges (2110, 2790, 3720, 3880), which on a phone's narrower view left the lion's head and
-// the raven out; a wide screen, which sees the whole family, travels less.
+// mirrored, crossing as the camera slides on from 1950 to 2925 of the sequence's pixels, the picture changed under it half
+// way. Stop 03 and stop 04's question are one camera on one picture (docs/emvori/stop-03-05-approved: the owner's approved
+// 03 to 05, its Sequence_Manifest.json): stop 04's terrace (Dazek and Borzun on the left, Esku and Kesru beside them,
+// Narevima and Tyvu with the hawk on his hand on the right), placed so that its first view (x 683 to 1617 of its 1774
+// pixels, centred at 1149.84) lies where the sweep lands (below). Its camera, as the
+// preview's keyframes (each move a smoothstep): on the hawk as the first is told; from 3.1 s down to Dazek and Borzun
+// (its crop 182, 295, 575 wide, there at 7.7 s, he named at 6.2 s); from 9.9 s to Esku and Kesru (340, 304, 565 wide, at
+// 12.4 s, named at 11.4 s); from 15.7 s back to the first view, Narevima and Tyvu (at 20.3 s, "Ieder dier droeg iets van
+// haar levenskracht" at 15.8 s), held there; at 21 s stop 04 asks its question in that same view, without a cut. Each crop
+// shown whole (fit: a wider screen sees more around it).
 const EMVORI_SEQ = x => EMVORI_OPEN + x * EMVORI_OPEN_K; // (a place in the continuous sequence's pixels)
-const EMVORI_GIFT_X = EMVORI_SEQ(1950);
-const EMVORI_GIFT_WAITS = [9048, 8268, 3200], EMVORI_GIFT_END = 6600, EMVORI_GIFT_HOLD = 6600 - 3200 + 3000;
-// Stop 04, Laat hem vrij (docs/emvori/stop-04-release-overhead, the owner's approved preview and its
-// Sequence_Manifest.json): a scene of its own, its terrace plate placed right after the gifts (724 / 887 world units a
-// pixel). The camera eases right across it, from the middle of the preview's first view (x 1149 of its 1774 pixels) to
-// Narevima and Tyvu (1380: a little further than the preview's 1300, so a phone's narrower view keeps Tyvu's face), over
-// the question and Narevima's answer (3.4 s and 4.8 s; the preview gives the answer 3.85 s), the hawk on Tyvu's right hand
-// all the while. The near rock then crosses from right to left in 2.04 s (as the preview's, 2.83 to 4.87 s), starting
-// 1.02 s before the pan ends; under its opaque middle the view from above comes in, and the words "Ik hief mijn arm..."
-// with it: the hawk already gliding over the ridges, the ground and its mist sliding under him, clouds drifting faster
-// below him, over 5.96 s (the preview's 3.85 to 9.81 s), then held to be read.
-const EMVORI_TERRACE_K = 724 / 887, EMVORI_TERRACE_X = EMVORI_GIFT_X + EMVORI_OPEN_W;
+// (its first view's middle a little on from where the sweep used to land, the sequence's 3030 rather than 2925: on
+// from where stop 02 ends on every screen, never back; held at its picture's edge, stop 02 ends at 3025 at most)
+const EMVORI_TERRACE_K = 724 / 887, EMVORI_TERRACE_X = EMVORI_SEQ(3030) - 1149.84 * EMVORI_TERRACE_K;
 const EMVORI_TERRACE = x => EMVORI_TERRACE_X + x * EMVORI_TERRACE_K; // (a place in the terrace's own pixels)
-const EMVORI_ASK_MS = 3400, EMVORI_ANSWER_MS = 4800, EMVORI_WIPE_MS = 2040, EMVORI_OVER_MS = 5960;
+// (a crop of the preview's, [left, top, width] of the terrace's pixels, its height width x 684 / 720: shown whole)
+const EMVORI_CROP = ([l, t, w]) => ({ fit: [EMVORI_TERRACE(l), t * EMVORI_TERRACE_K, w * EMVORI_TERRACE_K, w * 684 / 720 * EMVORI_TERRACE_K], max: 1.7 });
+const EMVORI_GIFT_HOLD = 21000 - 15800; // (stop 03's last sentence held until stop 04's question, at 21 s)
+// (Narevima's face to Tyvu's, the hawk between them: what the first view keeps on a screen narrower than the preview's)
+const EMVORI_PAIR = [EMVORI_TERRACE(1085), EMVORI_TERRACE(1560)];
+// Stop 04, Laat hem vrij (docs/emvori/stop-04-release-overhead, and as the approved 03 to 05 places it): on the same
+// terrace as stop 03, its question in stop 03's last view. Narevima's answer 4.4 s after it (the preview's 21 and 25.4 s),
+// the camera easing right to Narevima and Tyvu as she speaks (to 1380 of the terrace's pixels: a little further than the
+// preview's 1301, so a phone's narrower view keeps Tyvu's face; the preview's 3.85 s), the hawk on Tyvu's right hand all
+// the while. The near rock then crosses from right to left in 2.04 s (2.83 to 4.87 s after the answer); under its opaque
+// middle the view from above comes in, and the words "Ik hief mijn arm..." with it: the hawk already gliding over the
+// ridges, the ground and its mist sliding under him, clouds drifting faster below him, over 5.96 s (the preview's 3.85 to
+// 9.81 s), the cloud to stop 05 setting off 3.06 s into it.
+const EMVORI_ASK_MS = 4400, EMVORI_PAN_MS = 3850, EMVORI_ROCK_AT = 2830, EMVORI_WIPE_MS = 2040, EMVORI_OVER_MS = 5960;
 // the view from above, as the preview's renderer lays it out (render_preview.py): in its 720 x 684 picture, the
 // manifest's layout pixels times its layout_multiplier 1.5
 const EMVORI_OVER = {
@@ -94,7 +98,9 @@ const EMVORI_OVER = {
 // picture, centred at (360 + 0.63 q, 342 - q), q 1980 to -1980 (smoothstep over 5.7 s, after 0.05 s); it covers every
 // pixel of that picture from q 170 to -750 (measured from its alpha: the share 0.458 to 0.689 of its way), and the change
 // comes from half way on (q 0, 2.9 s in, as the preview's). The evening shown full height, its view's left edge eased from
-// x 821 to 833 of its pixels as it's revealed (the preview's crop, 934 of them wide: its centre 1288 to 1300).
+// x 825 to 837 of its pixels as it's revealed (the approved 03 to 05's crop, 934 of them wide: its centre 1291.84 to
+// 1303.84). Its evening is the approved package's (evening-return: Narevima and Tyvu in their places, leaning to the hawk,
+// who has landed lower on Tyvu's forearm and is smoothing his feathers).
 const EMVORI_EVENING_X = EMVORI_TERRACE_X + 1774 * EMVORI_TERRACE_K;
 const EMVORI_EVENING = x => EMVORI_EVENING_X + x * EMVORI_TERRACE_K; // (a place in the evening plate's own pixels)
 const EMVORI_CLOUD_MS = 5700, EMVORI_CLOUD_AT = 3060, EMVORI_REVEAL_MS = 4300;
@@ -134,26 +140,21 @@ const STORY_EMVORI = {
         // Narevima and Tyvu on their rock at stop 02 (moved x 1400 on), changed at once (instant)
         // while the near rock covers the whole picture (the stop's sweep), never both at a time
         { id: 'emvori-opening-far', src: 'ui/story/emvori/opening-far.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 1, cover: true,
-          untilStop: 2, instant: true, depth: { factor: 0.2, stop: 0, through: 2 } },
+          untilStop: 1, instant: true, depth: { factor: 0.2, stop: 0, through: 2 } },
         { id: 'emvori-opening-mid', src: 'ui/story/emvori/opening-mid.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 2,
-          untilStop: 2, instant: true, depth: { factor: 0.55, stop: 0, through: 2 } },
+          untilStop: 1, instant: true, depth: { factor: 0.55, stop: 0, through: 2 } },
         { id: 'emvori-opening-front', src: 'ui/story/emvori/opening-front.webp', x: EMVORI_OPEN, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
           untilStop: 0, instant: true },
         { id: 'emvori-homecoming-front', src: 'ui/story/emvori/continuous-homecoming.webp', x: EMVORI_HOME_X, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
           fromStop: 1, untilStop: 1, instant: true, hold: true },
-        // stop 03's three gifts, moved x 1950 on (beyond the opening's rectangle: the world goes on there), changed the
-        // same way under the rock. Both foregrounds keep with the camera rather than show their own edge (hold: a wide
-        // view, at stop 02 or on the way, would otherwise see the ground of their rock end in a straight line), as the
-        // sequence's own preview holds them
-        { id: 'emvori-continuous-gifts', src: 'ui/story/emvori/continuous-gifts.webp', x: EMVORI_GIFT_X, y: 0, w: EMVORI_OPEN_W, h: 724, z: 3,
-          fromStop: 2, untilStop: 2, instant: true, hold: true },
-        // stop 04's terrace (docs/emvori/stop-04-release-overhead: Narevima and Tyvu on the right, the hawk on his right
-        // hand; a finished plate, 1774 x 887, kept pixel for pixel as lossless WebP), a scene of its own straight after
-        // the gifts, reached through black; the view from above is laid over it under the rock (the stop's overhead)
+        // stops 03 and 04's terrace (docs/emvori/stop-03-05-approved and stop-04-release-overhead: Dazek and Borzun on the
+        // left, Esku and Kesru beside them, Narevima and Tyvu on the right, the hawk on his right hand; a finished plate,
+        // 1774 x 887, kept pixel for pixel as lossless WebP), changed in under the rock from stop 02 and kept with the
+        // camera on its way there (hold); the view from above is laid over it under the rock of stop 04 (its overhead)
         { id: 'emvori-release-terrace', src: 'ui/story/emvori/release-terrace.webp', x: EMVORI_TERRACE_X, y: 0, w: 1774 * EMVORI_TERRACE_K, h: 724, z: 3,
-          cover: true, fromStop: 3, untilStop: 3, instant: true },
-        // stop 05's evening (the hawk on Tyvu's arm), reached under the cloud from the view from above
-        { id: 'emvori-evening-perched', src: 'ui/story/emvori/evening-perched.webp', x: EMVORI_EVENING_X, y: 0, w: 1774 * EMVORI_TERRACE_K, h: 724, z: 3,
+          cover: true, fromStop: 2, untilStop: 3, instant: true, hold: true },
+        // stop 05's evening (the hawk landed on Tyvu's forearm, smoothing his feathers), reached under the cloud
+        { id: 'emvori-evening-return', src: 'ui/story/emvori/evening-return.webp', x: EMVORI_EVENING_X, y: 0, w: 1774 * EMVORI_TERRACE_K, h: 724, z: 3,
           cover: true, fromStop: 4, untilStop: 4, instant: true },
         // stop 06's three bonds, in the same evening
         { id: 'emvori-evening-bonds-left', src: 'ui/story/emvori/evening-bonds-left.webp', x: 0, y: 0, w: 2667 * EMVORI_K, h: 724, z: 2, fromStop: 5, untilStop: 5 },
@@ -203,48 +204,52 @@ const STORY_EMVORI = {
           { text: 'Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen.', look: 'end', ms: EMVORI_HOME_MS, travel: true },
           { text: ' Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren.', wait: EMVORI_HOME_WAIT, hold: EMVORI_HOME_HOLD },
         ] },
-      // 03, the three gifts (the words of the continuous sequence's manifest, in its four fragments): in the same valley,
-      // the camera sliding on from stop 02 without a break (sweep: the same rock, mirrored, the foreground changed under
-      // it; back the same way), then travelling as it's told, the hawk with Narevima and Tyvu, Dazek and Borzun, Esku and
-      // Kesru each in view in turn as they're named; the picture's height and the words' place as at stops 01 and 02. A
-      // swipe to look around. Through black on to stop 04 (cut).
-      { title: 'Drie geschenken', at: [EMVORI_SEQ(2925), 362], looks: { borzun: [EMVORI_SEQ(4450), 362], kesru: [EMVORI_SEQ(5450), 362], end: [EMVORI_SEQ(5530), 362] },
-        frame: [EMVORI_GIFT_X, 0, EMVORI_OPEN_W, 724], cut: true, split: true, explore: true, snow: false, mist: false,
+      // 03, the three gifts (the approved words, a sentence at a time): on the terrace, the camera sliding on from stop 02
+      // without a break (sweep: the same rock, mirrored, the picture changed under it; back the same way), then as the
+      // approved preview: on the hawk, down to Dazek and Borzun, to Esku and Kesru, each before he's named, and back to
+      // Narevima and Tyvu as the last is told, where stop 04 goes on without a cut. The picture's height and the words'
+      // place as at stops 01, 02 and 04.
+      { title: 'Drie geschenken', at: [EMVORI_TERRACE(1149.84), 362],
+        looks: { borzun: EMVORI_CROP([182, 295, 575]), kesru: EMVORI_CROP([340, 304, 565]), end: [EMVORI_TERRACE(1149.84), 362] },
+        frame: [EMVORI_TERRACE_X, 0, 1774 * EMVORI_TERRACE_K, 724], sees: EMVORI_PAIR, split: true, snow: false, mist: false,
         sweep: { ms: EMVORI_SWEEP_MS, src: 'ui/story/emvori/continuous-rock.webp', size: [1774, 887], solid: [0.15, 0.85], fill: '#687065', flip: true },
         text: 'Als dank schonk ze me een havik.\n\nDazek had van haar een leeuw gekregen, Borzun. Esku een raaf, Kesru. Ieder dier droeg iets van haar levenskracht.',
         beats: [
-          { text: 'Als dank schonk ze me een havik.', look: 'borzun', ms: EMVORI_GIFT_WAITS[0], travel: true },
-          { text: '\n\nDazek had van haar een leeuw gekregen, Borzun.', look: 'kesru', ms: EMVORI_GIFT_WAITS[1], travel: true, wait: EMVORI_GIFT_WAITS[0] },
-          { text: ' Esku een raaf, Kesru.', look: 'end', ms: EMVORI_GIFT_END, travel: true, wait: EMVORI_GIFT_WAITS[1] },
-          { text: ' Ieder dier droeg iets van haar levenskracht.', wait: EMVORI_GIFT_WAITS[2], hold: EMVORI_GIFT_HOLD },
+          { text: 'Als dank schonk ze me een havik.' },
+          { text: '', look: 'borzun', ms: 4600, travel: true, wait: 3100 },
+          { text: '\n\nDazek had van haar een leeuw gekregen, Borzun.', wait: 3100 },
+          { text: '', look: 'kesru', ms: 2500, travel: true, wait: 3700 },
+          { text: ' Esku een raaf, Kesru.', wait: 1500 },
+          { text: '', look: 'end', ms: 4600, travel: true, wait: 4300 },
+          { text: ' Ieder dier droeg iets van haar levenskracht.', wait: 100, hold: EMVORI_GIFT_HOLD },
         ] },
       // 04, the release (the approved words, the question first), told a sentence at a time on the picture above, the
-      // words under it (split): the camera easing right to Narevima and Tyvu over the question and the answer, then the
-      // rock (wipe) and under it the view from above (overhead) and the last sentence (cue release). Through black from
-      // stop 03, and on to stop 05 under a cloud (stop 05's). With reduced motion, still pictures (stillBeats): the two on the terrace, then,
+      // words under it (split): the question in stop 03's last view, the camera easing right to Narevima and Tyvu over the
+      // answer, then the
+      // rock (wipe) and under it the view from above (overhead) and the last sentence (cue release). Straight on from stop
+      // 03's last view (continues: the same picture, no cut), and on to stop 05 under a cloud (stop 05's). With reduced motion, still pictures (stillBeats): the two on the terrace, then,
       // as the last sentence comes, the view from above faded in, still.
-      { title: 'Vrijlaten', at: [EMVORI_TERRACE(1149), 362], looks: { end: [EMVORI_TERRACE(1380), 362] }, frame: [EMVORI_TERRACE_X, 0, 1774 * EMVORI_TERRACE_K, 724],
-        cut: true, split: true, stillBeats: true, snow: false, mist: false,
+      { title: 'Vrijlaten', at: [EMVORI_TERRACE(1149.84), 362], looks: { end: [EMVORI_TERRACE(1380), 362] }, frame: [EMVORI_TERRACE_X, 0, 1774 * EMVORI_TERRACE_K, 724],
+        sees: EMVORI_PAIR, continues: true, split: true, stillBeats: true, snow: false, mist: false,
         wipe: { ms: EMVORI_WIPE_MS, src: 'ui/story/emvori/continuous-rock.webp', size: [1774, 887], solid: [0.15, 0.85], fill: '#687065', wide: 2 },
         overhead: EMVORI_OVER,
         text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’\n\nIk hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.',
         beats: [
-          { text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.', look: 'end', ms: EMVORI_ASK_MS + EMVORI_ANSWER_MS, travel: true },
-          { text: '\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’', wait: EMVORI_ASK_MS },
-          { text: '\n\nIk hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.', cue: 'release', wait: EMVORI_ANSWER_MS - EMVORI_WIPE_MS / 2,
+          { text: '‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.' },
+          { text: '\n\n‘Laat hem vrij, Tyvu. Hij moet zelf kunnen kiezen of hij blijft.’', look: 'end', ms: EMVORI_PAN_MS, travel: true, wait: EMVORI_ASK_MS },
+          { text: '\n\nIk hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.', cue: 'release', wait: EMVORI_ROCK_AT,
             hold: EMVORI_WIPE_MS / 2 + EMVORI_CLOUD_AT }, // (on to 05 while the hawk still flies: the cloud from his way)
         ] },
       // 05, the return (the official words, unchanged), told a sentence at a time: reached from the view from above under
       // a cloud (cloud: from the hawk's way, upper right, to the lower left; back the other way), the evening already there
-      // beneath it, the hawk on Tyvu's arm, the first sentence told as it changes; the view eased a little right as the
+      // beneath it, the hawk on Tyvu's forearm smoothing his feathers, the first sentence told as it changes; the view eased a little right as the
       // cloud goes (the preview's). The picture's height and the words' place as at stop 04 (split). Through black on to 06.
-      { title: 'Terugkeer', at: [EMVORI_EVENING(1288), 362], looks: { end: [EMVORI_EVENING(1300), 362] }, frame: [EMVORI_EVENING_X, 0, 1774 * EMVORI_TERRACE_K, 724],
+      { title: 'Terugkeer', at: [EMVORI_EVENING(1291.84), 362], looks: { end: [EMVORI_EVENING(1303.84), 362] }, frame: [EMVORI_EVENING_X, 0, 1774 * EMVORI_TERRACE_K, 724],
         split: true, snow: false, mist: false, cloud: EMVORI_CLOUD,
         text: 'Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm en begon zijn veren glad te strijken.\n\n‘Heeft hij al een naam?’ vroeg ze.\n\nIk schudde mijn hoofd. De havik keek even naar me op.\n\n‘Aevro,’ zei ik.\n\nMijn zuster glimlachte.',
         beats: [
-          { text: 'Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm', look: 'end', ms: EMVORI_REVEAL_MS, travel: true },
-          { text: ' en begon zijn veren glad te strijken.', wait: EMVORI_REVEAL_MS },
-          { text: '\n\n‘Heeft hij al een naam?’ vroeg ze.', wait: 3400 },
+          { text: 'Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm en begon zijn veren glad te strijken.', look: 'end', ms: EMVORI_REVEAL_MS, travel: true },
+          { text: '\n\n‘Heeft hij al een naam?’ vroeg ze.', wait: EMVORI_REVEAL_MS + 3400 },
           { text: '\n\nIk schudde mijn hoofd.' },
           { text: ' De havik keek even naar me op.', wait: 1800 },
           { text: '\n\n‘Aevro,’ zei ik.', wait: 2800 },

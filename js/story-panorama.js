@@ -142,12 +142,16 @@ const StoryPanorama = (() => {
       // the camera there: see cue; fit: as close as that part still fills the screen's width or height, never closer than
       // max nor further than the stop), and then: [x, y], the one the cue raise goes to; at each, as at a stop, every
       // depth shows its pictures exactly as placed
+      // sees: [x0, x1], what of the world the view must take in across at its at and its plain looks, where the screen is
+      // too narrow to show all it would around them (the camera moved over no more than needed: EMVORI's 03 and 04 keep
+      // Narevima's and Tyvu's faces on a phone)
+      const sees = (z, x) => { if (!st.sees) return x; const hw = colW / (2 * s0 * z), [a, b] = st.sees; return b - a <= 2 * hw ? clamp(x, b - hw, a + hw) : x; };
       const lookCam = v => {
-        if (Array.isArray(v)) { const z = v[2] > 0 ? Math.max(zoom, v[2]) : zoom; return held(z, ex(z, v[0]), v[1]); }
+        if (Array.isArray(v)) { const z = v[2] > 0 ? Math.max(zoom, v[2]) : zoom; return held(z, sees(z, ex(z, v[0])), v[1]); }
         const [x, y, w, h] = v.fit, z = clamp(Math.min(colW / (s0 * w), colH / (s0 * h)), zoom, Math.max(zoom, v.max || zoom));
         return held(z, x + w / 2, y + h / 2);
       };
-      const c = held(zoom, ex(zoom, at[0]), at[1]), looks = { ...(st.looks || {}), ...(st.then ? { raise: st.then } : {}) };
+      const c = held(zoom, sees(zoom, ex(zoom, at[0])), at[1]), looks = { ...(st.looks || {}), ...(st.then ? { raise: st.then } : {}) };
       if (Object.keys(looks).length) c.looks = Object.fromEntries(Object.entries(looks).map(([k, v]) => [k, lookCam(v)]));
       return c;
     });

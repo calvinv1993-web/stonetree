@@ -2929,7 +2929,10 @@ const Intro = (() => {
   const cutBetween = (a, b) => !joined(a, b) && (cutAt(a) || cutAt(b));
   // (the stops of one scene joined by sweeps, the one at i among them: they keep one picture height and one place for
   // their words)
-  const joinedGroup = i => { const ss = pick().script.stops; let a = i, b = i; while (a > 0 && joined(a - 1, a)) a--; while (b < NAME && joined(b, b + 1)) b++; return ss.slice(a, b + 1); };
+  // (or a stop that goes straight on from the one before on the same picture, the script's continues: EMVORI's 03 and 04)
+  const continued = (a, b) => b === a + 1 && b <= NAME && !!pick().script.stops[b].continues;
+  const linked = (a, b) => joined(a, b) || continued(a, b);
+  const joinedGroup = i => { const ss = pick().script.stops; let a = i, b = i; while (a > 0 && linked(a - 1, a)) a--; while (b < NAME && linked(b, b + 1)) b++; return ss.slice(a, b + 1); };
   // the last stop the camera may glide to from the start, the stop before the first cut (autoplay goes on from it by one)
   const glideEnd = start => { const k = pick().script.stops.findIndex((st, i) => i > start && (st.cut || st.sweep || st.cloud)); return k > start ? k - 1 : NAME; };
   // the weather in front as the camera moves: each stop's snow and mist (shown or not), faded between stops by where the
@@ -3041,7 +3044,7 @@ const Intro = (() => {
     // (decoded first) while the words change)
     if (from !== to && !cutBetween(from, to) && !joined(from, to) && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) {
       box.classList.add('moving');
-      pano.prepare(to).then(() => { if (turn !== landing) return; pano.state(to); setTimeout(land, still() ? 0 : 320); });
+      pano.prepare(to).then(() => { if (turn !== landing) return; pano.state(to); setTimeout(land, still() || continued(from, to) ? 0 : 320); }); // (on the same picture: at once)
       return;
     }
     // (into or out of a scene of its own across a hard edge, as Sister Ama's room: no glide; the picture fades to black,
@@ -3112,7 +3115,7 @@ const Intro = (() => {
     if (!moving() || at >= NAME) return;
     const start = at;
     // Carry automatic playback across separate scenes as well; a manual action still cancels it.
-    if (joined(start, start + 1)) { go(start + 1, true); return; } // (on through the same valley: its words have had their hold)
+    if (linked(start, start + 1)) { go(start + 1, true); return; } // (on through the same valley: its words have had their hold)
     if (cutAt(start) || cutAt(start + 1)) { autoWait = setTimeout(() => go(start + 1, true), AUTO_WAIT); return; }
     autoWait = setTimeout(() => {
       const t0 = performance.now(), end = glideEnd(start), span = AUTO_MS * (end - start) / NAME;

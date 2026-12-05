@@ -1,0 +1,14 @@
+{
+  "reference_video_sha256": "32fbfd93b8b02c9597774f84bcd6b5ce43222d4931fb1e3972412eec5337dbc5",
+  "reference_video_metadata": {
+    "codec_name": "h264",
+    "width": 720,
+    "height": 1200,
+    "duration": "39.500000",
+    "nb_frames": "1185"
+  },
+  "stop03_to_stop04_framing_check": true,
+  "rock_opaque_at_switch": true,
+  "cloud_opaque_on_reference_frames_86_87_88_of_transition": true,
+  "browser_game_physical_iphone_tests": "pending"
+}
