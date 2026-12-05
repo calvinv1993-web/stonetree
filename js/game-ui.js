@@ -2896,32 +2896,22 @@ const Intro = (() => {
     $('sortiaIntro').classList.toggle('si-opening', on);
     if (on) openingTimer = setTimeout(() => opening(false), OPENING_MS);
   }
-  // A stop that keeps its picture clear of its words (the stop's split): the picture above, its words under it on the
-  // ground's colour; the picture as tall as the screen leaves once room is kept for the words, at most 1.22 times the
-  // column's width (so enough of its width is in view) and at least 224 px.
-  let splitOn = false;
-  // (the wordmark's room at the top of the picture: from the column's top to a little under the wordmark, css px)
-  const headRoom = () => { const box = $('sortiaIntro'), mark = box.querySelector('.si-mark').getBoundingClientRect(), col = box.querySelector('.si-col').getBoundingClientRect();
-    return Math.max(0, Math.round(mark.bottom - col.top + 10)); };
-  function split(i) {
-    const st = stops()[i], col = $('sortiaIntro').querySelector('.si-col'), on = !!(st && st.split);
-    const copy = $('siCopy'), content = col.querySelector('.si-content');
-    col.classList.toggle('si-split', on);
-    copy.style.minHeight = '';
+  // A stop on the stage (the stop's stage: its picture's width to its height, 3 for EMVORI's): its picture whole, as one
+  // film shot, as wide as the screen allows (the screen's width, or three times the height left once the wordmark, the
+  // title and the way on have their room; at most 1600 px), the title and the way on right under it, the two together in
+  // the middle of the screen, the wordmark above. Every stop the same, so every scene is seen at the same size.
+  let staged = false;
+  function stage(i) {
+    const st = stops()[i], box = $('sortiaIntro'), col = box.querySelector('.si-col'), on = !!(st && st.stage);
+    col.classList.toggle('si-stage', on);
     if (on) {
-      const was = copy.textContent;
-      content.style.alignSelf = 'start';
-      copy.textContent = (st.beats || []).map(b => b.text).join('') || st.text || '';
-      const full = copy.offsetHeight, tall = content.offsetHeight, rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
-      copy.textContent = was; copy.style.minHeight = `${full}px`;
-      content.style.alignSelf = '';
-      // (a stop whose picture keeps its own proportions whole, split: { ratio }: as tall as the wordmark's room and the
-      // picture at the column's width, the picture under the wordmark: EMVORI stop 3's 3:1)
-      const pic = st.split.ratio ? headRoom() + col.clientWidth / st.split.ratio : Math.max(224, Math.min(col.clientWidth * (st.split.max || 1.22), rest));
-      col.style.setProperty('--si-pic', `${Math.round(pic)}px`);
-    } else col.style.removeProperty('--si-pic');
-    if (on || on !== splitOn) pano.relayout();
-    splitOn = on;
+      const content = col.querySelector('.si-content'), head = col.querySelector('.si-head');
+      const room = Math.max(320, box.clientHeight) - head.offsetHeight - content.offsetHeight - 24;
+      const w = Math.floor(Math.min(col.clientWidth, Math.max(120, room) * st.stage, 1600));
+      col.style.setProperty('--si-pic-w', `${w}px`); col.style.setProperty('--si-pic-h', `${Math.round(w / st.stage)}px`);
+    } else { col.style.removeProperty('--si-pic-w'); col.style.removeProperty('--si-pic-h'); }
+    if (on || on !== staged) pano.relayout();
+    staged = on;
   }
   // the words and controls of the stop now: changed once the camera has landed
   function words(focus) {
@@ -2946,8 +2936,7 @@ const Intro = (() => {
     const el = document.createElement('canvas'), box = $('sortiaIntro').querySelector('.si-world'), base = window[name].pictures || '';
     el.className = 'si-canvas'; el.hidden = true; box.appendChild(el);
     const url = file => { const k = base + file, h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES[k]; return `sprites/${k}${h ? `?h=${h}` : ''}`; };
-    const top = () => { const st = stops()[at]; return st && st.canvas === name && st.split && st.split.ratio ? headRoom() : 0; }; // (a picture kept whole: under the wordmark)
-    canvases[name] = { el, scene: null, ready: window[name].mount(el, { url, top }).then(scene => (canvases[name].scene = scene)).catch(e => console.warn(name, e.message)) };
+    canvases[name] = { el, scene: null, ready: window[name].mount(el, { url }).then(scene => (canvases[name].scene = scene)).catch(e => console.warn(name, e.message)) };
     return canvases[name];
   }
   function stateTo(to, ...rest) {
@@ -2989,7 +2978,7 @@ const Intro = (() => {
       box.classList.remove('moving'); stateTo(to, true); words(true); pano.prepare(to, 0);
       tell(to, resume);
     };
-    if (from === to || still()) { split(to); pano.place(spot(to)); stateTo(to, true); land(); return; }
+    if (from === to || still()) { stage(to); pano.place(spot(to)); stateTo(to, true); land(); return; }
     box.classList.add('moving');
     pano.prepare(to).then(() => {
       if (turn !== landing) return;
@@ -3003,7 +2992,7 @@ const Intro = (() => {
         done();
       }, delay);
       afterVeil(1, CUT_OUT, () => {
-        split(to); pano.place(spot(to)); stateTo(to, true); words(false);
+        stage(to); pano.place(spot(to)); stateTo(to, true); words(false);
         box.classList.add('si-waking'); box.classList.remove('si-cut');
         getComputedStyle(veil).opacity;
         afterVeil(0, CUT_IN, () => { box.classList.remove('si-waking'); land(); });
@@ -3047,7 +3036,7 @@ const Intro = (() => {
     $('sortiaIntro').hidden = false;
     tellStop(); told = null;
     words(false); // (first: the camera keeps what must be seen above the words)
-    split(0);
+    stage(0);
     pano.relayout(); // (laid out now it can be measured)
     stateTo(0);
     pano.place(spot(0));
@@ -3078,9 +3067,9 @@ const Intro = (() => {
       if (Math.abs(dx) > Math.abs(dy) * 1.2 && (Math.abs(dx) >= 55 || (fast && Math.abs(dx) > 20))) turn(dx < 0 ? 1 : -1);
     }, { passive: true });
     box.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
-    addEventListener('resize', () => { if (box.hidden) return; split(at); pano.relayout(); pano.halt(); pano.place(spot(at)); });
+    addEventListener('resize', () => { if (box.hidden) return; stage(at); pano.relayout(); pano.halt(); pano.place(spot(at)); });
     // (the words' room measured again once the fonts are in)
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!box.hidden && splitOn) split(at); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!box.hidden && staged) stage(at); });
     addEventListener('keydown', e => {
       if (box.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { turn(e.key === 'ArrowLeft' ? -1 : 1); e.preventDefault(); e.stopPropagation(); }

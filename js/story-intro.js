@@ -18,9 +18,11 @@
 // Stop 3, Boven de brandende stad (docs/emvori/stop-03-city: the owner's package, preview.mp4 its approved timing): the
 // golden dragon from above at an angle, the burning city sliding under him, the smoke drifting under his wings, his
 // shadow gliding over the square, 6.4 s. Drawn by the package's renderer on a canvas of its own (js/story-city.js), its
-// approved 3:1 composition whole on every screen, so the whole dragon stays in view: the picture as tall as the wordmark's
-// room plus a third of the column's width (split: { ratio: 3 }), the scene under the wordmark. The renderer plays from the
+// approved 3:1 composition whole on every screen, so the whole dragon stays in view. The renderer plays from the
 // cut's black, so after 5.65 s on screen the scene is at its end and the story goes on.
+// Every stop is shown whole, as a film shot (stage: 3, the pictures' 3:1), at the same size; the dragon's camera sees
+// 1908 of its 2172 units across, as stop 3's own camera does of its city (INTRO_ZOOM), and travels the rest.
+const INTRO_ZOOM = 2172 / 1908;
 const INTRO_DRAGON = 400, INTRO_DRAGON_MS = 9000; // (room on the left for the far and near planes, which start at -200)
 const INTRO_DRAGON_PLANES = [['far', -200, 2572, 0.9], ['mid', 0, 2172, 1], ['near', -200, 2572, 1.1]];
 const INTRO_FIRE = INTRO_DRAGON + 2372 + 1000, INTRO_FIRE_MS = 3800; // (beside the dragon, far enough that nothing of the one shows at the other)
@@ -42,11 +44,11 @@ const STORY_INTRO = {
   script: {
     stops: [
       { title: 'De gouden draak', cut: true, at: [INTRO_DRAGON, 362], looks: { way: [INTRO_DRAGON + 2172, 362] },
-        frame: [INTRO_DRAGON, 0, 2172, 724], split: true, text: '',
+        frame: [INTRO_DRAGON, 0, 2172, 724], zoom: INTRO_ZOOM, stage: 3, text: '',
         beats: [{ text: '' }, { text: '', look: 'way', travel: 'steady', ms: INTRO_DRAGON_MS, wait: 250, hold: INTRO_DRAGON_MS + 350 }] },
-      { title: 'De eerste vuurstoot', cut: true, at: [INTRO_FIRE, 362], frame: [INTRO_FIRE, 0, 2172, 724], split: true,
+      { title: 'De eerste vuurstoot', cut: true, at: [INTRO_FIRE, 362], frame: [INTRO_FIRE, 0, 2172, 724], stage: 3,
         text: '', canvas: 'EmvoriStop02', beats: [{ text: '' }, { text: '', wait: INTRO_FIRE_MS, hold: 1500 }] },
-      { title: 'Boven de brandende stad', cut: true, at: [INTRO_CITY + 1086, 362], frame: [INTRO_CITY, 0, 2172, 724], split: { ratio: 3 },
+      { title: 'Boven de brandende stad', cut: true, at: [INTRO_CITY + 1086, 362], frame: [INTRO_CITY, 0, 2172, 724], stage: 3,
         text: '', canvas: 'EmvoriStop03', beats: [{ text: '' }, { text: '', wait: INTRO_CITY_MS, hold: 0 }] },
     ],
   },

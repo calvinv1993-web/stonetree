@@ -33,14 +33,20 @@ motion each stop is a still picture and waits for Continue.
   slides under him, the smoke drifting under his wings and his shadow gliding over the square, 6.4 s. The package's
   renderer draws it on a canvas over the picture (`js/story-city.js`, `canvas: 'EmvoriStop03'`), in its order: city, fire
   glow, shadow, smoke, dragon. Three changes, each marked: the pictures by their own versions; the approved 3:1 picture
-  placed whole under the wordmark (the stop's picture as tall as the wordmark's room plus a third of the column's width,
-  `split: { ratio: 3 }`), so on a phone too the whole dragon, the square and the fires stay in view (the renderer keeps
+  placed whole on the stage (`stage: 3`, as every stop: below), so on a phone too the whole dragon, the square and the fires stay in view (the renderer keeps
   him within x 64 to 971, y 16 to 467 of its 1440 x 480 all through the shot); and the wings, smoke and flicker going on
   past 6.4 s if it's shown longer (the camera's way held at its end). It starts in the cut's black and the story goes on
   as it reaches its end. Reduced motion: the preview's still moment, 3.2 s. Checked in Chromium as an iPhone 13, at
   320 px and at 1440 x 900: the whole 3:1 picture on screen under the wordmark, the scene from its start to its end,
   played again from its start after going back and on, then Choose Your Path. Not in Safari: WebKit couldn't be fetched
   here.
+- **The stage** (`stage: 3` on every stop; `stage()` in `Intro`, `.si-stage` in `css/intro.css`): the owner found the
+  stops too close up and each framed differently, so every stop shows its whole 3:1 scene at the same size, as wide as
+  the screen (1600 px at most) and as tall as the room under the wordmark allows, with its title and the way on right
+  under it, the two together in the middle of the screen. The dragon's camera shows 1908 of its scene's 2172 units
+  (`INTRO_ZOOM`, as stop 3's own camera) and drifts from left to right; the fire and the city are drawn whole. Checked on
+  the four screens of `tests/story-panorama.test.js`: each stop's picture box the same size, 3:1, between the wordmark
+  and its title.
 
 ## The earlier opening, removed
 

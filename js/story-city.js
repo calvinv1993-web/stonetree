@@ -2,9 +2,9 @@
 // on a canvas of its own over the story's picture: the burning city seen from above at an angle, sliding under the
 // golden dragon (the camera's 1908 x 636 view of it going from (44, 84) to (226, 16) over 6.4 s), the fires' glow, the
 // dragon's shadow gliding over the square, the smoke drifting under his wings, and the dragon himself, his wings beating
-// and banking a little, almost in one place. As delivered, with three changes for the game, each marked: the pictures by
-// their own versions (options.url); the 3:1 picture placed under the story's wordmark (options.top), whole, as approved,
-// on any screen; and the wings, smoke and flicker going on after 6.4 s for as long as it's shown (the camera's way held).
+// and banking a little, almost in one place. As delivered, with two changes for the game, each marked: the pictures by
+// their own versions (options.url); and the wings, smoke and flicker going on after 6.4 s for as long as it's shown (the
+// camera's way held). Its canvas is the story's 3:1 stage, so the approved composition fills it whole.
 // Its still moment (reduced motion) is the preview's: 3.2 s.
 (function () {
   'use strict';
@@ -98,11 +98,8 @@
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       scale = Math.min(canvas.width / WIDTH, canvas.height / HEIGHT);
-      // (game: the 3:1 picture under the story's wordmark, options.top() css px from the canvas's top, when given)
-      const top = options.top ? Math.max(0, options.top()) * dpr : null;
-      if (top !== null) scale = Math.min(canvas.width / WIDTH, (canvas.height - top) / HEIGHT);
       insetX = (canvas.width - WIDTH * scale) / 2;
-      insetY = top !== null ? top : (canvas.height - HEIGHT * scale) / 2;
+      insetY = (canvas.height - HEIGHT * scale) / 2;
     }
 
     function renderAt(seconds) {

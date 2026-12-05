@@ -1,7 +1,7 @@
 // The opening (EMVORI, js/story-intro.js on js/story-panorama.js) in a real browser: the golden dragon's three planes
 // where the package puts them every frame of the camera's travel and no bare spot anywhere on four screens; stop 1
 // through black to stop 2; the fire drawn on its canvas, burning on after its impact until the story moves on; stop 3,
-// the burning city, its 3:1 picture whole under the wordmark, played to its end and again; Continue,
+// the burning city; every stop's 3:1 picture whole, the same size, under the wordmark, played to its end and again; Continue,
 // back, the arrow keys, a swipe and Skip intro; reduced motion; played by itself from the gate on to Choose Your Path; and
 // none of the old panorama's files fetched.
 // Run: node tests/story-panorama.test.js   (needs Playwright, as the other browser tests)
@@ -41,7 +41,7 @@ let URL;
   URL = await serve();
   const browser = await pw.chromium.launch();
 
-  // the opening's data: two stops, the dragon then the fire, both through black, nothing else
+  // the opening's data: three stops, the dragon, the fire and the city, all through black, nothing else
   {
     const { context, page, errors, asked } = await openStory(browser, SCREENS[0][1], '');
     const data = await page.evaluate(() => ({ stops: STORY_INTRO.script.stops.map(s => [s.title, !!s.cut, s.canvas || '']), planes: Intro.panorama.planes().map(p => p.src),
@@ -64,6 +64,15 @@ let URL;
     check(!gaps.length, `${name}: no bare spot anywhere the camera can be (${gaps.slice(0, 3).map(g => `x ${g.cam.x.toFixed(0)}: ${(g.bare * 100).toFixed(0)}%`).join(', ')})`);
     const sides = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && sortiaIntro.scrollWidth <= sortiaIntro.clientWidth);
     check(sides, `${name}: nothing sideways past the screen`);
+    // every stop on the same stage: its whole 3:1 picture, the same size, the wordmark above and its title under it
+    const boxes = [];
+    for (const i of [0, 1, 2]) {
+      await page.evaluate(n => Intro.go(n, true), i); await settled(page);
+      boxes.push(await page.evaluate(() => { const w = document.querySelector('.si-world').getBoundingClientRect(), m = document.querySelector('.si-mark').getBoundingClientRect(),
+        t = siTitle.getBoundingClientRect(); return [Math.round(w.width), Math.round(w.height), m.bottom <= w.top + 0.5 && t.top >= w.bottom - 0.5]; }));
+    }
+    check(boxes.every(b => b[0] === boxes[0][0] && b[1] === boxes[0][1] && b[2] && Math.abs(b[0] / b[1] - 3) < 0.02),
+      `${name}: every stop's picture whole, 3:1 and the same size, between the wordmark and its title (${boxes.map(b => b.join(' ')).join(' | ')})`);
     check(!errors.length, `${name}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
@@ -176,20 +185,20 @@ let URL;
       sc.renderAt = s => { cityT.push({ s, at: performance.now(), veil: +getComputedStyle(document.querySelector('.si-veil')).opacity, title: siTitle.textContent }); return r(s); }; return sc; }); });
     const geo = () => page.evaluate(() => { const cs = [...document.querySelectorAll('.si-canvas')].filter(c => !c.hidden), c = cs[cs.length - 1];
       if (!c) return null;
-      const r = c.getBoundingClientRect(), mark = document.querySelector('.si-mark').getBoundingClientRect(), dpr = c.width / r.width;
-      const top = Math.round(mark.bottom - document.querySelector('.si-col').getBoundingClientRect().top + 10), w = Math.min(r.width, (r.height - top) * 3), h = w / 3, x = (r.width - w) / 2;
+      const r = c.getBoundingClientRect(), mark = document.querySelector('.si-mark').getBoundingClientRect(), title = siTitle.getBoundingClientRect(), dpr = c.width / r.width;
       const g = c.getContext('2d', { willReadFrequently: true }), row = y => { const d = g.getImageData(0, Math.round(y * dpr), c.width, 1).data; let v = 0; for (let i = 0; i < d.length; i += 4) v += Math.abs(d[i] - 0x11) + Math.abs(d[i + 1] - 0x1a) + Math.abs(d[i + 2] - 0x22); return v / (d.length / 4); };
-      let sig = 0; const d = g.getImageData(0, Math.round((top + h / 2) * dpr), c.width, 1).data; for (let i = 0; i < d.length; i += 16) sig = (sig * 31 + d[i]) % 1e9;
-      return { canvas: [r.left, r.top, r.width, r.height], top, w, h, x, vw: innerWidth, vh: innerHeight, markBottom: mark.bottom - r.top,
-        band: row(top - 3), first: row(top + 2), last: row(top + h - 2), sig }; });
+      let sig = 0; const d = g.getImageData(0, Math.round(r.height / 2 * dpr), c.width, 1).data; for (let i = 0; i < d.length; i += 16) sig = (sig * 31 + d[i]) % 1e9;
+      return { box: [r.left, r.top, r.width, r.height], vw: innerWidth, vh: innerHeight, markBottom: mark.bottom, titleTop: title.top,
+        first: row(2), last: row(r.height - 2), sig }; });
     await page.evaluate(() => Intro.go(1, true));
     if (still) { await settled(page); await page.click('#siNext'); } // (reduced motion doesn't play by itself)
     await page.waitForFunction(() => siTitle.textContent === 'Boven de brandende stad' && !sortiaIntro.classList.contains('moving'), null, { timeout: 30000 }).catch(() => {});
     if (still) await page.waitForTimeout(800);
     const g1 = await geo(); await page.waitForTimeout(still ? 1000 : 1500); const g2 = await geo();
-    check(!!g1 && g1.x >= -0.5 && g1.w >= g1.canvas[2] - 1 && g1.top + g1.h <= g1.canvas[3] + 1 && g1.canvas[0] >= -0.5 && g1.canvas[0] + g1.canvas[2] <= g1.vw + 0.5 && g1.canvas[1] + g1.top + g1.h <= g1.vh,
-      `${label}: the whole 3:1 picture on the screen, as wide as the column (${g1 && `${g1.w.toFixed(0)} x ${g1.h.toFixed(0)} at ${g1.top}`})`);
-    check(!!g1 && g1.markBottom <= g1.top && g1.band < 3 && g1.first > 25 && g1.last > 25, `${label}: under the wordmark, the scene from its top to its foot (band ${g1 && g1.band.toFixed(1)}, rows ${g1 && g1.first.toFixed(0)} ${g1 && g1.last.toFixed(0)})`);
+    check(!!g1 && Math.abs(g1.box[2] / g1.box[3] - 3) < 0.02 && g1.box[0] >= -0.5 && g1.box[0] + g1.box[2] <= g1.vw + 0.5 && g1.box[1] >= 0 && g1.box[1] + g1.box[3] <= g1.vh + 0.5,
+      `${label}: the whole 3:1 picture on the screen (${g1 && `${g1.box[2].toFixed(0)} x ${g1.box[3].toFixed(0)} at ${g1.box[1].toFixed(0)}`})`);
+    check(!!g1 && g1.markBottom <= g1.box[1] && g1.titleTop >= g1.box[1] + g1.box[3] - 0.5 && g1.first > 25 && g1.last > 25,
+      `${label}: under the wordmark, its title under it, the scene from its top to its foot (rows ${g1 && g1.first.toFixed(0)} ${g1 && g1.last.toFixed(0)})`);
     check(still ? g1.sig === g2.sig : g1.sig !== g2.sig, `${label}: ${still ? 'one still moment' : 'the city moving under the dragon'}`);
     if (!still) {
       await page.waitForFunction(() => sortiaIntro.hidden || sortiaIntro.classList.contains('si-leaving'), null, { timeout: 15000 }).catch(() => {});

@@ -42,15 +42,16 @@ manifest: {
 ## The stops
 
 ```js
-{ title, at: [x, y], frame: [x, y, w, h], looks: { way: [x, y] }, cut: true, split: true, text: '', canvas, beats }
+{ title, at: [x, y], frame: [x, y, w, h], looks: { way: [x, y] }, cut: true, stage: 3, text: '', canvas, beats }
 ```
 
 - `at`: where the camera looks; `frame`: the part of the world the view must stay inside (the camera comes close enough
   for it to fill the screen); `looks`: other framings of the stop, for its beats.
 - `cut`: reached through black (the picture fades out, the camera and the scene change while black, the new one fades
   in). All of the opening's stops are.
-- `split`: the picture above, its title and the way on under it on the ground's colour. `split: { ratio }`: the picture
-  kept whole at that width-to-height ratio, as wide as the column, under the wordmark (the renderer is told where: `top()`).
+- `stage`: the stop's picture whole at that width-to-height ratio, the same size at every stop that has it: as wide as
+  the screen (1600 px at most) and as tall as the room left by the wordmark, the title and the way on allow, those right
+  under it and the two together in the middle of the screen (`stage()` in `Intro`, `.si-stage` in `css/intro.css`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,
   pictures, still }`), played from the moment the stop's scene comes in until the story leaves it. The stop's own picture plane
   lies under it while it loads.
