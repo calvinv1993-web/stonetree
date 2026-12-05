@@ -3696,7 +3696,7 @@ const Gate = (() => {
       chars.onCreate(name);
     });
     { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES; // (the account page's pictures, by their own versions)
-      if (h) { el.querySelector('.sga-art').src = hashed('ui/login/oakvale-login.webp'); el.querySelector('.sga-mark').src = hashed('ui/login/sortia-wordmark.webp'); } }
+      if (h) { for (const img of el.querySelectorAll('.sga-over img')) img.src = hashed(img.dataset.pic); el.querySelector('.sga-mark').src = hashed('ui/login/sortia-wordmark.webp'); } }
     for (const id of ['sgName', 'sgPass', 'sgPass2']) {
       $(id).addEventListener('input', () => { if ($('sgHint').textContent && !$('sgHint').classList.contains('sg-warn')) hint(''); });
       $(id).addEventListener('keydown', e => e.stopPropagation()); // (the game's keys don't fire while you type)

@@ -217,10 +217,16 @@
               <p id="sgLoadText" class="sg-small">Loading&hellip;</p>
               <button id="sgBegin" class="sg-begin" type="button" hidden>Tap to begin</button>
             </section>
-            <!-- the account page (after docs/sortia/login): Oakvale by night above the form on a phone, beside it on a computer -->
+            <!-- the account page (after docs/sortia/login): Aevro over the valley above the form on a phone, beside it on a computer -->
             <main class="sg-auth" id="sgAuth" data-auth-mode="register" hidden>
               <header class="sga-scene">
-                <img class="sga-art" src="sprites/ui/login/oakvale-login.webp" width="1536" height="1024" alt="" draggable="false">
+                <!-- Aevro over the valley, seen from above (EMVORI's release, stop 04): the land drifting, clouds below him, the hawk circling -->
+                <div class="sga-art sga-over" aria-hidden="true">
+                  <div class="sgo-land"><img data-pic="ui/login/overhead-land.webp" src="sprites/ui/login/overhead-land.webp" width="1024" height="1536" alt="" draggable="false"></div>
+                  <img class="sgo-cloud sgo-c1" data-pic="ui/login/overhead-cloud-01.webp" src="sprites/ui/login/overhead-cloud-01.webp" width="410" height="186" alt="" draggable="false">
+                  <img class="sgo-cloud sgo-c2" data-pic="ui/login/overhead-cloud-02.webp" src="sprites/ui/login/overhead-cloud-02.webp" width="369" height="168" alt="" draggable="false">
+                  <div class="sgo-orbit"><img class="sgo-hawk" data-pic="ui/login/overhead-hawk.webp" src="sprites/ui/login/overhead-hawk.webp" width="877" height="428" alt="" draggable="false"></div>
+                </div>
                 <div class="sga-brand">
                   <img class="sga-mark" src="sprites/ui/login/sortia-wordmark.webp" width="850" height="233" alt="SORTIA" draggable="false">
                   <div class="sga-chapter">The Broken Seal</div>

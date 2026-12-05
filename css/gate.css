@@ -72,7 +72,24 @@ html body #sortiaGate .sg-begin { font-family: var(--sg-serif) !important; }
 .sga-scene { position: relative; min-height: clamp(295px, 45svh, 505px); overflow: hidden; display: flex; justify-content: center; align-items: flex-start;
   padding: calc(44px + env(safe-area-inset-top)) 18px 0; }
 .sga-art, .sga-scene::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.sga-art { max-width: none; object-fit: cover; object-position: 48% 55%; z-index: -2; user-select: none; }
+.sga-art { max-width: none; z-index: -2; user-select: none; }
+/* Aevro over the valley, seen from straight above (EMVORI's release): the land slowly drifting under him (to and fro, a
+   minute each way), two clouds passing below him, the hawk circling the scene's middle, banking a little, once in 48 s */
+.sga-over { overflow: hidden; container-type: size; background: #3d5a2c; }
+.sga-over img { position: absolute; display: block; max-width: none; pointer-events: none; }
+.sgo-land { position: absolute; left: 50%; top: 50%; width: max(135cqw, 90cqh); aspect-ratio: 2 / 3; translate: -50% -50%;
+  animation: sgo-land 64s ease-in-out infinite alternate; }
+.sgo-land img { position: static; width: 100%; height: 100%; }
+@keyframes sgo-land { from { transform: translate(6%, -9%) scale(1.02); } to { transform: translate(-6%, 9%) scale(1.08); } }
+.sgo-cloud { width: max(62cqw, 46cqh); height: auto; opacity: 0; left: 0; top: 0; filter: blur(.5px);
+  animation: sgo-cloud 29s linear infinite; }
+.sgo-c2 { width: max(52cqw, 40cqh); animation-duration: 37s; animation-delay: -16s; }
+@keyframes sgo-cloud { 0% { opacity: 0; transform: translate(85cqw, -45cqh); } 12%, 82% { opacity: .9; } 100% { opacity: 0; transform: translate(-60cqw, 105cqh); } }
+.sgo-orbit { position: absolute; left: 50%; top: 66%; width: 0; height: 0; animation: sgo-orbit 48s linear infinite; }
+@keyframes sgo-orbit { to { rotate: 360deg; } }
+.sgo-hawk { left: min(13cqmin, 150px); top: 0; width: clamp(130px, max(36cqw, 30cqh), 380px); height: auto; translate: -50% -50%; rotate: 180deg;
+  filter: drop-shadow(0 16px 14px #0b140a88); animation: sgo-bank 6s ease-in-out infinite alternate; }
+@keyframes sgo-bank { from { scale: 1 1; } to { scale: .93 1; } }
 .sga-scene::after { z-index: -1; content: ''; background: linear-gradient(180deg, #050b12ac 0%, #070e1652 32%, transparent 53%),
   linear-gradient(0deg, var(--sga-ground) 0%, #0c141b73 19%, transparent 47%); }
 .sga-brand { width: min(72vw, 305px); text-align: center; }
@@ -155,9 +172,10 @@ html body #sortiaGate :is(.sga-char-name, .sga-char-go) { font-family: var(--sg-
 @media (min-width: 780px) {
   #sortiaGate .sg-auth { grid-template: 1fr / minmax(0, 1.24fr) minmax(365px, .76fr); }
   .sga-scene { padding-top: max(70px, 12vh); min-height: 100%; align-items: flex-start; }
-  .sga-art { object-position: 48% 57%; }
   .sga-scene::after { background: linear-gradient(180deg, #050b128f 0%, transparent 50%, #0c141b70 100%), linear-gradient(270deg, var(--sga-ground) 0%, #0c141b15 30%, transparent 53%); }
   .sga-brand { width: min(64%, 420px); }
+  .sgo-orbit { top: 58%; }
+  .sgo-hawk { left: min(17cqmin, 150px); }
   #sortiaGate .sga-chapter { font-size: 15px; }
   .sga-access { align-self: center; max-width: 460px; padding: 46px 43px 56px 29px; }
 }
