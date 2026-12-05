@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>EMVORI — De eerste vuurstoot</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111a20; color: #f0dfc8; }
+    body { margin: 0; min-height: 100svh; display: grid; align-content: center; }
+    main { padding: clamp(14px, 4vw, 54px); width: min(100%, 1500px); box-sizing: border-box; margin: auto; }
+    h1 { font-family: Georgia, serif; font-weight: normal; font-size: clamp(25px, 4vw, 45px); margin: 0 0 0.6em; }
+    canvas { display: block; width: 100%; aspect-ratio: 2.6; background: #0e171c; border-radius: 2px; }
+    section { display: flex; align-items: center; gap: 14px; padding-top: 15px; }
+    input { accent-color: #e48a50; flex: 1; min-width: 20px; }
+    button { font: inherit; background: #28343b; padding: 8px 13px; color: inherit; border: 1px solid #536069; border-radius: 5px; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #ffbc83; outline-offset: 3px; }
+    output { font-variant-numeric: tabular-nums; min-width: 4.7em; text-align: right; }
+    #status { color: #fbc7a2; }
+    @media (max-width: 620px) { canvas { aspect-ratio: 1.36; } }
+  </style>
+  <script src="stop02.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>De eerste vuurstoot</h1>
+    <canvas id="scene" aria-label="De jongen onder het dakluik terwijl vuur en leien door de dakopening schieten"></canvas>
+    <section aria-label="Afspelen">
+      <button id="play" type="button" disabled>Opnieuw</button>
+      <input id="time" type="range" min="0" max="3.8" step="0.01" value="0" aria-label="Tijd in de scène" disabled>
+      <output for="time" id="clock">0,00 s</output>
+    </section>
+    <p id="status" role="status">Beelden laden…</p>
+  </main>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      const canvas = document.querySelector('#scene');
+      const status = document.querySelector('#status');
+      const control = document.querySelector('#time');
+      const clock = document.querySelector('#clock');
+      const play = document.querySelector('#play');
+      let scene;
+      try {
+        scene = await window.EmvoriStop02.mount(canvas);
+      } catch (error) {
+        status.textContent = error.message;
+        return;
+      }
+
+      let time = 0;
+      let animation = 0;
+      let start = 0;
+      const draw = (t) => {
+        time = t;
+        scene.renderAt(t);
+        control.value = t;
+        clock.value = t.toFixed(2).replace('.', ',') + ' s';
+      };
+      const tick = (now) => {
+        const t = Math.min((now - start) / 1000, scene.duration);
+        draw(t);
+        if (t < scene.duration) animation = requestAnimationFrame(tick);
+      };
+      const replay = () => {
+        cancelAnimationFrame(animation);
+        start = performance.now();
+        draw(0);
+        animation = requestAnimationFrame(tick);
+      };
+
+      play.onclick = replay;
+      control.oninput = () => {
+        cancelAnimationFrame(animation);
+        draw(Number(control.value));
+      };
+      const resize = new ResizeObserver(() => {
+        scene.resize();
+        draw(time);
+      });
+      resize.observe(canvas);
+      status.hidden = true;
+      play.disabled = false;
+      control.disabled = false;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        draw(1.43);
+      } else {
+        replay();
+      }
+    });
+  </script>
+</body>
+</html>

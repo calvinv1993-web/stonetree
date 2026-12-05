@@ -52,7 +52,20 @@ The owner's package `EMVORI_Panorama_Claude.zip` (in `handoff/emvori/`, unpacked
   to its right in 9 s at an even pace, clamped to the scene at both ends; no words, only its title. Reduced motion: as
   painted. Checked: every frame of the travel on an iPhone 13 and at 1440 x 900 (`tests/story-panorama.test.js`), and
   composed in Python every 8 units across the whole range for views 655 to 2172 units wide: no gap, no file edge in view.
-- **The end.** After the seventh part and the golden dragon, Sister Ama's room through black, then the name and Choose Your Path, as in the
+- **Stop 2, De eerste vuurstoot** (`docs/emvori/stop-02-fire`: the owner's package, its README, `stop02.js`, preview and
+  `reference.png`; its pictures in `sprites/ui/story/emvori/stop02`, as delivered): after the golden dragon, through black,
+  the boy under the hatch as the fire goes over the roof. The package's own renderer draws it on a canvas over the
+  picture (`js/story-fire.js`; a stop with `canvas: 'EmvoriStop02'`, played by `Intro` in `game-ui.js` from the moment its
+  scene comes in, in the black of the cut, until it has faded out to the next): its three planes at their places and
+  paces, the fire's flow, the embers outside and inside, slates, dust and light. Three changes to the renderer, each
+  marked: the pictures by their own versions; the fire and embers going on past the scene's 3.8 s for as long as it's
+  shown (the camera and slates staying where the scene ends); and the camera's step back after the impact no further than
+  keeps the fire in view (on a phone the preview's step back left only a sliver of it at the picture's edge). Its
+  approved picture lies under the canvas while the renderer loads. Reduced motion: the renderer's still moment (1.43 s).
+  Checked in Chromium as an iPhone 13 and at 1440 x 900, sampled every 0.1 s: the canvas drawn from its first moments,
+  fire in the roof's hole from the impact on, every frame changing, through the fade out to Sister Ama. Not in Safari:
+  WebKit couldn't be fetched here.
+- **The end.** After the seventh part, the golden dragon and the first fire, Sister Ama's room through black, then the name and Choose Your Path, as in the
   story the game tells now (Skip intro goes there too).
 
 What's described from "What's here" on is the earlier preview (stops 01 to 06 in scenes of their own): no longer shown,

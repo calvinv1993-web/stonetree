@@ -133,8 +133,8 @@ let URL;
     const data = await page.evaluate(() => STORY_EMVORI.script.stops.map((s, i) => ({ title: s.title, text: s.text, places: s.places, beats: (s.beats || []).length,
       x: s.at[0], way: s.looks && s.looks.way && s.looks.way[0], ms: s.beats && s.beats[1] && s.beats[1].ms })));
     const parts = data.slice(0, 7), words = parts.map(p => p.text).join(' ');
-    check(data.length === 9 && data[7].title === 'De gouden draak' && data[8].title === 'Sister Ama' && parts.every(p => p.beats === 2 && p.text.length <= 160),
-      `${label}: seven short parts, the golden dragon, then Sister Ama`);
+    check(data.length === 10 && data[7].title === 'De gouden draak' && data[8].title === 'De eerste vuurstoot' && data[9].title === 'Sister Ama' && parts.every(p => p.beats === 2 && p.text.length <= 160),
+      `${label}: seven short parts, the golden dragon, the first fire, then Sister Ama`);
     check(JSON.stringify(parts.flatMap(p => p.places)) === JSON.stringify(PLACES.map(x => x * S)) && parts.every((p, i) => p.x === p.places[0]
       && p.way === (i + 1 < parts.length ? parts[i + 1].places[0] : p.places[p.places.length - 1])),
       `${label}: every place of panorama.json passed in order, each part travelling from its first to where the next begins`);
@@ -204,12 +204,15 @@ let URL;
     check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
-  // the last part's Continue goes on to the golden dragon (through black), and its Continue to Sister Ama
+  // the last part's Continue goes on to the golden dragon (through black), its Continue to the first fire, and on to Sister Ama
   {
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&emvori', { reducedMotion: 'reduce' });
     for (let i = 0; i < 12 && await page.evaluate(() => siTitle.textContent) !== 'Het gebroken zegel'; i++) { await page.click('#siNext'); await page.waitForTimeout(80); await settledStory(page); }
     await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'De gouden draak', null, { timeout: 15000 }).catch(() => {});
     check(await page.evaluate(() => siTitle.textContent === 'De gouden draak'), 'EMVORI panorama: Continue on the last part goes on to the golden dragon');
+    await settledStory(page);
+    await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'De eerste vuurstoot', null, { timeout: 15000 }).catch(() => {});
+    check(await page.evaluate(() => siTitle.textContent === 'De eerste vuurstoot'), 'EMVORI panorama: and its Continue to the first fire');
     await settledStory(page);
     await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 15000 }).catch(() => {});
     check(await page.evaluate(() => siTitle.textContent === 'Sister Ama' && !siBack.hidden), 'EMVORI panorama: and its Continue on to Sister Ama, back still possible');
@@ -221,10 +224,10 @@ let URL;
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&emvori&autoplay');
     const log = await page.evaluate(() => new Promise(done => { const t0 = performance.now(), out = []; let last = '';
       const tick = () => { if (siTitle.textContent !== last) { last = siTitle.textContent; out.push([performance.now() - t0, last]); }
-        if (last === 'Sister Ama' || performance.now() - t0 > 80000) return done(out); requestAnimationFrame(tick); }; tick(); }));
+        if (last === 'Sister Ama' || performance.now() - t0 > 100000) return done(out); requestAnimationFrame(tick); }; tick(); }));
     const ama = log.find(([, t]) => t === 'Sister Ama');
     const dragon = log.find(([, t]) => t === 'De gouden draak');
-    check(log.length === 9 && !!dragon && dragon[0] < 60000 && !!ama && ama[0] < 75000,
+    check(log.length === 10 && !!dragon && dragon[0] < 60000 && !!ama && ama[0] < 90000,
       `EMVORI panorama, playing by itself: seven parts in ${dragon ? (dragon[0] / 1000).toFixed(1) : '?'} s, the golden dragon, Sister Ama after ${ama ? (ama[0] / 1000).toFixed(1) : '?'} s (${log.map(([t, n]) => `${n} ${(t / 1000).toFixed(1)}`).join(', ')})`);
     check(!errors.length, `EMVORI panorama, playing by itself: no errors (${errors.join(' | ')})`);
     await context.close();
@@ -482,6 +485,33 @@ let URL;
     check(rec.length > (still ? 1 : 100) && worst < 1.5, `${label}: far, mid and near where the package puts them, every frame (${rec.length} frames, at most ${worst.toFixed(2)} px off)`);
     check(Math.abs(rec[0].l) < 0.5 && (still || Math.abs(rec[rec.length - 1].r - 2172) < 0.5) && rec.every((r, i) => !i || r.x >= rec[i - 1].x - 1e-6),
       `${label}: from the scene's left end${still ? '' : ' to its right end'}, only rightward (${rec[0].l.toFixed(1)} to ${rec[rec.length - 1].r.toFixed(1)})`);
+    check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+  // stop 2, the first fire (docs/emvori/stop-02-fire, js/story-fire.js): drawn on its canvas from the moment its scene
+  // comes in; after the impact the fire stays in the broken roof, its flames and embers moving, every frame until the fade
+  // out to Sister Ama (playing by itself), on a phone and a wide screen; with reduced motion one still moment, fire in it
+  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
+    const { context, page, errors } = await openStory(browser, device, extra.reducedMotion ? '&emvori' : '&emvori&autoplay', extra);
+    const label = `EMVORI first fire, ${name}`, still = !!extra.reducedMotion;
+    for (let i = 0; i < 14 && await page.evaluate(() => siTitle.textContent) !== 'De gouden draak'; i++) { await page.click('#siNext'); await page.waitForTimeout(80); await settledStory(page); }
+    const fire = await page.evaluate(still => new Promise(done => { const out = [], t0 = performance.now(); Intro.go(8, true);
+      const tick = () => { const c = document.querySelector('.si-canvas'), on = !!c && !c.hidden && c.width > 1;
+        let lit = 0, sig = 0;
+        if (on) { const d = c.getContext('2d', { willReadFrequently: true }).getImageData(Math.round(c.width * 0.3), 0, Math.round(c.width * 0.7), Math.round(c.height * 0.6)).data;
+          for (let i = 0; i < d.length; i += 4 * 5) { if (d[i] > 225 && d[i + 1] > 100 && d[i + 2] < 120) lit++; sig = (sig * 31 + d[i] + 3 * d[i + 1]) % 1e9; } }
+        out.push({ t: performance.now() - t0, title: siTitle.textContent, on, lit, sig, cut: sortiaIntro.classList.contains('si-cut'), veil: +getComputedStyle(document.querySelector('.si-veil')).opacity });
+        if ((siTitle.textContent === 'Sister Ama' && !sortiaIntro.classList.contains('si-waking')) || performance.now() - t0 > 20000) return done(out);
+        if (still && performance.now() - t0 > 3000 && siTitle.textContent === 'De eerste vuurstoot') siNext.click(); // (reduced motion doesn't play by itself)
+        setTimeout(tick, 100); }; tick(); }), still);
+    const shown = fire.filter(r => r.title === 'De eerste vuurstoot' && !r.cut && r.veil < 0.01), first = shown.length ? shown[0].t : 0;
+    const after = shown.filter(r => r.t > first + 1500), out = fire.filter(r => r.cut && r.title === 'De eerste vuurstoot' && r.on);
+    check(shown.length > 5 && after.every(r => r.on) && shown.some(r => r.on && r.t < first + 1500), `${label}: drawn on its canvas from its first moments for as long as it's shown (${shown.length} samples)`);
+    check(after.length > 3 && after.every(r => r.lit > 20), `${label}: after the impact the fire stays in view until the story moves on (${after.map(r => r.lit).join(' ')})`);
+    if (!still) check(after.every((r, i) => !i || r.sig !== after[i - 1].sig) && out.length > 0 && out.every((r, i) => !i || r.sig !== out[i - 1].sig),
+      `${label}: its flames and embers moving every moment, through the fade out to Sister Ama (${out.length} samples in the fade)`);
+    else check(after.every(r => r.sig === after[0].sig), `${label}: one still moment`);
+    check(fire[fire.length - 1].title === 'Sister Ama' && !fire[fire.length - 1].on, `${label}: then Sister Ama, the canvas put away`);
     check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
     await context.close();
   }

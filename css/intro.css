@@ -160,6 +160,8 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
    over the picture, none over its foot. */
 .si-col.si-split { grid-template-rows: var(--si-pic, 56svh) 1fr; }
 .si-split .si-head { grid-row: 1; grid-column: 1; align-self: start; }
+.si-canvas { position: absolute; inset: 0; z-index: 4; display: block; width: 100%; height: 100%; } /* a stop drawn on a canvas of its own (EMVORI stop 2) */
+.si-canvas[hidden] { display: none; }
 .si-split .si-world { position: relative; inset: auto; grid-row: 1; grid-column: 1; width: 100%; height: 100%; }
 .si-split .si-shade { height: var(--si-pic, 56svh); background: none; }
 .si-split .si-content { grid-row: 2; display: flex; flex-direction: column; padding-top: 18px; border-top: 1px solid var(--si-line); }

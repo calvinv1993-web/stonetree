@@ -3051,6 +3051,42 @@ const Intro = (() => {
   }
   // to a step: its stop's pictures fetched and decoded first (a moment at most), then the camera glides there (if it's
   // another), and the words change as it lands; the stops beside it are fetched while it rests
+  // a stop drawn on a canvas of its own over the picture (the script's canvas: the name of its renderer, as EMVORI stop 2's
+  // fire, js/story-fire.js): mounted while the stop before it is shown (its pictures fetched ahead), played from the moment
+  // its scene comes in (in the black of the cut) for as long as it's shown, the fade out to the next included; with reduced
+  // motion the renderer's still moment (1.43 s, its preview's). The scene's picture plane under it shows while it loads.
+  const canvases = {};
+  let live = null;
+  const canvasOf = i => { const st = pick().script.stops[i]; return st && st.canvas && window[st.canvas] ? st.canvas : null; };
+  function mountCanvas(name) {
+    if (canvases[name]) return canvases[name];
+    const el = document.createElement('canvas'), box = $('sortiaIntro').querySelector('.si-world'), base = window[name].pictures || '';
+    el.className = 'si-canvas'; el.hidden = true; box.appendChild(el);
+    const url = file => { const k = base + file, h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES[k]; return `sprites/${k}${h ? `?h=${h}` : ''}`; };
+    canvases[name] = { el, scene: null, ready: window[name].mount(el, { url }).then(scene => (canvases[name].scene = scene)).catch(e => console.warn(name, e.message)) };
+    return canvases[name];
+  }
+  function stateTo(to, ...rest) {
+    pano.state(to, ...rest);
+    if (live && live.i !== to) { cancelAnimationFrame(live.req); live.c.el.hidden = true; live = null; }
+    const next = canvasOf(to + 1);
+    if (next) mountCanvas(next); // (fetched ahead)
+    const name = canvasOf(to);
+    if (!name || (live && live.i === to)) return;
+    const c = mountCanvas(name), me = live = { i: to, c, t0: performance.now(), req: 0, w: 0, h: 0 };
+    c.ready.then(() => {
+      if (live !== me || !c.scene) return;
+      c.el.hidden = false;
+      const frame = () => {
+        if (live !== me) return;
+        if (c.el.clientWidth !== me.w || c.el.clientHeight !== me.h) { me.w = c.el.clientWidth; me.h = c.el.clientHeight; c.scene.resize(); }
+        c.scene.renderAt(still() ? 1.43 : (performance.now() - me.t0) / 1000);
+        if (!still()) me.req = requestAnimationFrame(frame);
+      };
+      frame();
+    });
+  }
+  function canvasOff() { if (live) { cancelAnimationFrame(live.req); live.c.el.hidden = true; live = null; } }
   function go(i, resume = false) {
     if (i < 0) return;
     // (Continue: the rest at once, or the next page; when all its words are shown and only the camera's travel is left,
@@ -3070,7 +3106,7 @@ const Intro = (() => {
     if (from === to && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) { words(true); return; }
     const land = () => {
       if (turn !== landing) return;
-      box.classList.remove('moving'); pano.state(to, true); words(true); pano.prepare(to, 0);
+      box.classList.remove('moving'); stateTo(to, true); words(true); pano.prepare(to, 0);
       if (tell(to, resume)) return;
       if (resume) autoplay();
     };
@@ -3078,7 +3114,7 @@ const Intro = (() => {
     // (decoded first) while the words change)
     if (from !== to && !cutBetween(from, to) && !joined(from, to) && cam && Math.abs(cam.x - target.x) < 0.5 && Math.abs(cam.y - target.y) < 0.5 && Math.abs(cam.zoom - target.zoom) < 1e-3) {
       box.classList.add('moving');
-      pano.prepare(to).then(() => { if (turn !== landing) return; pano.state(to); setTimeout(land, still() || continued(from, to) ? 0 : 320); }); // (on the same picture: at once)
+      pano.prepare(to).then(() => { if (turn !== landing) return; stateTo(to); setTimeout(land, still() || continued(from, to) ? 0 : 320); }); // (on the same picture: at once)
       return;
     }
     // (into or out of a scene of its own across a hard edge, as Sister Ama's room: no glide; the picture fades to black,
@@ -3090,28 +3126,28 @@ const Intro = (() => {
     if (from !== to && joined(from, to)) {
       const dest = to < from && pano.stop(to).looks && pano.stop(to).looks.end ? pano.stop(to).looks.end : target;
       split(to);
-      if (still()) { pano.place(dest); pano.state(to); land(); return; }
+      if (still()) { pano.place(dest); stateTo(to); land(); return; }
       // (through a cloud: the camera put at the other stop beneath it once it covers the picture, and that stop's words
       // told from there, as the cloud drifts on off the picture)
       if (pick().script.stops[Math.max(from, to)].cloud) {
         box.classList.add('moving', 'si-sweep');
         pano.prepare(to).then(() => {
           if (turn !== landing) return;
-          pano.cross(Math.max(from, to), to > from ? 1 : -1, () => { if (turn !== landing) return; pano.place(dest); pano.state(to); box.classList.remove('si-sweep'); land(); });
+          pano.cross(Math.max(from, to), to > from ? 1 : -1, () => { if (turn !== landing) return; pano.place(dest); stateTo(to); box.classList.remove('si-sweep'); land(); });
         });
         return;
       }
       box.classList.add('moving', 'si-sweep');
       pano.prepare(to).then(() => {
         if (turn !== landing) return;
-        pano.sweep(Math.max(from, to), dest, to > from ? 1 : -1, () => { if (turn === landing) pano.state(to); })
+        pano.sweep(Math.max(from, to), dest, to > from ? 1 : -1, () => { if (turn === landing) stateTo(to); })
           .then(ok => { if (ok && turn === landing) { box.classList.remove('si-sweep'); land(); } });
       });
       return;
     }
     if (from !== to && cutBetween(from, to)) {
       box.classList.add('moving');
-      if (still()) { split(to); pano.place(spot(to)); pano.state(to); land(); return; }
+      if (still()) { split(to); pano.place(spot(to)); stateTo(to); land(); return; }
       pano.prepare(to).then(() => {
         if (turn !== landing) return;
         box.classList.add('si-cut');
@@ -3125,7 +3161,7 @@ const Intro = (() => {
         }, delay);
         afterVeil(1, CUT_OUT, () => {
           if (turn !== landing) return;
-          split(to); pano.place(spot(to)); pano.state(to, true); words(false);
+          split(to); pano.place(spot(to)); stateTo(to, true); words(false);
           box.classList.add('si-waking'); box.classList.remove('si-cut');
           getComputedStyle(veil).opacity;
           afterVeil(0, CUT_IN, () => { box.classList.remove('si-waking'); land(); });
@@ -3134,9 +3170,9 @@ const Intro = (() => {
       return;
     }
     const far = Math.abs(target.x - cam.x) * pano.scale, ms = still() ? 0 : far > box.querySelector('.si-col').clientWidth * 1.6 ? 1000 : 650; // (a stop beside it in 650 ms)
-    if (!ms) { pano.place(target); pano.state(to); land(); return; }
+    if (!ms) { pano.place(target); stateTo(to); land(); return; }
     box.classList.add('moving');
-    pano.prepare(to).then(() => { if (turn === landing) { pano.state(to); pano.glide(target, ms).then(ok => { if (ok) land(); }); } });
+    pano.prepare(to).then(() => { if (turn === landing) { stateTo(to); pano.glide(target, ms).then(ok => { if (ok) land(); }); } });
   }
   // The story plays by itself: the camera drifts along all the stops in AUTO_MS (slowly setting off and slowing as it
   // arrives), each stop's words coming in as the camera nears it, the next stop's pictures fetched on the way; at the
@@ -3184,6 +3220,7 @@ const Intro = (() => {
     pano.halt();
     clearTimeout(leaveTimer);
     box.classList.remove('moving', 'si-cut', 'si-waking', 'si-sweep');
+    canvasOff();
     if (onward && !still()) {
       leavingUntil = performance.now() + LEAVE_MS;
       box.classList.add('si-leaving');

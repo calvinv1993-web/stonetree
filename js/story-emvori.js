@@ -49,6 +49,12 @@ const EMVORI_STONE_K = 724 / 901, EMVORI_STONE = i => ({ id: `emvori-panorama-ro
 // at 0 (1), near at -200 (1.1). The camera travels the scene from its left end to its right, at an even pace.
 const EMVORI_DRAGON = EMVORI_AMA + 1000, EMVORI_DRAGON_MS = 9000;
 const EMVORI_DRAGON_PLANES = [['far', -200, 2572, 0.9], ['mid', 0, 2172, 1], ['near', -200, 2572, 1.1]];
+// Stop 2, De eerste vuurstoot (docs/emvori/stop-02-fire: the owner's package): after the roof with the golden dragon, through
+// black, the boy under the hatch as the fire goes over the roof. Drawn by the package's own renderer on a canvas of its
+// own over the picture (js/story-fire.js: its three planes, the fire, the embers, slates, dust and light, the camera its
+// own), its approved picture (reference.png) on the way beside the dragon's, under the canvas while it loads. 3.8 s, the
+// fire then going on until the story moves on (another 1.5 s by itself).
+const EMVORI_FIRE = EMVORI_DRAGON + 2372 + 1000, EMVORI_FIRE_MS = 3800;
 // The seven parts: their title, words, and the places (panorama.json's x) the camera goes past while they're told
 const EMVORI_PARTS = [
   ['Emvori in vrede', [0.135, 0.46], 'Lang geleden kende Emvori vrede. Samen met Narevima schiepen mijn broers en ik die wereld. Ik was Tyvu, de jongste.'],
@@ -64,7 +70,7 @@ const EMVORI_PARTS = [
 const EMVORI_READ = text => Math.round(Math.max(5500, text.length * 50) / 100) * 100;
 const STORY_EMVORI = {
   manifest: {
-    world: [EMVORI_DRAGON + 2372, 724],
+    world: [EMVORI_FIRE + 2172, 724],
     view: 724,
     layers: {
       background: { factor: 1, planes: EMVORI_FAR.map(([x, w], i) => ({ id: `emvori-far-0${i + 1}`, src: `${EMVORI_DEPTH}/far-0${i + 1}.webp`,
@@ -73,13 +79,15 @@ const STORY_EMVORI = {
         ...[1, 2, 3, 4, 5].map(n => ({ id: `emvori-mid-0${n}`, src: `${EMVORI_DEPTH}/mid-0${n}.webp`, x: (n - 1) * EMVORI_STRIP, y: 0, w: EMVORI_STRIP, h: 724, z: 1 })),
         // Sister Ama's room, as in js/story-manifest.js, moved to follow the way
         { id: 'ama-window-view', src: 'ui/story/ama/01-raamuitzicht.png', x: EMVORI_AMA + 283.04, y: -13.58, w: 135.75, h: 298.65, z: 1,
-          cover: true, drift: { x: 5.43, y: 3.62, stop: EMVORI_PARTS.length + 1 } },
+          cover: true, drift: { x: 5.43, y: 3.62, stop: EMVORI_PARTS.length + 2 } },
         { id: 'ama-temple', src: 'ui/story/ama/02-ama-tempel.png', x: EMVORI_AMA, y: 0, w: 407.48, h: 724, z: 2,
           cover: [[EMVORI_AMA, 0, 343, 724], [EMVORI_AMA + 343, 246.61, 64.48, 477.39], [EMVORI_AMA + 343, 0, 64.48, 27.83]] },
         // the golden dragon's three planes (in the main depth, ordered by z: far, mid, near)
         ...EMVORI_DRAGON_PLANES.map(([n, x, w, factor], i) => ({ id: `emvori-dragon-${n}`, src: `ui/story/emvori/dragon/${n}.png`,
           x: EMVORI_DRAGON + x, y: 0, w, h: 724, z: 10 + i, ...(n === 'far' ? { cover: true } : {}),
           ...(factor === 1 ? {} : { depth: { factor, anchor: EMVORI_DRAGON, edge: true } }) })),
+        // stop 2's approved picture, under its canvas
+        { id: 'emvori-fire', src: 'ui/story/emvori/stop02/reference.png', x: EMVORI_FIRE, y: 0, w: 2172, h: 724, z: 20, cover: true },
       ] },
       foreground: { factor: 1, planes: [
         ...EMVORI_ROCKS.map(([id, x, y, w, h]) => ({ id: `emvori-${id}`, src: `${EMVORI_DEPTH}/${id}.webp`, x, y, w, h, z: 1,
@@ -102,6 +110,8 @@ const STORY_EMVORI = {
       { title: 'De gouden draak', cut: true, at: [EMVORI_DRAGON, 362], looks: { way: [EMVORI_DRAGON + 2172, 362] },
         frame: [EMVORI_DRAGON, 0, 2172, 724], split: true, snow: false, mist: false, text: '',
         beats: [{ text: '' }, { text: '', look: 'way', travel: 'steady', ms: EMVORI_DRAGON_MS, wait: 250, hold: EMVORI_DRAGON_MS + 350 }] },
+      { title: 'De eerste vuurstoot', cut: true, at: [EMVORI_FIRE, 362], frame: [EMVORI_FIRE, 0, 2172, 724], split: true, snow: false, mist: false,
+        text: '', canvas: 'EmvoriStop02', beats: [{ text: '' }, { text: '', wait: EMVORI_FIRE_MS, hold: 1500 }] },
       { title: 'Sister Ama', cut: true, at: [EMVORI_AMA + 203.74, 0], frame: [EMVORI_AMA, 0, 407.48, 724], snow: false, mist: false },
     ],
     ama: STORY_SCRIPT.ama,
