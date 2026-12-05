@@ -211,7 +211,7 @@ function startServer(...args) {
     oldAcc.close();
     console.log('  ok   accounts hold characters: listed, made, played, one at a time; names taken and other accounts\' characters refused');
     // The test account: Lickii, its three level 100 characters, one of each path
-    const lick = accountPage({ account: 'lickii', password: '008822', create: false }); await waitFor(() => lick.last('account') || lick.last('error'));
+    const lick = accountPage({ account: 'lickii', password: '123', create: false }); await waitFor(() => lick.last('account') || lick.last('error'));
     const heroes = lick.last('account') ? lick.last('account').characters : [];
     assert(heroes.length === 3 && heroes.every(c => c.level === 100) && heroes.map(c => c.vocation).sort().join() === 'knight,paladin,sorcerer',
       `the test account Lickii has a level 100 character of each path (${JSON.stringify(lick.got)})`);

@@ -1730,7 +1730,7 @@ function moveOldSave() {
 // The test account: Lickii, with a level 100 character of each path (makeTestHero: the best gear, Clang at its level),
 // there in every browser (and on the server: server.js TEST_ACCOUNT). Its password is kept only as a hash. Its
 // characters are made the first time it logs in here, and then play on and are saved like any others.
-const TEST_ACCOUNT = { name: 'Lickii', salt: '261063dc8c937e7b', hash: 'e14d0cd499be2aa9f99871fa03b4d4c49ab4ffae86d6de172b53fee14cdd2700', builtin: true,
+const TEST_ACCOUNT = { name: 'Lickii', salt: '261063dc8c937e7b', hash: '1ebf9fdbf2025f763c485112e84fe70013872f3d1920af9d78675d08ee749536', builtin: true,
   heroes: [['Lickii Bastion', 'knight'], ['Lickii Hawk', 'paladin'], ['Lickii Ember', 'sorcerer']] };
 const TEST_ACCOUNT_KEY = 'tilequest.account.lickii', TEST_SESSION = '#lickii';
 function testAccount() {

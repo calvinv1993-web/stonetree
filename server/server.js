@@ -248,10 +248,12 @@ const characterList = owner => owner.characters.filter(k => accounts[k]).map(k =
 // The test account (as in game.js TEST_ACCOUNT): Lickii, with a level 100 character of each path (makeTestHero), its
 // password kept only as a hash. Made once, when the server starts without it; then its characters play on like any.
 const TEST_ACCOUNT = { key: 'lickii', name: 'Lickii',
-  password: 'scrypt$4f0d58396d108b857381a4e09e98b5cb$08608433077ab204730fdb5f38a8d785b7a8397b4d500922a403e29276771581',
+  password: 'scrypt$9e6254f1882b642653953123cee5a157$3173e9b861e876544156d3d63fb0e322afdbd82ca709f03370b930c8baf70417',
   heroes: [['Lickii Bastion', 'knight'], ['Lickii Hawk', 'paladin'], ['Lickii Ember', 'sorcerer']] };
 function makeTestAccount() {
-  if (owners[TEST_ACCOUNT.key] || accounts[TEST_ACCOUNT.key]) return; // (made already, or the name taken by a character of before)
+  const made = owners[TEST_ACCOUNT.key];
+  if (made) { if (made.password !== TEST_ACCOUNT.password) { made.password = TEST_ACCOUNT.password; made.token = ''; } return; } // (made already: its password as set here)
+  if (accounts[TEST_ACCOUNT.key]) return; // (the name taken by a character of before)
   const owner = owners[TEST_ACCOUNT.key] = { name: TEST_ACCOUNT.name, password: TEST_ACCOUNT.password, token: '', characters: [] };
   for (const [name, vocation] of TEST_ACCOUNT.heroes) {
     const key = name.toLowerCase();
