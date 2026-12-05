@@ -13,35 +13,37 @@ EMVORI's opening is being built beside the story the game tells now. It runs onl
 
 The owner's package `EMVORI_Panorama_Claude.zip` (in `handoff/emvori/`, unpacked in `panorama/`: `Implementatie.md`,
 `panorama.json`, `preview.html` and its scripts, `Intro_NL.txt`, `Overzicht.jpg`, the assets) replaces the stops below.
-`js/story-emvori.js` now tells all fifteen of its stops in one go, as one continuous panorama:
+`js/story-emvori.js` tells it as one continuous panorama, in seven short parts:
 
 - **The pictures.** Five painted strips, 2172 x 724 each (`sprites/ui/story/emvori/panorama/panorama-01` to `-05`, the
-  package's WebPs byte for byte), edge to edge on one horizontal way at one scale: a world unit is a strip's pixel, so a
-  place in `panorama.json` (1.65: 65 % of the second strip) is x x 2172. Nothing is stretched: each strip keeps its own
-  proportions, the picture is as tall as a strip, and a screen sees more or less of it across.
-- **The depths actually used.** Two:
-  - main: the five strips (flat paintings: animals and people are painted in, nothing is cut out of them);
-  - foreground: the package's near rock (`stone-occluder`, 450 x 901, its own proportions, as tall as the picture)
-    standing on each of the four places where one strip meets the next, its opaque middle over the seam, a little
-    ahead of the camera as it passes (factor 1.1: exactly on its seam at every stop, at most about 27 units off on the
-    way between, as the preview's own offset); with reduced motion it moves with the strips.
+  package's WebPs byte for byte, kept as they are), edge to edge on one horizontal way at one scale: a world unit is a
+  strip's pixel, so a place in `panorama.json` (1.65: 65 % of the second strip) is x x 2172.
+- **Three depths, cut from the strips** (`sprites/ui/story/emvori/panorama/depth`, made by `python3 tests/emvori-depth.py
+  [--check]`, then `node tests/sprite-versions.js`):
+  - far (`far-01` to `-05`): the sky and the distant mountains (in the temple the land through its window, at the seal
+    through the arches), found by GrabCut from their colours; the thin things of the figures against the sky (Tyvu's
+    antlers) stay in the middle ground. What the middle ground hid is filled row by row from the sky and mountains beside
+    it, a little past the strip's ends. 0.92 of the camera's pace about the strip's middle; each plane starts behind the
+    strips' own rock at the seam before it, so where two meet never shows.
+  - middle ground (`mid-01` to `-05`): the strip without its far part, its near rocks' place filled from the ground
+    round them. The camera's own pace.
+  - near: the rocks at the picture's foot (`rock-1a`, `-1b`, `-2a`, `-3a`, `-5a`), 1.1 about their own middle, and the
+    package's stone on each of the four seams, 1.07 about the seam (it covers where two strips meet).
 
-  No extra depth was cut from the strips: separating figures or sky from a flat painting would need painted-in ground
-  behind them, and new art for that would have to match the whole route.
-- **The stops.** All fifteen in order, with the package's titles and Dutch words, each told a page (one of its frames)
-  at a time under the picture; the camera centres on each stop's place (held inside the way at its two ends). Stop 06
-  moves from Dazek and Borzun (1.65) to Esku and Kesru (1.855) with its second page and stays there for the third.
-- **Moving.** Continue, the arrow keys and a swipe go a page at a time: within a stop the words change; on to the next
-  stop the camera glides calmly along the strips (the story's own glide, 0.65 to 1 s), only rightward going on and only
-  leftward going back. Back from a stop's first page goes to the last page of the stop before. Never black: the stops
-  keep one picture height and one place for the words all the way (room kept for the longest page).
-- **By itself** (the story playing by itself): each page waits as long as the one before takes to read (60 ms a
-  character, 3.5 to 11 s), and each stop's last page as long again before the camera goes on.
-- **Reduced motion**: the camera goes straight to each stop, the pages still one at a time, the rocks with the strips.
-- **The end.** After the fifteenth stop ("Nu is het zegel gebroken."), Sister Ama's room through black, then the name
-  and Choose Your Path, as in the story the game tells now (Skip intro goes there too).
-- **Sharpness.** The strips are 724 px high: on a phone (a picture about 450 to 600 css px tall, 3x) the browser
-  scales them up, as the package says.
+  Every plane is exactly where it was painted when the camera is at its anchor, so the strips put together again are the
+  package's pictures; `--check` puts them together as the camera sees them every 12 units along the whole way (phone,
+  wider and landscape screens, still and moving) and finds no gap, no far seam and no strip seam in sight.
+- **Seven parts** (instead of the package's fifteen stops, 34 pages): Emvori in vrede, Aevro (his free return), Borzun en
+  Kesru, De keuze, Het verlies (Narevima's death), De vloek, Het gebroken zegel. Each part's words come in as the camera
+  reaches its first place; the camera then travels on at an even pace (`travel: 'steady'`) past the package's other
+  places to where the next part begins, so it never stops on the way.
+- **Moving.** Continue, the arrow keys and a swipe go straight on to the next part (back to the one before), also while
+  the camera travels.
+- **By itself**: each part takes as long as its words take to read (50 ms a character, at least 5.5 s). Measured on an
+  iPhone-sized screen: Sister Ama 56.9 s after the story starts (the first words show 6.2 s in, after the opening glide).
+- **Reduced motion**: every plane where it was painted (the five strips as they are), the camera straight to each part.
+- **The end.** After the seventh part, Sister Ama's room through black, then the name and Choose Your Path, as in the
+  story the game tells now (Skip intro goes there too).
 
 What's described from "What's here" on is the earlier preview (stops 01 to 06 in scenes of their own): no longer shown,
 its pictures and packages kept.

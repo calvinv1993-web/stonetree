@@ -47,7 +47,12 @@ const StoryPanorama = (() => {
   // that range it moves no further (so it never strays into a scene beside it). A scene the camera slides through over
   // several stops (through: the last of them, as EMVORI's stops 01 and 02) keeps the one start and spans all their
   // framings. World units across.
+  // A plane with an anchor of its own (depth: { factor, anchor }, EMVORI's panorama: its far mountains, its near rocks)
+  // shows as placed with the camera on its anchor (world x), and keeps its factor's pace with the camera all the way:
+  // x = anchor + (camera - anchor) * factor, never held (the planes beside it, or the strips' rock at their seams, cover
+  // where it leaves off).
   function depthShift(d, cams, cam) {
+    if (d && cam && Number.isFinite(d.anchor)) return (cam.x - d.anchor) * (1 - d.factor);
     if (!d || !cam || !cams.length) return 0;
     const c = cams[clamp(d.stop, 0, cams.length - 1)], last = clamp(Number.isFinite(d.through) ? d.through : d.stop, d.stop, cams.length - 1);
     const xs = cams.slice(clamp(d.stop, 0, cams.length - 1), last + 1).flatMap(k => [k, ...Object.values(k.looks || {})]).map(f => f.x);
@@ -61,7 +66,7 @@ const StoryPanorama = (() => {
   const drifted = (r, cams, cam, m, colW, s0) => {
     if (!r.drift && !r.depth) return r;
     const [dx, dy] = driftAt(r.drift, cams, cam, m, colW, s0), hw = colW / (2 * s0 * cam.zoom);
-    const dz = r.depth ? heldShift(r.plane || r, depthShift(r.depth, cams, cam), cam.x - hw, cam.x + hw) : 0;
+    const dz = !r.depth ? 0 : Number.isFinite(r.depth.anchor) ? depthShift(r.depth, cams, cam) : heldShift(r.plane || r, depthShift(r.depth, cams, cam), cam.x - hw, cam.x + hw);
     return { x: r.x + dx + dz, y: r.y + dy, w: r.w, h: r.h };
   };
   const inRect = (r, x, y) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -91,7 +96,7 @@ const StoryPanorama = (() => {
         if (p.kind === 'flight') { if (!(p.path && p.path.length > 1 && p.sprites && Number.isFinite(p.stop) && p.unit > 0)) out.push(`${where}: a flight needs path, sprites, stop and unit`); return; }
         if (!p.src && p.kind !== 'fill') out.push(`${where}: src is missing`);
         if (![p.x, p.y, p.w, p.h].every(Number.isFinite) || !(p.w > 0) || !(p.h > 0)) out.push(`${where}: x, y, w and h must be numbers, w and h above 0`);
-        if (p.depth && !(p.depth.factor > 0 && p.depth.factor <= 1 && Number.isFinite(p.depth.stop))) out.push(`${where}: depth needs a factor above 0, at most 1, and a stop`);
+        if (p.depth && Number.isFinite(p.depth.anchor)) { if (!(p.depth.factor > 0)) out.push(`${where}: depth needs a factor above 0`); } else if (p.depth && !(p.depth.factor > 0 && p.depth.factor <= 1 && Number.isFinite(p.depth.stop))) out.push(`${where}: depth needs a factor above 0, at most 1, and a stop`);
         if (p.depth && p.depth.through !== undefined && !(Number.isFinite(p.depth.through) && p.depth.through >= p.depth.stop)) out.push(`${where}: depth.through must be a stop at or after its stop`);
       });
     }
@@ -465,12 +470,14 @@ const StoryPanorama = (() => {
       if (stops.some(st => st && st.overhead)) { const o = overOf(); showOver(state === o.stop && beats.has('release'), still()); }
     }
     const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), smooth = t => t * t * (3 - 2 * t);
+    // (steady: an even pace, only its first and last fifth setting off and slowing: a long travel past several framings)
+    const steady = t => { const r = 0.2, v = 1 / (1 - r); return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2); };
     function cue(name, to, ms, ease) {
       const c = cams[clamp(state, 0, cams.length - 1)], at = k => c && c.looks && c.looks[k];
       if (name === 'raise') { beats.add('raise'); showStates(); return at('raise') ? glide(at('raise'), still() ? 0 : 1100) : Promise.resolve(true); }
       // look: the camera eased to another framing of the stop (to: its name, or none for the stop's own), gently, over ms
-      // (ease 'smooth': a slow travel, setting off and arriving more softly still)
-      if (name === 'look') { const t = to ? at(to) : c; return t ? glide(t, still() ? 0 : ms || 2000, ease === 'smooth' ? smooth : easeInOut) : Promise.resolve(true); }
+      // (ease 'smooth': a slow travel, setting off and arriving more softly still; 'steady': an even pace)
+      if (name === 'look') { const t = to ? at(to) : c; return t ? glide(t, still() ? 0 : ms || 2000, ease === 'smooth' ? smooth : ease === 'steady' ? steady : easeInOut) : Promise.resolve(true); }
       // pose: a settled bird of the stop shown in another of its poses (to), in the same place
       if (name === 'pose') { for (const p of flights()) if (p.def.stop === state) { p.pose = to; drawBird(p); } return Promise.resolve(true); }
       if (name === 'fly') { beats.add('fly'); showStates(); const ps = flights().filter(p => p.def.stop === state && p.visible); return Promise.all(ps.map(fly)); }
@@ -727,7 +734,9 @@ const StoryPanorama = (() => {
             const [dx, dy] = drift(p.def.drift), l = p.def.look, active = l && l.stop === state && !still();
             // (a scene's own depth: not with reduced motion, where its planes move as one picture; held so it fills the view)
             // (hold: a plane that keeps with the camera rather than show its own edge, as a scene's foreground beside the next)
-            const dz = p.def.depth || p.def.hold ? heldShift(p.def, p.def.depth && !still() ? depthShift(p.def.depth, cams, cam) : 0, c.x - colW / 2 / s, c.x + colW / 2 / s) : 0;
+            const anchored = p.def.depth && Number.isFinite(p.def.depth.anchor);
+            const dz = anchored ? (still() ? 0 : depthShift(p.def.depth, cams, cam))
+              : p.def.depth || p.def.hold ? heldShift(p.def, p.def.depth && !still() ? depthShift(p.def.depth, cams, cam) : 0, c.x - colW / 2 / s, c.x + colW / 2 / s) : 0;
             p.el.style.translate = `${(dx + dz + (active ? lookX * l.x : 0)) * s0 * lz}px ${(dy + (active ? lookY * l.y : 0)) * s0 * lz}px`;
           }
         }

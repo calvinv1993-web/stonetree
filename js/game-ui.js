@@ -2908,7 +2908,7 @@ const Intro = (() => {
       backOff();
       if (b.cue === 'raise') told.look = 'raise';
       // (no camera move once you've looked around the picture yourself: the camera is yours)
-      const me = told, moved = b.look !== undefined && !told.manual ? (told.look = b.look, pano.cue('look', b.look, b.ms, b.travel ? 'smooth' : undefined)) : Promise.resolve(true);
+      const me = told, moved = b.look !== undefined && !told.manual ? (told.look = b.look, pano.cue('look', b.look, b.ms, b.travel ? (b.travel === 'steady' ? 'steady' : 'smooth') : undefined)) : Promise.resolve(true);
       if (b.pose) pano.cue('pose', b.pose); // (a settled bird in another of its poses)
       if (b.cue === 'fly') { // (once the camera is there; the wordmark steps aside while the bird crosses the top of the picture, back once it's gone)
         moved.then(ok => {
@@ -3053,7 +3053,10 @@ const Intro = (() => {
   // another), and the words change as it lands; the stops beside it are fetched while it rests
   function go(i, resume = false) {
     if (i < 0) return;
-    if (!resume && i === at + 1 && told && told.stop === at && !told.done) { stopAuto(); if (paged(at) && told.next) turnPage(1); else tellAll(at); return; } // (Continue: the rest at once, or the next page)
+    // (Continue: the rest at once, or the next page; when all its words are shown and only the camera's travel is left,
+    // as EMVORI's panorama, straight on to the next stop)
+    const untold = () => beatsOf(at).slice(told.n).some(b => b.text);
+    if (!resume && i === at + 1 && told && told.stop === at && !told.done && untold()) { stopAuto(); if (paged(at) && told.next) turnPage(1); else tellAll(at); return; }
     if (!resume && i === at - 1 && pageBack()) { stopAuto(); turnPage(-1); return; } // (back a page)
     stopAuto(); opening(false);
     if (told && told.stop !== Math.min(i, NAME)) { tellStop(); told = null; }

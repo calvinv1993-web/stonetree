@@ -1,11 +1,12 @@
-# Preview: EMVORI as one panorama
+# Preview: EMVORI as one panorama, in three depths
 
-Pictures of the route as the real game shows it, made with Playwright in headless Chromium.
+Pictures of the route as the real game shows it, made with Playwright in headless Chromium on an iPhone 13 (390×844, touch).
 
-- `route-iphone-390x844.jpg`: 16 moments along the route on an iPhone-sized screen (390×844, touch). Each one is a stop or a second page. Stop 6 is shown twice, with Dazek and Borzun and then with Esku and Kesru.
-- `route-desktop-1440x900.jpg`: the same moments on a computer (1440×900), showing the middle of the screen.
-- `walk-iphone-390x844.mp4`: the whole way through on a phone, Continue after Continue, as far as Sister Ama. Mp4 files are gitignored, so this one is made locally:
-  `node tests/story-panorama.test.js` checks the same route, and the picture comes from playing `index.html?story&emvori` yourself.
+- `route-iphone-390x844.jpg`: 16 moments of the intro playing by itself, from the first words to Choose Your Path: the seven parts while the camera travels, Sister Ama, the vocation choice.
+- `walk-iphone-390x844.mp4`: the whole intro playing by itself, from the first sentence to Choose Your Path (80 s: 50.7 s of story to Sister Ama, then her words and the name). Mp4 files are gitignored, so this one is made locally.
+
+Measured (the story playing by itself): Sister Ama 56.9 s after the story starts, the first words 6.2 s in.
+`node tests/story-panorama.test.js` checks the route, its timing and the depths (no gap, no seam in sight); `python3 tests/emvori-depth.py --check` checks the depths every 12 units along the whole way.
 
 Play it yourself: open `index.html?story&emvori` and make a new character (or run `node server/dev.js 8090 --test` and open `http://localhost:8090/?story&emvori`).
 
