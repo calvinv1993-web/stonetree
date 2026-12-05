@@ -196,6 +196,12 @@ A stop with `continues: true` goes straight on from the stop before on the same 
 keeps where the stop before ended (it ends in this stop's first view), the two keep one picture height and one place for
 the words, and autoplay goes on at once (EMVORI's 03 to 04).
 
+A beat with `page: true` starts a page of its own: the words before it go, so only the page told now shows (EMVORI's
+panorama: each of the package's frames a page). A stop told in pages is told a page at a time even with reduced motion;
+Continue, the right arrow key and a swipe turn to its next page at once, back to the one before (the camera to that
+page's framing), and coming back to it from the stop after shows its last page. The room under the picture is kept for
+its longest page.
+
 Every stop but the last is a card (a dot each in the progress row). `snow` and `mist` say what weather is drawn in front
 at that stop; between stops it fades from one to the other.
 

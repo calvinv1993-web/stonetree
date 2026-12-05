@@ -2876,23 +2876,36 @@ const Intro = (() => {
   // once, the stop leaves the camera on its way)
   const lastLook = list => list.reduce((l, b) => (b.look !== undefined && !b.travel ? b.look : b.cue === 'raise' ? 'raise' : l), null);
   const beatsOf = i => { const st = i < NAME && pick().script.stops[i]; return st && st.beats ? st.beats : null; };
-  const toldText = i => beatsOf(i).slice(0, told && told.stop === i ? told.n : 1).map(b => b.text).join('');
+  // (a beat marked page starts a page of its own: the words before it go, so only the page told now shows. A stop told in
+  // pages, EMVORI's panorama, is told a page at a time even with reduced motion; Continue turns to the next page at once,
+  // back to the one before, and coming back to it from the stop after shows its last page)
+  const pageStart = (list, n) => { let k = Math.max(0, n - 1); while (k > 0 && !list[k].page) k--; return k; };
+  const paged = i => { const list = beatsOf(i); return !!list && list.some(b => b.page); };
+  const shownText = (list, n) => list.slice(pageStart(list, n), n).map(b => b.text).join('');
+  const toldText = i => shownText(beatsOf(i), told && told.stop === i ? told.n : 1);
+  // (the stop's longest page, or all of its words: what its room under the picture is kept for)
+  const pageBack = () => !!told && told.stop === at && !!told.next && paged(at) && pageStart(beatsOf(at), told.n) > 0; // (a page before this one?)
+  const backOff = () => { $('siBack').disabled = at === 0 && !pageBack(); }; // (back: off on the very first page)
+  const pagesOf = st => { if (!st.beats || !st.beats.some(b => b.page)) return [st.text]; const out = []; st.beats.forEach((b, n) => { if (!n || b.page) out.push(''); out[out.length - 1] += b.text; }); return out; };
   const readMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
   function tellStop() { if (told) clearTimeout(told.timer); $('sortiaIntro').classList.remove('si-flight'); }
   function tell(i, resume) {
     const list = beatsOf(i);
     if (!list) return false;
-    if (told && told.stop === i) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
+    // (come back to from the stop after: its last page shown, the pages before it still a turn back)
+    const back = told && told.stop === i && paged(i) && !told.next ? told : null;
+    if (told && told.stop === i && !back) { $('siCopy').textContent = toldText(i); return true; } // (already told, or being told)
     tellStop();
-    told = { stop: i, n: 0, timer: 0, resume, look: null, done: false };
+    told = back || { stop: i, n: 0, timer: 0, resume, look: null, done: false };
     // (with reduced motion all of it at once; a stop marked stillBeats is told a sentence at a time all the same, each
     // change a still picture)
-    if (still() && !pick().script.stops[i].stillBeats) return tellAll(i), true;
+    if (still() && !pick().script.stops[i].stillBeats && !paged(i)) return tellAll(i), true;
     const next = () => {
       if (!told || told.stop !== i) return;
       const b = list[told.n++];
       // (a sentence told under the rock, cue release: shown only once the rock covers the picture and it has changed)
-      $('siCopy').textContent = b.cue === 'release' ? list.slice(0, told.n - 1).map(x => x.text).join('') : toldText(i);
+      $('siCopy').textContent = b.cue === 'release' ? shownText(list, told.n - 1) : toldText(i);
+      backOff();
       if (b.cue === 'raise') told.look = 'raise';
       // (no camera move once you've looked around the picture yourself: the camera is yours)
       const me = told, moved = b.look !== undefined && !told.manual ? (told.look = b.look, pano.cue('look', b.look, b.ms, b.travel ? 'smooth' : undefined)) : Promise.resolve(true);
@@ -2909,8 +2922,22 @@ const Intro = (() => {
       told.done = true;
       if (told.resume) told.timer = setTimeout(() => { if (told && told.stop === i && at === i) autoplay(); }, (list[list.length - 1].hold || 0));
     };
-    next();
+    told.next = next;
+    if (back) { $('siCopy').textContent = toldText(i); backOff(); } else next();
     return true;
+  }
+  // (a stop told in pages: the next page now, or back to the one before, the camera to that page's framing)
+  function turnPage(d) {
+    const i = told.stop, list = beatsOf(i);
+    clearTimeout(told.timer);
+    const lookAt = n => list.slice(0, n).reduce((l, b) => (b.look !== undefined ? b.look : l), null);
+    // (a page without a framing of its own: the camera back to the page's framing, after a swipe that turned it)
+    if (d > 0) { const own = list[told.n].look !== undefined; told.next(); if (!own) pano.cue('look', lookAt(told.n), 600); return; }
+    told.n = pageStart(list, told.n); told.done = false;
+    const look = lookAt(told.n);
+    told.look = look; pano.cue('look', look, 1200);
+    $('siCopy').textContent = toldText(i); backOff();
+    const w = list[told.n].wait; told.timer = setTimeout(told.next, Number.isFinite(w) ? w : readMs(list[told.n - 1].text));
   }
   function tellAll(i) {
     tellStop();
@@ -2991,8 +3018,10 @@ const Intro = (() => {
       // reached under a cloud, a scene of its own, only what's told as the cloud passes: its first sentence)
       let full = 0, tall = 0;
       for (const other of joinedGroup(Math.min(i, NAME))) {
-        copy.textContent = other.cloud && other.beats ? other.beats[0].text : other.text;
-        full = Math.max(full, copy.offsetHeight); tall = Math.max(tall, content.offsetHeight);
+        for (const page of other.cloud && other.beats ? [other.beats[0].text] : pagesOf(other)) {
+          copy.textContent = page;
+          full = Math.max(full, copy.offsetHeight); tall = Math.max(tall, content.offsetHeight);
+        }
       }
       const rest = Math.max(560, $('sortiaIntro').clientHeight) - tall;
       copy.textContent = was; copy.style.minHeight = `${full}px`;
@@ -3014,7 +3043,7 @@ const Intro = (() => {
     // (Sister Ama's first words still let you go back to the story; once you go on past them, you stay with her)
     $('siDots').hidden = k !== 'card' && at !== NAME;
     $('siBack').hidden = k !== 'card' && at !== NAME;
-    $('siBack').disabled = at === 0;
+    backOff();
     $('siNextLabel').textContent = at === steps() - 1 ? 'Choose Your Path' : 'Continue';
     [...$('siDots').children].forEach((d, i) => { if (i === at && k === 'card') d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
     if (focus) (k === 'name' && !touchScreen ? $('siName') : $('siTitle')).focus({ preventScroll: true });
@@ -3024,9 +3053,11 @@ const Intro = (() => {
   // another), and the words change as it lands; the stops beside it are fetched while it rests
   function go(i, resume = false) {
     if (i < 0) return;
-    if (!resume && i === at + 1 && told && told.stop === at && !told.done) { stopAuto(); tellAll(at); return; } // (Continue: the rest at once)
+    if (!resume && i === at + 1 && told && told.stop === at && !told.done) { stopAuto(); if (paged(at) && told.next) turnPage(1); else tellAll(at); return; } // (Continue: the rest at once, or the next page)
+    if (!resume && i === at - 1 && pageBack()) { stopAuto(); turnPage(-1); return; } // (back a page)
     stopAuto(); opening(false);
     if (told && told.stop !== Math.min(i, NAME)) { tellStop(); told = null; }
+    if (i < at && i < NAME && paged(i)) { const list = beatsOf(i); told = { stop: i, n: list.length, timer: 0, resume: false, done: true, look: list.reduce((l, b) => (b.look !== undefined ? b.look : l), null) }; }
     if (i >= steps()) { close(true); return; }
     const from = Math.min(at, NAME), to = Math.min(i, NAME), target = spot(to), cam = pano.camera, box = $('sortiaIntro');
     at = i;
@@ -3140,7 +3171,7 @@ const Intro = (() => {
     }, $('sortiaIntro').classList.contains('si-opening') ? OPENING_MS : AUTO_WAIT);
   }
   // (a card to the one beside it: only among the cards, on to Sister Ama from the last, and back from her first words)
-  const turn = d => { if (at <= NAME && at + d >= 0 && at + d <= NAME) go(at + d); else go(at); };
+  const turn = d => { if (d < 0 && pageBack()) { stopAuto(); turnPage(-1); return; } if (at <= NAME && at + d >= 0 && at + d <= NAME) go(at + d); else go(at); };
   // the end: on with what comes next at once; leaving by Choose Your Path, the story slides away to the left a moment
   // while the vocation screen slides in over it from the right (askPath, css/sortia.css vs-slide-in), as one move
   let leaveTimer = 0, leavingUntil = 0;

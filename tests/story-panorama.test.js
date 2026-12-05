@@ -43,7 +43,8 @@ let URL;
     const info = await page.evaluate(() => ({ gaps: Intro.panorama.gaps().length, count: Intro.panorama.count, depths: [...document.querySelectorAll('.sp-layer')].map(l => l.dataset.depth), dots: siDots.children.length }));
     check(info.gaps === 0, `${label}: no bare spot anywhere the camera can go (${info.gaps})`);
     // (the story: the far mountains a depth of their own behind the main one, as the owner's packages ask; the demo: three)
-    check(info.depths.join() === (query ? 'background,main,foreground' : 'background,main'), `${label}: its depths, back to front (${info.depths})`);
+    // (EMVORI's panorama: its strips, and the near rocks in front)
+    check(info.depths.join() === (query === '&emvori' ? 'main,foreground' : query ? 'background,main,foreground' : 'background,main'), `${label}: its depths, back to front (${info.depths})`);
     check(info.dots === info.count - 1, `${label}: a dot for every card (${info.dots} for ${info.count} stops)`);
     check(errors.length === 0, `${label}: no errors (${errors})`);
     await context.close();
@@ -60,437 +61,107 @@ let URL;
     await page.fill('#sgName', 'Preview tester'); await page.fill('#sgPass', 'secret12'); await page.fill('#sgPass2', 'secret12'); await page.click('#sgGo');
     await page.waitForSelector('#sgChars:not([hidden])'); await page.click('#sgNewGo');
     await page.waitForSelector('#sortiaIntro:not([hidden])', { timeout: 30000 });
-    check(await page.evaluate(() => siTitle.textContent === 'Emvori' && Intro.panorama.count === STORY_EMVORI.script.stops.length), 'the switch in the app: EMVORI\'s opening without ?emvori');
+    check(await page.evaluate(() => siTitle.textContent === 'Emvori in vrede' && Intro.panorama.count === STORY_EMVORI.script.stops.length), 'the switch in the app: EMVORI\'s opening without ?emvori');
     await context.close();
   }
 
-  // EMVORI stops 01 and 02, one valley, and on to 03 (docs/emvori/opening-three-layers, docs/emvori/continuous-01-02 and
-  // -01-03, and docs/emvori/stop-03-05-approved for stop 03 itself, checked on its own below):
-  // the far distance and the valley on one 4096 x 2048 rectangle at 0.2 and 0.55 from one camera (held at their own edge
-  // past it), the foreground at 1 (stop 02's moved x 1400 on, stop 03's 1950); the camera travelling across it as each
-  // is told in fragments; the picture above, the words under it; a swipe looks around and stays; from the one to the
-  // next the camera slides on behind a near rock, the foreground changed only while the rock covers the whole picture,
-  // never two versions of the figures at once. (Places in the sequence's 4096 pixels; a stop framed on its middles
-  // (center) rather than its view's left edge.)
-  const SCENES = [
-    { stop: 0, front: 'emvori-opening-front', offset: 0, from: 220, to: 620, fragments: 3, title: 'Emvori',
-      text: 'Lang geleden kende Emvori vrede.\n\nMijn broers, Narevima en ik hadden die wereld samen geschapen. Dazek, de oudste, beschermde wat we bouwden. Esku vormde de aarde en leidde de rivieren. Narevima schonk leven.' },
-    { stop: 1, front: 'emvori-homecoming-front', offset: 1400, from: 1700, to: 1950, fragments: 2, title: 'Tyvu', faces: [2393, 2924],
-      text: 'Ik was Tyvu, de jongste. Ik verkende de bergen en zocht veilige plaatsen voor haar schepselen. Wanneer ik thuiskwam, legde ze haar werk neer om naar mijn verhalen te luisteren.' },
-  ];
-  const VALLEY = ['emvori-opening-far', 'emvori-opening-mid'];
-  const scene = (page, sc) => page.evaluate(([sc, VALLEY]) => {
-    const r = id => document.querySelector(`.sp-plane[data-id="${id}"]`).getBoundingClientRect(), w = document.querySelector('.si-world').getBoundingClientRect();
-    const left = (id, off = 0) => { const k = r(id); return (w.left - k.left) / (k.width / 4096) + off; }, far = r(VALLEY[0]), front = r(sc.front), k = front.width / 4096;
-    const shown = e => e.style.display !== 'none' && getComputedStyle(e).opacity !== '0' && e.getBoundingClientRect().right > w.left && e.getBoundingClientRect().left < w.right;
-    // (the view's left edge in the sequence's pixels, from the camera: a foreground held at its edge (hold) isn't where it's placed)
-    const L = (Intro.panorama.camera.x - w.width / 2 / Intro.panorama.scale - STORY_EMVORI.script.stops[0].frame[0]) / (724 / 2048);
-    return { h: w.height, far: left(VALLEY[0]), mid: left(VALLEY[1]), front: L, view: [L, L + w.width / k], top: (w.top - front.top) / k,
-      frontOk: front.left <= w.left + 0.5 && front.right >= w.right - 0.5,
-      x: Intro.panorama.camera.x, start: Intro.panorama.stop(sc.stop).x, end: Intro.panorama.stop(sc.stop).looks.end.x,
-      covered: far.left <= w.left + 0.5 && far.right >= w.right - 0.5 && far.top <= w.top + 0.5 && far.bottom >= w.bottom - 0.5 && front.bottom >= w.bottom - 0.5,
-      below: siTitle.getBoundingClientRect().top >= w.bottom - 0.5, footIn: siFoot.getBoundingClientRect().bottom <= innerHeight + 0.5, copy: siCopy.textContent, title: siTitle.textContent,
-      split: document.querySelector('.si-col').classList.contains('si-split'), gaps: Intro.panorama.gaps().length,
-      others: [...document.querySelectorAll('.sp-plane')].filter(e => ![...VALLEY, sc.front].includes(e.dataset.id) && shown(e)).map(e => e.dataset.id) };
-  }, [sc, VALLEY]);
+  // EMVORI, the panorama (docs/emvori/panorama: Implementatie.md, panorama.json, preview.html): five painted strips side
+  // by side at one scale, fifteen stops on them in order, each told a page (a frame of panorama.json) at a time under the
+  // picture; stop 06's second page on Esku and Kesru. Every page in order going on, the camera only rightward, never
+  // black, one picture height; every page in reverse going back, the camera only leftward; the near rock over each of
+  // the four meetings of the strips, a little ahead of the camera between stops (not with reduced motion); a swipe and the
+  // arrow keys the same as Continue and back; the end: Sister Ama, then Choose Your Path. (Places in the strips' pixels:
+  // one strip 2172 wide.)
+  const PANO = JSON.parse(require('fs').readFileSync(path.join(__dirname, '..', 'docs', 'emvori', 'panorama', 'panorama.json'), 'utf8'));
+  const PAGES = PANO.stops.flatMap(s => s.frames.map(f => ({ title: s.title, text: f.text, x: f.x * 2172 })));
   const settledStory = page => page.waitForFunction(() => !['moving', 'si-cut', 'si-waking', 'si-sweep'].some(c => sortiaIntro.classList.contains(c)), null, { timeout: 15000 });
-  const swipe = page => page.evaluate(() => { const box = sortiaIntro, target = document.querySelector('.si-world');
-    const t = (type, x) => box.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })], changedTouches: [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })] }));
-    t('touchstart', 300); for (const x of [290, 260, 230, 200]) t('touchmove', x); t('touchend', 200); });
-  const checkScene = async (page, sc, label, device, extra) => {
-    const st = await page.evaluate(i => STORY_EMVORI.script.stops[i], sc.stop);
-    check(st.title === sc.title && st.beats.length === sc.fragments && st.beats.map(b => b.text).join('') === st.text && st.text === sc.text, `${label}: its ${sc.fragments} fragments together are the words of the sequence's manifest`);
-    await page.waitForFunction(ids => ids.every(id => Intro.panorama.planes().find(p => p.id === id).loaded), [...VALLEY, sc.front], { timeout: 20000 });
-    const a = await scene(page, sc);
-    check(a.split && a.below && a.covered && a.gaps === 0 && !a.others.length, `${label}: the picture above, the words under it, no bare edge, nothing of another scene (${JSON.stringify(a)})`);
-    if (!extra.reducedMotion) {
-      // told a fragment at a time while the camera travels; it has room for all of it below the picture (and where the
-      // stop names its figures, each in view as its fragment begins, at the manifest's times)
-      const told = await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 30000 }).then(() => true, () => false);
-      const b = await scene(page, sc);
-      check(told && b.below && b.footIn && b.x > a.start, `${label}: all fragments told, under the picture, the camera on its way (${b.x.toFixed(1)} from ${a.start.toFixed(1)})`);
-      if (sc.onsets) {
-        const rec = await page.evaluate(() => onsetRec), t0 = rec[0] ? rec[0].t : 0;
-        check(rec.slice(1).every((r, n) => r && Math.abs((r.t - t0) / 1000 - (sc.onsets[n + 1] - sc.onsets[0])) < 0.35),
-          `${label}: its fragments at the manifest's times (${rec.map(r => r && ((r.t - t0) / 1000).toFixed(2)).join(', ')} s)`);
-        check(rec.every((r, n) => !n || (r && r.L <= sc.framed[n][0] && r.R >= sc.framed[n][1])), `${label}: each named figure in view as its fragment begins (${rec.map(r => r && `${Math.round(r.L)}-${Math.round(r.R)}`).join(', ')})`);
-      }
-    } else {
-      await page.waitForTimeout(600);
-      const b = await scene(page, sc);
-      check(b.copy === st.text && Math.abs(b.x - b.start) < 0.5 && b.footIn, `${label}: told whole at once, the camera not travelling`);
-    }
-    // the camera held at its start, middle and end: each plane's left edge in the picture's pixels as the package's
-    // x = 220 + (camera - 220) * factor (within a css pixel on screen: the planes are placed on whole device pixels), the
-    // camera held in the picture (a view too wide for the whole way travels less)
-    const rows = [];
-    for (const u of [0, 0.5, 1]) {
-      await page.evaluate(([u, i]) => { const c = Intro.panorama.stop(i); Intro.panorama.halt(); Intro.panorama.place({ ...c, x: c.x + (c.looks.end.x - c.x) * u }); }, [u, sc.stop]);
-      rows.push(await scene(page, sc));
-    }
-    const vw = rows[0].view[1] - rows[0].view[0], held = x => Math.max(Math.min(x, (sc.limit || 4096) - vw), sc.offset);
-    const lo = held(sc.center ? sc.from - vw / 2 : sc.from), hi = held(sc.center ? sc.to - vw / 2 : sc.to);
-    // (the far planes keep behind, but never past their own edge: there they keep with the camera)
-    const ratio = (k, f) => Math.max(...rows.map(r => Math.abs(r[k] - Math.min(220 + (r.front - 220) * f, 4096 - vw)) * r.h / 2048));
-    check(Math.abs(rows[0].front - lo) < 2.5 && Math.abs(rows[2].front - hi) < 2.5, `${label}: the camera from x ${lo.toFixed(0)} to ${hi.toFixed(0)} of the picture (${rows[0].front.toFixed(1)} to ${rows[2].front.toFixed(1)})`);
-    check(rows.every(r => r.covered && r.frontOk), `${label}: every plane where it should be, no bare edge and no edge of the foreground at start, middle and end`);
-    if (sc.faces) check(rows.every(r => r.view[0] <= sc.faces[0] - 60 && r.view[1] >= sc.faces[1] + 60 && r.top <= 90), `${label}: both faces in view all the way (${rows.map(r => r.view.map(Math.round).join('-'))})`);
-    if (sc.looks) {
-      const views = [];
-      for (const [k, [x0, x1]] of Object.entries(sc.looks)) {
-        await page.evaluate(([k, i]) => { const c = Intro.panorama.stop(i); Intro.panorama.halt(); Intro.panorama.place(k ? c.looks[k] : c); }, [k, sc.stop]);
-        const r = await scene(page, sc); views.push({ k, ok: r.view[0] <= x0 && r.view[1] >= x1 && r.covered && r.top <= 90, v: r.view.map(Math.round).join('-') });
-      }
-      check(views.every(v => v.ok), `${label}: each framing has its figures in view, whole in height, no bare edge (${views.map(v => `${v.k || 'at'} ${v.v}`).join(', ')})`);
-    }
-    if (extra.reducedMotion) check(ratio('far', 1) < 1 && ratio('mid', 1) < 1, `${label}: the planes moving as one picture`);
-    else check(ratio('far', 0.2) < 1 && ratio('mid', 0.55) < 1, `${label}: far at 0.2, the valley at 0.55, the figures on their rock at 1 (${ratio('far', 0.2).toFixed(2)}, ${ratio('mid', 0.55).toFixed(2)})`);
-    if (device.hasTouch) {
-      // a swipe looks around (at half the finger's pace) and the camera stays there
-      await page.evaluate(i => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(i)); }, sc.stop);
-      const before = await scene(page, sc);
-      await swipe(page); await page.waitForTimeout(900);
-      const after = await scene(page, sc), scale = await page.evaluate(() => Intro.panorama.scale), want = Math.min(50 / scale, before.end - before.x);
-      check(Math.abs((after.x - before.x) - want) < 1 && after.copy === st.text && after.title === sc.title, `${label}: a swipe looks around calmly, at half the finger's 100 px, and the camera stays (${(after.x - before.x).toFixed(1)} of ${want.toFixed(1)})`);
-    }
+  // every frame: the page shown, the camera, the picture's height, black, the rocks' place against their seams
+  const recordPano = page => page.evaluate(() => { window.panoRec = []; const w = document.querySelector('.si-world');
+    const f = () => { const s = Intro.panorama.scale, v = w.getBoundingClientRect();
+      // (each rock's middle where the camera sees it, world units: on its seam, i x 2172, at rest)
+      const rocks = [1, 2, 3, 4].map(i => { const e = document.querySelector(`[data-id="emvori-panorama-rock-${i}"]`), r = e.getBoundingClientRect();
+        return e.style.display === 'none' || !r.width ? i * 2172 : Intro.panorama.camera.x + (r.left + r.width * 250 / 450 - (v.left + v.width / 2)) / s; }); // (one not shown counts as in place)
+      panoRec.push({ t: performance.now(), title: siTitle.textContent, copy: siCopy.textContent, x: Intro.panorama.camera.x, zoom: Intro.panorama.scale * 724 / v.height, picH: Math.round(v.height),
+        black: sortiaIntro.classList.contains('si-cut') || sortiaIntro.classList.contains('si-waking'), rocks });
+      window.panoReq = requestAnimationFrame(f); }; f(); });
+  const stopPano = page => page.evaluate(() => { cancelAnimationFrame(panoReq); return panoRec; });
+  // (the pages seen, in order, each once)
+  const seenPages = rec => rec.filter((r, i) => !i || r.copy !== rec[i - 1].copy || r.title !== rec[i - 1].title).map(r => `${r.title}|${r.copy}`);
+  const press = async (page, how, d) => {
+    if (how === 'swipe') await page.evaluate(d => { const box = sortiaIntro, target = document.querySelector('.si-world'), x0 = d > 0 ? 300 : 100;
+      const t = (type, x) => box.dispatchEvent(new TouchEvent(type, { bubbles: true, touches: type === 'touchend' ? [] : [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })], changedTouches: [new Touch({ identifier: 1, target, clientX: x, clientY: 200 })] }));
+      t('touchstart', x0); for (const k of [1, 2, 3, 4]) t('touchmove', x0 - d * 25 * k); t('touchend', x0 - d * 100); }, d);
+    else if (how === 'keys') await page.keyboard.press(d > 0 ? 'ArrowRight' : 'ArrowLeft');
+    else await page.click(d > 0 ? '#siNext' : '#siBack');
   };
-  // every frame of the way between them: the camera, which foreground shows, the rock, the picture's height, the words
-  const recordWay = (page, ids = ['emvori-opening-front', 'emvori-homecoming-front']) => page.evaluate(ids => { window.wayRec = []; const op = id => { const e = document.querySelector(`[data-id="${id}"]`); return e.style.display === 'none' ? 0 : +getComputedStyle(e).opacity; };
-    const w = document.querySelector('.si-world');
-    // (bare: a part of the view the foreground shown doesn't reach, wider than 2 css px, not under the rock's painted part)
-    const bareOf = () => { const id = op(ids[0]) > 0.5 ? ids[0] : op(ids[1]) > 0.5 ? ids[1] : null, v = w.getBoundingClientRect(); if (!id) return 0;
-      const p = document.querySelector(`[data-id="${id}"]`).getBoundingClientRect(), box = document.querySelector('.sp-sweep'), r = box && box.style.display !== 'none' ? box.getBoundingClientRect() : null;
-      const gaps = [[v.left, Math.min(v.right, p.left)], [Math.max(v.left, p.right), v.right]].filter(([a, b]) => b - a > 2);
-      return gaps.filter(([a, b]) => !(r && r.left + 0.11 * r.width <= a + 2 && r.left + 0.89 * r.width >= b - 2)).length; };
-    const f = () => { const r = Intro.panorama.rock; wayRec.push({ bare: bareOf(), x: Intro.panorama.camera.x, a: op(ids[0]), h: op(ids[1]), rock: !!(r && r.shown), cov: !!(r && r.covered),
-      picH: Math.round(w.getBoundingClientRect().height), top: Math.round(siCopy.getBoundingClientRect().top), dim: +getComputedStyle(siCopy).opacity }); window.wayReq = requestAnimationFrame(f); }; f(); }, ids);
-  const wayOf = async page => { const rec = await page.evaluate(() => { cancelAnimationFrame(wayReq); return wayRec; });
-    const swaps = rec.filter((r, i) => i && (rec[i - 1].a > 0.5) !== (r.a > 0.5));
-    return { frames: rec.length, rockFrames: rec.filter(r => r.rock).length, both: rec.filter(r => r.a > 0.01 && r.h > 0.01).length, swaps: swaps.length, swapCovered: swaps.every(r => r.cov),
-      up: rec.every((r, i) => !i || r.x >= rec[i - 1].x - 1e-6), down: rec.every((r, i) => !i || r.x <= rec[i - 1].x + 1e-6),
-      bare: rec.filter(r => r.bare).length, picH: new Set(rec.map(r => r.picH)).size, top: new Set(rec.map(r => r.top)).size, dim: Math.min(...rec.map(r => r.dim)) }; };
-  // EMVORI stop 03 (docs/emvori/stop-03-05-approved, its Sequence_Manifest.json): the terrace, the camera as the approved
-  // preview's keyframes: on the hawk (Narevima and Tyvu) as the first sentence comes, down to Dazek and Borzun (in view by
-  // 7.7 s, before he's named at 6.2 s... the move begun at 3.1 s), to Esku and Kesru (12.4 s, named at 11.4 s), back to
-  // Narevima and Tyvu by 20.3 s ("levenskracht" at 15.8 s), stop 04's question view, held. Each crop whole in view.
-  // (Places in the terrace's 1774 x 887 pixels, the view read from the terrace's own place on screen.)
-  const S3_TEXT = 'Als dank schonk ze me een havik.\n\nDazek had van haar een leeuw gekregen, Borzun. Esku een raaf, Kesru. Ieder dier droeg iets van haar levenskracht.';
-  const PAIR = [1090, 1545]; // (Narevima's face to Tyvu's, the hawk between them)
-  const CROPS = { hawk: [683, 0, 933.684], borzun: [182, 295, 575], kesru: [340, 304, 565] };
-  const cropBox = ([l, t, w]) => [l, t, l + w, t + w * 684 / 720];
-  const terraceView = page => page.evaluate(() => { const ter = document.querySelector('[data-id="emvori-release-terrace"]'), t = ter.getBoundingClientRect(), v = document.querySelector('.si-world').getBoundingClientRect(), k = t.width / 1774;
-    return { L: (v.left - t.left) / k, R: (v.right - t.left) / k, T: (v.top - t.top) / k, B: (v.bottom - t.top) / k, op: +getComputedStyle(ter).opacity, picH: Math.round(v.height) }; });
-  const holds = (v, [l, t, r, b]) => v.L <= l + 2 && v.R >= r - 2 && v.T <= t + 2 && v.B >= b - 2; // (within 2 of its pixels)
-  const record3 = page => page.evaluate(() => { window.rec3 = []; const w = document.querySelector('.si-world');
-    const f = () => { const ter = document.querySelector('[data-id="emvori-release-terrace"]'), t = ter.getBoundingClientRect(), v = w.getBoundingClientRect(), k = t.width / 1774;
-      rec3.push({ t: performance.now(), title: siTitle.textContent, copy: siCopy.textContent, cut: sortiaIntro.classList.contains('si-cut') || sortiaIntro.classList.contains('si-waking'),
-        L: (v.left - t.left) / k, R: (v.right - t.left) / k, T: (v.top - t.top) / k, B: (v.bottom - t.top) / k, op: +getComputedStyle(ter).opacity, picH: Math.round(v.height), top: Math.round(siCopy.getBoundingClientRect().top) });
-      window.rec3Req = requestAnimationFrame(f); }; f(); });
-  const stop3 = page => page.evaluate(() => { cancelAnimationFrame(rec3Req); return rec3; });
-  const checkStop3 = async (page, label, extra) => {
-    const st = await page.evaluate(() => STORY_EMVORI.script.stops[2]);
-    check(st.title === 'Drie geschenken' && st.text === S3_TEXT && st.beats.map(b => b.text).join('') === st.text && !st.cut && !st.explore, `${label}: its sentences together are the approved words`);
-    await page.waitForFunction(() => Intro.panorama.planes().find(p => p.id === 'emvori-release-terrace').loaded, null, { timeout: 20000 });
-    const a = await page.evaluate(() => { const w = document.querySelector('.si-world').getBoundingClientRect();
-      return { split: document.querySelector('.si-col').classList.contains('si-split'), below: siTitle.getBoundingClientRect().top >= w.bottom - 0.5 }; });
-    const ask = await page.evaluate(() => { const c = Intro.panorama.camera, s = Intro.panorama.stop(3); return Math.abs(c.x - s.x) < 0.5 && Math.abs(c.y - s.y) < 0.5 && Math.abs(c.zoom - s.zoom) < 1e-3; });
-    if (!extra.reducedMotion) {
-      const told = await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 30000 }).then(() => true, () => false);
-      await page.waitForFunction(() => { const c = Intro.panorama.camera, s = Intro.panorama.stop(3); return Math.abs(c.x - s.x) < 0.5 && Math.abs(c.zoom - s.zoom) < 1e-3; }, null, { timeout: 8000 }).catch(() => {});
-      await page.waitForTimeout(400);
-      const rec = (await stop3(page)).filter(r => r.title === st.title), t0 = rec.find(r => r.copy === st.beats[0].text);
-      const at = s => rec.filter(r => t0 && (r.t - t0.t) / 1000 >= s[0] && (r.t - t0.t) / 1000 <= s[1]);
-      const onset = text => { const r = rec.find(r => r.copy.endsWith(text)); return r && t0 ? (r.t - t0.t) / 1000 : NaN; };
-      const times = [onset('Borzun.'), onset('Kesru.'), onset('levenskracht.')];
-      check(told && [6.2, 11.4, 15.8].every((w, n) => Math.abs(times[n] - w) < 0.35), `${label}: Borzun, Kesru and the last sentence at the preview's 6.2, 11.4 and 15.8 s (${times.map(t => t.toFixed(2)).join(', ')} s)`);
-      const first = rec[0];
-      check(at([0, 3.0]).every(r => Math.abs(r.L - first.L) < 0.5 && r.L <= PAIR[0] && r.R >= PAIR[1]), `${label}: on Narevima, Tyvu and the hawk until 3.1 s (${Math.round(first.L)}-${Math.round(first.R)})`);
-      const b = at([7.8, 9.8]), k = at([12.5, 15.6]);
-      check(b.length > 20 && b.every(r => holds(r, cropBox(CROPS.borzun))), `${label}: Dazek and Borzun whole in view from 7.7 to 9.9 s (${b[0] && [b[0].L, b[0].T, b[0].R, b[0].B].map(Math.round).join(',')})`);
-      check(k.length > 20 && k.every(r => holds(r, cropBox(CROPS.kesru))), `${label}: Esku and Kesru whole in view from 12.4 to 15.7 s (${k[0] && [k[0].L, k[0].T, k[0].R, k[0].B].map(Math.round).join(',')})`);
-      const last = rec[rec.length - 1];
-      check(Math.abs(last.L - first.L) < 0.5 && Math.abs(last.T - first.T) < 0.5 && Math.abs(last.R - first.R) < 0.5, `${label}: back on Narevima and Tyvu at the end, the view it began in (stop 04's) (${Math.round(last.L)}-${Math.round(last.R)})`);
-      // (smooth: no frame's view more than a twentieth of the picture's width from the one before)
-      const jump = Math.max(...rec.slice(1).map((r, n) => Math.max(Math.abs(r.L - rec[n].L), Math.abs(r.T - rec[n].T))));
-      check(jump < (first.R - first.L) / 20 && rec.every(r => !r.cut && r.op === 1 && r.picH === first.picH && r.top === first.top), `${label}: the camera smooth, never black, the picture and words in place (largest step ${jump.toFixed(1)} px)`);
-    } else {
-      await page.waitForTimeout(600);
-      check(await page.evaluate(t => siCopy.textContent === t, st.text) && ask, `${label}: told whole at once, in stop 04's question view`);
-    }
-    // each crop placed whole in view (the camera put on each of the stop's looks)
-    // (the first view: the preview's whole where the screen is wide enough, else at least Narevima's face to Tyvu's)
-    const views = [], wide = await page.evaluate(() => { const c = Intro.panorama.stop(2); return document.querySelector('.si-world').clientWidth / Intro.panorama.scale / c.zoom >= 933.684 * 724 / 887 - 1; });
-    for (const [key, crop] of [['', CROPS.hawk], ['borzun', CROPS.borzun], ['kesru', CROPS.kesru], ['end', CROPS.hawk]]) {
-      await page.evaluate(k => { const c = Intro.panorama.stop(2); Intro.panorama.halt(); Intro.panorama.place(k ? c.looks[k] : c); }, key);
-      const v = await terraceView(page), [l, t, r, b] = cropBox(crop);
-      views.push({ key, ok: (key === 'borzun' || key === 'kesru' ? holds(v, [l, t, r, b]) : v.L <= PAIR[0] && v.R >= PAIR[1] && (wide ? v.L <= l + 1 && v.R >= r - 1 : true)) && v.L >= -0.5 && v.R <= 1774.5 && v.T >= -0.5 && v.B <= 887.5, v: [v.L, v.T, v.R, v.B].map(Math.round).join(',') });
-    }
-    check(views.every(v => v.ok), `${label}: each framing whole in view, within the picture (${views.map(v => `${v.key || 'at'} ${v.v}`).join(' / ')})`);
-    check(a && a.split && a.below, `${label}: the picture above, the words under it`);
-  };
-  for (const [name, device, extra] of [['375x667', { ...SCREENS[1][1], viewport: { width: 375, height: 667 } }, {}], ['390x844', { ...SCREENS[1][1], viewport: { width: 390, height: 844 } }, {}],
-    ['428x926', { ...SCREENS[1][1], viewport: { width: 428, height: 926 } }, {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
-    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
-    const still = !!extra.reducedMotion;
-    await checkScene(page, SCENES[0], `EMVORI opening, ${name}`, device, extra);
-    // on through the same valley to stop 02: no black; the camera only onward, the rock across the picture, the four
-    // changed for Narevima and Tyvu once, while the rock's opaque middle covers it all; the picture's height and the words'
-    // place unchanged, the words not dimmed (with reduced motion: no rock, at once)
-    await page.evaluate(i => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(i).looks.end); }, 0);
-    await recordWay(page);
-    await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => siTitle.textContent === 'Tyvu', null, { timeout: 15000 }); await settledStory(page);
-    const on = await wayOf(page);
-    check(!(await page.evaluate(() => sortiaIntro.classList.contains('si-cut'))) && on.both === 0 && on.bare === 0 && on.swaps === 1 && on.up && on.picH === 1 && on.top === 1 && on.dim === 1
-      && (still ? on.rockFrames === 0 : on.rockFrames > 20 && on.swapCovered), `EMVORI 01 to 02, ${name}: through the valley without black, the foreground changed once ${still ? 'at once' : 'under the rock'}, never both, the picture and words in place (${JSON.stringify(on)})`);
-    await checkScene(page, SCENES[1], `EMVORI stop 02, ${name}`, device, extra);
-    // and back the same way, the rock crossing the other way, to where stop 01 ended
-    await page.evaluate(i => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(i)); }, 1);
-    await recordWay(page);
-    await page.keyboard.press('ArrowLeft'); await page.waitForFunction(() => siTitle.textContent === 'Emvori', null, { timeout: 15000 }); await settledStory(page);
-    const backWay = await wayOf(page), back = await scene(page, SCENES[0]);
-    check(backWay.both === 0 && backWay.bare === 0 && backWay.swaps === 1 && backWay.down && backWay.picH === 1 && (still ? backWay.rockFrames === 0 : backWay.swapCovered), `EMVORI 02 to 01, ${name}: back the same way (${JSON.stringify(backWay)})`);
-    const vw = back.view[1] - back.view[0];
-    check(back.split && back.covered && back.below && !back.others.length && Math.abs(back.front - Math.min(620, 4096 - vw)) < 2.5, `EMVORI opening, ${name}: back where stop 01 ended (${back.front.toFixed(1)})`);
-    // on to stop 02 again, and on through the same valley to stop 03 the same way (the rock mirrored), from where stop 02
-    // ends; stop 03 told and framed; back to where stop 02 ended
-    await onTo(page, 'Tyvu');
-    if (await page.evaluate(() => siCopy.textContent !== STORY_EMVORI.script.stops[1].text)) await page.click('#siNext');
-    await page.evaluate(i => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(i).looks.end); }, 1);
-    await recordWay(page, ['emvori-homecoming-front', 'emvori-release-terrace']);
-    if (!still) await record3(page);
-    await page.keyboard.press('ArrowRight'); await page.waitForFunction(() => siTitle.textContent === 'Drie geschenken', null, { timeout: 15000 }); await settledStory(page);
-    const on3 = await wayOf(page);
-    check(!(await page.evaluate(() => sortiaIntro.classList.contains('si-cut'))) && on3.both === 0 && on3.bare === 0 && on3.swaps === 1 && on3.up && on3.picH === 1 && on3.top === 1 && on3.dim === 1
-      && (still ? on3.rockFrames === 0 : on3.rockFrames > 20 && on3.swapCovered), `EMVORI 02 to 03, ${name}: on through the valley without black, the foreground changed once ${still ? 'at once' : 'under the rock'}, never both, the picture and words in place (${JSON.stringify(on3)})`);
-    if (!still) check(await page.evaluate(() => document.querySelector('.sp-sweep img').style.transform === 'scaleX(-1)'), `EMVORI 02 to 03, ${name}: the rock mirrored`);
-    await checkStop3(page, `EMVORI stop 03, ${name}`, extra);
-    await page.evaluate(i => { Intro.panorama.halt(); Intro.panorama.place(Intro.panorama.stop(i)); }, 2);
-    await recordWay(page, ['emvori-homecoming-front', 'emvori-release-terrace']);
-    await page.keyboard.press('ArrowLeft'); await page.waitForFunction(() => siTitle.textContent === 'Tyvu', null, { timeout: 15000 }); await settledStory(page);
-    const back3 = await wayOf(page), b2 = await scene(page, SCENES[1]);
-    check(back3.both === 0 && back3.bare === 0 && back3.swaps === 1 && back3.down && back3.picH === 1 && (still ? back3.rockFrames === 0 : back3.swapCovered), `EMVORI 03 to 02, ${name}: back the same way (${JSON.stringify(back3)})`);
-    const vw2 = b2.view[1] - b2.view[0];
-    check(b2.split && b2.covered && b2.below && !b2.others.length && Math.abs(b2.front - Math.min(1950, 4096 - vw2)) < 2.5, `EMVORI stop 02, ${name}: back where it ended (${b2.front.toFixed(1)})`);
-    check(!errors.length, `EMVORI 01, 02 and 03, ${name}: no errors (${errors.join(' | ')})`);
-    await context.close();
-  }
-  // (Continue until the stop called title is there, each move waited for)
-  async function onTo(page, title) {
-    for (let i = 0; i < 14 && await page.evaluate(() => siTitle.textContent) !== title; i++) { await page.click('#siNext'); await page.waitForTimeout(300); await settledStory(page); }
-    check(await page.evaluate(() => siTitle.textContent) === title, `on to ${title}`);
-  }
-  // (on past the opening: Continue until stop 02 is there, each move waited for)
-  const pastOpening = async page => {
-    for (let i = 0; i < 4 && await page.evaluate(() => siTitle.textContent) !== 'Tyvu'; i++) { await page.click('#siNext'); await page.waitForTimeout(300); await settledStory(page); }
-    // (stop 02 told in fragments: once it has begun, Continue tells the rest at once, so the next Continue moves on)
+  // (until the camera has come to rest: a page's own framing is a glide without the story's moving class)
+  const resting = async page => { for (let k = 0, x = NaN; k < 60; k++) { const now = await page.evaluate(() => Intro.panorama.camera.x); if (Math.abs(now - x) < 1e-3) return; x = now; await page.waitForTimeout(250); } };
+  for (const [name, device, extra, how] of [['iPhone', SCREENS[0][1], {}, 'swipe'], ['390x844', { ...SCREENS[1][1], viewport: { width: 390, height: 844 } }, {}, 'buttons'],
+    ['320 px', SCREENS[1][1], {}, 'buttons'], ['desktop', SCREENS[3][1], {}, 'keys'], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }, 'buttons']]) {
+    const { context, page, errors } = await openStory(browser, device, '&emvori&pickpath', extra);
+    const still = !!extra.reducedMotion, label = `EMVORI panorama, ${name}`;
+    // the script is the package's: its stops, titles, frames and places, in order
+    const data = await page.evaluate(() => STORY_EMVORI.script.stops.map(s => ({ title: s.title, x: s.at[0], beats: (s.beats || []).map(b => ({ text: b.text, page: !!b.page, look: b.look })), look: s.looks && s.looks.esku && s.looks.esku[0] })));
+    check(data.length === 16 && data[15].title === 'Sister Ama' && PANO.stops.every((s, i) => data[i].title === s.title && Math.abs(data[i].x - s.frames[0].x * 2172) < 1e-6
+      && data[i].beats.map(b => b.text).join('\u0000') === s.frames.map(f => f.text).join('\u0000') && data[i].beats.every((b, n) => b.page === n > 0)),
+      `${label}: fifteen stops, as panorama.json: titles, places and every frame a page, then Sister Ama`);
+    check(Math.abs(data[5].look - 1.855 * 2172) < 1e-6 && data[5].beats[1].look === 'esku' && data[5].beats[2].look === undefined, `${label}: stop 06's second page moves to Esku and Kesru, its third stays there`);
+    const geo = await page.evaluate(() => ({ gaps: Intro.panorama.gaps().length, strips: STORY_EMVORI.manifest.layers.main.planes.filter(p => /panorama-0/.test(p.id)).map(p => [p.x, p.w, p.h]),
+      rocks: STORY_EMVORI.manifest.layers.foreground.planes.map(p => [p.x + p.w * 250 / 450, p.h, p.w / p.h]), factor: STORY_EMVORI.manifest.layers.foreground.factor }));
+    check(geo.gaps === 0 && geo.strips.every(([x, w, h], i) => x === i * 2172 && w === 2172 && h === 724) && geo.rocks.length === 4
+      && geo.rocks.every(([mid, h, r], i) => Math.abs(mid - (i + 1) * 2172) < 1e-6 && h === 724 && Math.abs(r - 450 / 901) < 1e-6) && geo.factor > 1,
+      `${label}: the strips edge to edge at one scale, a rock (its own proportions, as tall as the picture) on each of the four seams, a nearer depth (${JSON.stringify(geo)})`);
+    // on: every page in order, the camera only rightward, never black, one picture height, at each page its framing
     await page.waitForFunction(() => siCopy.textContent.length > 0, null, { timeout: 10000 });
-    if (await page.evaluate(() => siCopy.textContent !== STORY_EMVORI.script.stops[1].text)) await page.click('#siNext');
-    await page.waitForFunction(() => siCopy.textContent === STORY_EMVORI.script.stops[1].text, null, { timeout: 10000 });
-  };
-
-  // EMVORI stop 03 (its own checks above), straight on to stop 04, Vrijlaten (docs/emvori/stop-03-05-approved and
-  // stop-04-release-overhead): the same terrace, the question in stop 03's last view (no black, no jump), the camera
-  // easing right to Narevima and Tyvu with the hawk on his hand through the answer; then the rock across the picture, and under its opaque middle the view from above and the last sentence at
-  // once (never the terrace and the overhead without the rock between them); the hawk gliding over the ridges, the
-  // overhead filling the picture all the way; Continue shows all of it; back and on again. With reduced
-  // motion: told a sentence at a time in still pictures, no rock, the overhead still.
-  const N_FACE = [1090, 1170], T_FACE = [1480, 1610]; // (Narevima's and Tyvu's faces in the terrace's pixels)
-  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['320 px', SCREENS[1][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
-    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
-    const still = !!extra.reducedMotion;
-    const byTitle = t => page.evaluate(t => STORY_EMVORI.script.stops.find(s => s.title === t), t);
-    const s3 = await byTitle('Drie geschenken'), st = await byTitle('Vrijlaten');
-    check(st.beats.map(b => b.text).join('') === st.text && st.text.startsWith('‘Moet ik hem opsluiten om hem bij me te houden?’ vroeg ik.')
-      && st.text.endsWith('Ik hief mijn arm. De havik vloog over de vallei en verdween achter de bergen.'), `${name}: stop 04's sentences together are its words, the question first`);
-    await pastOpening(page); await onTo(page, 'Drie geschenken');
-    if (await page.evaluate(t => siCopy.textContent !== t, s3.text)) await page.click('#siNext');
-    await page.waitForFunction(t => siCopy.textContent === t, s3.text, { timeout: 10000 });
-    await page.evaluate(() => { window.sawCut = false; new MutationObserver(() => { if (sortiaIntro.classList.contains('si-cut')) sawCut = true; }).observe(sortiaIntro, { attributes: true }); });
-    // every frame of stop 04: the words, the camera across the terrace, the rock, the overhead, what covers the picture
-    await page.evaluate(() => { window.rec4 = []; const K = 724 / 887, w = document.querySelector('.si-world');
-      const f = () => { const st = STORY_EMVORI.script.stops[3], v = w.getBoundingClientRect(), sc = Intro.panorama.scale, r = Intro.panorama.rock, o = Intro.panorama.overhead;
-        const ter = document.querySelector('[data-id="emvori-release-terrace"]').getBoundingClientRect(), L = (Intro.panorama.camera.x - v.width / 2 / sc - st.frame[0]) / K;
-        const tv = (v.left - ter.left) / (ter.width / 1774), tt = (v.top - ter.top) / (ter.width / 1774);
-        if (siTitle.textContent === 'Drie geschenken') window.last3 = { tv, tt, picH: Math.round(v.height) };
-        if (sortiaIntro.classList.contains('si-cut') || sortiaIntro.classList.contains('si-waking')) window.sawCut = true;
-        if (siTitle.textContent === 'Vrijlaten' && !rec4.length) window.first4 = { tv, tt, picH: Math.round(v.height) };
-        if (siTitle.textContent === 'Vrijlaten') rec4.push({ t: performance.now(), copy: siCopy.textContent, L, R: L + v.width / sc / K,
-          rock: !!(r && r.shown), cov: !!(r && r.covered), over: !!(o && o.shown), p: o ? o.p : 0, picH: Math.round(v.height), top: Math.round(siCopy.getBoundingClientRect().top),
-          filled: o && o.shown ? o.terrain.left <= v.left + 0.5 && o.terrain.right >= v.right - 0.5 && o.terrain.top <= v.top + 0.5 && o.terrain.bottom >= v.bottom - 0.5
-            : ter.left <= v.left + 0.5 && ter.right >= v.right - 0.5 && ter.top <= v.top + 0.5 && ter.bottom >= v.bottom - 0.5,
-          hawk: o && o.shown ? (h => h.x - h.w / 2 >= v.left - 2 && h.x + h.w / 2 <= v.right + 2 && h.y - h.h / 2 >= v.top - 2 && h.y + h.h / 2 <= v.bottom + 2 && h.w >= 0.2 * v.width && h.w <= 0.6 * v.width)(o.hawk) : null });
-        window.rec4Req = requestAnimationFrame(f); }; f(); });
-    await page.click('#siNext');
-    await page.waitForFunction(() => siTitle.textContent === 'Vrijlaten', null, { timeout: 10000 });
-    const join = await page.evaluate(() => ({ sawCut, last3, first4 }));
-    check(!join.sawCut && join.last3 && join.first4 && Math.abs(join.last3.tv - join.first4.tv) < 0.5 && Math.abs(join.last3.tt - join.first4.tt) < 0.5 && join.last3.picH === join.first4.picH,
-      `${name}: from stop 03 to 04 without black, the question in exactly stop 03's last view (${JSON.stringify(join)})`);
-    await page.waitForFunction(t => siCopy.textContent === t, st.text, { timeout: 30000 });
-    await page.waitForTimeout(still ? 800 : 6200);
-    const rec = await page.evaluate(() => { cancelAnimationFrame(rec4Req); return rec4; });
-    const texts = st.beats.map((_, n) => st.beats.slice(0, n + 1).map(b => b.text).join('')), on = texts.map(t => rec.find(r => r.copy === t));
-    const swapAt = rec.findIndex(r => r.over), pre = rec.slice(0, swapAt), post = rec.slice(swapAt);
-    check(swapAt > 0 && on.every(Boolean) && on[0].t - rec[0].t < 400 && on[2] === rec[swapAt], `${name}: its sentences one at a time, the last as the view from above comes (${on.map(r => r && ((r.t - rec[0].t) / 1000).toFixed(2)).join(', ')} s)`);
-    check(Math.abs((on[1].t - on[0].t) / 1000 - st.beats[1].wait / 1000) < 0.3 && Math.abs((on[2].t - on[1].t) / 1000 - (still ? st.beats[2].wait : st.beats[2].wait + st.wipe.ms / 2) / 1000) < 0.35,
-      `${name}: the answer after the question's ${st.beats[1].wait / 1000} s, the overhead ${still ? 'after its wait' : 'under the rock half way across'}`);
-    check(rec.every(r => r.filled) && new Set(rec.map(r => r.picH)).size === 1 && new Set(rec.map(r => r.top)).size === 1, `${name}: the picture filled all the way, its height and the words' place unchanged`);
-    // (a picture too wide for the terrace to move across shows it whole and stays)
-    const room = await page.evaluate(() => Intro.panorama.stop(3).looks.end.x - Intro.panorama.stop(3).x);
-    check(pre.every((r, i) => !i || r.L >= pre[i - 1].L - 1e-6) && (still || room < 1 || pre[pre.length - 1].L > pre[0].L + 50), `${name}: the camera only rightward across the terrace (${Math.round(pre[0].L)} to ${Math.round(pre[pre.length - 1].L)})`);
-    const asking = rec.filter(r => r.t < on[1].t);
-    check(asking.every(r => Math.abs(r.L - rec[0].L) < 0.5), `${name}: the camera still while the question is asked, moving only with the answer`);
-    const end = pre[pre.length - 1];
-    check(end.L <= N_FACE[0] && end.R >= T_FACE[1], `${name}: Narevima and Tyvu both in view before the rock (${Math.round(end.L)}-${Math.round(end.R)})`);
-    if (still) check(!rec.some(r => r.rock) && post.every(r => r.p === post[0].p), `${name}: no rock, the overhead a still picture`);
-    else {
-      check(rec[swapAt - 1].rock && rec[swapAt - 1].cov && rec[swapAt].cov, `${name}: the overhead comes only while the rock covers the whole picture`);
-      check(pre.filter(r => r.rock).length > 20 && post.filter(r => r.rock).length > 20 && !rec.slice(-5).some(r => r.rock), `${name}: the rock across and gone`);
-      check(post.every((r, i) => !i || r.p >= post[i - 1].p) && post[post.length - 1].p === 1, `${name}: the hawk glides on to the end of its way (${post[post.length - 1].p.toFixed(2)})`);
+    await recordPano(page);
+    const at = [];
+    for (let n = 0; n < PAGES.length - 1; n++) {
+      const before = await page.evaluate(() => siTitle.textContent + '|' + siCopy.textContent);
+      await press(page, how, 1);
+      await page.waitForFunction(b => siTitle.textContent + '|' + siCopy.textContent !== b, before, { timeout: 15000 }).catch(() => {});
+      await settledStory(page); await resting(page);
+      at.push(await page.evaluate(() => ({ x: Intro.panorama.camera.x, page: siTitle.textContent + '|' + siCopy.textContent })));
     }
-    check(post.every(r => r.hawk), `${name}: the hawk in view all the way, recognisably large (a fifth to three fifths of the picture's width)`);
-    // back (no overhead left), on again, Continue during the question shows all of it at once
-    await page.click('#siBack'); await page.waitForFunction(() => siTitle.textContent === 'Drie geschenken', null, { timeout: 10000 }); await settledStory(page);
-    check(await page.evaluate(() => !Intro.panorama.overhead.shown && !(Intro.panorama.rock && Intro.panorama.rock.shown)), `${name}: back to stop 03, no overhead left`);
-    await onTo(page, 'Vrijlaten'); await page.waitForTimeout(300);
-    await page.click('#siNext'); await page.waitForTimeout(600);
-    const all = await page.evaluate(() => ({ copy: siCopy.textContent, o: Intro.panorama.overhead, rock: !!(Intro.panorama.rock && Intro.panorama.rock.shown) }));
-    check(all.copy === st.text && all.o.shown && !all.rock && all.o.p === (still ? st.overhead.still : 1), `${name}: Continue while it's told shows all of it, the view from above at its end`);
-    await page.click('#siNext');
-    await page.waitForFunction(() => siTitle.textContent === 'Terugkeer', null, { timeout: 10000 });
-    check(await page.evaluate(() => !Intro.panorama.overhead.shown), `${name}: on to stop 05, the overhead gone`);
-    check(!errors.length, `${name}: stop 04 without errors (${errors.join(' | ')})`);
+    const rec = await stopPano(page), seen = seenPages(rec), way = rec.filter(r => Math.abs(r.zoom - 1) < 1e-3); // (way: past the opening's slow zoom)
+    const want = PAGES.map(p => `${p.title}|${p.text}`);
+    check(JSON.stringify(seen) === JSON.stringify(want), `${label}: on, every page in order, each once (${seen.length} of ${want.length}${seen.length ? `; last ${seen[seen.length - 1].slice(0, 40)}` : ''})`);
+    // (a swipe pulls the camera a little with the finger first, and lets it settle back on a page that has no move)
+    check((how === 'swipe' || way.every((r, i) => !i || r.x >= way[i - 1].x - 1e-6)) && !rec.some(r => r.black) && new Set(rec.map(r => r.picH)).size === 1,
+      `${label}: on, ${how === 'swipe' ? '' : 'the camera only rightward, '}never black, one picture height (${[...new Set(rec.map(r => r.picH))]}; ${way.filter((r, i) => i && r.x < way[i - 1].x - 1e-6).slice(0, 3).map(r => `${r.title} ${r.x.toFixed(1)}`).join(', ')})`);
+    const cams = await page.evaluate(() => [...Array(15).keys()].map(i => ({ x: Intro.panorama.stop(i).x, esku: i === 5 ? Intro.panorama.stop(5).looks.esku.x : null })));
+    const want3 = PAGES.slice(1).map((p, n) => { const i = PANO.stops.findIndex(s => s.title === p.title); return p.x !== PANO.stops[i].frames[0].x * 2172 ? cams[i].esku : cams[i].x; });
+    check(at.every((a, n) => Math.abs(a.x - want3[n]) < 0.5), `${label}: at every page the camera on its framing (${at.map((a, n) => Math.round(a.x - want3[n])).filter(Boolean).join() || 'all'})`);
+    // the rocks: on their seams at every stop; ahead of the camera on the way between (not with reduced motion)
+    const restRocks = at.map(a => rec.filter(r => Math.abs(r.x - a.x) < 1e-3).pop()).filter(Boolean);
+    check(restRocks.every(r => r.rocks.every((m, i) => Math.abs(m - (i + 1) * 2172) < 1.5)), `${label}: at rest each rock on its seam`);
+    const drift = Math.max(...rec.map(r => Math.max(...r.rocks.map((m, i) => Math.abs(m - (i + 1) * 2172)))));
+    check(still ? drift < 1.5 : drift > 5 && drift < 40, `${label}: ${still ? 'the rocks never move apart from the strips' : 'the rocks drift a little as the camera passes'} (at most ${drift.toFixed(1)} units)`);
+    // back: every page in reverse, the camera only leftward
+    await recordPano(page);
+    for (let n = 0; n < PAGES.length - 1 && !(await page.evaluate(() => siBack.disabled)); n++) {
+      const before = await page.evaluate(() => siTitle.textContent + '|' + siCopy.textContent);
+      await press(page, how, -1);
+      await page.waitForFunction(b => siTitle.textContent + '|' + siCopy.textContent !== b, before, { timeout: 15000 }).catch(() => {});
+      await settledStory(page); await resting(page);
+    }
+    const back = await stopPano(page), seenBack = seenPages(back);
+    check(JSON.stringify(seenBack) === JSON.stringify(want.slice().reverse()), `${label}: back, every page in reverse order (${seenBack.length} of ${want.length}; ${want.slice().reverse().filter(w => !seenBack.includes(w)).map(w => w.slice(0, 50)).join(' / ')}${seenBack.filter(w => !want.includes(w)).map(w => ' + ' + w.slice(0, 50)).join('')})`);
+    check((how === 'swipe' || back.every((r, i) => !i || r.x <= back[i - 1].x + 1e-6)) && !back.some(r => r.black), `${label}: back, ${how === 'swipe' ? '' : 'the camera only leftward, '}never black`);
+    // and on to the end: Sister Ama through black, then Choose Your Path
+    await page.click('#siSkip'); await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 15000 }); await settledStory(page);
+    for (let i = 0; i < 4 && await page.evaluate(() => pathPick.hidden); i++) { await page.click('#siNext').catch(() => {}); await page.waitForTimeout(500); }
+    await page.waitForSelector('#pathPick:not([hidden])', { timeout: 30000 }).catch(() => {});
+    check(await page.evaluate(() => !pathPick.hidden), `${label}: after the story and Sister Ama, Choose Your Path`);
+    check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
-
-  // EMVORI 04 -> 05 (docs/emvori/stop-04-05-cloud): from the view from above, a white cloud from the hawk's way (upper
-  // right) drifting at one size to the lower left; under it, only while it covers every pixel of the picture (checked here
-  // on its own, from the cloud's pixels), the evening of stop 05 with the hawk already on Tyvu's arm (no bird flying or
-  // landing), its first sentence told as it changes, the picture's height and the words' place unchanged, the view eased
-  // a little right as the cloud goes; back the other way (lower left to upper right) to the terrace; on to 06 through
-  // black. With reduced motion: no cloud, the evening at once.
-  const coverAt = (page, f, dir) => page.evaluate(([f, dir]) => new Promise(done => {
-    // (the cloud held at f, then its own pixels drawn where it is: every 3 px of the picture opaque?)
-    Intro.panorama.cloudAt(4, f, dir);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-    const img = document.querySelector('.sp-cloud img'), box = document.querySelector('.sp-cloud'), v = document.querySelector('.si-world').getBoundingClientRect();
-    const r = box.getBoundingClientRect(), c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
-    const g = c.getContext('2d'); g.drawImage(img, r.left - v.left, r.top - v.top, r.width, r.height);
-    const a = g.getImageData(0, 0, c.width, c.height).data; let bare = 0;
-    for (let y = 0; y < c.height; y += 3) for (let x = 0; x < c.width; x += 3) if (a[(y * c.width + x) * 4 + 3] < 255) bare++;
-    done({ bare, covered: Intro.panorama.cloud.covered });
-    }));
-  }), [f, dir]);
-  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['320 px', SCREENS[1][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
-    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
-    const still = !!extra.reducedMotion;
-    const byTitle = t => page.evaluate(t => STORY_EMVORI.script.stops.find(s => s.title === t), t);
-    const s4 = await byTitle('Vrijlaten'), st = await byTitle('Terugkeer');
-    check(st.beats.map(b => b.text).join('') === st.text && st.beats[0].text === 'Die avond zat Narevima naast me toen hij terugkeerde. Hij landde op mijn arm en begon zijn veren glad te strijken.' && st.text.endsWith('Mijn zuster glimlachte.'),
-      `${name}: stop 05's sentences together are its official words`);
-    check(await page.evaluate(() => (ss => ss.slice(0, ss.findIndex(s => s.title === 'Terugkeer')).every(s => !/Aevro/.test(`${s.title} ${s.text || ''}`)))(STORY_EMVORI.script.stops)), `${name}: Aevro is named nowhere before stop 05`);
-    await pastOpening(page); await onTo(page, 'Vrijlaten');
-    if (await page.evaluate(t => siCopy.textContent !== t, s4.text)) await page.click('#siNext');
-    await page.waitForFunction(t => siCopy.textContent === t, s4.text, { timeout: 10000 });
-    // the cloud's own pixels: the whole picture covered over the share of its way it counts as covering, both ways
-    if (!still) {
-      await page.evaluate(() => Intro.panorama.cloudAt(4, 0.3, 1)); await page.waitForFunction(() => Intro.panorama.cloud && Intro.panorama.cloud.loaded, null, { timeout: 10000 });
-      const cov = [];
-      for (const [f, dir] of [[st.cloud.cover[0] + 1e-4, 1], [0.5, 1], [st.cloud.cover[1] - 1e-4, 1], [1 - st.cloud.cover[1] + 1e-4, -1], [0.5, -1], [1 - st.cloud.cover[0] - 1e-4, -1]]) cov.push(await coverAt(page, f, dir));
-      check(cov.every(c => c.covered && c.bare === 0), `${name}: the cloud's pixels cover the whole picture wherever it counts as covering (${cov.map(c => c.bare).join()} bare)`);
-      const out = [await coverAt(page, 0.3, 1), await coverAt(page, 0.85, 1)];
-      check(out.every(c => !c.covered && c.bare > 0), `${name}: and before and after that it doesn't count as covering`);
-      await page.evaluate(() => Intro.panorama.cloudAt(4, 1, 1));
-    }
-    // every frame of the way: the cloud, what's shown, the words, the camera
-    const record = () => page.evaluate(() => { window.recC = []; const w = document.querySelector('.si-world');
-      const f = () => { const v = w.getBoundingClientRect(), c = Intro.panorama.cloud, o = Intro.panorama.overhead, op = id => +getComputedStyle(document.querySelector(`[data-id="${id}"]`)).opacity;
-        recC.push({ t: performance.now(), title: siTitle.textContent, copy: siCopy.textContent, cloud: c && c.shown ? { x: c.x, y: c.y, w: c.w, h: c.h, cov: c.covered, f: c.f } : null,
-          over: !!(o && o.shown), evening: op('emvori-evening-return'), terrace: op('emvori-release-terrace'), birds: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none' && b.closest('.sp-plane').style.opacity !== '0').length,
-          picH: Math.round(v.height), top: Math.round(siCopy.getBoundingClientRect().top), x: Intro.panorama.camera.x });
-        window.recReq = requestAnimationFrame(f); }; f(); });
-    const stopRec = () => page.evaluate(() => { cancelAnimationFrame(recReq); return recC; });
-    await record();
-    await page.click('#siNext');
-    await page.waitForFunction(() => siTitle.textContent === 'Terugkeer', null, { timeout: 15000 });
-    await page.waitForTimeout(still ? 600 : 5000);
-    let rec = await stopRec();
-    const sw = rec.findIndex(r => r.title === 'Terugkeer'), seen = rec.filter(r => r.cloud).map(r => r.cloud);
-    check(sw > 0 && rec[sw].copy === (still ? st.text : st.beats[0].text) && rec.slice(0, sw).every(r => r.copy === s4.text), `${name}: stop 04's words until the change, then "Die avond…" (${JSON.stringify(rec[sw] && rec[sw].copy)})`);
-    check(new Set(rec.map(r => r.picH)).size === 1 && new Set(rec.map(r => r.top)).size === 1, `${name}: the picture's height and the words' place unchanged (${[...new Set(rec.map(r => r.picH))]} / ${[...new Set(rec.map(r => r.top))]})`);
-    check(rec.slice(sw).every(r => !r.over) && rec.slice(0, sw).every(r => r.over && r.evening === 0) && rec.slice(sw).every(r => r.evening === 1 && r.terrace === 0),
-      `${name}: the view from above until the change, the evening from it`);
-    if (still) check(!seen.length, `${name}: reduced motion, no cloud: the evening at once`);
-    else {
-      check(rec[sw].cloud && rec[sw].cloud.cov && rec[sw - 1].cloud && rec[sw - 1].cloud.cov && rec[sw].cloud.f >= 0.5, `${name}: the change only while the cloud covers the whole picture (f ${rec[sw].cloud && rec[sw].cloud.f.toFixed(3)})`);
-      check(seen.length > 60 && seen.every((r, i) => !i || (r.x <= seen[i - 1].x + 0.01 && r.y >= seen[i - 1].y - 0.01)) && seen[seen.length - 1].x < seen[0].x - 100 && seen[seen.length - 1].y > seen[0].y + 100,
-        `${name}: the cloud from upper right to lower left (${Math.round(seen[0].x)},${Math.round(seen[0].y)} to ${Math.round(seen[seen.length - 1].x)},${Math.round(seen[seen.length - 1].y)})`);
-      check(new Set(seen.map(r => `${r.w.toFixed(1)}x${r.h.toFixed(1)}`)).size === 1, `${name}: at one size all the way`);
-      const after = rec.slice(sw);
-      check(after.every((r, i) => !i || r.x >= after[i - 1].x - 1e-6), `${name}: the view only eased right as the cloud goes`);
-      check(!rec.slice(-3).some(r => r.cloud), `${name}: the cloud gone off the picture`);
-    }
-    check(rec.slice(sw).every(r => r.birds === 0), `${name}: no bird flying or landing: the hawk is on the arm in the picture itself`);
-    // the evening's framing: Narevima, Tyvu and the hawk on his arm in view (its pixels: her face from 1120, the hawk 1200-1380, his face to 1620)
-    const frame = await page.evaluate(() => { const st = STORY_EMVORI.script.stops[4], v = document.querySelector('.si-world').getBoundingClientRect(), sc = Intro.panorama.scale, K = 724 / 887;
-      const L = (Intro.panorama.camera.x - v.width / 2 / sc - st.frame[0]) / K; return { L, R: L + v.width / sc / K }; });
-    check(frame.L >= -0.5 && frame.R <= 1774.5 && frame.L <= 1120 && frame.R >= 1620, `${name}: the evening framed on the two and the hawk, within the picture (${Math.round(frame.L)}-${Math.round(frame.R)})`);
-    // back: the other way, lower left to upper right, to the terrace; Continue to 05 again; on to 06 through black
-    await record();
-    await page.click('#siBack');
-    await page.waitForFunction(() => siTitle.textContent === 'Vrijlaten', null, { timeout: 15000 });
-    await page.waitForTimeout(still ? 600 : 3500);
-    rec = await stopRec();
-    const bw = rec.findIndex(r => r.title === 'Vrijlaten'), back = rec.filter(r => r.cloud).map(r => r.cloud);
-    if (!still) check(bw > 0 && rec[bw].cloud && rec[bw].cloud.cov && back.length > 30 && back[back.length - 1].x > back[0].x + 100 && back[back.length - 1].y < back[0].y - 100,
-      `${name}: back under the cloud the other way, changed while it covers the picture`);
-    check(rec.slice(bw).every(r => r.evening === 0 && r.terrace === 1 && !r.over), `${name}: back on the terrace, no evening, no view from above left`);
-    await onTo(page, 'Terugkeer');
-    await page.waitForTimeout(still ? 300 : 6000);
-    if (!still) { await page.click('#siNext'); await page.waitForTimeout(300); }
-    check(await page.evaluate(t => siCopy.textContent === t, st.text), `${name}: Continue while it's told shows all of it (with reduced motion: all at once)`);
-    await page.click('#siNext');
-    await page.waitForFunction(() => siTitle.textContent === 'Drie banden', null, { timeout: 15000 }); await settledStory(page);
-    check(await page.evaluate(() => !(Intro.panorama.cloud && Intro.panorama.cloud.shown) && +getComputedStyle(document.querySelector('[data-id="emvori-evening-return"]')).opacity === 0),
-      `${name}: on to stop 06, no cloud or evening plate left`);
-    check(!errors.length, `${name}: 04 to 05 without errors (${errors.join(' | ')})`);
-    await context.close();
-  }
-
-  // EMVORI stop 06, Drie banden: through black, the evening valley, the camera from Dazek and the lion to Esku and the
-  // closed cage to the sky above Tyvu, where Aevro glides off only in the last sentence
-  for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
-    const { context, page, errors } = await openStory(browser, device, '&emvori', extra);
-    const st = await page.evaluate(() => STORY_EMVORI.script.stops.find(s => s.title === 'Drie banden'));
-    check(st.beats.map(b => b.text).join('') === st.text && st.text === 'Dazek verlangde gehoorzaamheid van Borzun. Esku hield Kesru gevangen om diens vermogens te onderzoeken. Ik liet Aevro gaan waar hij wilde.',
-      `${name}: stop 06's sentences together are its official words`);
-    await pastOpening(page); await onTo(page, 'Terugkeer');
-    if (!extra.reducedMotion) { await page.click('#siNext'); await page.waitForTimeout(300); } // (all its words)
-    await page.click('#siNext');
-    await page.waitForFunction(() => siTitle.textContent === 'Drie banden', null, { timeout: 10000 });
-    const now = () => page.evaluate(() => { const h = Intro.panorama.flight('emvori-free'), on = id => getComputedStyle(document.querySelector(`.sp-plane[data-id="${id}"]`)).opacity;
-      return { ...h, birds: [...document.querySelectorAll('.sp-bird')].filter(b => b.style.display !== 'none').length, copy: siCopy.textContent, x: Intro.panorama.camera.x / 1206.8175,
-        zoom: Intro.panorama.camera.zoom, gaps: Intro.panorama.gaps().length, bonds: on('emvori-evening-bonds-left') === '1',
-        evening: on('emvori-evening-valley-left') === '1' && on('emvori-evening-foreground-left') === '1' }; });
-    await page.waitForTimeout(1900); // (through black, the evening valley's 1.6 s)
-    const a = await now();
-    check(a.bonds && a.evening && a.gaps === 0, `${name}: stop 06's own picture in the same evening`);
-    if (extra.reducedMotion) {
-      check(a.copy === st.text && a.birds === 0 && Math.abs(a.x - 0.75) < 0.01, `${name}: stop 06 told whole at once, on the sky above Tyvu, the hawk gone (${JSON.stringify(a)})`);
-    } else {
-      check(a.copy === st.beats[0].text && Math.abs(a.x - 0.2765) < 0.01 && a.birds === 0 && !a.visible, `${name}: "Dazek verlangde gehoorzaamheid": on Dazek and the lion, no hawk (${a.x.toFixed(3)})`);
-      await page.waitForFunction(() => /Kesru/.test(siCopy.textContent), null, { timeout: 8000 });
-      await page.waitForTimeout(2900);
-      const b = await now();
-      check(Math.abs(b.x - 0.436) < 0.01 && b.zoom > 1.2 && b.birds === 0 && !/Aevro/.test(b.copy), `${name}: "Esku hield Kesru gevangen": in to Esku and the cage, no hawk yet (${b.x.toFixed(3)} @ ${b.zoom.toFixed(2)})`);
-      await page.waitForFunction(() => /Aevro/.test(siCopy.textContent), null, { timeout: 8000 });
-      await page.waitForFunction(() => Intro.panorama.flight('emvori-free').at > 0.05, null, { timeout: 8000 });
-      const c = await now();
-      check(Math.abs(c.x - 0.75) < 0.01 && c.birds === 1 && c.visible, `${name}: "Ik liet Aevro gaan": the sky above Tyvu, one hawk gliding off`);
-      const poses = [];
-      for (const at of [0.2, 0.49, 0.51, 0.9, 1]) { await page.evaluate(a => Intro.panorama.flightAt('emvori-free', a), at); poses.push({ at, ...await now() }); }
-      check(poses.map(p => p.birds).join() === '1,1,1,1,0' && poses.map(p => p.masked).join() === 'false,false,true,true,true', `${name}: one hawk, behind the ridge from 0.5, gone at the end (${poses.map(p => p.birds + (p.masked ? 'M' : '')).join()})`);
-    }
-    check(!errors.length, `${name}: stop 06 without errors (${errors.join(' | ')})`);
+  // the last page's Continue goes on to Sister Ama (through black), as Skip intro does
+  {
+    const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&emvori', { reducedMotion: 'reduce' });
+    for (let i = 0; i < 40 && await page.evaluate(() => siTitle.textContent) !== 'Het gebroken zegel'; i++) { await page.click('#siNext'); await page.waitForTimeout(80); await settledStory(page); }
+    await page.click('#siNext'); await page.waitForFunction(() => siTitle.textContent === 'Sister Ama', null, { timeout: 15000 }).catch(() => {});
+    check(await page.evaluate(() => siTitle.textContent === 'Sister Ama' && !siBack.hidden), 'EMVORI panorama: Continue on the last page goes on to Sister Ama, back still possible');
+    check(!errors.length, `EMVORI panorama to Sister Ama: no errors (${errors.join(' | ')})`);
     await context.close();
   }
 

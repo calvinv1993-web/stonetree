@@ -441,7 +441,7 @@ const StoryPanorama = (() => {
       const t0 = performance.now(), ms = p.def.ms || 6000, from = p.at;
       return new Promise(done => {
         const step = now => {
-          p.at = from + (1 - from) * Math.min(1, (now - t0) / ms);
+          p.at = from + (1 - from) * Math.min(1, Math.max(0, now - t0) / ms);
           drawBird(p);
           if (p.at < 1) p.req = requestAnimationFrame(step); else done(true);
         };
@@ -755,7 +755,7 @@ const StoryPanorama = (() => {
       return new Promise(done => {
         const step = now => {
           if (id !== glideId) return done(false);
-          const t = Math.min(1, (now - t0) / ms);
+          const t = Math.min(1, Math.max(0, now - t0) / ms); // (a frame stamped a moment before the glide began: not a step back)
           cam = t < 1 ? lerpCam(from, c, ease(t)) : c;
           render();
           if (t < 1) glideReq = requestAnimationFrame(step); else { if (!zoomReq) settle(); done(true); }
@@ -775,7 +775,7 @@ const StoryPanorama = (() => {
       zoomTimer = setTimeout(() => {
         const t0 = performance.now();
         const step = now => {
-          const t = Math.min(1, (now - t0) / ms);
+          const t = Math.min(1, Math.max(0, now - t0) / ms);
           extra = z + (1 - z) * ease(t); render();
           if (t < 1) zoomReq = requestAnimationFrame(step); else { zoomReq = 0; settle(); }
         };
