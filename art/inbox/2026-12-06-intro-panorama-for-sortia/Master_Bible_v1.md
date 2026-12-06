@@ -62,3 +62,31 @@ Wie je wordt en hoe ver je komt, bepaal je zelf.
 Welcome to Emvori.
 
 The Age of Legends.
+
+## Intro (approved English text for the 120-second cut)
+
+English production text commissioned in [the 120-second intro story](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7466213093). The Dutch text above remains the source for this adaptation.
+
+The scene titles and captions below are the English display copy. Cue offsets are in seconds after the scene has faded in. Display each cue in place of the previous one. Let each caption wrap naturally in its own text panel.
+
+| Scene title | Cue (s) | Hold (s) | On-screen caption |
+| --- | ---: | ---: | --- |
+| The Eternal Flame | 0.40 | 4.20 | Before the first kingdoms, the Eternal Flame burned. |
+| Creation | 0.50 | 4.50 | From it came the primordial beings. |
+| Creation | 5.00 | 6.00 | Where they walked, mountains rose, rivers flowed, and life began. |
+| Creation | 11.00 | 5.50 | They gave their creation the power to grow. |
+| Creation | 16.50 | 7.00 | When their work was done, they fell into a deep sleep. |
+| The Golden Age | 0.50 | 7.50 | For centuries, Emvori flourished. People built cities, discovered magic, and founded mighty kingdoms. |
+| The Golden Age | 8.00 | 6.50 | But what they had been given was not enough. |
+| Stolen Power | 0.50 | 7.00 | Deep beneath the earth, they found the sleeping creators. |
+| Stolen Power | 7.50 | 11.00 | Kings drew power from them and built realms unlike any the world had seen. |
+| The Awakening | 0.50 | 4.00 | Then the earth began to shake. |
+| The Awakening | 4.50 | 4.00 | The first primordial being had awakened. |
+| The Awakening | 8.50 | 7.50 | Mountains split. Lost lands opened, and long-imprisoned magic flowed back into the world. |
+| The Awakening | 16.00 | 4.50 | The kings no longer held that power alone. |
+| The Age of Legends | 0.40 | 5.60 | A new age dawned. Adventurers crossed the borders of their kingdoms. |
+| The Age of Legends | 6.00 | 3.30 | Some sought riches, knowledge, freedom, or fame. |
+| The Age of Legends | 9.30 | 3.20 | Many never returned. Others became legends. |
+| Your Journey on Kelvressa | 0.40 | 3.85 | Far from the mainland lies the island of Kelvressa. |
+| Your Journey on Kelvressa | 4.25 | 3.80 | Your story begins here. Who you become is up to you. |
+| Your Journey on Kelvressa | 8.05 | 3.45 | Welcome to Emvori. The Age of Legends. |
