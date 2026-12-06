@@ -16,8 +16,9 @@ The Eternal Flame has a v3 landscape proof in [01-eternal-flame/](01-eternal-fla
 | far-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Opaque void and distant stars |
 | mid-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Eternal Flame with transparent surroundings |
 | near-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Transparent veil with smoke at the lower corners |
+| near-mobile-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Separate foreground composition for the 434 × 941 mobile review camera |
 
-The 1272 × 941 review camera starts at x = 200 on the shared canvas. A local composite stayed opaque throughout test positions −100, 0 and +100 using provisional speeds 0.25 / 0.65 / 1.50. The center 434 × 941 mobile check retained the flame but almost all of the foreground fell outside the frame. The mobile foreground therefore needs its own composition. Final device crops, inter-scene seam checks and the remaining artwork are pending.
+The 1272 × 941 review camera starts at x = 200 on the shared canvas. A local composite stayed opaque throughout test positions −100, 0 and +100 using provisional speeds 0.25 / 0.65 / 1.50. The desktop foreground disappeared in the 434 × 941 portrait preview. The mobile foreground variant places visible smoke at the lower edges of that frame. Use a start x of 619 and a preview range of ±24 px. The flame reads at −24, 0 and +24 px and the composite stays opaque. This is a local crop test at draft resolution. Final device-resolution assets, inter-scene seam checks and the remaining artwork are pending.
 
 ### Proposed 240-second timing
 
