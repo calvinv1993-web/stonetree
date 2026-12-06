@@ -14,6 +14,8 @@ motion each stop is a still picture and waits for Continue.
   to its right in 9 s at an even pace, clamped to the scene at both ends; no words, only its title. Reduced motion: as
   painted. Checked: every frame of the travel on an iPhone 13 and at 1440 x 900 (`tests/story-panorama.test.js`), and
   composed in Python every 8 units across the whole range for views 655 to 2172 units wide: no gap, no file edge in view.
+  Its layers and camera are the scene `STORY_SCENES.dragon` (`js/story-scenes.js`): change them in the panorama editor
+  (`panorama.html`, below) and put them back with `node tests/install-scene.js scene-dragon.json`.
 - **Stop 2, De eerste vuurstoot** (`docs/emvori/stop-02-fire`: the owner's package, its README, `stop02.js`, preview and
   `reference.png`; its pictures in `sprites/ui/story/emvori/stop02`, as delivered): after the golden dragon, through black,
   the boy under the hatch as the fire goes over the roof. The package's own renderer draws it on a canvas over the

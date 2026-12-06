@@ -59,3 +59,24 @@ manifest: {
   after its `wait`; a `look` eases the camera to that framing over `ms` (`travel: 'steady'`: an even pace). After the
   last beat's `hold`, a story playing by itself goes on to the next stop (after the last stop, on to the path). With
   reduced motion all at once, the camera staying where it set off.
+
+## Scenes and the panorama editor
+
+A scene with layers that each keep their own pace with the camera (the golden dragon) is plain data in `STORY_SCENES`
+(`js/story-scenes.js`: title, size, camera `{ from, to, ms }`, layers `{ id, src, x, y, w, h, factor, cover }`, back to
+front). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
+`js/story-intro.js` builds its first stop with it.
+
+`panorama.html` (`js/panorama-editor.js`, `css/panorama-editor.css`) shows a scene with the same function on the same
+panorama, at a phone's or a computer's own size (1.5:1), and changes it: each layer's depth (factor), place and size,
+dragged in the picture or with sliders; layers added (an uploaded picture), replaced, hidden, reordered and removed; the
+camera's start, end and duration; played, or any moment chosen. Under the picture the check looks at four screens over
+the whole travel for a bare spot (`StoryPanorama.gaps`) or the edge of a layer as wide or as tall as the view. Work is
+kept in the browser (IndexedDB `sortia-panorama`), with undo. Bewaren, Exporteren gives `scene-<key>.json`
+(`sortia-scene-1`: the scene and its uploaded pictures), and `node tests/install-scene.js scene-<key>.json` puts it in
+the game: the pictures under `sprites/ui/story/scenes/<key>/`, the scene in `STORY_SCENES`, the pictures' versions.
+Published as an artifact on claude.ai, the editor also has Naar Claude sturen: the scene goes into the artifact's
+database at `scenes/<key>` (`{ format, key, scene, assets: { <local id>: <asset id> }, sentAt }`), its new pictures as
+the artifact's assets, where Claude reads them and installs them the same way. Bewaren uses the page's downloads there.
+`tests/panorama-editor.test.js` checks the editor in a browser.
+

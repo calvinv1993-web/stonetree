@@ -2730,6 +2730,15 @@ test('every picture is listed with its own version (else run: node tests/sprite-
   assert.strictEqual(stale.length, 0, `out of date for: ${stale.slice(0, 5).join(', ')}`);
 });
 
+test('the opening\'s scenes are written as tests/install-scene.js writes them, and are sound', () => {
+  const { sceneText, currentScenes, problems } = require('./install-scene');
+  const scenes = currentScenes(), file = fs.readFileSync(path.join(__dirname, '..', 'js', 'story-scenes.js'), 'utf8');
+  assert.ok(file.includes(`${sceneText(scenes)}\n`), 'js/story-scenes.js holds STORY_SCENES as the install script would write it');
+  for (const [key, scene] of Object.entries(scenes)) {
+    assert.deepStrictEqual(problems({ format: 'sortia-scene-1', key, scene }), [], `the scene ${key}`);
+  }
+});
+
 test('the four lists of logic files agree (index.html, server.js, dev.js, the harness)', () => {
   const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   const { LOGIC_FILES } = require('./harness');

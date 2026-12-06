@@ -80,6 +80,13 @@ const StoryPanorama = (() => {
   // The world the view shows with the camera at cam
   const frame = (m, cam, colW, colH) => { const s = (colH / m.view) * cam.zoom; return { x: cam.x - colW / 2 / s, y: cam.y - colH / 2 / s, w: colW / s, h: colH / s }; };
   const lerpCam = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, zoom: a.zoom + (b.zoom - a.zoom) * t });
+  // The camera's paces from one framing to another (t from 0 to 1): steady is an even pace, only its first and last fifth
+  // setting off and slowing (a long travel). The panorama editor plays a scene with the same ones.
+  const EASE = {
+    easeInOut: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+    smooth: t => t * t * (3 - 2 * t),
+    steady: t => { const r = 0.2, v = 1 / (1 - r); return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2); },
+  };
   // The planes a depth needs to show around a frame (a margin of a quarter frame, so a move never starts on a blank)
   const planesIn = (layer, r) => (layer.planes || []).filter(p => hit({ x: p.x, y: p.y, w: p.w, h: p.h }, grow(r, r.w / 4)));
 
@@ -232,9 +239,7 @@ const StoryPanorama = (() => {
       });
     }
     const halt = () => { glideId++; cancelAnimationFrame(glideReq); };
-    const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), smooth = t => t * t * (3 - 2 * t);
-    // (steady: an even pace, only its first and last fifth setting off and slowing: a long travel)
-    const steady = t => { const r = 0.2, v = 1 / (1 - r); return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2); };
+    const { easeInOut, smooth, steady } = EASE;
     // the cues of a stop's beats: look (the camera eased to another framing of the stop, to: its name, or none for the
     // stop's own, over ms; ease 'smooth' softer, 'steady' an even pace) and end (the camera at once at the framing to)
     function cue(name, to, ms, ease) {
@@ -265,5 +270,5 @@ const StoryPanorama = (() => {
       planes: () => layers.flatMap(L => L.planes.map(p => ({ depth: L.depth, id: p.id, src: p.def.src, loaded: !!(p.img.complete && p.img.naturalWidth), file: [p.img.naturalWidth, p.img.naturalHeight], magnification: cam && p.img.naturalWidth ? magOf(p) : null }))),
     };
   }
-  return { create, check, pictures, gaps, pictureUrl, DEPTHS };
+  return { create, check, pictures, gaps, pictureUrl, lerpCam, frame, depthShift, stopCams, EASE, DEPTHS };
 })();

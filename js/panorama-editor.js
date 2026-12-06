@@ -1,0 +1,581 @@
+'use strict';
+// The panorama editor (panorama.html, browser only): one scene of the opening (STORY_SCENES in js/story-scenes.js) shown
+// by the game's own panorama (js/story-panorama.js), built by the game's own storyScene(), on a stage of the opening's
+// own size (1.5:1) for a phone or a computer, so what it shows is what the game plays. Its layers are moved, scaled, put
+// at another depth (their pace with the camera), reordered, added and replaced; the camera's way across the scene and its
+// time are set; the scene is played or scrubbed through, and checked for spots where nothing would show and for layer
+// edges that come into view.
+//
+// Kept in this browser (IndexedDB: the scenes as changed, and the pictures added here), so nothing is lost on a reload.
+// Exported as one file (format sortia-scene-1: the scene, and the pictures added here as data URLs), which
+// tests/install-scene.js writes into the game (js/story-scenes.js and sprites/ui/story/scenes/).
+const PanoramaEditor = (() => {
+  const $ = id => document.getElementById(id);
+  const STAGE = 1.5; // (the opening's stage: INTRO_STAGE in js/story-intro.js)
+  const AT = 4000; // where the scene lies in the editor's world (room on its left for layers that reach past it)
+  // The screens to look at: each the opening's stage as big as it is there (game-ui.js Intro stage(): the screen's width,
+  // or 1.5 times the height left under the wordmark and over the title, at most 1600 px)
+  const DEVICES = [
+    { id: 'phone', name: 'Telefoon (390 × 260)', w: 390 },
+    { id: 'small', name: 'Kleine telefoon (320 × 213)', w: 320 },
+    { id: 'laptop', name: 'Computer (975 × 650)', w: 975 },
+    { id: 'wide', name: 'Groot scherm (1600 × 1067)', w: 1600 },
+  ];
+  const clone = v => JSON.parse(JSON.stringify(v));
+  const round = (v, d = 0) => { const k = 10 ** d; return Math.round(v * k) / k; };
+  const nl = (v, d = 1) => v.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // ---------- Kept in this browser: scenes and pictures (IndexedDB) ----------
+  const db = (() => {
+    let open = null;
+    const conn = () => open || (open = new Promise((done, fail) => {
+      const r = indexedDB.open('sortia-panorama', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('scenes'); r.result.createObjectStore('pictures'); };
+      r.onsuccess = () => done(r.result);
+      r.onerror = () => fail(r.error);
+    }));
+    const run = (store, mode, fn) => conn().then(d => new Promise((done, fail) => {
+      const t = d.transaction(store, mode), req = fn(t.objectStore(store));
+      t.oncomplete = () => done(req && req.result);
+      t.onerror = () => fail(t.error);
+    }));
+    // (and in memory too, for a browser that keeps nothing: the work then lasts as long as the page)
+    const mem = { scenes: new Map(), pictures: new Map() };
+    return {
+      get: (store, key) => (mem[store].has(key) ? Promise.resolve(mem[store].get(key)) : run(store, 'readonly', s => s.get(key)).catch(() => undefined)),
+      put: (store, key, value) => { mem[store].set(key, value); return run(store, 'readwrite', s => s.put(value, key)).catch(e => console.warn('Panorama editor: not kept', e)); },
+      del: (store, key) => { mem[store].delete(key); return run(store, 'readwrite', s => s.delete(key)).catch(() => {}); },
+      keys: store => run(store, 'readonly', s => s.getAllKeys()).catch(() => []).then(k => [...new Set([...k, ...mem[store].keys()])]),
+    };
+  })();
+
+  // A picture added here is 'local:<id>', its blob in IndexedDB, shown from an object URL
+  const urls = new Map();
+  async function pictureSrc(src) {
+    if (!src.startsWith('local:')) return src;
+    if (urls.has(src)) return urls.get(src);
+    const blob = await db.get('pictures', src.slice(6));
+    const url = blob ? URL.createObjectURL(blob) : '';
+    urls.set(src, url);
+    return url;
+  }
+  const shownSrc = src => (src.startsWith('local:') ? urls.get(src) || '' : src);
+  const thumbOf = src => (src.startsWith('local:') ? shownSrc(src) : StoryPanorama.pictureUrl(src));
+
+  // ---------- The editor's state ----------
+  let key = 'dragon', scene = null, selected = null, device = DEVICES[0], t = 0, playing = false, pano = null, built = null;
+  // undo and redo: the scene as text at each step (committed: as it was after the last step)
+  let history = [], future = [], committed = '';
+
+  // the scene as the panorama shows it: the game's own storyScene() at AT, the layers' pictures as they are shown here
+  function manifestOf(s) {
+    const st = storyScene({ ...s, layers: s.layers.map(l => ({ ...l, src: shownSrc(l.src) })) }, AT, { idPrefix: 'pe', z: 1, stage: STAGE });
+    const reach = s.layers.reduce((r, l) => Math.max(r, l.x + l.w), s.size[0]);
+    return { manifest: { world: [AT + reach + 4000, s.size[1]], view: s.size[1], layers: { main: { factor: 1, planes: st.planes } } }, stop: st.stop };
+  }
+
+  // The stage laid out at the device's own size, scaled to fit the room it has here
+  function fitStage() {
+    const stage = $('peStage'), w = device.w, h = Math.round(w / STAGE), room = $('peFit').clientWidth || w;
+    // (on a big screen a small device is shown larger, as far as the window's height allows)
+    const k = Math.max(0.1, Math.min(room / w, (innerHeight * 0.62) / h));
+    Object.assign(stage.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${k})` });
+    $('peFit').style.height = `${Math.ceil(h * k)}px`;
+    stage.dataset.k = String(k);
+  }
+
+  // Built again from scratch (layers added, removed, reordered, a picture changed), or only laid out again (numbers)
+  async function build() {
+    await Promise.all(scene.layers.map(l => pictureSrc(l.src)));
+    const world = $('peWorld');
+    world.replaceChildren();
+    built = manifestOf(scene);
+    pano = StoryPanorama.create(world, built.manifest, [built.stop]);
+    pano.state(0);
+    outlines();
+    show();
+  }
+  function update() {
+    if (!pano) return build();
+    const next = manifestOf(scene), planes = built.manifest.layers.main.planes;
+    if (next.manifest.layers.main.planes.length !== planes.length || next.manifest.layers.main.planes.some((p, i) => p.src !== planes[i].src)) return build();
+    // (the same planes changed in place: the panorama holds these objects)
+    next.manifest.layers.main.planes.forEach((p, i) => { const o = planes[i]; delete o.depth; delete o.cover; Object.assign(o, p); });
+    Object.assign(built.manifest, { world: next.manifest.world, view: next.manifest.view });
+    Object.assign(built.stop, next.stop);
+    pano.relayout();
+    show();
+  }
+  // the camera where it is at time t (ms) of the scene's travel: from its start to its end at the game's steady pace
+  function camAt(ms) {
+    const c0 = pano.stop(0), c1 = (c0.looks && c0.looks.way) || c0, dur = scene.camera.ms;
+    return StoryPanorama.lerpCam(c0, c1, StoryPanorama.EASE.steady(Math.max(0, Math.min(1, ms / dur))));
+  }
+  function show() {
+    if (!pano) return;
+    pano.place(camAt(t));
+    pano.prepare(0, 0); // (the pictures the scene shows fetched, once)
+    $('peTime').max = String(scene.camera.ms);
+    $('peTime').value = String(Math.round(t));
+    $('peClock').textContent = `${nl(t / 1000)} s`;
+  }
+
+  // ---------- Playing ----------
+  let last = 0, req = 0;
+  function play(on) {
+    playing = on;
+    $('pePlay').textContent = on ? '❚❚' : '▶';
+    $('pePlay').setAttribute('aria-label', on ? 'Pauzeren' : 'Afspelen');
+    cancelAnimationFrame(req);
+    if (!on) return;
+    if (t >= scene.camera.ms) t = 0;
+    last = performance.now();
+    const step = now => {
+      t += now - last; last = now;
+      if (t >= scene.camera.ms) {
+        if ($('peLoop').checked) t = 0; else { t = scene.camera.ms; show(); return play(false); }
+      }
+      show();
+      req = requestAnimationFrame(step);
+    };
+    req = requestAnimationFrame(step);
+  }
+
+  // ---------- Checking: spots where nothing would show, layer edges in view, on every screen ----------
+  // (the time a camera position is reached: the steady pace turned back into time)
+  function timeOf(cam) {
+    const c0 = pano.stop(0), c1 = (c0.looks && c0.looks.way) || c0, span = c1.x - c0.x;
+    if (Math.abs(span) < 1e-6) return 0;
+    const f = (cam.x - c0.x) / span;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (StoryPanorama.EASE.steady(mid) < f) lo = mid; else hi = mid; }
+    return lo * scene.camera.ms;
+  }
+  function check() {
+    const out = [], m = built.manifest, stop = built.stop, [W, H] = scene.size;
+    if (!scene.layers.length) { out.push({ bad: true, text: 'Er zijn nog geen lagen. Voeg er een toe met + Laag.' }); return out; }
+    if (!scene.layers.some(l => l.cover && !l.hidden)) out.push({ bad: true, text: 'Geen enkele laag staat op “Dekkend”. Zet het aan bij de achterste laag (de lucht), dan kan de controle gaten vinden.' });
+    for (const d of DEVICES) {
+      const w = d.w, h = Math.round(w / STAGE);
+      const gaps = StoryPanorama.gaps(m, [stop], w, h);
+      if (gaps.length) {
+        const worst = gaps.reduce((a, b) => (b.bare > a.bare ? b : a));
+        out.push({ bad: true, device: d.id, at: timeOf(worst.cam), text: `${d.name}: er komt een leeg stuk in beeld (${Math.round(worst.bare * 100)}% van het beeld) rond ${nl(timeOf(worst.cam) / 1000)} s.` });
+      }
+      // a layer as wide (or tall) as the scene whose edge comes into view
+      const cams = StoryPanorama.stopCams(m, [stop], w, h), c0 = cams[0], c1 = (c0.looks && c0.looks.way) || c0;
+      const s0 = h / m.view;
+      for (const p of m.layers.main.planes) {
+        const layer = scene.layers.find(l => `pe-${l.id}` === p.id);
+        if (!layer || (p.w < W - 1 && p.h < H - 1)) continue;
+        for (let k = 0; k <= 40; k++) {
+          const cam = StoryPanorama.lerpCam(c0, c1, k / 40), hw = w / (2 * s0 * cam.zoom), hh = h / (2 * s0 * cam.zoom);
+          const x = p.x + StoryPanorama.depthShift(p.depth, cam, hw), e = 0.5;
+          const side = p.w >= W - 1 && x > cam.x - hw + e ? 'linkerrand' : p.w >= W - 1 && x + p.w < cam.x + hw - e ? 'rechterrand'
+            : p.h >= H - 1 && p.y > cam.y - hh + e ? 'bovenrand' : p.h >= H - 1 && p.y + p.h < cam.y + hh - e ? 'onderrand' : null;
+          if (side) {
+            const when = timeOf(cam);
+            out.push({ bad: !layer.cover ? 'warn' : true, device: d.id, at: when, text: `${d.name}: de ${side} van “${layer.id}” komt in beeld rond ${nl(when / 1000)} s.` });
+            break;
+          }
+        }
+      }
+    }
+    if (!out.length) out.push({ bad: false, text: 'Alles in orde: op geen enkel scherm komt een leeg stuk of een rand van een laag in beeld.' });
+    return out;
+  }
+  let checkTimer = 0;
+  function showCheck() {
+    clearTimeout(checkTimer);
+    checkTimer = setTimeout(() => {
+      const list = check(), box = $('peCheck');
+      box.replaceChildren(...list.map(r => {
+        const el = document.createElement(r.device ? 'button' : 'p');
+        el.className = `pe-check-line ${r.bad === true ? 'bad' : r.bad ? 'warn' : 'ok'}`;
+        el.textContent = `${r.bad === true ? '✗' : r.bad ? '!' : '✓'} ${r.text}`;
+        if (r.device) el.onclick = () => { setDevice(r.device); t = r.at; play(false); show(); };
+        return el;
+      }));
+    }, 120);
+  }
+
+  // ---------- Changes, undo and keeping ----------
+  let keepTimer = 0;
+  // a step done: what it was before goes on the undo list (a slider's or a drag's run of changes is one step, recorded
+  // when the finger lifts)
+  function commit() {
+    const now = JSON.stringify(scene);
+    if (now === committed) return;
+    history.push(committed); if (history.length > 200) history.shift();
+    future = []; committed = now;
+  }
+  function changed(rebuild, { record = true } = {}) {
+    if (record) commit();
+    (rebuild ? build() : update());
+    showCheck();
+    renderLayers();
+    renderSceneBox();
+    renderLayerBox();
+    clearTimeout(keepTimer);
+    keepTimer = setTimeout(() => db.put('scenes', key, clone(scene)), 300);
+  }
+  const begin = () => {}, end = () => commit();
+  addEventListener('pointerup', end);
+  function undo() { commit(); if (!history.length) return; future.push(committed); scene = JSON.parse(history.pop()); afterJump(); }
+  function redo() { if (!future.length) return; history.push(committed); scene = JSON.parse(future.pop()); afterJump(); }
+  function afterJump() {
+    committed = JSON.stringify(scene);
+    if (selected && !scene.layers.some(l => l.id === selected)) selected = null;
+    changed(true, { record: false });
+  }
+
+  // ---------- Panels ----------
+  const layerOf = id => scene.layers.find(l => l.id === id);
+  function renderLayers() {
+    const list = $('peLayers');
+    list.replaceChildren(...[...scene.layers].reverse().map(l => {
+      const li = document.createElement('li');
+      li.className = `pe-layer${l.id === selected ? ' on' : ''}${l.hidden ? ' off' : ''}`;
+      const img = document.createElement('img'); img.src = thumbOf(l.src); img.alt = '';
+      const name = document.createElement('span'); name.className = 'pe-layer-name'; name.textContent = l.id;
+      const info = document.createElement('span'); info.className = 'pe-layer-info'; info.textContent = `diepte ${nl(l.factor, 2)}${l.cover ? ' · dekkend' : ''}`;
+      const eye = document.createElement('button'); eye.className = 'pe-eye'; eye.textContent = l.hidden ? '◌' : '◉';
+      eye.setAttribute('aria-label', l.hidden ? 'Tonen' : 'Verbergen'); eye.title = l.hidden ? 'Tonen' : 'Verbergen';
+      eye.onclick = e => { e.stopPropagation(); l.hidden = !l.hidden; changed(true); };
+      const text = document.createElement('span'); text.className = 'pe-layer-text'; text.append(name, info);
+      li.append(img, text, eye);
+      li.onclick = () => { selected = selected === l.id ? null : l.id; renderLayers(); renderLayerBox(); outlines(); };
+      return li;
+    }));
+  }
+  function renderSceneBox() {
+    $('peTitle').value = scene.title || '';
+    $('peW').value = scene.size[0]; $('peH').value = scene.size[1];
+    $('peFrom').value = scene.camera.from; $('peFromVal').textContent = nl(scene.camera.from, 2);
+    $('peTo').value = scene.camera.to; $('peToVal').textContent = nl(scene.camera.to, 2);
+    $('peMs').value = scene.camera.ms; $('peMsVal').textContent = `${nl(scene.camera.ms / 1000)} s`;
+  }
+  function renderLayerBox() {
+    const l = selected && layerOf(selected);
+    $('peLayerBox').hidden = !l;
+    if (!l) return;
+    const [W, H] = scene.size;
+    $('peLayerTitle').textContent = `Laag “${l.id}”`;
+    if (document.activeElement !== $('peName')) $('peName').value = l.id;
+    $('peFactor').value = l.factor; $('peFactorVal').textContent = nl(l.factor, 2);
+    Object.assign($('peX'), { min: String(-W), max: String(W) }); $('peX').value = l.x; $('peXVal').textContent = String(round(l.x));
+    Object.assign($('peY'), { min: String(-H), max: String(H) }); $('peY').value = l.y; $('peYVal').textContent = String(round(l.y));
+    const pct = Math.round(100 * l.h / H);
+    $('peSize').value = String(pct); $('peSizeVal').textContent = `${pct}% van de hoogte`;
+    for (const [id, v] of [['peXn', l.x], ['peYn', l.y], ['peWn', l.w], ['peHn', l.h]]) if (document.activeElement !== $(id)) $(id).value = String(round(v, 1));
+    $('peCover').checked = !!l.cover;
+    const i = scene.layers.indexOf(l);
+    $('peUp').disabled = i === scene.layers.length - 1;
+    $('peDown').disabled = i === 0;
+  }
+  // the layers' outlines on the picture, the chosen one brighter (only shown with Randen on)
+  function outlines() {
+    const on = $('peOutlines').checked;
+    $('peStage').classList.toggle('pe-outlines', on);
+    for (const el of $('peWorld').querySelectorAll('.sp-plane')) el.classList.toggle('pe-chosen', el.dataset.id === `pe-${selected}`);
+  }
+
+  // ---------- Pictures added here ----------
+  const readImage = blob => new Promise((done, fail) => {
+    const url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => done({ img, url });
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('Dat bestand is geen plaatje dat de browser kan lezen.')); };
+    img.src = url;
+  });
+  // opaque all over? (its alpha looked at on a small copy)
+  function opaque(img) {
+    const c = document.createElement('canvas'), w = Math.min(256, img.naturalWidth), h = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
+    c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return false;
+    return true;
+  }
+  async function addPicture(file, into) {
+    const { img, url } = await readImage(file);
+    const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    await db.put('pictures', id, file);
+    urls.set(`local:${id}`, url);
+    const [W, H] = scene.size, h = H, w = Math.round(img.naturalWidth * H / img.naturalHeight);
+    if (into) {
+      Object.assign(into, { src: `local:${id}`, w: Math.round(into.h * img.naturalWidth / img.naturalHeight), cover: opaque(img) });
+    } else {
+      const base = (file.name || 'laag').replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'laag';
+      let name = base, n = 2;
+      while (layerOf(name)) name = `${base}-${n++}`;
+      scene.layers.push({ id: name, src: `local:${id}`, x: Math.round((W - w) / 2), y: 0, w, h, factor: 1, ...(opaque(img) ? { cover: true } : {}) });
+      selected = name;
+    }
+    changed(true);
+    toast(`Plaatje ${img.naturalWidth} × ${img.naturalHeight} toegevoegd.`);
+  }
+
+  // ---------- Saving: export, copy, import ----------
+  const blobToDataUrl = blob => new Promise(done => { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(blob); });
+  async function exported(withPictures) {
+    const pictures = {};
+    if (withPictures) {
+      for (const l of scene.layers) {
+        if (!l.src.startsWith('local:')) continue;
+        const blob = await db.get('pictures', l.src.slice(6));
+        if (blob) pictures[l.src.slice(6)] = await blobToDataUrl(blob);
+      }
+    }
+    return { format: 'sortia-scene-1', key, scene: clone(scene), ...(withPictures ? { pictures } : {}) };
+  }
+  // ---------- Shown on claude.ai (an artifact): its capabilities, when the page has them ----------
+  // downloads (Exporteren), db and assets (Naar Claude sturen: the scene in the artifact's db, at scenes/<key>, its new
+  // pictures as the artifact's assets, so Claude reads them itself). Elsewhere each is null and the page does without.
+  const claudeUse = name => (window.claude && typeof window.claude.use === 'function'
+    ? Promise.resolve(window.claude.use(name)).catch(() => null) : Promise.resolve(null));
+  const SENT = 'sortia.panorama.sent'; // (pictures already sent: local id -> asset id)
+  async function sendToClaude() {
+    const [store, files] = await Promise.all([claudeUse('db'), claudeUse('assets')]);
+    if (!store) return toast('Naar Claude sturen kan alleen in de versie op claude.ai. Gebruik hier Exporteren.');
+    const local = [...new Set(scene.layers.filter(l => l.src.startsWith('local:')).map(l => l.src.slice(6)))];
+    if (local.length && !files) return toast('Je eigen plaatjes kunnen vanaf hier niet mee. Gebruik Exporteren.');
+    let sent = {};
+    try { sent = JSON.parse(localStorage.getItem(SENT) || '{}'); } catch { sent = {}; }
+    toast('Bezig met versturen…');
+    try {
+      const assets = {};
+      for (const id of local) {
+        if (!sent[id]) {
+          const blob = await db.get('pictures', id);
+          if (!blob) continue;
+          sent[id] = (await files.upload(blob, { type: blob.type || 'image/png' })).id;
+          try { localStorage.setItem(SENT, JSON.stringify(sent)); } catch { /* (sent again next time) */ }
+        }
+        assets[id] = sent[id];
+      }
+      await store.doc(`scenes/${key}`).set({ format: 'sortia-scene-1', key, scene: clone(scene), assets, sentAt: new Date().toISOString() });
+      toast(`Verstuurd. Zeg in de chat tegen Claude: “Ik heb de scène ${key} gestuurd.”`);
+    } catch (e) {
+      toast(`Versturen lukte niet (${(e && (e.code || e.message)) || e}). Probeer het zo nog eens, of gebruik Exporteren.`);
+    }
+  }
+  async function exportFile() {
+    const data = await exported(true), text = JSON.stringify(data);
+    const saver = await claudeUse('downloads');
+    if (saver) {
+      try { await saver.save({ filename: `scene-${key}.json`, data: text }); toast(`scene-${key}.json bewaard. Geef het aan Claude.`); }
+      catch (e) { if (!e || e.code !== 'declined') toast(`Bewaren lukte niet (${(e && e.code) || e}). Gebruik Naar Claude sturen.`); }
+      return;
+    }
+    const blob = new Blob([text], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `scene-${key}.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast(`scene-${key}.json gemaakt. Geef het aan Claude, of zet het in de game met: node tests/install-scene.js scene-${key}.json`);
+  }
+  async function copySettings() {
+    const data = await exported(false);
+    const text = JSON.stringify(data, null, 1);
+    try { await navigator.clipboard.writeText(text); toast(scene.layers.some(l => l.src.startsWith('local:'))
+      ? 'Gekopieerd. Let op: nieuwe plaatjes zitten er niet in; gebruik daarvoor Exporteren.' : 'Gekopieerd. Plak het in de chat bij Claude.'); }
+    catch { await ask('Kopieer deze tekst:', { input: text, yes: 'Klaar' }); }
+  }
+  async function importFile(file) {
+    let data;
+    try { data = JSON.parse(await file.text()); } catch { return toast('Dat bestand is geen panorama-scène.'); }
+    if (!data || data.format !== 'sortia-scene-1' || !data.scene || !Array.isArray(data.scene.layers)) return toast('Dat bestand is geen panorama-scène (sortia-scene-1).');
+    for (const [id, url] of Object.entries(data.pictures || {})) {
+      const blob = await (await fetch(url)).blob();
+      await db.put('pictures', id, blob);
+      urls.delete(`local:${id}`);
+    }
+    await openScene(data.key || 'geimporteerd', data.scene);
+    changed(true);
+    toast('Geïmporteerd.');
+  }
+
+  // ---------- Scenes ----------
+  const blank = title => ({ title, size: [2172, 724], camera: { from: 0, to: 1, ms: 9000 }, layers: [] });
+  async function sceneList() {
+    const kept = await db.keys('scenes');
+    return [...new Set([...Object.keys(STORY_SCENES), ...kept])];
+  }
+  async function renderScenePicker() {
+    const sel = $('peScene'), list = await sceneList();
+    sel.replaceChildren(...list.map(k => { const o = document.createElement('option'); o.value = k; o.textContent = (STORY_SCENES[k] && STORY_SCENES[k].title) || k; return o; }));
+    sel.value = key;
+  }
+  async function openScene(k, given) {
+    play(false);
+    key = k;
+    scene = given ? clone(given) : (await db.get('scenes', k)) || clone(STORY_SCENES[k] || blank(k));
+    scene.camera = { from: 0, to: 1, ms: 9000, ...(scene.camera || {}) };
+    history = []; future = []; committed = JSON.stringify(scene); selected = null; t = 0;
+    localStorage.setItem('sortia.panorama.scene', k);
+    await renderScenePicker();
+    await build();
+    renderLayers(); renderSceneBox(); renderLayerBox(); showCheck();
+  }
+
+  function setDevice(id) {
+    device = DEVICES.find(d => d.id === id) || DEVICES[0];
+    $('peDevice').value = device.id;
+    localStorage.setItem('sortia.panorama.device', device.id);
+    fitStage();
+    if (pano) { pano.relayout(); show(); }
+  }
+
+  // A question in the page itself (a page shown inside another, as on claude.ai, may not be allowed confirm() or prompt()):
+  // resolves true / the text typed, or false / null
+  function ask(text, { input = null, yes = 'OK', danger = false } = {}) {
+    return new Promise(done => {
+      const box = $('peAsk'), field = $('peAskInput'), ok = $('peAskYes');
+      $('peAskText').textContent = text;
+      field.hidden = input === null; field.value = input || '';
+      ok.textContent = yes; ok.classList.toggle('pe-danger', danger);
+      box.hidden = false;
+      (input === null ? ok : field).focus();
+      const end = answer => { box.hidden = true; ok.onclick = $('peAskNo').onclick = field.onkeydown = null; done(answer); };
+      ok.onclick = () => end(input === null ? true : field.value);
+      $('peAskNo').onclick = () => end(input === null ? false : null);
+      field.onkeydown = e => { if (e.key === 'Enter') ok.click(); if (e.key === 'Escape') $('peAskNo').click(); };
+    });
+  }
+
+  let toastTimer = 0;
+  function toast(text) {
+    const el = $('peToast');
+    el.textContent = text; el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+  }
+
+  // ---------- Wiring ----------
+  function wire() {
+    $('peDevice').replaceChildren(...DEVICES.map(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = d.name; return o; }));
+    $('peDevice').onchange = e => setDevice(e.target.value);
+    $('peOutlines').onchange = outlines;
+    $('pePlay').onclick = () => play(!playing);
+    $('peTime').oninput = e => { play(false); t = Number(e.target.value); show(); };
+    $('peScene').onchange = e => openScene(e.target.value);
+    $('peUndo').onclick = undo;
+    $('peRedo').onclick = redo;
+    addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea, select')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+      else if (e.key === ' ') { e.preventDefault(); play(!playing); }
+    });
+    // the menu
+    const menu = $('peMenuList');
+    const openMenu = on => { menu.hidden = !on; $('peMenu').setAttribute('aria-expanded', String(on)); };
+    $('peMenu').onclick = e => { e.stopPropagation(); openMenu(menu.hidden); };
+    addEventListener('click', e => { if (!e.target.closest('#peMenuList')) openMenu(false); });
+    menu.onclick = async e => {
+      const what = e.target.dataset.do;
+      if (!what) return;
+      openMenu(false);
+      if (what === 'export') exportFile();
+      else if (what === 'claude') sendToClaude();
+      else if (what === 'copy') copySettings();
+      else if (what === 'import') $('peImportFile').click();
+      else if (what === 'new') {
+        const name = ((await ask('Naam van de nieuwe scène (kleine letters, bijv. "bos"):', { input: '', yes: 'Maken' })) || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        if (!name) return;
+        if ((await sceneList()).includes(name)) return toast(`Er is al een scène “${name}”.`);
+        await openScene(name, blank(name));
+        db.put('scenes', name, clone(scene));
+        await renderScenePicker();
+      } else if (what === 'reset') {
+        if (!STORY_SCENES[key]) return toast('Deze scène zit nog niet in de game.');
+        if (!(await ask('Je wijzigingen aan deze scène weggooien en terug naar de versie in de game?', { yes: 'Weggooien', danger: true }))) return;
+        await db.del('scenes', key);
+        await openScene(key);
+      }
+    };
+    $('peImportFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); };
+    $('peAddFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addPicture(f).catch(err => toast(err.message)); };
+    $('peReplace').onchange = e => { const f = e.target.files[0], l = layerOf(selected); e.target.value = ''; if (f && l) addPicture(f, l).catch(err => toast(err.message)); };
+
+    // the scene's fields
+    $('peTitle').onchange = e => { scene.title = e.target.value.trim(); changed(false); };
+    $('peW').onchange = e => { scene.size[0] = Math.max(100, Math.round(Number(e.target.value) || scene.size[0])); changed(false); };
+    $('peH').onchange = e => { scene.size[1] = Math.max(100, Math.round(Number(e.target.value) || scene.size[1])); changed(false); };
+    const slide = (id, apply) => {
+      const el = $(id);
+      el.addEventListener('pointerdown', begin);
+      el.addEventListener('keydown', begin);
+      el.oninput = () => { begin(); apply(Number(el.value)); changed(false, { record: false }); };
+      el.onchange = end;
+    };
+    slide('peFrom', v => { scene.camera.from = v; });
+    slide('peTo', v => { scene.camera.to = v; });
+    slide('peMs', v => { scene.camera.ms = v; t = Math.min(t, v); });
+
+    // the chosen layer's fields
+    const withLayer = fn => v => { const l = layerOf(selected); if (l) fn(l, v); };
+    slide('peFactor', withLayer((l, v) => { l.factor = round(v, 2); }));
+    slide('peX', withLayer((l, v) => { l.x = v; }));
+    slide('peY', withLayer((l, v) => { l.y = v; }));
+    slide('peSize', withLayer((l, v) => { // (scaled about its middle, keeping its shape)
+      const h = Math.max(1, Math.round(scene.size[1] * v / 100)), w = Math.max(1, Math.round(l.w * h / l.h));
+      l.x = Math.round(l.x + (l.w - w) / 2); l.y = Math.round(l.y + (l.h - h) / 2); l.w = w; l.h = h;
+    }));
+    for (const [id, field] of [['peXn', 'x'], ['peYn', 'y'], ['peWn', 'w'], ['peHn', 'h']]) {
+      $(id).onchange = e => { const l = layerOf(selected), v = Number(e.target.value); if (!l || !Number.isFinite(v)) return; if ((field === 'w' || field === 'h') && v < 1) return; l[field] = v; changed(false); };
+    }
+    $('peName').onchange = e => {
+      const l = layerOf(selected), name = e.target.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (!l || !name || name === l.id) return;
+      if (layerOf(name)) { toast(`Er is al een laag “${name}”.`); e.target.value = l.id; return; }
+      l.id = name; selected = name; changed(true);
+    };
+    $('peCover').onchange = e => { const l = layerOf(selected); if (!l) return; if (e.target.checked) l.cover = true; else delete l.cover; changed(false); };
+    const move = d => { const l = layerOf(selected), i = scene.layers.indexOf(l), j = i + d; if (!l || j < 0 || j >= scene.layers.length) return; scene.layers.splice(i, 1); scene.layers.splice(j, 0, l); changed(true); };
+    $('peUp').onclick = () => move(1);
+    $('peDown').onclick = () => move(-1);
+    $('peFitH').onclick = () => { const l = layerOf(selected); if (!l) return; const H = scene.size[1], w = Math.round(l.w * H / l.h); l.x = Math.round(l.x + (l.w - w) / 2); l.y = 0; l.w = w; l.h = H; changed(false); };
+    $('peDelete').onclick = async () => {
+      const l = layerOf(selected);
+      if (!l || !(await ask(`Laag “${l.id}” verwijderen?`, { yes: 'Verwijderen', danger: true }))) return;
+      scene.layers.splice(scene.layers.indexOf(l), 1); selected = null; changed(true);
+    };
+
+    // dragging the chosen layer on the picture (world units: the stage's own scale and the panorama's)
+    let drag = null;
+    const dragEl = $('peDrag');
+    dragEl.addEventListener('pointerdown', e => {
+      const l = layerOf(selected);
+      if (!l) return toast('Kies eerst een laag in de lijst om hem te verschuiven.');
+      play(false); begin();
+      drag = { x0: e.clientX, y0: e.clientY, lx: l.x, ly: l.y, k: Number($('peStage').dataset.k) || 1 };
+      dragEl.setPointerCapture(e.pointerId);
+    });
+    dragEl.addEventListener('pointermove', e => {
+      const l = layerOf(selected);
+      if (!drag || !l) return;
+      const per = 1 / (drag.k * pano.scale);
+      l.x = Math.round(drag.lx + (e.clientX - drag.x0) * per);
+      l.y = Math.round(drag.ly + (e.clientY - drag.y0) * per);
+      changed(false, { record: false });
+    });
+    const stopDrag = () => { if (drag) { drag = null; end(); } };
+    dragEl.addEventListener('pointerup', stopDrag);
+    dragEl.addEventListener('pointercancel', stopDrag);
+
+    addEventListener('resize', () => { fitStage(); if (pano) { pano.relayout(); show(); } });
+  }
+
+  async function start() {
+    wire();
+    claudeUse('db').then(store => { $('peSend').hidden = !store; });
+    setDevice(localStorage.getItem('sortia.panorama.device') || 'phone');
+    const want = localStorage.getItem('sortia.panorama.scene');
+    await openScene(want && (STORY_SCENES[want] || (await db.keys('scenes')).includes(want)) ? want : 'dragon');
+  }
+  start();
+  // (for tests and the console)
+  return { get scene() { return scene; }, get key() { return key; }, check: () => check(), seek: ms => { t = ms; show(); }, exported, setDevice, openScene };
+})();

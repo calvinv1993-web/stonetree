@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1219">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="css/intro.css?v=ui565">
+  <link rel="stylesheet" href="css/panorama-editor.css?v=ui565">
+  <link rel="icon" type="image/png" sizes="32x32" href="sprites/ui/icon/icon-32.png?v=seal">
+  <link rel="apple-touch-icon" sizes="180x180" href="sprites/ui/icon/icon-180.png?v=seal">
+  <title>SORTIA Panorama-editor</title>
+</head>
+<body class="pe">
+  <!-- The panorama editor (js/panorama-editor.js): one scene of the opening, shown by the game's own panorama
+       (js/story-panorama.js) at the opening's own size, its layers and camera changed here. -->
+  <header class="pe-bar">
+    <strong class="pe-brand">Panorama-editor</strong>
+    <select id="peScene" aria-label="Scène"></select>
+    <div class="pe-actions">
+      <button id="peUndo" title="Ongedaan maken (Ctrl+Z)" aria-label="Ongedaan maken">↶</button>
+      <button id="peRedo" title="Opnieuw (Ctrl+Y)" aria-label="Opnieuw">↷</button>
+      <button id="peMenu" aria-haspopup="true" aria-expanded="false">Bewaren ▾</button>
+    </div>
+    <div id="peMenuList" class="pe-menu" hidden>
+      <button data-do="claude" id="peSend" hidden>Naar Claude sturen</button>
+      <button data-do="export">Exporteren (bestand)</button>
+      <button data-do="copy">Instellingen kopiëren (tekst)</button>
+      <button data-do="import">Importeren…</button>
+      <button data-do="new">Nieuwe scène…</button>
+      <button data-do="reset" class="pe-danger">Terug naar de versie in de game</button>
+    </div>
+    <input id="peImportFile" type="file" accept="application/json,.json" hidden>
+  </header>
+
+  <main class="pe-main">
+    <section class="pe-view" aria-label="Voorbeeld">
+      <div class="pe-viewbar">
+        <select id="peDevice" aria-label="Scherm"></select>
+        <label class="pe-check"><input id="peOutlines" type="checkbox"> Randen</label>
+        <label class="pe-check"><input id="peLoop" type="checkbox" checked> Herhalen</label>
+      </div>
+      <div id="peFit" class="pe-fit">
+        <div id="peStage" class="pe-stage"><div class="si-world" id="peWorld"></div><div id="peDrag" class="pe-drag"></div></div>
+      </div>
+      <div class="pe-play">
+        <button id="pePlay" class="pe-round" aria-label="Afspelen">▶</button>
+        <input id="peTime" type="range" min="0" max="1000" step="1" value="0" aria-label="Tijd">
+        <output id="peClock">0,0 s</output>
+      </div>
+      <div id="peCheck" class="pe-checks" aria-live="polite"></div>
+    </section>
+
+    <section class="pe-panel">
+      <details class="pe-box" id="peSceneBox">
+        <summary>Scène en camera</summary>
+        <label>Titel <input id="peTitle" maxlength="60"></label>
+        <div class="pe-two">
+          <label>Breedte <input id="peW" type="number" min="100" max="20000" step="1"></label>
+          <label>Hoogte <input id="peH" type="number" min="100" max="4000" step="1"></label>
+        </div>
+        <label>Camera begint <span class="pe-val" id="peFromVal"></span><input id="peFrom" type="range" min="0" max="1" step="0.01"></label>
+        <label>Camera eindigt <span class="pe-val" id="peToVal"></span><input id="peTo" type="range" min="0" max="1" step="0.01"></label>
+        <label>Duur <span class="pe-val" id="peMsVal"></span><input id="peMs" type="range" min="1000" max="30000" step="250"></label>
+        <p class="pe-hint">0 is de linkerkant van de scène, 1 de rechterkant. De camera gaat er in een gelijkmatig tempo overheen, net als in de game.</p>
+      </details>
+
+      <div class="pe-box">
+        <div class="pe-head">
+          <h2>Lagen</h2>
+          <label class="pe-add">+ Laag<input id="peAddFile" type="file" accept="image/png,image/webp,image/jpeg" hidden></label>
+        </div>
+        <p class="pe-hint">Bovenaan staat de voorste laag. Tik op een laag om hem aan te passen; sleep in het voorbeeld om hem te verschuiven.</p>
+        <ol id="peLayers" class="pe-layers"></ol>
+      </div>
+
+      <div class="pe-box" id="peLayerBox" hidden>
+        <div class="pe-head"><h2 id="peLayerTitle">Laag</h2></div>
+        <label>Naam <input id="peName" maxlength="40"></label>
+        <label>Diepte (tempo) <span class="pe-val" id="peFactorVal"></span>
+          <input id="peFactor" type="range" min="0" max="2" step="0.01"></label>
+        <p class="pe-hint">1 beweegt mee met de scène. Lager is verder weg (blijft achter), hoger is dichtbij (loopt voor).</p>
+        <label>Links–rechts (x) <span class="pe-val" id="peXVal"></span><input id="peX" type="range" step="1"></label>
+        <label>Omhoog–omlaag (y) <span class="pe-val" id="peYVal"></span><input id="peY" type="range" step="1"></label>
+        <label>Grootte <span class="pe-val" id="peSizeVal"></span><input id="peSize" type="range" min="10" max="300" step="1"></label>
+        <div class="pe-two">
+          <label>x <input id="peXn" type="number" step="1"></label>
+          <label>y <input id="peYn" type="number" step="1"></label>
+          <label>breedte <input id="peWn" type="number" step="1" min="1"></label>
+          <label>hoogte <input id="peHn" type="number" step="1" min="1"></label>
+        </div>
+        <label class="pe-check"><input id="peCover" type="checkbox"> Dekkend (het plaatje heeft geen doorzichtige delen)</label>
+        <div class="pe-row">
+          <button id="peUp" title="Naar voren">▲ Naar voren</button>
+          <button id="peDown" title="Naar achteren">▼ Naar achteren</button>
+        </div>
+        <div class="pe-row">
+          <label class="pe-btn">Ander plaatje<input id="peReplace" type="file" accept="image/png,image/webp,image/jpeg" hidden></label>
+          <button id="peFitH">Passend in hoogte</button>
+          <button id="peDelete" class="pe-danger">Verwijderen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="peToast" class="pe-toast" role="status" hidden></div>
+  <div id="peAsk" class="pe-ask" hidden>
+    <div class="pe-ask-box" role="dialog" aria-modal="true" aria-labelledby="peAskText">
+      <p id="peAskText"></p>
+      <input id="peAskInput" hidden>
+      <div class="pe-row"><button id="peAskNo">Annuleren</button><button id="peAskYes">OK</button></div>
+    </div>
+  </div>
+
+  <script src="sprites/versions.js?v=ui565"></script>
+  <script src="js/story-panorama.js?v=ui565"></script>
+  <script src="js/story-scenes.js?v=ui565"></script>
+  <script src="js/panorama-editor.js?v=ui565"></script>
+</body>
+</html>
