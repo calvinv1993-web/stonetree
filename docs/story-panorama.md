@@ -49,6 +49,8 @@ manifest: {
 
 - `at`: where the camera looks; `frame`: the part of the world the view must stay inside (the camera comes close enough
   for it to fill the screen); `looks`: other framings of the stop, for its beats.
+- `roam`: (optional, under 0.5) the part of the frame's width kept free for the camera's way: a screen as wide as the
+  frame comes that much closer (a scene laid out from its `anchor` sets it from its camera's way, at most 0.12).
 - `cut`: reached through black (the picture fades out, the camera and the scene change while black, the new one fades
   in). All of the opening's stops are.
 - `stage`: the stop's picture as one film shot at that width-to-height ratio, the same size at every stop that has it: as wide as

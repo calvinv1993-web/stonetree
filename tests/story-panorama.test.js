@@ -17,6 +17,7 @@ const SCREENS = [
   ['320 px', { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],
   ['tablet', { viewport: { width: 834, height: 1194 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],
   ['desktop', { viewport: { width: 1440, height: 900 } }],
+  ['16:9', { viewport: { width: 1920, height: 1080 } }],
 ];
 // what the old panorama was made of: none of it may be asked for any more
 const OLD = /story-(manifest|script|demo|emvori)\.js|sprites\/ui\/(proef|intro\/(layers|mist|snow)|story\/(opening|ama|demo|0[1-5]_|emvori\/(?!legends\/)))/;
@@ -90,6 +91,9 @@ let URL;
     const want = `far mid ${tall ? 'near-mobile' : 'near'}`;
     check(seen.every(v => v.on === want), `${name}: every scene its far, mid and ${tall ? 'near-mobile (held upright)' : 'near'}, nothing else (${[...new Set(seen.map(v => v.on))].join(' | ')})`);
     check(seen.every(v => v.full), `${name}: every scene the screen's whole width, from the wordmark to the words`);
+    // room for the camera's way on every screen (a screen as wide as the picture comes closer), at least 120 px
+    const ways = await page.evaluate(() => STORY_INTRO.script.stops.map((st, i) => { const c = Intro.panorama.stop(i); return Math.abs(c.looks.way.x - c.x) * Intro.panorama.scale * c.zoom; }));
+    check(ways.every(w => w >= 120), `${name}: every scene's camera travels at least 120 px (${ways.map(w => w.toFixed(0)).join(' ')})`);
     check(!errors.length, `${name}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
@@ -120,6 +124,20 @@ let URL;
     await context.close();
   }
 
+  // seen moving at once: within 3 s of a scene coming in, its mid and near have visibly moved, on a phone and at 16:9
+  for (const [name, device] of [['iPhone', SCREENS[0][1]], ['16:9', SCREENS[4][1]]]) {
+    const { context, page, errors } = await openStory(browser, device, '&autoplay');
+    await page.evaluate(() => Intro.go(1, true));
+    await page.waitForFunction(() => siTitle.textContent === 'De Schepping' && !sortiaIntro.classList.contains('moving'), null, { timeout: 15000 });
+    const at = () => page.evaluate(() => ['far', 'mid', 'near', 'near-mobile'].map(l => { const e = document.querySelector('[data-id="emvori-creation-' + l + '"]');
+      return e && e.style.display !== 'none' ? e.getBoundingClientRect().left : null; }));
+    const a = await at(); await page.waitForTimeout(3000); const b = await at();
+    const moved = a.map((v, i) => (v === null || b[i] === null ? 0 : Math.abs(b[i] - v)));
+    check(moved[1] >= 5 && Math.max(moved[2], moved[3]) >= 12, `seen moving at once, ${name}: in 3 s far, mid and near ${moved.map(m => m.toFixed(1)).join(' ')} px`);
+    check(!errors.length, `seen moving at once, ${name}: no errors (${errors.join(' | ')})`);
+    await context.close();
+  }
+
   // stop 1 to stop 2 through black: the picture fades out, the camera and the scene change only while it's black, the
   // next fades in; back the same way; at once with reduced motion; the words a line at a time
   for (const rm of ['no-preference', 'reduce']) {
@@ -129,7 +147,8 @@ let URL;
     const b = await page.evaluate(() => Intro.panorama.stop(1).x);
     await page.evaluate(() => {
       window.cutChanges = []; let x = Intro.panorama.camera.x;
-      new MutationObserver(() => { const next = Intro.panorama.camera.x; if (Math.abs(next - x) < 0.5) return; x = next; cutChanges.push({ x, veil: +getComputedStyle(document.querySelector('.si-veil')).opacity }); })
+      // (a jump of the camera to another scene: its slow drift may go on while the picture fades out)
+      new MutationObserver(() => { const next = Intro.panorama.camera.x, jump = Math.abs(next - x) > 50; x = next; if (!jump) return; cutChanges.push({ x, veil: +getComputedStyle(document.querySelector('.si-veil')).opacity }); })
         .observe(document.querySelector('.sp-main'), { attributes: true, attributeFilter: ['style'] });
     });
     const watch = async () => {

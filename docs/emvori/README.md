@@ -12,9 +12,11 @@ intro take over. With reduced motion each scene is a still picture and waits for
   Het Ontwaken, Het Tijdperk der Legenden and Jouw reis op Kelvressa, 16, 54, 32, 41, 43, 28 and 26 s with the cut into
   each (ChatGPT's timing). Each has three planes at the artist's paces, far 0.25, mid 0.65, near 1.5, registered on one
   canvas: they lie as painted with the view in the middle of the scene (`anchor: 0.5`) and each moves its pace of the
-  camera's way from there; the camera drifts from 0.43 to 0.57 of the scene's width over the scene (a phone ±117 units,
-  where ChatGPT checked ±24, so the depth shows: the owner saw no movement at ±33; a computer as far as its wider view
-  allows, about ±83). Upright, the picture fades into the ground only in its last 7%, so the foreground, which moves
+  camera's way from there; the camera drifts from 0.4 to 0.6 of the scene's width over the scene (a phone ±167 units,
+  where ChatGPT checked ±24, so the depth shows: the owner saw no movement at ±33). A screen as wide as the picture (16:9
+  is) would leave the camera no room at all, so such a screen comes closer until 12% of the width is free to travel
+  (the stop's `roam`: 16:9 about 14% closer, 1440 x 900 about 2%). The camera sets off and slows in at most 1.2 s, so it
+  is seen moving at once (within 3 s on an iPhone mid about 6 px and near 13 px, at 16:9 more). Upright, the picture fades into the ground only in its last 7%, so the foreground, which moves
   most, stays in sight. Near is composed apart for a phone held upright
   (`near-mobile`, `screen: 'tall'`). The scenes fill the whole screen (`format: 'full'`); the canon's Dutch words are told
   a line at a time (`say: 'line'`), on a wide screen at the bottom left, upright under the picture, which ends above the

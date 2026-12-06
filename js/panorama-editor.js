@@ -141,7 +141,7 @@ const PanoramaEditor = (() => {
   function camAt(ms) {
     const c0 = pano.stop(0), c1 = (c0.looks && c0.looks.way) || c0, dur = scene.camera.ms;
     if (c1 === c0 || !(dur > 0)) return c0;
-    return StoryPanorama.lerpCam(c0, c1, StoryPanorama.EASE.steady(Math.max(0, Math.min(1, (ms - STORY_CAMERA_WAIT) / dur))));
+    return StoryPanorama.lerpCam(c0, c1, StoryPanorama.EASE.steady(Math.max(0, Math.min(1, (ms - STORY_CAMERA_WAIT) / dur)), dur));
   }
   const length = () => (built ? storySceneLength(built.stop) : scene.camera.ms);
   // the words told by time t, as the game tells them (its beats)
@@ -193,7 +193,7 @@ const PanoramaEditor = (() => {
     if (Math.abs(span) < 1e-6) return 0;
     const f = (cam.x - c0.x) / span;
     let lo = 0, hi = 1;
-    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (StoryPanorama.EASE.steady(mid) < f) lo = mid; else hi = mid; }
+    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (StoryPanorama.EASE.steady(mid, scene.camera.ms) < f) lo = mid; else hi = mid; }
     return STORY_CAMERA_WAIT + lo * scene.camera.ms;
   }
   function check() {

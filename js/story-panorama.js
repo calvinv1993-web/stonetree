@@ -66,7 +66,10 @@ const StoryPanorama = (() => {
     const [W, H] = m.world, s0 = colH / m.view;
     return stops.map(st => {
       const [fx, fy, fw, fh] = st.frame || [0, 0, W, H];
-      const zoom = Math.max(st.zoom > 0 ? st.zoom : 1, st.frame ? Math.max(colW / (s0 * fw), colH / (s0 * fh)) : 0);
+      // (roam: the part of the frame's width the camera travels, kept free: a screen as wide as the picture comes that
+      // much closer, so its camera has room to move)
+      const roam = st.frame && st.roam > 0 && st.roam < 0.5 ? colW / (s0 * fw * (1 - st.roam)) : 0;
+      const zoom = Math.max(st.zoom > 0 ? st.zoom : 1, st.frame ? Math.max(colW / (s0 * fw), colH / (s0 * fh)) : 0, roam);
       const at = st.at || [fx + fw / 2, fy + fh / 2];
       const held = (x, y) => {
         const hw = colW / (2 * s0 * zoom), hh = colH / (2 * s0 * zoom);
@@ -86,7 +89,8 @@ const StoryPanorama = (() => {
   const EASE = {
     easeInOut: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
     smooth: t => t * t * (3 - 2 * t),
-    steady: t => { const r = 0.2, v = 1 / (1 - r); return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2); },
+    // (steady over ms: its setting off and slowing at most 1.2 s each, so a long, slow travel is seen moving at once)
+    steady: (t, ms) => { const r = ms > 0 ? Math.min(0.2, 1200 / ms) : 0.2, v = 1 / (1 - r); return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2); },
   };
   // A plane made for one shape of screen only (screen: 'tall', a phone held upright, or 'wide'): shown on that shape
   // only, as an artist's foreground composed for each (EMVORI's Age of Legends: near and near-mobile)
@@ -248,7 +252,7 @@ const StoryPanorama = (() => {
     // stop's own, over ms; ease 'smooth' softer, 'steady' an even pace) and end (the camera at once at the framing to)
     function cue(name, to, ms, ease) {
       const c = cams[clamp(state, 0, cams.length - 1)], t = to ? c.looks && c.looks[to] : c;
-      if (name === 'look' && t) return glide(t, still() ? 0 : ms || 2000, ease === 'smooth' ? smooth : ease === 'steady' ? steady : easeInOut);
+      if (name === 'look' && t) return glide(t, still() ? 0 : ms || 2000, ease === 'smooth' ? smooth : ease === 'steady' ? u => steady(u, ms) : easeInOut);
       if (name === 'end' && t) { halt(); place(t); }
       return Promise.resolve(true);
     }

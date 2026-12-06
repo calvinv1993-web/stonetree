@@ -43,7 +43,7 @@ const STORY_SCENES = {
   flame: {
     title: 'De Eeuwige Vlam',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 10000 },
+    camera: { from: 0.4, to: 0.6, ms: 10000 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -60,7 +60,7 @@ const STORY_SCENES = {
   creation: {
     title: 'De Schepping',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 51900 },
+    camera: { from: 0.4, to: 0.6, ms: 51900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -80,7 +80,7 @@ const STORY_SCENES = {
   golden: {
     title: 'De Gouden Eeuw',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 29900 },
+    camera: { from: 0.4, to: 0.6, ms: 29900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -98,7 +98,7 @@ const STORY_SCENES = {
   stolen: {
     title: 'De Gestolen Kracht',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 38900 },
+    camera: { from: 0.4, to: 0.6, ms: 38900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -116,7 +116,7 @@ const STORY_SCENES = {
   awakening: {
     title: 'Het Ontwaken',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 40900 },
+    camera: { from: 0.4, to: 0.6, ms: 40900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -136,7 +136,7 @@ const STORY_SCENES = {
   legends: {
     title: 'Het Tijdperk der Legenden',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 25900 },
+    camera: { from: 0.4, to: 0.6, ms: 25900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -156,7 +156,7 @@ const STORY_SCENES = {
   kelvressa: {
     title: 'Jouw reis op Kelvressa',
     size: [1672, 941],
-    camera: { from: 0.43, to: 0.57, ms: 23900 },
+    camera: { from: 0.4, to: 0.6, ms: 23900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -254,7 +254,10 @@ function storyScene(scene, at, { idPrefix = 'scene', z = 10, stage } = {}) {
   const shape = format === 'full' ? { full: true } : format ? { stage: format } : {};
   const stop = drawn
     ? { title: scene.title, cut: true, at: [xAt(cam.from || 0), H / 2], frame: [at, 0, W, H], ...shape, text: '', canvas: scene.canvas, beats }
-    : { title: scene.title, cut: true, at: [xAt(cam.from), H / 2], looks: { way: [xAt(cam.to), H / 2] }, frame: [at, 0, W, H], ...shape, text: '', beats };
+    : { title: scene.title, cut: true, at: [xAt(cam.from), H / 2], looks: { way: [xAt(cam.to), H / 2] }, frame: [at, 0, W, H], ...shape, text: '', beats,
+      // (a scene laid out from its middle keeps room for its camera's way, up to 12% of its width: a screen as wide as it
+      // comes that much closer, at most about 14%, and its camera travels at least that far)
+      ...(Number.isFinite(scene.anchor) ? { roam: Math.min(0.12, Math.abs(cam.to - cam.from)) } : {}) };
   return { planes, stop };
 }
 // how far a scene's planes reach, world units from its left end: [left, right] (layers may reach past its ends)
