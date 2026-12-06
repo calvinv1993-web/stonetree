@@ -20,6 +20,8 @@ The Eternal Flame has a v3 landscape proof in [01-eternal-flame/](01-eternal-fla
 
 The 1272 × 941 review camera starts at x = 200 on the shared canvas. A local composite stayed opaque throughout test positions −100, 0 and +100 using provisional speeds 0.25 / 0.65 / 1.50. The desktop foreground disappeared in the 434 × 941 portrait preview. The mobile foreground variant places visible smoke at the lower edges of that frame. Use a start x of 619 and a preview range of ±24 px. The flame reads at −24, 0 and +24 px and the composite stays opaque. This is a local crop test at draft resolution. Final device-resolution assets, inter-scene seam checks and the remaining artwork are pending.
 
+The Creation scene has a [reference plate](02-creation/plate-draft-v1.png) at 1672 × 941. Its white-gold river carries the visual transition from the Eternal Flame. The artwork suggests an obscured presence without establishing an approved primordial design. Its separate layers and device-specific framing still need to be produced.
+
 ### Proposed 240-second timing
 
 | # | Scene | Begins | Duration |
