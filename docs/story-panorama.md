@@ -35,6 +35,8 @@ manifest: {
   its order in its depth.
 - `cover`: `true` when the picture is opaque all over (or `[x, y, w, h]`, or a list of those, for the opaque parts). The
   gap check (`Intro.panorama.gaps()`) needs it to know where the screen would show nothing.
+- `screen`: `'tall'` or `'wide'` (optional): the plane is shown only on that shape of screen (a phone held upright is
+  tall), as an artist's foreground composed for each.
 - `depth: { factor, anchor, edge }`: the plane keeps `factor` of the camera's pace, placed as painted with the camera on
   `anchor` (world x): `x = anchor + (camera - anchor) * factor`. With `edge: true` the anchor is the view's left edge,
   as a package that gives `x = start - camera * factor` (the golden dragon). Not with reduced motion.
@@ -67,7 +69,9 @@ manifest: {
 A scene with layers that each keep their own pace with the camera (the golden dragon) is plain data in `STORY_SCENES`
 (`js/story-scenes.js`: title, size, camera `{ from, to, ms }`, format (a film shot's width to its height, or 'full'),
 text `[{ at, text }]` (each line told at its time, after the ones before), layers `{ id, src, x, y, w, h, factor, cover }`,
-back to front). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
+back to front, each optionally for one `screen`), optionally `anchor` (where the layers lie as painted with the view's
+middle there, 0 to 1 across the scene, instead of with the view's left edge on the scene's left end) and `say: 'line'`
+(each line of words in place of the one before: a beat with `clear`). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
 `js/story-intro.js` builds its first stop with it.
 
 `panorama.html` (`js/panorama-editor.js`, `css/panorama-editor.css`) shows a scene with the same function on the same

@@ -21,7 +21,7 @@ const shots = process.argv[2];
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 const SCREENS = [['320', phone(320, 568)], ['375', phone(375, 667)], ['390', phone(390, 844)], ['430', phone(430, 932)],
   ['tablet', phone(820, 1180)], ['desktop', { viewport: { width: 1440, height: 900 } }]];
-const STOPS = ['De gouden draak', 'De eerste vuurstoot', 'Boven de brandende stad'];
+const STOPS = ['De Eeuwige Vlam', 'De Schepping', 'De Gouden Eeuw', 'De Gestolen Kracht', 'Het Ontwaken', 'Het Tijdperk der Legenden', 'Jouw reis op Kelvressa'];
 let failed = 0, passed = 0;
 const check = (ok, what) => { if (ok) passed++; else { failed++; console.log(`  FAIL ${what}`); } };
 
@@ -85,7 +85,7 @@ const fits = page => page.evaluate(() => {
     check(await page.evaluate(() => { const a = JSON.parse(localStorage.getItem('tilequest.account')); return a.name === 'Lickii tester' && a.characters.join() === 'Lickii tester' && !/secret12/.test(localStorage.getItem('tilequest.account')); }),
       `${name}: the account is kept, with its character, its password only as a hash`);
 
-    // the opening: the golden dragon, then the first fire, each its own picture; Continue and back, a sideways swipe and
+    // the opening: its seven scenes, each its own picture; Continue and back, a sideways swipe and
     // the arrow keys go through them; nothing past the sides, the way on in sight (a short screen may scroll up and down to it)
     const title = async () => { await page.waitForFunction(() => !sortiaIntro.classList.contains('moving'), null, { timeout: 5000 }).catch(() => {}); return page.evaluate(() => siTitle.textContent); };
     const shown = () => page.evaluate(() => ({ art: siTitle.textContent,

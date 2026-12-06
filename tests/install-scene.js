@@ -41,6 +41,8 @@ function problems(data) {
   } else if (![c.from, c.to, c.ms].every(num) || c.ms <= 0) out.push('camera must be { from, to, ms }');
   if (s.format !== undefined && s.format !== 'full' && !(num(s.format) && s.format >= 0.5 && s.format <= 5)) out.push(`format must be a number (the picture's width to its height) or 'full'`);
   if (s.text !== undefined && (!Array.isArray(s.text) || !s.text.every(l => l && typeof l.text === 'string' && num(l.at) && l.at >= 0))) out.push('text must be lines { at, text }, at in ms from 0');
+  if (s.anchor !== undefined && !(num(s.anchor) && s.anchor >= 0 && s.anchor <= 1)) out.push('anchor must be a number from 0 to 1');
+  if (s.say !== undefined && s.say !== 'line') out.push(`say can only be 'line'`);
   if (s.canvas !== undefined) return Array.isArray(s.layers) && !s.layers.length ? out : out.concat('a drawn scene has no layers');
   if (!Array.isArray(s.layers) || !s.layers.length) return out.concat('the scene has no layers');
   const ids = new Set();
@@ -49,6 +51,7 @@ function problems(data) {
     if (!l || typeof l.id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9 _-]*$/.test(l.id)) { out.push(`${who}: its name may hold only letters, digits, spaces, - and _`); continue; }
     if (ids.has(l.id)) out.push(`${who}: two layers have this name`);
     ids.add(l.id);
+    if (l.screen !== undefined && l.screen !== 'tall' && l.screen !== 'wide') out.push(`${who}: screen must be 'tall' or 'wide'`);
     if (![l.x, l.y, l.w, l.h, l.factor].every(num) || l.w <= 0 || l.h <= 0 || l.factor < 0) out.push(`${who}: x, y, w, h and factor must be numbers (w, h above 0)`);
     if (typeof l.src !== 'string') { out.push(`${who}: its picture is missing`); continue; }
     if (l.src.startsWith('local:')) {
@@ -85,14 +88,16 @@ function sceneText(scenes, opening) {
     if (s.canvas !== undefined) {
       lines.push(`    camera: { from: ${round(c.from)} },`, `    canvas: ${q(s.canvas)}, picture: ${q(s.picture)}, ms: ${Math.round(s.ms)}, hold: ${Math.round(s.hold)},`);
     } else lines.push(`    camera: { from: ${round(c.from)}, to: ${round(c.to)}, ms: ${Math.round(c.ms)} },`);
+    if (s.anchor !== undefined) lines.push(`    anchor: ${round(s.anchor)},`);
     if (s.format !== undefined) lines.push(`    format: ${s.format === 'full' ? q('full') : round(s.format)},`);
+    if (s.say !== undefined) lines.push(`    say: ${q(s.say)},`);
     const said = (s.text || []).filter(l => l.text.trim());
     if (said.length) lines.push('    text: [', ...said.map(l => `      { at: ${Math.round(l.at)}, text: ${q(l.text.trim()).replace(/\n/g, '\\n')} },`), '    ],');
     if (!s.layers.length) { lines.push('    layers: [],', '  },'); continue; }
     lines.push('    layers: [');
     for (const l of s.layers) {
       lines.push(`      { id: ${q(l.id)}, src: ${q(l.src)}, x: ${round(l.x)}, y: ${round(l.y)}, w: ${round(l.w)}, h: ${round(l.h)}, factor: ${round(l.factor)}`
-        + `${l.cover ? ', cover: true' : ''}${l.hidden ? ', hidden: true' : ''} },`);
+        + `${l.cover ? ', cover: true' : ''}${l.screen ? `, screen: ${q(l.screen)}` : ''}${l.hidden ? ', hidden: true' : ''} },`);
     }
     lines.push('    ],', '  },');
   }
@@ -128,7 +133,8 @@ function install(files, { dry = false } = {}) {
     scenes[data.key] = { title: scene.title, size: scene.size,
       camera: drawn ? { from: scene.camera.from } : scene.camera,
       ...(drawn ? { canvas: scene.canvas, picture: scene.picture, ms: scene.ms, hold: scene.hold } : {}),
-      ...(scene.format !== undefined ? { format: scene.format } : {}), ...(scene.text ? { text: scene.text } : {}), layers: scene.layers };
+      ...(scene.anchor !== undefined ? { anchor: scene.anchor } : {}), ...(scene.format !== undefined ? { format: scene.format } : {}),
+      ...(scene.say !== undefined ? { say: scene.say } : {}), ...(scene.text ? { text: scene.text } : {}), layers: scene.layers };
   }
   // (the order: only scenes the game has, each once)
   let dropped = [];

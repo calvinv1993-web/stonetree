@@ -112,19 +112,21 @@ const planeLeft = (page, id) => page.evaluate(id => {
 
     // the opening: all its scenes listed in order; the fire opened from it, drawn by its own renderer, its layers not
     // offered; moved first, and the order sent with an export
-    check((await page.locator('#peOpening .pe-op-name').allInnerTexts()).join('|') === 'De gouden draak|De eerste vuurstoot|Boven de brandende stad', `${name}: the opening's three scenes in order`);
+    const OPENING = 'De Eeuwige Vlam|De Schepping|De Gouden Eeuw|De Gestolen Kracht|Het Ontwaken|Het Tijdperk der Legenden|Jouw reis op Kelvressa';
+    const rows = (await page.locator('#peOpening .pe-op-name').allInnerTexts()).join('|');
+    check(rows === `${OPENING}|De gouden draak|De eerste vuurstoot|Boven de brandende stad`, `${name}: the opening's seven scenes in order, the three left out after them (${rows})`);
     await page.locator('#peOpening .pe-op-name', { hasText: 'vuurstoot' }).click();
     await page.waitForFunction(() => PanoramaEditor.key === 'fire', null, { timeout: 10000 });
     await page.waitForFunction(() => { const c = document.querySelector('#peWorld canvas.si-canvas'); return c && c.width > 0; }, null, { timeout: 15000 });
     check(await page.locator('#peLayersBox').isHidden() && await page.locator('#peDrawnNote').isVisible(), `${name}: a drawn scene shows no layers, says why`);
-    await page.locator('#peOpening .pe-op', { hasText: 'vuurstoot' }).getByRole('button', { name: 'Eerder' }).click();
+    await page.locator('#peOpening .pe-op', { hasText: 'De Schepping' }).getByRole('button', { name: 'Eerder' }).click();
     await page.waitForTimeout(200);
     const out2 = await page.evaluate(() => PanoramaEditor.exported(false));
-    check(JSON.stringify(out2.opening) === JSON.stringify(['fire', 'dragon', 'city']) && out2.scene.canvas === 'EmvoriStop02', `${name}: the order changed and exported (${JSON.stringify(out2.opening)})`);
+    check(JSON.stringify(out2.opening.slice(0, 3)) === JSON.stringify(['creation', 'flame', 'golden']) && out2.opening.length === 7 && out2.scene.canvas === 'EmvoriStop02', `${name}: the order changed and exported (${JSON.stringify(out2.opening)})`);
     const told2 = await page.evaluate(() => storyOpening(['fire', 'dragon', 'city'], { idPrefix: 'x', stage: 1.5 }).script.stops.map(s => s.title).join('|'));
     check(told2 === 'De eerste vuurstoot|De gouden draak|Boven de brandende stad', `${name}: the game tells the scenes in that order (${told2})`);
-    await page.locator('#peOpening .pe-op', { hasText: 'vuurstoot' }).getByRole('button', { name: 'Later' }).click();
-    await page.locator('#peOpening .pe-op-name', { hasText: 'gouden' }).click();
+    await page.locator('#peOpening .pe-op', { hasText: 'De Schepping' }).getByRole('button', { name: 'Later' }).click();
+    await page.locator('#peOpening .pe-op-name', { hasText: 'De gouden draak' }).click();
     await page.waitForFunction(() => PanoramaEditor.key === 'dragon', null, { timeout: 10000 });
 
     // back to the version in the game

@@ -82,6 +82,19 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 /* a stop with full (game-ui.js Intro stage): its picture the whole screen, on a computer too, its words over its foot */
 .si-col.si-full { width: 100%; }
 .si-col.si-full .si-content { width: min(100%, 720px); justify-self: center; }
+/* (a full scene told a line at a time, EMVORI's: the words low, room for three lines, so the picture's people stay clear;
+   on a wide screen at its left, as most of its scenes keep their middle for the travellers) */
+.si-col.si-full .si-copy { min-block-size: 4.7em; }
+.si-col.si-full .si-shade { background: linear-gradient(180deg, transparent 64%, #0b12195e 74%, #0b1219ee 88%, var(--si-ground) 100%); }
+@media (max-aspect-ratio: 5/4) { /* (upright: the picture ends above the foot and fades into the ground, the words under its people) */
+  .si-col.si-full .si-world { bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+  .si-col.si-full .si-shade { background: linear-gradient(180deg, transparent 70%, #0b12197a 80%, var(--si-ground) 92%); }
+}
+@media (min-aspect-ratio: 5/4) {
+  .si-col.si-full .si-content { justify-self: start; width: min(100%, 540px); margin-left: 4vw; }
+  .si-col.si-full .si-shade { background: linear-gradient(180deg, transparent 70%, #0b12198a 86%, #0b1219ee 100%),
+    radial-gradient(ellipse 52% 46% at 0% 100%, #0b1219e0, transparent); }
+}
 .si-col.si-stage { width: 100%; grid-template-rows: auto 1fr auto auto 1fr; justify-items: center; }
 .si-stage .si-head { grid-row: 1; width: 100%; }
 .si-stage .si-world { position: relative; inset: auto; grid-row: 3; width: var(--si-pic-w); height: var(--si-pic-h); }

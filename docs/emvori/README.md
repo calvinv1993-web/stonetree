@@ -1,10 +1,24 @@
 # EMVORI: SORTIA's opening
 
-A new character's story is EMVORI's opening: three stops, each reached through black, then Choose Your Path (offline,
-without a name yet, Sister Ama first asks it). The stops are in `js/story-intro.js` (`STORY_INTRO`), told by `Intro` in
-`js/game-ui.js` on the panorama of `js/story-panorama.js` (`docs/story-panorama.md`). Played by itself it takes about
-28 s from the gate to the path; Continue, back, a sideways swipe, the arrow keys and Skip intro take over. With reduced
-motion each stop is a still picture and waits for Continue.
+A new character's story is EMVORI's opening, *The Age of Legends*: seven scenes, each reached through black, then Choose
+Your Path (offline, without a name yet, Sister Ama first asks it). The scenes are `STORY_OPENING` in
+`js/story-scenes.js`, told by `Intro` in `js/game-ui.js` on the panorama of `js/story-panorama.js`
+(`docs/story-panorama.md`). Played by itself it takes 240 s; Continue, back, a sideways swipe, the arrow keys and Skip
+intro take over. With reduced motion each scene is a still picture and waits for Continue.
+
+- **The Age of Legends** (ChatGPT's delivery `art/inbox/2026-12-06-intro-panorama-for-sortia` on the branch
+  `art/chatgpt`: the canon, `Master_Bible_v1.md`, its notes and the source PNGs, 1672 x 941; here as WebP, 4.6 MB for all
+  28, in `sprites/ui/story/emvori/legends/<scene>/`): De Eeuwige Vlam, De Schepping, De Gouden Eeuw, De Gestolen Kracht,
+  Het Ontwaken, Het Tijdperk der Legenden and Jouw reis op Kelvressa, 16, 54, 32, 41, 43, 28 and 26 s with the cut into
+  each (ChatGPT's timing). Each has three planes at the artist's paces, far 0.25, mid 0.65, near 1.5, registered on one
+  canvas: they lie as painted with the view in the middle of the scene (`anchor: 0.5`) and each moves its pace of the
+  camera's way from there; the camera drifts from 0.48 to 0.52 of the scene's width over the scene (a phone ±33 units,
+  where ChatGPT checked ±24; a computer as far as its wider view allows). Near is composed apart for a phone held upright
+  (`near-mobile`, `screen: 'tall'`). The scenes fill the whole screen (`format: 'full'`); the canon's Dutch words are told
+  a line at a time (`say: 'line'`), on a wide screen at the bottom left, upright under the picture, which ends above the
+  words and fades into the ground, so the travellers of scenes 6 and 7 stay clear. Checked on four screens
+  (`tests/story-panorama.test.js`). The golden dragon, the fire and the burning city below, the opening before it, are
+  still in `STORY_SCENES` (left out of the opening in the panorama editor; tick them to bring them back).
 
 - **The golden dragon** (`docs/emvori/dragon`: the owner's package, its README and `reference.png`; the three PNGs in
   `sprites/ui/story/emvori/dragon`, as delivered): the opening's first stop, a scene of its own. Far (sky, clouds, mountains, opaque, from -200, 0.9), mid (the town, the dragon, the father and son on the roof,

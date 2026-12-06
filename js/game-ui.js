@@ -2856,7 +2856,8 @@ const Intro = (() => {
   // (a travel, the camera's slow way across the picture, is no framing the words need: the camera stays where it set off).
   let told = null; // { stop, n, timer, resume, look, done }
   const beatsOf = i => stops()[i] && stops()[i].beats || null;
-  const toldText = i => beatsOf(i).slice(0, told && told.stop === i ? told.n : 1).map(b => b.text).join('');
+  // (the words told so far; a beat with clear starts them afresh: a scene told a line at a time)
+  const toldText = i => { const b = beatsOf(i).slice(0, told && told.stop === i ? told.n : 1); let k = b.length - 1; while (k > 0 && !b[k].clear) k--; return b.slice(Math.max(0, k)).map(x => x.text).join(''); };
   const readMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
   function tellStop() { if (told) clearTimeout(told.timer); }
   function tell(i, resume) {

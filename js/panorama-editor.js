@@ -147,7 +147,7 @@ const PanoramaEditor = (() => {
   // the words told by time t, as the game tells them (its beats)
   function wordsAt(ms) {
     let when = 0, text = '';
-    for (const b of built.stop.beats) { when += b.wait || 0; if (when <= ms) text += b.text; }
+    for (const b of built.stop.beats) { when += b.wait || 0; if (when <= ms) text = b.clear ? b.text : text + b.text; }
     return text;
   }
   function show() {

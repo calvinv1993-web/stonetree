@@ -52,6 +52,7 @@ const StoryPanorama = (() => {
         if (!p.src) out.push(`${where}: src is missing`);
         if (![p.x, p.y, p.w, p.h].every(Number.isFinite) || !(p.w > 0) || !(p.h > 0)) out.push(`${where}: x, y, w and h must be numbers, w and h above 0`);
         if (p.depth && !(p.depth.factor > 0 && Number.isFinite(p.depth.anchor))) out.push(`${where}: depth needs a factor above 0 and an anchor`);
+        if (p.screen && p.screen !== 'tall' && p.screen !== 'wide') out.push(`${where}: screen must be 'tall' or 'wide'`);
       });
     }
     return out;
@@ -87,8 +88,11 @@ const StoryPanorama = (() => {
     smooth: t => t * t * (3 - 2 * t),
     steady: t => { const r = 0.2, v = 1 / (1 - r); return t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) * (1 - t) / (2 * r) : v * (t - r / 2); },
   };
+  // A plane made for one shape of screen only (screen: 'tall', a phone held upright, or 'wide'): shown on that shape
+  // only, as an artist's foreground composed for each (EMVORI's Age of Legends: near and near-mobile)
+  const fits = (p, w, h) => !p.screen || (p.screen === 'tall') === (h > w);
   // The planes a depth needs to show around a frame (a margin of a quarter frame, so a move never starts on a blank)
-  const planesIn = (layer, r) => (layer.planes || []).filter(p => hit({ x: p.x, y: p.y, w: p.w, h: p.h }, grow(r, r.w / 4)));
+  const planesIn = (layer, r) => (layer.planes || []).filter(p => fits(p, r.w, r.h) && hit({ x: p.x, y: p.y, w: p.w, h: p.h }, grow(r, r.w / 4)));
 
   // The pictures to fetch ahead for the first stops, without a page laid out yet (the gate loads these while it waits)
   function pictures(m, stops, upTo = 1) {
@@ -108,7 +112,7 @@ const StoryPanorama = (() => {
   // bare, with the camera that sees them.
   function gaps(m, stops, colW, colH) {
     const cams = stopCams(m, stops, colW, colH), s0 = colH / m.view, covers = [];
-    for (const depth of DEPTHS) for (const p of (m.layers[depth] && m.layers[depth].planes) || []) covers.push(...coverRects(p));
+    for (const depth of DEPTHS) for (const p of (m.layers[depth] && m.layers[depth].planes) || []) if (fits(p, colW, colH)) covers.push(...coverRects(p));
     const samples = cams.flatMap(c => framings(c).flatMap(f => Array.from({ length: 17 }, (_, k) => lerpCam(c, f, k / 16))));
     const out = [], N = 24;
     for (const cam of samples) {
@@ -212,7 +216,7 @@ const StoryPanorama = (() => {
         // only the planes in or near the view are drawn at all (a phone keeps nothing in memory for the others)
         const near = grow({ x: cam.x - colW / 2 / s, y: cam.y - colH / 2 / s, w: colW / s, h: colH / s }, colW / s / 2);
         for (const p of L.planes) {
-          const on = hit({ x: p.def.x - 8, y: p.def.y - 8, w: p.def.w + 16, h: p.def.h + 16 }, near);
+          const on = fits(p.def, colW, colH) && hit({ x: p.def.x - 8, y: p.def.y - 8, w: p.def.w + 16, h: p.def.h + 16 }, near);
           if (on !== p.shown) { p.shown = on; p.el.style.display = on ? '' : 'none'; }
           if (p.def.depth && on) p.el.style.translate = `${(still() ? 0 : depthShift(p.def.depth, cam, colW / 2 / s)) * s0 * lz}px 0px`;
         }

@@ -14,6 +14,7 @@
 //             opening's own), the words under it; or 'full', the picture filling the whole screen, the words over its foot
 //   text      the words (optional): [{ at, text }], each line told at `at` ms after the scene comes in, after the lines
 //             before it (the camera sets off at 250 ms)
+//   say       (optional) 'line': each line told in place of the one before (a narration), not added after it
 //   canvas    (a scene drawn by a renderer of its own, as the fire and the city: flames, embers, smoke, a flying dragon)
 //             the renderer's name on window (js/story-fire.js, js/story-city.js), drawn on a canvas over `picture` (its
 //             approved still, shown while it loads); such a scene has no layers to move here, only its words and times:
@@ -28,7 +29,151 @@
 //     factor    its pace with the camera: 1 moves with the scene, below 1 lags behind (far away), above 1 runs ahead
 //               (close by). x = x - cameraLeft * (factor - 1), as an artist's parallax package gives it
 //     cover     true when the picture is opaque all over (the gap check needs it to know where nothing would show)
+//     screen    (optional) 'tall' or 'wide': the layer is shown only on that shape of screen (a phone held upright is
+//               tall), for a foreground the artist composed for each (near and near-mobile)
+//   anchor    (optional) where the layers lie as painted (0 the scene's left end, 1 its right end): with the view's middle
+//             there every layer is where it was painted, on any screen, and each moves its factor of the camera's way
+//             from there. Without it the layers lie as painted with the view's left edge on the scene's left end.
+// The opening: EMVORI, The Age of Legends (art/inbox/2026-12-06-intro-panorama-for-sortia on art/chatgpt: ChatGPT's seven scenes
+// after the canon, Master_Bible_v1.md, its approved Dutch words a line at a time): far, mid and near at the artist's
+// paces (0.25, 0.65, 1.5), as painted with the view in the middle, near composed apart for a phone held upright; the
+// scenes 16, 54, 32, 41, 43, 28 and 26 s with the cut into each (the first with the wordmark's 5.4 s), 240 s in all
+// (the golden dragon, the fire and the burning city, the opening before it, are kept here, out of STORY_OPENING, for the editor)
 const STORY_SCENES = {
+  flame: {
+    title: 'De Eeuwige Vlam',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 10000 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 500, text: 'Lang geleden, voordat de eerste koninkrijken bestonden, brandde de Eeuwige Vlam.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/01-eternal-flame/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/01-eternal-flame/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/01-eternal-flame/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/01-eternal-flame/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
+  creation: {
+    title: 'De Schepping',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 51900 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 1500, text: 'Uit haar ontstonden de oerwezens.' },
+      { at: 11000, text: 'Waar zij wandelden, verrezen bergen, stroomden rivieren en ontstond leven.' },
+      { at: 23000, text: 'Aan hun schepping schonken zij hun kostbaarste gave: het vermogen om te groeien.' },
+      { at: 37000, text: 'Toen hun werk voltooid was, vielen zij in een diepe slaap.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/02-creation/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/02-creation/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/02-creation/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/02-creation/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
+  golden: {
+    title: 'De Gouden Eeuw',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 29900 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 1500, text: 'Eeuwenlang bloeide Emvori. Mensen bouwden steden, ontdekten magie en stichtten machtige koninkrijken.' },
+      { at: 18000, text: 'Maar wat hun gegeven was, bleek niet genoeg.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/03-golden-age/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/03-golden-age/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/03-golden-age/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/03-golden-age/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
+  stolen: {
+    title: 'De Gestolen Kracht',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 38900 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 1500, text: 'Diep onder de aarde ontdekten zij de slapende scheppers.' },
+      { at: 13000, text: 'Koningen onttrokken hun krachten en bouwden rijken zoals de wereld nooit eerder had gezien.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/04-stolen-power/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/04-stolen-power/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/04-stolen-power/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/04-stolen-power/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
+  awakening: {
+    title: 'Het Ontwaken',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 40900 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 1500, text: 'Totdat de aarde begon te beven.' },
+      { at: 9000, text: 'Het eerste oerwezen was ontwaakt.' },
+      { at: 17000, text: 'Bergen braken open. Vergeten gebieden werden toegankelijk. Krachten die eeuwenlang gevangen waren gehouden, stroomden opnieuw door de wereld.' },
+      { at: 31000, text: 'De macht van koningen was niet langer vanzelfsprekend.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/05-awakening/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/05-awakening/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/05-awakening/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/05-awakening/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
+  legends: {
+    title: 'Het Tijdperk der Legenden',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 25900 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 1500, text: 'Een nieuw tijdperk brak aan.' },
+      { at: 7000, text: 'Avonturiers trokken voorbij de grenzen van hun koninkrijken. Sommigen zochten rijkdom, anderen kennis, vrijheid of roem.' },
+      { at: 15500, text: 'Velen keerden nooit terug.' },
+      { at: 20000, text: 'Anderen werden legendes.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/06-age-of-legends/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/06-age-of-legends/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/06-age-of-legends/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/06-age-of-legends/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
+  kelvressa: {
+    title: 'Jouw reis op Kelvressa',
+    size: [1672, 941],
+    camera: { from: 0.48, to: 0.52, ms: 23900 },
+    anchor: 0.5,
+    format: 'full',
+    say: 'line',
+    text: [
+      { at: 1500, text: 'Ver van het mainland ligt het kleine eiland Kelvressa.' },
+      { at: 7000, text: 'Daar begint jouw verhaal.' },
+      { at: 11500, text: 'Wie je wordt en hoe ver je komt, bepaal je zelf.' },
+      { at: 17500, text: 'Welcome to Emvori.' },
+      { at: 17500, text: 'The Age of Legends.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/07-your-journey-kelvressa/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
+      { id: 'mid', src: 'ui/story/emvori/legends/07-your-journey-kelvressa/mid.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.65 },
+      { id: 'near', src: 'ui/story/emvori/legends/07-your-journey-kelvressa/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'wide' },
+      { id: 'near-mobile', src: 'ui/story/emvori/legends/07-your-journey-kelvressa/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
+    ],
+  },
   dragon: {
     title: 'De gouden draak',
     size: [2172, 724],
@@ -58,7 +203,7 @@ const STORY_SCENES = {
   },
 };
 // The opening: its scenes in the order they're told (keys of STORY_SCENES)
-const STORY_OPENING = ['dragon', 'fire', 'city'];
+const STORY_OPENING = ['flame', 'creation', 'golden', 'stolen', 'awakening', 'legends', 'kelvressa'];
 
 // How long a line of words is given to be read, ms (as the opening's own: game-ui.js Intro readMs)
 const storyReadMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
@@ -78,7 +223,9 @@ function storyScene(scene, at, { idPrefix = 'scene', z = 10, stage } = {}) {
   const planes = drawn ? [{ id: idPrefix, src: scene.picture, x: at, y: 0, w: W, h: H, z, cover: true }] : scene.layers.filter(l => !l.hidden).map((l, i) => ({
     id: `${idPrefix}-${l.id}`, src: l.src, x: at + l.x, y: l.y, w: l.w, h: l.h, z: z + i,
     ...(l.cover ? { cover: true } : {}),
-    ...(l.factor === 1 ? {} : { depth: { factor: l.factor, anchor: at, edge: true } }),
+    ...(l.screen ? { screen: l.screen } : {}),
+    ...(l.factor === 1 ? {} : { depth: Number.isFinite(scene.anchor) ? { factor: l.factor, anchor: at + scene.anchor * W }
+      : { factor: l.factor, anchor: at, edge: true } }),
   }));
   // the camera's way: from `from` to `to` across the scene (0 its left end, 1 its right end; the view is held inside it)
   const xAt = f => at + f * W;
@@ -94,8 +241,10 @@ function storyScene(scene, at, { idPrefix = 'scene', z = 10, stage } = {}) {
   const end = Math.max(drawn ? Math.round(scene.ms || 0) + Math.round(scene.hold || 0) : STORY_CAMERA_WAIT + cam.ms + 350,
     last.t >= 0 ? last.t + storyReadMs(last.text) : 0);
   let said = false;
+  const oneLine = scene.say === 'line'; // (each line in place of the one before, not after it)
   const beats = times.map((t, i) => {
-    const m = moments.get(t), words = m.text.join(' '), b = { text: said && words ? ` ${words}` : words };
+    const m = moments.get(t), words = m.text.join(' '), b = { text: said && words && !oneLine ? ` ${words}` : words };
+    if (words && said && oneLine) b.clear = true;
     if (words) said = true;
     if (m.look) Object.assign(b, { look: 'way', travel: 'steady', ms: cam.ms });
     if (i) b.wait = t - times[i - 1];
