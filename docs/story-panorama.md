@@ -52,6 +52,8 @@ manifest: {
 - `stage`: the stop's picture as one film shot at that width-to-height ratio, the same size at every stop that has it: as wide as
   the screen (1600 px at most) and as tall as the room left by the wordmark, the title and the way on allow, those right
   under it and the two together in the middle of the screen (`stage()` in `Intro`, `.si-stage` in `css/intro.css`).
+- `full`: (a scene in the format 'full') the picture fills the whole screen, a computer's too, the title and words over its
+  foot on a shade (game-ui.js Intro stage(): the column's class `si-full`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,
   pictures, still }`), played from the moment the stop's scene comes in until the story leaves it. The stop's own picture plane
   lies under it while it loads.
@@ -63,14 +65,16 @@ manifest: {
 ## Scenes and the panorama editor
 
 A scene with layers that each keep their own pace with the camera (the golden dragon) is plain data in `STORY_SCENES`
-(`js/story-scenes.js`: title, size, camera `{ from, to, ms }`, layers `{ id, src, x, y, w, h, factor, cover }`, back to
-front). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
+(`js/story-scenes.js`: title, size, camera `{ from, to, ms }`, format (a film shot's width to its height, or 'full'),
+text `[{ at, text }]` (each line told at its time, after the ones before), layers `{ id, src, x, y, w, h, factor, cover }`,
+back to front). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
 `js/story-intro.js` builds its first stop with it.
 
 `panorama.html` (`js/panorama-editor.js`, `css/panorama-editor.css`) shows a scene with the same function on the same
-panorama, at a phone's or a computer's own size (1.5:1), and changes it: each layer's depth (factor), place and size,
+panorama, at a phone's or a computer's own size, and changes it: each layer's depth (factor), place and size,
 dragged in the picture or with sliders; layers added (an uploaded picture), replaced, hidden, reordered and removed; the
-camera's start, end and duration; played, or any moment chosen. Under the picture the check looks at four screens over
+camera's start, end and duration; the format (a film shot of 1.5:1 or 2:1, or the whole screen) and the words, a line at
+a time, shown where the game shows them; played, or any moment chosen. Under the picture the check looks at four screens over
 the whole travel for a bare spot (`StoryPanorama.gaps`) or the edge of a layer as wide or as tall as the view. Work is
 kept in the browser (IndexedDB `sortia-panorama`), with undo. Bewaren, Exporteren gives `scene-<key>.json`
 (`sortia-scene-1`: the scene and its uploaded pictures), and `node tests/install-scene.js scene-<key>.json` puts it in
