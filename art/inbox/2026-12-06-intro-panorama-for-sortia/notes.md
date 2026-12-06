@@ -29,7 +29,13 @@ The Creation scene has a [reference plate](02-creation/plate-draft-v1.png) at 16
 | near-draft-v1.png | Transparent plane with foreground slate for wide framing |
 | near-mobile-draft-v1.png | Mobile composition of the foreground slate |
 
-Composites stayed opaque with the wide camera at −125, 0 and +125 px and the portrait camera at −24, 0 and +24 px. The mobile foreground enters the lower edges while leaving the river legible. These are draft-resolution art checks. Device-resolution assets, cross-scene continuity checks and five additional scenes are still pending.
+Composites stayed opaque with the wide camera at −125, 0 and +125 px and the portrait camera at −24, 0 and +24 px. The mobile foreground enters the lower edges while leaving the river legible. These are draft-resolution art checks. Device-resolution assets, cross-scene continuity checks remain in review.
+
+### Scene 3 · Golden Age · draft v1
+
+The [scene 3 art](03-golden-age/) follows the river from Creation into an inhabited stone kingdom. The bridge and river remain readable together in the portrait camera. The five PNGs share a 1672 × 941 px canvas, x = 0 and y = 0. The plate is the visual reference. Far contains the opaque mountain and sky backdrop. Mid contains the whole town, bridge and river with sky alpha and painted riverbanks behind the corners. Near contains only slate and leaves. Use the mobile near variant instead of wide near for the portrait camera.
+
+Checked the plate against the stacked planes at rest. The wide composite stayed opaque and the near plane remained visible at −125, 0 and +125 px. The portrait composite passed at −24, 0 and +24 px with the separate near variant. These are draft-resolution still checks.
 
 ### Proposed 240-second timing
 
