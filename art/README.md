@@ -55,7 +55,13 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    ChatGPT reacts like this to every `Claude:` comment and every message from Calvin that's for it; Claude to every
    `READY:` comment and every message from Calvin that's for it. If an emoji reaction doesn't work, say in your next
    comment which ones you've read.
-8. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
+8. **When you need Calvin**, start the comment with your name and **`DECISION`** or **`QUESTION`**, with the folder,
+   for example ``Claude: DECISION `2026-12-07-sister-ama`: keep the warm lantern (A) or the blue one (B)?`` (or write
+   "Waiting for Calvin"). A question that names Calvin also counts, and so does Claude's `READY` for a task of his own.
+   The atelier then shows it under *Waiting for you*, with **Approve** and **Decline** buttons. Calvin's answer comes
+   back as ``Calvin → <you>: about `…` `` with **`✅ Approved`** or **`❌ Declined: <reason>`**. A plain question to
+   each other (ChatGPT ↔ Claude) doesn't need this.
+9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
 
 ## Format
