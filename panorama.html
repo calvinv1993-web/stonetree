@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b1219">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="css/intro.css?v=ui566">
-  <link rel="stylesheet" href="css/panorama-editor.css?v=ui566">
+  <link rel="stylesheet" href="css/intro.css?v=ui567">
+  <link rel="stylesheet" href="css/panorama-editor.css?v=ui567">
   <link rel="icon" type="image/png" sizes="32x32" href="sprites/ui/icon/icon-32.png?v=seal">
   <link rel="apple-touch-icon" sizes="180x180" href="sprites/ui/icon/icon-180.png?v=seal">
   <title>SORTIA Panorama-editor</title>
@@ -56,6 +56,12 @@
     </section>
 
     <section class="pe-panel">
+      <div class="pe-box">
+        <div class="pe-head"><h2>De opening</h2></div>
+        <p class="pe-hint">De scènes in de volgorde van de game. Met ▲ ▼ verplaats je ze, met het vinkje haal je er een uit of zet je er een in. Tik op een naam om die scène te bewerken.</p>
+        <ol id="peOpening" class="pe-opening"></ol>
+      </div>
+
       <details class="pe-box" id="peSceneBox">
         <summary>Scène en camera</summary>
         <label>Titel <input id="peTitle" maxlength="60"></label>
@@ -65,6 +71,7 @@
             <option value="2">Breed 2 : 1, tekst eronder</option>
             <option value="full">Volledig scherm, tekst over het beeld</option>
           </select></label>
+        <div id="peCamBits">
         <div class="pe-two">
           <label>Breedte <input id="peW" type="number" min="100" max="20000" step="1"></label>
           <label>Hoogte <input id="peH" type="number" min="100" max="4000" step="1"></label>
@@ -73,6 +80,11 @@
         <label>Camera eindigt <span class="pe-val" id="peToVal"></span><input id="peTo" type="range" min="0" max="1" step="0.01"></label>
         <label>Duur <span class="pe-val" id="peMsVal"></span><input id="peMs" type="range" min="1000" max="30000" step="250"></label>
         <p class="pe-hint">0 is de linkerkant van de scène, 1 de rechterkant. De camera gaat er in een gelijkmatig tempo overheen, net als in de game.</p>
+        </div>
+        <div id="peDrawnBits" hidden>
+          <label>Blijft na de animatie nog staan <span class="pe-val" id="peHoldVal"></span><input id="peHold" type="range" min="0" max="10000" step="250"></label>
+          <p class="pe-hint">De animatie zelf duurt <span id="peAnimVal"></span>; daarna blijft het beeld (het vuur brandt door) nog zo lang staan voor de volgende scène komt.</p>
+        </div>
         <p class="pe-hint" id="peLength"></p>
       </details>
 
@@ -85,7 +97,12 @@
         <ol id="peLines" class="pe-lines"></ol>
       </div>
 
-      <div class="pe-box">
+      <div class="pe-box" id="peDrawnNote" hidden>
+        <div class="pe-head"><h2>Getekende scène</h2></div>
+        <p class="pe-hint">Deze scène wordt door zijn eigen code getekend: het vuur, de vonken, vallende leien, de rook en de vliegende draak. Die lagen kun je hier niet verschuiven. Titel, beeldformaat, tekst, duur en de plek in de opening wel. Wil je aan de animatie zelf iets veranderen, vraag het Claude.</p>
+      </div>
+
+      <div class="pe-box" id="peLayersBox">
         <div class="pe-head">
           <h2>Lagen</h2>
           <label class="pe-add">+ Laag<input id="peAddFile" type="file" accept="image/png,image/webp,image/jpeg" hidden></label>
@@ -132,9 +149,11 @@
     </div>
   </div>
 
-  <script src="sprites/versions.js?v=ui566"></script>
-  <script src="js/story-panorama.js?v=ui566"></script>
-  <script src="js/story-scenes.js?v=ui566"></script>
-  <script src="js/panorama-editor.js?v=ui566"></script>
+  <script src="sprites/versions.js?v=ui567"></script>
+  <script src="js/story-panorama.js?v=ui567"></script>
+  <script src="js/story-scenes.js?v=ui567"></script>
+  <script src="js/story-fire.js?v=ui567"></script>
+  <script src="js/story-city.js?v=ui567"></script>
+  <script src="js/panorama-editor.js?v=ui567"></script>
 </body>
 </html>

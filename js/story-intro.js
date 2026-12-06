@@ -1,5 +1,6 @@
 'use strict';
-// SORTIA's opening, EMVORI (docs/emvori/README.md): three stops, each reached through black, told by Intro in
+// SORTIA's opening, EMVORI (docs/emvori/README.md): the scenes of STORY_OPENING (js/story-scenes.js, its order and
+// its scenes set in the panorama editor, panorama.html), three so far, each reached through black, told by Intro in
 // js/game-ui.js on the panorama of js/story-panorama.js (its format: docs/story-panorama.md). After the last the
 // story goes on to the new character's path (and, offline without a name yet, Sister Ama asks it first).
 //
@@ -24,33 +25,5 @@
 // Every stop is one film shot at the same size (stage: INTRO_STAGE, half the pictures' 3:1, so twice as tall as the
 // whole scene would be): each camera shows about half of its scene at a time and moves across it.
 const INTRO_STAGE = 1.5;
-// (the dragon's scene with room round it for planes that reach past its ends, as the far and near planes do; the fire
-// beside it, far enough that nothing of the one shows at the other)
-const INTRO_DRAGON_SCENE = STORY_SCENES.dragon;
-const INTRO_DRAGON_REACH = INTRO_DRAGON_SCENE.layers.reduce((r, l) => [Math.min(r[0], l.x), Math.max(r[1], l.x + l.w)], [0, INTRO_DRAGON_SCENE.size[0]]);
-const INTRO_DRAGON = 200 - INTRO_DRAGON_REACH[0];
-const INTRO_DRAGON_STORY = storyScene(INTRO_DRAGON_SCENE, INTRO_DRAGON, { idPrefix: 'emvori-dragon', z: 10, stage: INTRO_STAGE });
-const INTRO_FIRE = INTRO_DRAGON + INTRO_DRAGON_REACH[1] + 1000, INTRO_FIRE_MS = 3800;
-const INTRO_CITY = INTRO_FIRE + 2172 + 1000, INTRO_CITY_MS = 5650;
-const STORY_INTRO = {
-  manifest: {
-    world: [INTRO_CITY + 2172, 724],
-    view: 724,
-    layers: {
-      main: { factor: 1, planes: [
-        ...INTRO_DRAGON_STORY.planes,
-        { id: 'emvori-fire', src: 'ui/story/emvori/stop02/reference.png', x: INTRO_FIRE, y: 0, w: 2172, h: 724, z: 20, cover: true },
-        { id: 'emvori-city', src: 'ui/story/emvori/stop03/reference.png', x: INTRO_CITY, y: 0, w: 2172, h: 724, z: 30, cover: true },
-      ] },
-    },
-  },
-  script: {
-    stops: [
-      INTRO_DRAGON_STORY.stop,
-      { title: 'De eerste vuurstoot', cut: true, at: [INTRO_FIRE, 362], frame: [INTRO_FIRE, 0, 2172, 724], stage: INTRO_STAGE,
-        text: '', canvas: 'EmvoriStop02', beats: [{ text: '' }, { text: '', wait: INTRO_FIRE_MS, hold: 1500 }] },
-      { title: 'Boven de brandende stad', cut: true, at: [INTRO_CITY + 1086, 362], frame: [INTRO_CITY, 0, 2172, 724], stage: INTRO_STAGE,
-        text: '', canvas: 'EmvoriStop03', beats: [{ text: '' }, { text: '', wait: INTRO_CITY_MS, hold: 0 }] },
-    ],
-  },
-};
+// (the scenes, in the order of STORY_OPENING, each beside the one before in one world: js/story-scenes.js storyOpening)
+const STORY_INTRO = storyOpening(STORY_OPENING, { idPrefix: 'emvori', stage: INTRO_STAGE });

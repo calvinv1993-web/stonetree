@@ -2730,10 +2730,11 @@ test('every picture is listed with its own version (else run: node tests/sprite-
   assert.strictEqual(stale.length, 0, `out of date for: ${stale.slice(0, 5).join(', ')}`);
 });
 
-test('the opening\'s scenes are written as tests/install-scene.js writes them, and are sound', () => {
-  const { sceneText, currentScenes, problems } = require('./install-scene');
-  const scenes = currentScenes(), file = fs.readFileSync(path.join(__dirname, '..', 'js', 'story-scenes.js'), 'utf8');
-  assert.ok(file.includes(`${sceneText(scenes)}\n`), 'js/story-scenes.js holds STORY_SCENES as the install script would write it');
+test('the opening\'s scenes and their order are written as tests/install-scene.js writes them, and are sound', () => {
+  const { sceneText, currentScenes, currentOpening, problems } = require('./install-scene');
+  const scenes = currentScenes(), opening = currentOpening(), file = fs.readFileSync(path.join(__dirname, '..', 'js', 'story-scenes.js'), 'utf8');
+  assert.ok(file.includes(`${sceneText(scenes, opening)}\n`), 'js/story-scenes.js holds STORY_SCENES and STORY_OPENING as the install script would write them');
+  assert.ok(opening.length && opening.every(k => Object.hasOwn(scenes, k)), 'the opening tells scenes the game has');
   for (const [key, scene] of Object.entries(scenes)) {
     assert.deepStrictEqual(problems({ format: 'sortia-scene-1', key, scene }), [], `the scene ${key}`);
   }

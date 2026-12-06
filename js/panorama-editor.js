@@ -94,6 +94,23 @@ const PanoramaEditor = (() => {
     stage.classList.toggle('pe-full', full);
     stage.style.setProperty('--pe-title', `${Math.min(34, Math.max(25, w * 0.074))}px`);
     $('peWordsIn').hidden = !full; $('peWordsOut').hidden = full;
+    if (drawnScene) drawnScene.resize();
+  }
+
+  // A scene drawn by its own renderer (the fire, the city): played on a canvas over its still, as the game does
+  // (game-ui.js Intro mountCanvas), its time the scene's
+  let drawnScene = null, drawnOf = '';
+  function mountDrawn() {
+    drawnScene = null; drawnOf = '';
+    const name = scene.canvas, R = name && window[name];
+    if (!R) return;
+    const el = document.createElement('canvas'), base = R.pictures || '';
+    el.className = 'si-canvas';
+    $('peWorld').appendChild(el);
+    const url = file => { const k = base + file, h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES[k]; return `sprites/${k}${h ? `?h=${h}` : ''}`; };
+    const mine = drawnOf = `${key}:${Date.now()}`;
+    R.mount(el, { url }).then(d => { if (drawnOf !== mine) return; drawnScene = d; d.resize(); show(); })
+      .catch(e => toast(`De animatie laadde niet (${e.message}).`));
   }
 
   // Built again from scratch (layers added, removed, reordered, a picture changed), or only laid out again (numbers)
@@ -104,6 +121,7 @@ const PanoramaEditor = (() => {
     built = manifestOf(scene);
     pano = StoryPanorama.create(world, built.manifest, [built.stop]);
     pano.state(0);
+    mountDrawn();
     outlines();
     show();
   }
@@ -122,6 +140,7 @@ const PanoramaEditor = (() => {
   // its start to its end at the game's steady pace
   function camAt(ms) {
     const c0 = pano.stop(0), c1 = (c0.looks && c0.looks.way) || c0, dur = scene.camera.ms;
+    if (c1 === c0 || !(dur > 0)) return c0;
     return StoryPanorama.lerpCam(c0, c1, StoryPanorama.EASE.steady(Math.max(0, Math.min(1, (ms - STORY_CAMERA_WAIT) / dur))));
   }
   const length = () => (built ? storySceneLength(built.stop) : scene.camera.ms);
@@ -135,6 +154,7 @@ const PanoramaEditor = (() => {
     if (!pano) return;
     pano.place(camAt(t));
     pano.prepare(0, 0); // (the pictures the scene shows fetched, once)
+    if (drawnScene) drawnScene.renderAt(t / 1000);
     $('peTime').max = String(length());
     $('peTime').value = String(Math.round(t));
     $('peClock').textContent = `${nl(t / 1000)} s`;
@@ -178,6 +198,7 @@ const PanoramaEditor = (() => {
   }
   function check() {
     const out = [], m = built.manifest, stop = built.stop, [W, H] = scene.size;
+    if (scene.canvas) return [{ bad: false, text: 'Deze scène tekent zichzelf (het vuur, de vonken, de rook, de vliegende draak). De controle op lege stukken geldt hier niet: kijk in het voorbeeld op elk scherm.' }];
     if (!scene.layers.length) { out.push({ bad: true, text: 'Er zijn nog geen lagen. Voeg er een toe met + Laag.' }); return out; }
     if (!scene.layers.some(l => l.cover && !l.hidden)) out.push({ bad: true, text: 'Geen enkele laag staat op “Dekkend”. Zet het aan bij de achterste laag (de lucht), dan kan de controle gaten vinden.' });
     for (const d of devices()) {
@@ -281,6 +302,10 @@ const PanoramaEditor = (() => {
     $('peTo').value = scene.camera.to; $('peToVal').textContent = nl(scene.camera.to, 2);
     $('peMs').value = scene.camera.ms; $('peMsVal').textContent = `${nl(scene.camera.ms / 1000)} s`;
     $('peFormat').value = String(formatOf(scene));
+    const drawn = !!scene.canvas;
+    $('peCamBits').hidden = drawn; $('peDrawnBits').hidden = !drawn;
+    $('peLayersBox').hidden = drawn; $('peDrawnNote').hidden = !drawn;
+    if (drawn) { $('peHold').value = scene.hold || 0; $('peHoldVal').textContent = `${nl((scene.hold || 0) / 1000)} s`; $('peAnimVal').textContent = `${nl((scene.ms || 0) / 1000)} s`; }
     $('peLength').textContent = `De scène duurt ${nl(length() / 1000)} s.`;
   }
   // the words, a line at a time (rebuilt only when lines come or go, so typing in one keeps its place)
@@ -383,7 +408,7 @@ const PanoramaEditor = (() => {
         if (blob) pictures[l.src.slice(6)] = await blobToDataUrl(blob);
       }
     }
-    return { format: 'sortia-scene-1', key, scene: clone(scene), ...(withPictures ? { pictures } : {}) };
+    return { format: 'sortia-scene-1', key, scene: clone(scene), ...(withPictures ? { pictures } : {}), opening: [...opening] };
   }
   // ---------- Shown on claude.ai (an artifact): its capabilities, when the page has them ----------
   // downloads (Exporteren), db and assets (Naar Claude sturen: the scene in the artifact's db, at scenes/<key>, its new
@@ -391,10 +416,15 @@ const PanoramaEditor = (() => {
   const claudeUse = name => (window.claude && typeof window.claude.use === 'function'
     ? Promise.resolve(window.claude.use(name)).catch(() => null) : Promise.resolve(null));
   const SENT = 'sortia.panorama.sent'; // (pictures already sent: local id -> asset id)
+  // every scene kept here (the one open as it is now), each with its new pictures, and the opening's order
   async function sendToClaude() {
     const [store, files] = await Promise.all([claudeUse('db'), claudeUse('assets')]);
     if (!store) return toast('Naar Claude sturen kan alleen in de versie op claude.ai. Gebruik hier Exporteren.');
-    const local = [...new Set(scene.layers.filter(l => l.src.startsWith('local:')).map(l => l.src.slice(6)))];
+    clearTimeout(keepTimer); await db.put('scenes', key, clone(scene));
+    const keys = [...new Set([...(await db.keys('scenes')), key])];
+    const all = [];
+    for (const k of keys) { const s = k === key ? scene : await db.get('scenes', k); if (s) all.push([k, clone(s)]); }
+    const local = [...new Set(all.flatMap(([, s]) => s.layers.filter(l => l.src.startsWith('local:')).map(l => l.src.slice(6))))];
     if (local.length && !files) return toast('Je eigen plaatjes kunnen vanaf hier niet mee. Gebruik Exporteren.');
     let sent = {};
     try { sent = JSON.parse(localStorage.getItem(SENT) || '{}'); } catch { sent = {}; }
@@ -410,8 +440,13 @@ const PanoramaEditor = (() => {
         }
         assets[id] = sent[id];
       }
-      await store.doc(`scenes/${key}`).set({ format: 'sortia-scene-1', key, scene: clone(scene), assets, sentAt: new Date().toISOString() });
-      toast(`Verstuurd. Zeg in de chat tegen Claude: “Ik heb de scène ${key} gestuurd.”`);
+      const at = new Date().toISOString();
+      for (const [k, s] of all) {
+        const mine = Object.fromEntries(Object.entries(assets).filter(([id]) => s.layers.some(l => l.src === `local:${id}`)));
+        await store.doc(`scenes/${k}`).set({ format: 'sortia-scene-1', key: k, scene: s, assets: mine, sentAt: at });
+      }
+      await store.doc('scenes/_opening').set({ format: 'sortia-scene-1', opening: [...opening], sentAt: at });
+      toast(`Verstuurd: ${all.length === 1 ? 'de scène' : `${all.length} scènes`} en de volgorde van de opening. Zeg in de chat tegen Claude: “Ik heb het gestuurd.”`);
     } catch (e) {
       toast(`Versturen lukte niet (${(e && (e.code || e.message)) || e}). Probeer het zo nog eens, of gebruik Exporteren.`);
     }
@@ -452,6 +487,34 @@ const PanoramaEditor = (() => {
     toast('Geïmporteerd.');
   }
 
+  // ---------- The opening: which scenes it tells, in what order (kept here; sent with the scenes) ----------
+  const OPENING = 'sortia.panorama.opening';
+  let opening = [...STORY_OPENING];
+  try { const kept = JSON.parse(localStorage.getItem(OPENING) || 'null'); if (Array.isArray(kept)) opening = kept.filter(k => typeof k === 'string'); } catch { /* (the game's) */ }
+  const keepOpening = () => { try { localStorage.setItem(OPENING, JSON.stringify(opening)); } catch { /* (not kept) */ } renderOpening(); };
+  async function renderOpening() {
+    const all = await sceneList(), list = $('peOpening');
+    const titled = async k => (k === key ? scene.title : ((await db.get('scenes', k)) || STORY_SCENES[k] || {}).title) || k;
+    const rows = [...opening.filter(k => all.includes(k)), ...all.filter(k => !opening.includes(k))];
+    const items = [];
+    for (const k of rows) {
+      const inIt = opening.includes(k), n = opening.indexOf(k);
+      const li = document.createElement('li'); li.className = `pe-op${k === key ? ' on' : ''}${inIt ? '' : ' off'}`;
+      const box = document.createElement('input'); box.type = 'checkbox'; box.checked = inIt; box.setAttribute('aria-label', 'In de opening');
+      box.onchange = () => { opening = box.checked ? [...opening, k] : opening.filter(o => o !== k); keepOpening(); };
+      const num = document.createElement('span'); num.className = 'pe-op-n'; num.textContent = inIt ? String(n + 1) : '–';
+      const name = document.createElement('button'); name.className = 'pe-op-name'; name.textContent = await titled(k);
+      name.onclick = async () => { if (k !== key) await openScene(k); scrollTo({ top: 0, behavior: 'smooth' }); };
+      const up = document.createElement('button'); up.textContent = '▲'; up.setAttribute('aria-label', 'Eerder'); up.disabled = !inIt || n === 0;
+      const down = document.createElement('button'); down.textContent = '▼'; down.setAttribute('aria-label', 'Later'); down.disabled = !inIt || n === opening.length - 1;
+      const swap = d => { const o = [...opening]; [o[n], o[n + d]] = [o[n + d], o[n]]; opening = o; keepOpening(); };
+      up.onclick = () => swap(-1); down.onclick = () => swap(1);
+      li.append(box, num, name, up, down);
+      items.push(li);
+    }
+    list.replaceChildren(...items);
+  }
+
   // ---------- Scenes ----------
   const blank = title => ({ title, size: [2172, 724], camera: { from: 0, to: 1, ms: 9000 }, layers: [] });
   async function sceneList() {
@@ -473,7 +536,7 @@ const PanoramaEditor = (() => {
     await renderScenePicker();
     fitStage();
     await build();
-    renderDevices(); renderLayers(); renderSceneBox(); renderLayerBox(); renderLines(true); showCheck();
+    renderDevices(); renderLayers(); renderSceneBox(); renderLayerBox(); renderLines(true); showCheck(); renderOpening();
   }
 
   function setDevice(id) {
@@ -548,6 +611,7 @@ const PanoramaEditor = (() => {
         if ((await sceneList()).includes(name)) return toast(`Er is al een scène “${name}”.`);
         await openScene(name, blank(name));
         db.put('scenes', name, clone(scene));
+        opening = [...opening, name]; keepOpening(); // (at the end of the opening: move it where it belongs)
         await renderScenePicker();
       } else if (what === 'reset') {
         if (!STORY_SCENES[key]) return toast('Deze scène zit nog niet in de game.');
@@ -561,7 +625,7 @@ const PanoramaEditor = (() => {
     $('peReplace').onchange = e => { const f = e.target.files[0], l = layerOf(selected); e.target.value = ''; if (f && l) addPicture(f, l).catch(err => toast(err.message)); };
 
     // the scene's fields
-    $('peTitle').onchange = e => { scene.title = e.target.value.trim(); changed(false); };
+    $('peTitle').onchange = e => { scene.title = e.target.value.trim(); changed(false); renderOpening(); renderScenePicker(); };
     $('peFormat').onchange = e => {
       const v = e.target.value === 'full' ? 'full' : Number(e.target.value);
       if (v === STAGE) delete scene.format; else scene.format = v;
@@ -586,6 +650,7 @@ const PanoramaEditor = (() => {
     slide('peFrom', v => { scene.camera.from = v; });
     slide('peTo', v => { scene.camera.to = v; });
     slide('peMs', v => { scene.camera.ms = v; t = Math.min(t, v); });
+    slide('peHold', v => { scene.hold = v; });
 
     // the chosen layer's fields
     const withLayer = fn => v => { const l = layerOf(selected); if (l) fn(l, v); };
@@ -621,6 +686,7 @@ const PanoramaEditor = (() => {
     const dragEl = $('peDrag');
     dragEl.addEventListener('pointerdown', e => {
       const l = layerOf(selected);
+      if (scene.canvas) return;
       if (!l) return toast('Kies eerst een laag in de lijst om hem te verschuiven.');
       play(false); begin();
       drag = { x0: e.clientX, y0: e.clientY, lx: l.x, ly: l.y, k: Number($('peStage').dataset.k) || 1 };

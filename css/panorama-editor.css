@@ -40,7 +40,7 @@
 .pe-fit { position: relative; width: 100%; overflow: hidden; }
 .pe-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #090e13; box-shadow: 0 0 0 1px #2a3a49; }
 .pe-stage .si-world { position: absolute; inset: 0; z-index: 0; }
-.pe-drag { position: absolute; inset: 0; z-index: 5; touch-action: none; cursor: grab; }
+.pe-drag { position: absolute; inset: 0; z-index: 7; touch-action: none; cursor: grab; }
 .pe-drag:active { cursor: grabbing; }
 .pe-outlines .sp-plane { outline: 2px dashed #6fb7ff99; outline-offset: -2px; }
 .pe-outlines .sp-plane.pe-chosen { outline: 3px solid #ffd27a; }
@@ -93,7 +93,7 @@
 .pe-words p:empty { display: none; }
 .pe-words-out { margin-top: 10px; padding: 0 4px; }
 .pe-words-out[hidden], .pe-words-in[hidden] { display: none; }
-.pe-words-in { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 40% 26px 92px; pointer-events: none;
+.pe-words-in { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; padding: 40% 26px 92px; pointer-events: none;
   background: linear-gradient(180deg, transparent 0, #0b12195e 25%, #0b1219ee 62%, #0b1219 100%); }
 .pe-words-in h3, .pe-words-in p { max-width: 668px; margin-inline: auto; }
 .pe-words-in h3 { font-size: var(--pe-title, 30px); }
@@ -107,3 +107,14 @@
 .pe-line-when { display: flex; align-items: center; gap: 8px; color: #c2bbaf; font-size: 13px; }
 .pe .pe-line-when input { width: 84px; }
 .pe .pe-line-when .pe-danger { margin-left: auto; }
+
+/* the opening's order */
+.pe-opening { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.pe-op { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 10px; background: #172431; border: 1px solid #22313f; }
+.pe-op.on { border-color: #e0ba7e; background: #22303c; }
+.pe-op.off { opacity: .55; }
+.pe-op input { width: 22px; height: 22px; accent-color: #e0ba7e; flex: none; }
+.pe-op-n { width: 1.4em; text-align: center; color: #efd09a; font-variant-numeric: tabular-nums; }
+.pe .pe-op-name { flex: 1; justify-content: flex-start; background: transparent; border-color: transparent; padding: 6px 4px; text-align: left; }
+.pe .pe-op button:not(.pe-op-name) { width: 40px; padding: 0; }
+.pe-stage .si-canvas { position: absolute; inset: 0; z-index: 4; display: block; width: 100%; height: 100%; }

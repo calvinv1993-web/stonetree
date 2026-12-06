@@ -85,9 +85,10 @@ const planeLeft = (page, id) => page.evaluate(id => {
 
     // the words: a line added at 2 s, shown under the film shot from then on
     await page.evaluate(() => PanoramaEditor.seek(2000));
+    await page.evaluate(() => { PanoramaEditor.scene.text = []; }); // (the scene's own words left out of this)
     await page.click('#peAddLine');
-    await page.locator('#peLines textarea').first().fill('De nacht viel over de stad.');
-    await page.locator('#peLines textarea').first().blur();
+    await page.locator('#peLines textarea').last().fill('De nacht viel over de stad.');
+    await page.locator('#peLines textarea').last().blur();
     const line = await page.evaluate(() => PanoramaEditor.scene.text);
     check(line && line.length === 1 && line[0].at === 2000 && line[0].text === 'De nacht viel over de stad.', `${name}: a line of words at 2 s (${JSON.stringify(line)})`);
     const wordsAt = async ms => { await page.evaluate(ms => PanoramaEditor.seek(ms), ms); return page.locator('#peWordsOut .pe-w-text').innerText(); };
@@ -108,6 +109,23 @@ const planeLeft = (page, id) => page.evaluate(id => {
     const checked = await page.locator('#peCheck').innerText();
     check(/844/.test(checked) && !/260/.test(checked), `${name}: the check looks at the whole screens (${checked.slice(0, 200)})`);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `panorama-editor-${name}-full.png`), fullPage: true });
+
+    // the opening: all its scenes listed in order; the fire opened from it, drawn by its own renderer, its layers not
+    // offered; moved first, and the order sent with an export
+    check((await page.locator('#peOpening .pe-op-name').allInnerTexts()).join('|') === 'De gouden draak|De eerste vuurstoot|Boven de brandende stad', `${name}: the opening's three scenes in order`);
+    await page.locator('#peOpening .pe-op-name', { hasText: 'vuurstoot' }).click();
+    await page.waitForFunction(() => PanoramaEditor.key === 'fire', null, { timeout: 10000 });
+    await page.waitForFunction(() => { const c = document.querySelector('#peWorld canvas.si-canvas'); return c && c.width > 0; }, null, { timeout: 15000 });
+    check(await page.locator('#peLayersBox').isHidden() && await page.locator('#peDrawnNote').isVisible(), `${name}: a drawn scene shows no layers, says why`);
+    await page.locator('#peOpening .pe-op', { hasText: 'vuurstoot' }).getByRole('button', { name: 'Eerder' }).click();
+    await page.waitForTimeout(200);
+    const out2 = await page.evaluate(() => PanoramaEditor.exported(false));
+    check(JSON.stringify(out2.opening) === JSON.stringify(['fire', 'dragon', 'city']) && out2.scene.canvas === 'EmvoriStop02', `${name}: the order changed and exported (${JSON.stringify(out2.opening)})`);
+    const told2 = await page.evaluate(() => storyOpening(['fire', 'dragon', 'city'], { idPrefix: 'x', stage: 1.5 }).script.stops.map(s => s.title).join('|'));
+    check(told2 === 'De eerste vuurstoot|De gouden draak|Boven de brandende stad', `${name}: the game tells the scenes in that order (${told2})`);
+    await page.locator('#peOpening .pe-op', { hasText: 'vuurstoot' }).getByRole('button', { name: 'Later' }).click();
+    await page.locator('#peOpening .pe-op-name', { hasText: 'gouden' }).click();
+    await page.waitForFunction(() => PanoramaEditor.key === 'dragon', null, { timeout: 10000 });
 
     // back to the version in the game
     await page.click('#peMenu');

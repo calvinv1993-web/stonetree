@@ -84,3 +84,10 @@ database at `scenes/<key>` (`{ format, key, scene, assets: { <local id>: <asset 
 the artifact's assets, where Claude reads them and installs them the same way. Bewaren uses the page's downloads there.
 `tests/panorama-editor.test.js` checks the editor in a browser.
 
+The opening tells the scenes of `STORY_OPENING` (`js/story-scenes.js`), in that order: `storyOpening(order, { idPrefix,
+stage })` lays them side by side in one world, 1000 units apart, and gives the manifest and the stops
+(`js/story-intro.js`'s `STORY_INTRO`). A scene drawn by a renderer of its own (the fire, the city: `canvas`, `picture`,
+`ms`, `hold`, `camera: { from }`) has no layers; the editor plays its renderer over its still, as the game does, and
+changes its title, format, words, `hold` and its place in the opening. The editor's De opening box sets the order (moved,
+left out, a new scene added at the end); Naar Claude sturen sends every scene kept in the browser and the order
+(`scenes/_opening`), and `tests/install-scene.js` takes several files and a file's `opening`.
