@@ -49,6 +49,12 @@ The [scene 5 art](05-awakening/) uses the same installation, now with the centra
 
 The bright branches were removed from far to keep one contour when moving. Wide checks at −125, 0 and +125 px and portrait checks at −24, 0 and +24 px retained the rupture and kept the composite opaque. The right-hand opening is a secondary detail on the wide view.
 
+### Scene 6 · Age of Legends · draft v1
+
+The [scene 6 art](06-age-of-legends/) opens on travelers taking an ordinary road into the valley, with a surviving kingdom visible beyond. The five PNGs share a 1672 × 941 px canvas, x = 0 and y = 0. Far is opaque sky and distant snow peaks. Mid carries the travelers, tree, occupied valley and terrain across the whole bottom. Near contains only close slate and grass, with a dedicated low foreground composition for portrait.
+
+Removed an extra distant mountain outline and repeated near rock shapes from the middle plane. The three travelers were kept clear at the center and both motion endpoints in portrait (±24 px) and wide (±125 px). Both composites remained opaque.
+
 ### Proposed 240-second timing
 
 | # | Scene | Begins | Duration |
