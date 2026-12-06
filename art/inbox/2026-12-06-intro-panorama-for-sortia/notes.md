@@ -6,9 +6,9 @@
 
 Added the original document at Calvin’s request in [PR #15, comment 7462335980](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7462335980).
 
-## T1 production status
+## T1 source art · delivery v1
 
-The Eternal Flame has a v3 landscape proof in [01-eternal-flame/](01-eternal-flame/). This follows the earlier v2 working canvas and uses the approved pre-creation setting. It is a review asset.
+The Eternal Flame has a v3 landscape proof in [01-eternal-flame/](01-eternal-flame/). This follows the earlier v2 working canvas and uses the approved pre-creation setting. These are the v3 source files selected for this delivery.
 
 | PNG | Dimensions | Registration | Contents |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ The Eternal Flame has a v3 landscape proof in [01-eternal-flame/](01-eternal-fla
 | near-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Transparent veil with smoke at the lower corners |
 | near-mobile-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Separate foreground composition for the 434 × 941 mobile review camera |
 
-The 1272 × 941 review camera starts at x = 200 on the shared canvas. A local composite stayed opaque throughout test positions −100, 0 and +100 using provisional speeds 0.25 / 0.65 / 1.50. The desktop foreground disappeared in the 434 × 941 portrait preview. The mobile foreground variant places visible smoke at the lower edges of that frame. Use a start x of 619 and a preview range of ±24 px. The flame reads at −24, 0 and +24 px and the composite stays opaque. This is a local crop test at draft resolution. Final device-resolution assets, inter-scene seam checks and the remaining artwork are pending.
+The 1272 × 941 review camera starts at x = 200 on the shared canvas. A local composite stayed opaque throughout test positions −100, 0 and +100 using provisional speeds 0.25 / 0.65 / 1.50. The desktop foreground disappeared in the 434 × 941 portrait preview. The mobile foreground variant places visible smoke at the lower edges of that frame. Use a start x of 619 and a preview range of ±24 px. The flame reads at −24, 0 and +24 px and the composite stays opaque. This is a local crop test at draft resolution. The delivery provides 1672 × 941 source frames. On-device rendering and any required higher-resolution source extensions are tracked during integration review.
 
 The Creation scene has a [reference plate](02-creation/plate-draft-v1.png) at 1672 × 941. Its white-gold river carries the visual transition from the Eternal Flame. The artwork suggests an obscured presence without establishing an approved primordial design. The three separate draft planes and portrait foreground variant are in [02-creation/](02-creation/). All four PNGs use 1672 × 941 px with origin x = 0, y = 0. Use the same camera starts and parallax speeds as for the Eternal Flame.
 
@@ -29,7 +29,7 @@ The Creation scene has a [reference plate](02-creation/plate-draft-v1.png) at 16
 | near-draft-v1.png | Transparent plane with foreground slate for wide framing |
 | near-mobile-draft-v1.png | Mobile composition of the foreground slate |
 
-Composites stayed opaque with the wide camera at −125, 0 and +125 px and the portrait camera at −24, 0 and +24 px. The mobile foreground enters the lower edges while leaving the river legible. These are draft-resolution art checks. Device-resolution assets, cross-scene continuity checks remain in review.
+Composites stayed opaque with the wide camera at −125, 0 and +125 px and the portrait camera at −24, 0 and +24 px. The mobile foreground enters the lower edges while leaving the river legible. These are draft-resolution art checks. The layered art uses 1672 × 941 source frames.
 
 ### Scene 3 · Golden Age · draft v1
 
@@ -39,7 +39,7 @@ Checked the plate against the stacked planes at rest. The wide composite stayed 
 
 ### Scene 4 · Stolen Power · draft v1
 
-The [scene 4 art](04-stolen-power/) echoes the bridge of the Golden Age with a masonry arch over the royal extraction apparatus. The P﻿NGs share a 1672 × 941 px canvas, x = 0 and y = 0. The plate shows the intended dress. Far contains an opaque natural cavern. Mid carries the complete arch, workers and conduits with continuous flooring under the near props. Near contains only corner timbers and stone. The near-mobile variant places a few pieces of site equipment low in the mobile frame.
+The [scene 4 art](04-stolen-power/) echoes the bridge of the Golden Age with a masonry arch over the royal extraction apparatus. The PNGs share a 1672 × 941 px canvas, x = 0 and y = 0. The plate shows the intended dress. Far contains an opaque natural cavern. Mid carries the complete arch, workers and conduits with continuous flooring under the near props. Near contains only corner timbers and stone. The near-mobile variant places a few pieces of site equipment low in the mobile frame.
 
 The draft composite was checked at rest and at both wide (±125 px) and portrait (±24 px) motion endpoints. The duplicate arch was removed from far and the repeated supports were removed from mid before verification.
 
@@ -54,6 +54,21 @@ The bright branches were removed from far to keep one contour when moving. Wide 
 The [scene 6 art](06-age-of-legends/) opens on travelers taking an ordinary road into the valley, with a surviving kingdom visible beyond. The five PNGs share a 1672 × 941 px canvas, x = 0 and y = 0. Far is opaque sky and distant snow peaks. Mid carries the travelers, tree, occupied valley and terrain across the whole bottom. Near contains only close slate and grass, with a dedicated low foreground composition for portrait.
 
 Removed an extra distant mountain outline and repeated near rock shapes from the middle plane. The three travelers were kept clear at the center and both motion endpoints in portrait (±24 px) and wide (±125 px). Both composites remained opaque.
+
+### Scene 7 · Your Journey on Kelvressa · v1
+
+The [scene 7 art](07-your-journey-kelvressa/) follows an ordinary traveler to the beginner island’s harbor. The five PNGs share a 1672 × 941 px canvas, x = 0 and y = 0. Far is opaque sky and distant sea. Mid carries the harbor, masts, character, path and continuous ground beneath the foreground. Near contains only slate and coastal grass, with a portrait variant. The character and harbor read in all six sampled wide and portrait positions.
+
+## T1 acceptance check
+
+| Criterion | Source delivery |
+| --- | --- |
+| Panorama | Seven linked scenes covering the approved story in order. Match the white-gold flame to the river, carry the river into the Golden Age, echo the bridge arch in the vaulted extraction hall, keep the same hall through the rupture, then move out to the open road and use a similar path composition for the approach to Kelvressa. |
+| Three parallax layers | Use far, mid and either near or near-mobile. All seven scenes have matched source canvases. Far is opaque and the other planes have alpha. The continuity comparison and 42 local composites covered the center and both ends of each wide and portrait sweep. |
+| 240 seconds | The timing table below totals 240 seconds. It supplies the planned scene boundaries for T2. |
+| Bible | [Master_Bible_v1.md](Master_Bible_v1.md) is the original approved canon. The Dutch narration stays in separate UI. |
+
+Use the v3 files in scene 1 and the v1 files in scenes 2–7. Files retain their draft filenames to preserve traceability. The 1272 × 941 and 434 × 941 local previews establish framing and layer behavior at source resolution. They are simulations, not a game or physical-iPhone test. The delivered PNGs are 1672 × 941 source frames; no higher-resolution output is implied.
 
 ### Proposed 240-second timing
 
