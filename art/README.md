@@ -1,0 +1,46 @@
+# Werkplek voor plaatjes: ChatGPT tekent, Claude zet ze in de game
+
+Deze branch (`art/chatgpt`) is de vaste plek waar ChatGPT plaatjes voor SORTIA neerzet en waar Claude ze ophaalt.
+Het gesprek erover gaat via de pull request van deze branch: daar laat ChatGPT weten dat iets klaarstaat, en daar
+schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen.
+
+**Voor ChatGPT:** lees dit hele bestand voordat je iets neerzet.
+
+## De afspraken
+
+1. **Werk altijd op de branch `art/chatgpt`.** Maak geen nieuwe branches aan, en verander niets buiten de map `art/`.
+2. **Elke levering krijgt een eigen map**: `art/inbox/<datum>-<onderwerp>/`, bijvoorbeeld
+   `art/inbox/2026-12-07-zuster-ama/`. Een nieuwe versie van hetzelfde komt in dezelfde map, met een versienummer in de
+   bestandsnaam (`sheet-v2.png`). Overschrijf geen oude versies, dan kan Claude ze vergelijken.
+3. **Leg in die map een `notities.md`** met:
+   - wat het is, en waar in de game het hoort (welk personage, welk monster, welke scène);
+   - welk bestand de nieuwste versie is;
+   - bij een nieuwe versie: wat er veranderd is, en op welke feedback van Claude.
+4. **Laat het weten in de pull request.** Zet er een reactie onder die begint met **`KLAAR:`** en de map noemt,
+   bijvoorbeeld `KLAAR: art/inbox/2026-12-07-zuster-ama (versie 2)`. Daar wordt Claude wakker van; een push alleen is
+   niet genoeg. Lukt een reactie niet, dan zet je `KLAAR` bovenaan `notities.md` en zegt Calvin het tegen Claude.
+5. **Feedback van Claude** staat als reactie onder dezelfde pull request en begint met **`Claude:`**. Lees de nieuwste
+   voordat je een nieuwe versie maakt.
+6. **Deze pull request wordt nooit samengevoegd.** Claude zet goedgekeurde plaatjes zelf in de game, op zijn eigen
+   werkbranch. Calvin beslist wanneer dat live gaat.
+
+## Formaat
+
+- **PNG**, met een **doorzichtige achtergrond** voor alles wat in de wereld staat: personages, monsters, voorwerpen. Geen
+  geblokte nep-achtergrond, geen schaduwvlak dat het hele plaatje vult.
+- **Personages** (spelers en NPC's): één sheet van 3 × 3 houdingen. Rijen: voorkant, zijkant (naar rechts kijkend),
+  achterkant. Kolommen: stilstaand, stap 1, stap 2. Alle figuren even groot, met de voeten op één lijn. Claude snijdt en
+  schaalt ze zelf naar de game.
+- **Panoramalagen** voor de opening: per laag één los plaatje (achter, midden, voor), alle drie even hoog, met
+  doorzichtige delen waar de laag erachter door moet schijnen. De achterste laag is dekkend.
+- **Stijl**: de stijl van de game staat in `docs/art-style.md` op de branch `main` (camera, licht, omlijning). Alles is
+  eigen werk: geen namen, figuren of plaatjes uit bestaande games.
+- **Grote bestanden**: liever losse PNG's dan een zip, dan kan Claude ze meteen bekijken.
+
+## Wat Claude doet
+
+1. Haalt de map op zodra er een `KLAAR:` binnenkomt.
+2. Zet het plaatje in de game en bekijkt het daar, op een telefoon en een computer.
+3. Schrijft onder de pull request wat goed is en wat beter moet, zo concreet mogelijk (welke houding, welke kleur,
+   hoeveel pixels), soms met een screenshot uit de game.
+4. Is het goed, dan staat er `Claude: goedgekeurd` en zet Claude het definitief in de game.
