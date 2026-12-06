@@ -2908,7 +2908,17 @@ const Intro = (() => {
     col.classList.toggle('si-full', !!(st && st.full)); // (a stop with full: its picture the whole screen, its words over its foot)
     if (on) {
       const content = col.querySelector('.si-content'), head = col.querySelector('.si-head');
-      const room = Math.max(320, box.clientHeight) - head.offsetHeight - content.offsetHeight - 24;
+      // (room kept for the title and all the words of the stop that has the most, as they will be once told, so the
+      // picture keeps its size while they come and is the same at every stop)
+      const copy = $('siCopy'), title = $('siTitle'), was = [copy.textContent, title.textContent];
+      let below = 0;
+      for (const o of stops()) {
+        if (!o.stage) continue;
+        copy.textContent = o.beats ? o.beats.map(b => b.text).join('') : o.text || ''; title.textContent = o.title || '';
+        below = Math.max(below, content.offsetHeight);
+      }
+      [copy.textContent, title.textContent] = was;
+      const room = Math.max(320, box.clientHeight) - head.offsetHeight - below - 24;
       const w = Math.floor(Math.min(col.clientWidth, Math.max(120, room) * st.stage, 1600));
       col.style.setProperty('--si-pic-w', `${w}px`); col.style.setProperty('--si-pic-h', `${Math.round(w / st.stage)}px`);
     } else { col.style.removeProperty('--si-pic-w'); col.style.removeProperty('--si-pic-h'); }

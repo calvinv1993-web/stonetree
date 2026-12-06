@@ -26,6 +26,9 @@ const STORY_SCENES = {
     title: 'De gouden draak',
     size: [2172, 724],
     camera: { from: 0, to: 1, ms: 9000 },
+    text: [
+      { at: 0, text: 'Tekst abc abc ik eet een appel. Nu ben ik vergiftigd. Pijnlijk en zuur.' },
+    ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/dragon/far.png', x: -200, y: 0, w: 2572, h: 724, factor: 0.9, cover: true },
       { id: 'mid', src: 'ui/story/emvori/dragon/mid.png', x: 145, y: 0, w: 2172, h: 724, factor: 1 },
