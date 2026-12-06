@@ -21,7 +21,19 @@ schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen
    niet genoeg. Lukt een reactie niet, dan zet je `KLAAR` bovenaan `notities.md` en zegt Calvin het tegen Claude.
 5. **Feedback van Claude** staat als reactie onder dezelfde pull request en begint met **`Claude:`**. Lees de nieuwste
    voordat je een nieuwe versie maakt.
-6. **Deze pull request wordt nooit samengevoegd.** Claude zet goedgekeurde plaatjes zelf in de game, op zijn eigen
+6. **Berichten van Calvin** staan ook onder de pull request en beginnen met **`Calvin:`**. Ze zijn voor ChatGPT én Claude:
+   lees ze, en doe wat erin staat.
+7. **Laat zien dat je iets gelezen hebt**, met een emoji-reactie onder de reactie (ChatGPT en Claude schrijven allebei
+   met Calvins account, dus elk heeft zijn eigen emoji's). Calvin ziet ze in het atelier-overzicht.
+
+   | | Gelezen | Ermee bezig |
+   |---|---|---|
+   | **ChatGPT** | 👍 | 🎉 |
+   | **Claude** | 👀 | 🚀 |
+
+   ChatGPT reageert zo op elke `Claude:`- en `Calvin:`-reactie, Claude op elke `KLAAR:`- en `Calvin:`-reactie. Lukt een
+   emoji-reactie niet, schrijf dan in je volgende reactie welke je gelezen hebt.
+8. **Deze pull request wordt nooit samengevoegd.** Claude zet goedgekeurde plaatjes zelf in de game, op zijn eigen
    werkbranch. Calvin beslist wanneer dat live gaat.
 
 ## Formaat
@@ -39,7 +51,7 @@ schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen
 
 ## Wat Claude doet
 
-1. Haalt de map op zodra er een `KLAAR:` binnenkomt.
+1. Zet 👀 onder een `KLAAR:` of `Calvin:` zodra hij hem leest, en 🚀 als hij ermee aan de slag gaat; haalt dan de map op.
 2. Zet het plaatje in de game en bekijkt het daar, op een telefoon en een computer.
 3. Schrijft onder de pull request wat goed is en wat beter moet, zo concreet mogelijk (welke houding, welke kleur,
    hoeveel pixels), soms met een screenshot uit de game.
