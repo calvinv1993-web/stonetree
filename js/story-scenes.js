@@ -24,7 +24,7 @@ const STORY_SCENES = {
     camera: { from: 0, to: 1, ms: 9000 },
     layers: [
       { id: 'far', src: 'ui/story/emvori/dragon/far.png', x: -200, y: 0, w: 2572, h: 724, factor: 0.9, cover: true },
-      { id: 'mid', src: 'ui/story/emvori/dragon/mid.png', x: 0, y: 0, w: 2172, h: 724, factor: 1 },
+      { id: 'mid', src: 'ui/story/emvori/dragon/mid.png', x: 145, y: 0, w: 2172, h: 724, factor: 1 },
       { id: 'near', src: 'ui/story/emvori/dragon/near.png', x: -200, y: 0, w: 2572, h: 724, factor: 1.1 },
     ],
   },

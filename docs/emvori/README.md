@@ -8,7 +8,7 @@ motion each stop is a still picture and waits for Continue.
 
 - **The golden dragon** (`docs/emvori/dragon`: the owner's package, its README and `reference.png`; the three PNGs in
   `sprites/ui/story/emvori/dragon`, as delivered): the opening's first stop, a scene of its own. Far (sky, clouds, mountains, opaque, from -200, 0.9), mid (the town, the dragon, the father and son on the roof,
-  transparent round them, from 0, 1) and near (the chimney and the parapet, from -200, 1.1), back to front at one scale,
+  transparent round them, from 145, 1: moved 145 to the right in the panorama editor) and near (the chimney and the parapet, from -200, 1.1), back to front at one scale,
   each at `x = start - camera x factor` with the camera at the view's left edge (`depth: { factor, anchor, edge: true }`),
   so with the view's left edge on the scene's they lie exactly as `reference.png`. The camera travels it from its left end
   to its right in 9 s at an even pace, clamped to the scene at both ends; no words, only its title. Reduced motion: as

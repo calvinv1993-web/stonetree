@@ -86,7 +86,7 @@ let URL;
     // (from the start of its travel: the camera put back at the scene's left end and its beats told again)
     if (!still) await page.evaluate(() => { Intro.go(1); }), await settled(page);
     await page.evaluate(still => { window.dragonRec = []; const defs = STORY_INTRO.manifest.layers.main.planes.filter(p => /emvori-dragon/.test(p.id));
-      const o = defs.find(d => /-mid$/.test(d.id)).x; // (the scene's left edge)
+      const o = defs.find(d => d.depth).depth.anchor; // (the scene's left edge)
       const f = () => { const s = Intro.panorama.scale, w = document.querySelector('.si-world').getBoundingClientRect(), hw = w.width / 2 / s, x = Intro.panorama.camera.x;
         if (siTitle.textContent === 'De gouden draak' && !sortiaIntro.classList.contains('si-cut') && !sortiaIntro.classList.contains('si-waking'))
           dragonRec.push({ x, l: x - hw - o, r: x + hw - o, off: defs.map(d => { const e = document.querySelector(`[data-id="${d.id}"]`), k = d.depth ? d.depth.factor : 1;

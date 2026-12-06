@@ -7,7 +7,7 @@
 // town. Its planes and the camera's travel are the scene STORY_SCENES.dragon (js/story-scenes.js, changed in the panorama
 // editor, panorama.html): three planes, back to front far, mid, near, at one scale (a world unit a pixel of its 2172 x 724
 // reference), each where the package puts it, x = start - camera * factor with the camera at the view's left edge (depth:
-// { edge }): far at -200 (0.9), mid at 0 (1), near at -200 (1.1). The camera travels the scene from its left end to its
+// { edge }): far at -200 (0.9), mid at 145 (1, moved in the editor), near at -200 (1.1). The camera travels the scene from its left end to its
 // right at an even pace (9 s).
 //
 // Stop 2, De eerste vuurstoot (docs/emvori/stop-02-fire: the owner's package): the boy under the hatch as the fire goes
