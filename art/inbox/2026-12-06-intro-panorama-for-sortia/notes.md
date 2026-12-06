@@ -6,4 +6,29 @@
 
 Added the original document at Calvin’s request in [PR #15, comment 7462335980](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7462335980).
 
-T1 panorama art is pending.
+## T1 production status
+
+The Eternal Flame has a v3 landscape proof in [01-eternal-flame/](01-eternal-flame/). This follows the earlier v2 working canvas and uses the approved pre-creation setting. It is a review asset.
+
+| PNG | Dimensions | Registration | Contents |
+| --- | --- | --- | --- |
+| plate-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Visual reference |
+| far-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Opaque void and distant stars |
+| mid-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Eternal Flame with transparent surroundings |
+| near-draft-v3.png | 1672 × 941 | x = 0, y = 0 | Transparent veil with smoke at the lower corners |
+
+The 1272 × 941 review camera starts at x = 200 on the shared canvas. A local composite stayed opaque throughout test positions −100, 0 and +100 using provisional speeds 0.25 / 0.65 / 1.50. The center 434 × 941 mobile check retained the flame but almost all of the foreground fell outside the frame. The mobile foreground therefore needs its own composition. Final device crops, inter-scene seam checks and the remaining artwork are pending.
+
+### Proposed 240-second timing
+
+| # | Scene | Begins | Duration |
+| --- | --- | --- | --- |
+| 1 | Eternal Flame | 0:00 | 16 s |
+| 2 | Creation | 0:16 | 54 s |
+| 3 | Golden Age | 1:10 | 32 s |
+| 4 | Stolen Power | 1:42 | 41 s |
+| 5 | Awakening | 2:23 | 43 s |
+| 6 | Age of Legends | 3:06 | 28 s |
+| 7 | Your Journey on Kelvressa | 3:34 | 26 s |
+
+Use the approved Dutch narration in the canon reference as separate text. Timing is a first allocation for review.
