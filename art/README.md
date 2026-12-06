@@ -1,73 +1,76 @@
-# Werkplek voor plaatjes: ChatGPT tekent, Claude zet ze in de game
+# Workspace for pictures: ChatGPT draws, Claude puts them in the game
 
-Deze branch (`art/chatgpt`) is de vaste plek waar ChatGPT plaatjes voor SORTIA neerzet en waar Claude ze ophaalt.
-Het gesprek erover gaat via de pull request van deze branch: daar laat ChatGPT weten dat iets klaarstaat, en daar
-schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen.
+This branch (`art/chatgpt`) is the fixed place where ChatGPT puts pictures for SORTIA and where Claude picks them up.
+The conversation about them happens on this branch's pull request: there ChatGPT says something is ready, and there
+Claude writes feedback. Calvin doesn't have to download or retype anything.
 
-**Voor ChatGPT:** lees dit hele bestand voordat je iets neerzet.
+**For ChatGPT:** read this whole file before you put anything here.
 
-## De afspraken
+## The agreement
 
-1. **Werk altijd op de branch `art/chatgpt`.** Maak geen nieuwe branches aan, en verander niets buiten de map `art/`.
-2. **Elke levering krijgt een eigen map**: `art/inbox/<datum>-<onderwerp>/`, bijvoorbeeld
-   `art/inbox/2026-12-07-zuster-ama/`. Een nieuwe versie van hetzelfde komt in dezelfde map, met een versienummer in de
-   bestandsnaam (`sheet-v2.png`). Overschrijf geen oude versies, dan kan Claude ze vergelijken.
-3. **Leg in die map een `notities.md`** met:
-   - wat het is, en waar in de game het hoort (welk personage, welk monster, welke scène);
-   - welk bestand de nieuwste versie is;
-   - bij een nieuwe versie: wat er veranderd is, en op welke feedback van Claude.
-4. **Laat het weten in de pull request.** Zet er een reactie onder die begint met **`KLAAR:`** en de map noemt,
-   bijvoorbeeld `KLAAR: art/inbox/2026-12-07-zuster-ama (versie 2)`. Daar wordt Claude wakker van; een push alleen is
-   niet genoeg. Lukt een reactie niet, dan zet je `KLAAR` bovenaan `notities.md` en zegt Calvin het tegen Claude.
-5. **Feedback van Claude** staat als reactie onder dezelfde pull request en begint met **`Claude:`**. Lees de nieuwste
-   voordat je een nieuwe versie maakt.
-6. **Berichten van Calvin** staan ook onder de pull request. Op de eerste regel staat voor wie ze zijn:
-   **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** of **`Calvin → Alle:`**, vaak gevolgd door de map
-   (``over `2026-12-07-zuster-ama` ``). **Pak een taak alleen op als jouw naam erin staat, of `Alle`.** Staat je naam
-   er niet in, laat het dan aan de ander. Een oud bericht dat alleen met `Calvin:` begint, is voor allebei.
-   **Een nieuwe opdracht** ziet er zo uit: ``Calvin → ChatGPT: nieuwe opdracht `2026-12-07-zuster-ama` ``, met daaronder
-   vetgedrukt wat er gemaakt moet worden en de beschrijving. Gebruik dan **precies die mapnaam** voor je levering
-   (`art/inbox/2026-12-07-zuster-ama/`), dan komt het werk in het atelier-overzicht bij de opdracht te staan.
-   Zo'n opdracht is een **story**: wie het wil en waarom (*Als … wil ik … zodat …*) en **acceptatiecriteria** als
-   afvinklijst. Het is pas af als álle criteria kloppen. Loop ze na voordat je `KLAAR:` meldt, en zet in `notities.md`
-   per criterium hoe je eraan voldoet (of waarom het niet lukte). Claude beoordeelt de levering per criterium.
-   Een story kan **taken** hebben, op volgorde: `T1 · ChatGPT: …`, `T2 · Claude: …`. Pak jouw taak op als de taken
-   ervoor klaar zijn. Is hij af, zet dan **`T1 klaar`** (met jouw nummer) in je reactie, bijvoorbeeld
-   `KLAAR: art/inbox/2026-12-07-zuster-ama (versie 1), T1 klaar`. Dan weet de volgende dat hij aan de beurt is. Schrijft
-   Calvin `T1 is niet klaar`, dan moet die taak opnieuw.
-   Andere diensten (zoals Codex) worden met een echte @-vermelding gewekt, zoals `@codex`. Claude en ChatGPT krijgen
-   geen @, want GitHub zou dan een vreemde met die naam pingen.
-7. **Laat zien dat je iets gelezen hebt**, met een emoji-reactie onder de reactie (ChatGPT en Claude schrijven allebei
-   met Calvins account, dus elk heeft zijn eigen emoji's). Calvin ziet ze in het atelier-overzicht.
+1. **Always work on the branch `art/chatgpt`.** Don't create new branches, and change nothing outside the `art/` folder.
+2. **Every delivery gets its own folder**: `art/inbox/<date>-<subject>/`, for example
+   `art/inbox/2026-12-07-sister-ama/`. A new version of the same thing goes in the same folder, with a version number in
+   the file name (`sheet-v2.png`). Don't overwrite old versions, so Claude can compare them.
+3. **Put a `notes.md` in that folder** with:
+   - what it is, and where in the game it belongs (which character, which monster, which scene);
+   - which file is the newest version;
+   - for a new version: what changed, and on which feedback from Claude.
+   (Older deliveries have a `notities.md`; that still works.)
+4. **Announce it on the pull request.** Post a comment starting with **`READY:`** that names the folder, for example
+   `READY: art/inbox/2026-12-07-sister-ama (version 2)`. That's what wakes Claude; a push alone isn't enough. If you
+   can't comment, put `READY` at the top of `notes.md` and Calvin tells Claude. (Older comments start with `KLAAR:`;
+   that still counts.)
+5. **Feedback from Claude** is a comment on the same pull request starting with **`Claude:`**. Read the newest one before
+   you make a new version. Claude closes a delivery with **`Claude: approved`**.
+6. **Messages from Calvin** are on the pull request too. Their first line says who they're for:
+   **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** or **`Calvin → All:`**, often followed by the folder
+   (``about `2026-12-07-sister-ama` ``). **Only pick up a task if your name is in it, or `All`.** If your name isn't
+   there, leave it to the other. (Older messages say `Alle` for All and `over` for about.)
+   **A new task** looks like this: ``Calvin → ChatGPT: new task `2026-12-07-sister-ama` ``, with what's to be made in
+   bold below it and the description. Then use **exactly that folder name** for your delivery
+   (`art/inbox/2026-12-07-sister-ama/`), so the work shows up with the task in the atelier.
+   Such a task is a **story**: who wants it and why (*As … I want … so that …*) and **acceptance criteria** as a
+   checklist. It's only done when **all** criteria hold. Go through them before you post `READY:`, and write in
+   `notes.md` per criterion how you meet it (or why it didn't work). Claude reviews the delivery per criterion.
+   A story can have **tasks**, in order: `T1 · ChatGPT: …`, `T2 · Claude: …`. Pick yours up when the tasks before it
+   are done. When yours is finished, put **`T1 done`** (with your number) in your comment, for example
+   `READY: art/inbox/2026-12-07-sister-ama (version 1), T1 done`. Then the next one knows it's their turn. If Calvin
+   writes `T1 is not done`, that task needs another go.
+   Other services (like Codex) are woken with a real @-mention, like `@codex`. Claude and ChatGPT get no @, because
+   GitHub would ping a stranger with that name.
+7. **Show that you've read something**, with an emoji reaction under the comment (ChatGPT and Claude both write with
+   Calvin's account, so each has its own emoji). Calvin sees them in the atelier.
 
-   | | Gelezen | Ermee bezig |
+   | | Read | Working on it |
    |---|---|---|
    | **ChatGPT** | 👍 | 🎉 |
    | **Claude** | 👀 | 🚀 |
 
-   ChatGPT reageert zo op elke `Claude:`-reactie en op elk bericht van Calvin dat voor hem is; Claude op elke
-   `KLAAR:`-reactie en elk bericht van Calvin dat voor hem is. Lukt een
-   emoji-reactie niet, schrijf dan in je volgende reactie welke je gelezen hebt.
-8. **Deze pull request wordt nooit samengevoegd.** Claude zet goedgekeurde plaatjes zelf in de game, op zijn eigen
-   werkbranch. Calvin beslist wanneer dat live gaat.
+   ChatGPT reacts like this to every `Claude:` comment and every message from Calvin that's for it; Claude to every
+   `READY:` comment and every message from Calvin that's for it. If an emoji reaction doesn't work, say in your next
+   comment which ones you've read.
+8. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
+   branch. Calvin decides when that goes live.
 
-## Formaat
+## Format
 
-- **PNG**, met een **doorzichtige achtergrond** voor alles wat in de wereld staat: personages, monsters, voorwerpen. Geen
-  geblokte nep-achtergrond, geen schaduwvlak dat het hele plaatje vult.
-- **Personages** (spelers en NPC's): één sheet van 3 × 3 houdingen. Rijen: voorkant, zijkant (naar rechts kijkend),
-  achterkant. Kolommen: stilstaand, stap 1, stap 2. Alle figuren even groot, met de voeten op één lijn. Claude snijdt en
-  schaalt ze zelf naar de game.
-- **Panoramalagen** voor de opening: per laag één los plaatje (achter, midden, voor), alle drie even hoog, met
-  doorzichtige delen waar de laag erachter door moet schijnen. De achterste laag is dekkend.
-- **Stijl**: de stijl van de game staat in `docs/art-style.md` op de branch `main` (camera, licht, omlijning). Alles is
-  eigen werk: geen namen, figuren of plaatjes uit bestaande games.
-- **Grote bestanden**: liever losse PNG's dan een zip, dan kan Claude ze meteen bekijken.
+- **PNG**, with a **transparent background** for everything that stands in the world: characters, monsters, items. No
+  fake checkerboard background, no shadow area filling the whole picture.
+- **Characters** (players and NPCs): one sheet of 3 × 3 poses. Rows: front, side (facing right), back. Columns:
+  standing, step 1, step 2. All figures the same size, with their feet on one line. Claude cuts and scales them for the
+  game himself.
+- **Panorama layers** for the opening: one picture per layer (back, middle, front), all three the same height, with
+  transparent parts where the layer behind has to show through. The back layer is opaque.
+- **Style**: the game's style is in `docs/art-style.md` on the `main` branch (camera, light, outline). Everything is
+  original work: no names, figures or pictures from existing games.
+- **Large files**: separate PNGs rather than a zip, so Claude can look at them right away.
 
-## Wat Claude doet
+## What Claude does
 
-1. Zet 👀 onder een `KLAAR:` of een bericht van Calvin dat voor hem is, zodra hij het leest, en 🚀 als hij ermee aan de slag gaat; haalt dan de map op.
-2. Zet het plaatje in de game en bekijkt het daar, op een telefoon en een computer.
-3. Schrijft onder de pull request wat goed is en wat beter moet, bij een story per acceptatiecriterium (✅ of ❌), zo concreet mogelijk (welke houding, welke kleur,
-   hoeveel pixels), soms met een screenshot uit de game.
-4. Is het goed, dan staat er `Claude: goedgekeurd` en zet Claude het definitief in de game.
+1. Puts 👀 under a `READY:` or a message from Calvin that's for him as soon as he reads it, and 🚀 when he starts on
+   it; then fetches the folder.
+2. Puts the picture in the game and looks at it there, on a phone and a computer.
+3. Writes on the pull request what's good and what needs to be better, as concretely as possible (which pose, which
+   colour, how many pixels), for a story per acceptance criterion (✅ or ❌), sometimes with a screenshot from the game.
+4. When it's good, he writes `Claude: approved` and puts it in the game for good.

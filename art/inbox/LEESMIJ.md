@@ -1,1 +1,1 @@
-Hier komen de leveringen van ChatGPT, elk in een eigen map. Zie art/README.md.
+ChatGPT's deliveries go here, each in its own folder. See art/README.md.
