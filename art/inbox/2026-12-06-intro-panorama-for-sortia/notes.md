@@ -84,7 +84,7 @@ Use the v3 files in scene 1 and the v1 files in scenes 2–7. Files retain their
 
 Use the approved Dutch narration in the canon reference as separate text. Timing is a first allocation for review.
 
-## Continuous panorama revision · art v2 (in progress)
+## Continuous panorama revision · working checkpoint
 
 Calvin approved the continuous rightward camera and Kelvressa flight proposal in [PR #15, comment 7466793870](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7466793870).
 
@@ -96,4 +96,4 @@ Step 1 of 2. [Kelvressa flight](08-flight-kelvressa/) is an aerial view of the e
 | mid-v1.png | Transparent plane carrying a right-facing hawk, visible center around (1030, 574) and about 500 px wingtip-to-wingtip |
 | near-v1.png | Transparent foreground clouds with a clear center |
 
-Portrait review used a 622 × 1350 crop and three simulated camera positions from x = 733 to x = 1073. The background stayed opaque, the bird stayed in frame by following the camera and foreground cloud pixels were visible. For a wide preview start further left, advancing toward the harbor while keeping the hawk slightly left of center. This is a local layer check. The close transition assets and in-game timing remain pending at this step.
+Portrait review used a 622 × 1350 crop and three simulated camera positions from x = 733 to x = 1073. The background stayed opaque, the bird stayed in frame by following the camera and foreground cloud pixels were visible. For a wide preview start further left, advancing toward the harbor while keeping the hawk slightly left of center. This is a local layer check. The completed T1 art and transition mapping are in [the continuous intro delivery](../2026-12-06-intro-continuous-topdown/).
