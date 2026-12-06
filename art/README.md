@@ -28,6 +28,9 @@ schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen
    **Een nieuwe opdracht** ziet er zo uit: ``Calvin → ChatGPT: nieuwe opdracht `2026-12-07-zuster-ama` ``, met daaronder
    vetgedrukt wat er gemaakt moet worden en de beschrijving. Gebruik dan **precies die mapnaam** voor je levering
    (`art/inbox/2026-12-07-zuster-ama/`), dan komt het werk in het atelier-overzicht bij de opdracht te staan.
+   Zo'n opdracht is een **story**: wie het wil en waarom (*Als … wil ik … zodat …*) en **acceptatiecriteria** als
+   afvinklijst. Het is pas af als álle criteria kloppen. Loop ze na voordat je `KLAAR:` meldt, en zet in `notities.md`
+   per criterium hoe je eraan voldoet (of waarom het niet lukte). Claude beoordeelt de levering per criterium.
    Andere diensten (zoals Codex) worden met een echte @-vermelding gewekt, zoals `@codex`. Claude en ChatGPT krijgen
    geen @, want GitHub zou dan een vreemde met die naam pingen.
 7. **Laat zien dat je iets gelezen hebt**, met een emoji-reactie onder de reactie (ChatGPT en Claude schrijven allebei
@@ -61,6 +64,6 @@ schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen
 
 1. Zet 👀 onder een `KLAAR:` of een bericht van Calvin dat voor hem is, zodra hij het leest, en 🚀 als hij ermee aan de slag gaat; haalt dan de map op.
 2. Zet het plaatje in de game en bekijkt het daar, op een telefoon en een computer.
-3. Schrijft onder de pull request wat goed is en wat beter moet, zo concreet mogelijk (welke houding, welke kleur,
+3. Schrijft onder de pull request wat goed is en wat beter moet, bij een story per acceptatiecriterium (✅ of ❌), zo concreet mogelijk (welke houding, welke kleur,
    hoeveel pixels), soms met een screenshot uit de game.
 4. Is het goed, dan staat er `Claude: goedgekeurd` en zet Claude het definitief in de game.
