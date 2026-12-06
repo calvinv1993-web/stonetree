@@ -56,6 +56,8 @@ manifest: {
 - `stage`: the stop's picture as one film shot at that width-to-height ratio, the same size at every stop that has it: as wide as
   the screen (1600 px at most) and as tall as the room left by the wordmark, the title and the way on allow, those right
   under it and the two together in the middle of the screen (`stage()` in `Intro`, `.si-stage` in `css/intro.css`).
+- `half`: (with `full`, a scene in the format 'half') the picture half the screen, upright the top half, on a wide screen
+  the left half; the title and words the other half (`si-half` in `css/intro.css`).
 - `full`: (a scene in the format 'full') the picture fills the whole screen, a computer's too, the title and words over its
   foot on a shade (game-ui.js Intro stage(): the column's class `si-full`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,

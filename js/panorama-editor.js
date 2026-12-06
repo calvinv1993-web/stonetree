@@ -15,16 +15,16 @@ const PanoramaEditor = (() => {
   const AT = 4000; // where the scene lies in the editor's world (room on its left for layers that reach past it)
   // The screens to look at, for the scene's format: a film shot as big as the opening's stage is there (game-ui.js Intro
   // stage(): the screen's width, or 1.5 times the height left under the wordmark and over the title, at most 1600 px), or,
-  // for 'full', the whole screen
+  // for 'full', the whole screen; for 'half', the half the picture has (upright the top half, wide the left half)
   const SCREENS = [
-    { id: 'phone', name: 'Telefoon', w: 390, full: [390, 844] },
-    { id: 'small', name: 'Kleine telefoon', w: 320, full: [320, 568] },
-    { id: 'laptop', name: 'Computer', w: 975, full: [1440, 900] },
-    { id: 'wide', name: 'Groot scherm', w: 1600, full: [1920, 1080] },
+    { id: 'phone', name: 'Telefoon', w: 390, full: [390, 844], half: [390, 422] },
+    { id: 'small', name: 'Kleine telefoon', w: 320, full: [320, 568], half: [320, 284] },
+    { id: 'laptop', name: 'Computer', w: 975, full: [1440, 900], half: [720, 900] },
+    { id: 'wide', name: 'Groot scherm', w: 1600, full: [1920, 1080], half: [960, 1080] },
   ];
   const formatOf = s => (s && s.format !== undefined ? s.format : STAGE);
   const devices = () => SCREENS.map(d => {
-    const f = formatOf(scene), [w, h] = f === 'full' ? d.full : [d.w, Math.round(d.w / f)];
+    const f = formatOf(scene), [w, h] = f === 'full' ? d.full : f === 'half' ? d.half : [d.w, Math.round(d.w / f)];
     return { id: d.id, name: `${d.name} (${w} × ${h})`, w, h };
   });
   const clone = v => JSON.parse(JSON.stringify(v));
@@ -627,7 +627,7 @@ const PanoramaEditor = (() => {
     // the scene's fields
     $('peTitle').onchange = e => { scene.title = e.target.value.trim(); changed(false); renderOpening(); renderScenePicker(); };
     $('peFormat').onchange = e => {
-      const v = e.target.value === 'full' ? 'full' : Number(e.target.value);
+      const v = e.target.value === 'full' || e.target.value === 'half' ? e.target.value : Number(e.target.value);
       if (v === STAGE) delete scene.format; else scene.format = v;
       renderDevices(); fitStage(); changed(true);
     };

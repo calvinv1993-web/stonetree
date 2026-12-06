@@ -12,15 +12,18 @@ intro take over. With reduced motion each scene is a still picture and waits for
   Het Ontwaken, Het Tijdperk der Legenden and Jouw reis op Kelvressa, 16, 54, 32, 41, 43, 28 and 26 s with the cut into
   each (ChatGPT's timing). Each has three planes at the artist's paces, far 0.25, mid 0.65, near 1.5, registered on one
   canvas: they lie as painted with the view in the middle of the scene (`anchor: 0.5`) and each moves its pace of the
-  camera's way from there; the camera drifts from 0.4 to 0.6 of the scene's width over the scene (a phone ±167 units,
+  camera's way from there; the camera drifts from 0.35 to 0.65 of the scene's width over the scene (±250 units,
   where ChatGPT checked ±24, so the depth shows: the owner saw no movement at ±33). A screen as wide as the picture (16:9
   is) would leave the camera no room at all, so such a screen comes closer until 12% of the width is free to travel
   (the stop's `roam`: 16:9 about 14% closer, 1440 x 900 about 2%). The camera sets off and slows in at most 1.2 s, so it
   is seen moving at once (within 3 s on an iPhone mid about 6 px and near 13 px, at 16:9 more). Upright, the picture fades into the ground only in its last 7%, so the foreground, which moves
   most, stays in sight. Near is composed apart for a phone held upright
-  (`near-mobile`, `screen: 'tall'`). The scenes fill the whole screen (`format: 'full'`); the canon's Dutch words are told
-  a line at a time (`say: 'line'`), on a wide screen at the bottom left, upright under the picture, which ends above the
-  words and fades into the ground, so the travellers of scenes 6 and 7 stay clear. Checked on four screens
+  (`near-mobile`, `screen: 'tall'`). The owner asked for half picture, half words (`format: 'half'`): upright the picture is
+  the top half of the screen, the title and words the bottom half; on a wide screen the picture is the left half, the
+  words the right; the picture fades into the ground at the edge it shares with them. A picture's box taller than wide
+  (a phone's top half, a computer's left half) takes `near-mobile`. Being smaller, the pictures are enlarged less: on an
+  iPhone about 1.35 times (2.7 when they filled the screen); on a computer they keep the screen's height, as sharp as
+  before (at 16:9 sharper: no longer brought closer). The canon's Dutch words are told a line at a time (`say: 'line'`). Checked on four screens
   (`tests/story-panorama.test.js`). The golden dragon, the fire and the burning city below, the opening before it, are
   still in `STORY_SCENES` (left out of the opening in the panorama editor; tick them to bring them back).
 

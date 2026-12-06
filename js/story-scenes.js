@@ -11,7 +11,8 @@
 //             at an even pace (only its first and last fifth setting off and slowing); the view never shows past the
 //             scene's own width and height
 //   format    the picture's shape in the opening (optional): a number, a film shot that wide to its height (1.5, the
-//             opening's own), the words under it; or 'full', the picture filling the whole screen, the words over its foot
+//             opening's own), the words under it; or 'full', the picture filling the whole screen, the words over its foot;
+//             or 'half', half the screen the picture (upright above, wide at the left), the other half its title and words
 //   text      the words (optional): [{ at, text }], each line told at `at` ms after the scene comes in, after the lines
 //             before it (the camera sets off at 250 ms)
 //   say       (optional) 'line': each line told in place of the one before (a narration), not added after it
@@ -43,9 +44,9 @@ const STORY_SCENES = {
   flame: {
     title: 'De Eeuwige Vlam',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 10000 },
+    camera: { from: 0.35, to: 0.65, ms: 10000 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 500, text: 'Lang geleden, voordat de eerste koninkrijken bestonden, brandde de Eeuwige Vlam.' },
@@ -60,9 +61,9 @@ const STORY_SCENES = {
   creation: {
     title: 'De Schepping',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 51900 },
+    camera: { from: 0.35, to: 0.65, ms: 51900 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 1500, text: 'Uit haar ontstonden de oerwezens.' },
@@ -80,9 +81,9 @@ const STORY_SCENES = {
   golden: {
     title: 'De Gouden Eeuw',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 29900 },
+    camera: { from: 0.35, to: 0.65, ms: 29900 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 1500, text: 'Eeuwenlang bloeide Emvori. Mensen bouwden steden, ontdekten magie en stichtten machtige koninkrijken.' },
@@ -98,9 +99,9 @@ const STORY_SCENES = {
   stolen: {
     title: 'De Gestolen Kracht',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 38900 },
+    camera: { from: 0.35, to: 0.65, ms: 38900 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 1500, text: 'Diep onder de aarde ontdekten zij de slapende scheppers.' },
@@ -116,9 +117,9 @@ const STORY_SCENES = {
   awakening: {
     title: 'Het Ontwaken',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 40900 },
+    camera: { from: 0.35, to: 0.65, ms: 40900 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 1500, text: 'Totdat de aarde begon te beven.' },
@@ -136,9 +137,9 @@ const STORY_SCENES = {
   legends: {
     title: 'Het Tijdperk der Legenden',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 25900 },
+    camera: { from: 0.35, to: 0.65, ms: 25900 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 1500, text: 'Een nieuw tijdperk brak aan.' },
@@ -156,9 +157,9 @@ const STORY_SCENES = {
   kelvressa: {
     title: 'Jouw reis op Kelvressa',
     size: [1672, 941],
-    camera: { from: 0.4, to: 0.6, ms: 23900 },
+    camera: { from: 0.35, to: 0.65, ms: 23900 },
     anchor: 0.5,
-    format: 'full',
+    format: 'half',
     say: 'line',
     text: [
       { at: 1500, text: 'Ver van het mainland ligt het kleine eiland Kelvressa.' },
@@ -251,7 +252,7 @@ function storyScene(scene, at, { idPrefix = 'scene', z = 10, stage } = {}) {
     if (i === times.length - 1) b.hold = end - t;
     return b;
   });
-  const shape = format === 'full' ? { full: true } : format ? { stage: format } : {};
+  const shape = format === 'full' ? { full: true } : format === 'half' ? { full: true, half: true } : format ? { stage: format } : {};
   const stop = drawn
     ? { title: scene.title, cut: true, at: [xAt(cam.from || 0), H / 2], frame: [at, 0, W, H], ...shape, text: '', canvas: scene.canvas, beats }
     : { title: scene.title, cut: true, at: [xAt(cam.from), H / 2], looks: { way: [xAt(cam.to), H / 2] }, frame: [at, 0, W, H], ...shape, text: '', beats,

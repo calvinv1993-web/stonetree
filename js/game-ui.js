@@ -2907,6 +2907,7 @@ const Intro = (() => {
     const st = stops()[i], box = $('sortiaIntro'), col = box.querySelector('.si-col'), on = !!(st && st.stage);
     col.classList.toggle('si-stage', on);
     col.classList.toggle('si-full', !!(st && st.full)); // (a stop with full: its picture the whole screen, its words over its foot)
+    col.classList.toggle('si-half', !!(st && st.half)); // (and with half: the picture half the screen, the words the other half)
     if (on) {
       const content = col.querySelector('.si-content'), head = col.querySelector('.si-head');
       // (room kept for the title and all the words of the stop that has the most, as they will be once told, so the
@@ -2923,8 +2924,9 @@ const Intro = (() => {
       const w = Math.floor(Math.min(col.clientWidth, Math.max(120, room) * st.stage, 1600));
       col.style.setProperty('--si-pic-w', `${w}px`); col.style.setProperty('--si-pic-h', `${Math.round(w / st.stage)}px`);
     } else { col.style.removeProperty('--si-pic-w'); col.style.removeProperty('--si-pic-h'); }
-    if (on || on !== staged || !!(st && st.full) !== fullNow) pano.relayout();
-    fullNow = !!(st && st.full);
+    const shapeNow = st && st.full ? (st.half ? 'half' : 'full') : '';
+    if (on || on !== staged || shapeNow !== fullNow) pano.relayout();
+    fullNow = shapeNow;
     staged = on;
   }
   // the words and controls of the stop now: changed once the camera has landed

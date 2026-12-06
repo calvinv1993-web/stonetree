@@ -39,7 +39,7 @@ function problems(data) {
     if (![s.ms, s.hold].every(v => num(v) && v >= 0)) out.push('ms and hold must be times in ms');
     if (!num(c.from)) out.push('camera must be { from }');
   } else if (![c.from, c.to, c.ms].every(num) || c.ms <= 0) out.push('camera must be { from, to, ms }');
-  if (s.format !== undefined && s.format !== 'full' && !(num(s.format) && s.format >= 0.5 && s.format <= 5)) out.push(`format must be a number (the picture's width to its height) or 'full'`);
+  if (s.format !== undefined && s.format !== 'full' && s.format !== 'half' && !(num(s.format) && s.format >= 0.5 && s.format <= 5)) out.push(`format must be a number (the picture's width to its height), 'full' or 'half'`);
   if (s.text !== undefined && (!Array.isArray(s.text) || !s.text.every(l => l && typeof l.text === 'string' && num(l.at) && l.at >= 0))) out.push('text must be lines { at, text }, at in ms from 0');
   if (s.anchor !== undefined && !(num(s.anchor) && s.anchor >= 0 && s.anchor <= 1)) out.push('anchor must be a number from 0 to 1');
   if (s.say !== undefined && s.say !== 'line') out.push(`say can only be 'line'`);
@@ -89,7 +89,7 @@ function sceneText(scenes, opening) {
       lines.push(`    camera: { from: ${round(c.from)} },`, `    canvas: ${q(s.canvas)}, picture: ${q(s.picture)}, ms: ${Math.round(s.ms)}, hold: ${Math.round(s.hold)},`);
     } else lines.push(`    camera: { from: ${round(c.from)}, to: ${round(c.to)}, ms: ${Math.round(c.ms)} },`);
     if (s.anchor !== undefined) lines.push(`    anchor: ${round(s.anchor)},`);
-    if (s.format !== undefined) lines.push(`    format: ${s.format === 'full' ? q('full') : round(s.format)},`);
+    if (s.format !== undefined) lines.push(`    format: ${typeof s.format === 'string' ? q(s.format) : round(s.format)},`);
     if (s.say !== undefined) lines.push(`    say: ${q(s.say)},`);
     const said = (s.text || []).filter(l => l.text.trim());
     if (said.length) lines.push('    text: [', ...said.map(l => `      { at: ${Math.round(l.at)}, text: ${q(l.text.trim()).replace(/\n/g, '\\n')} },`), '    ],');
