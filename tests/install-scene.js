@@ -43,6 +43,15 @@ function problems(data) {
   if (s.text !== undefined && (!Array.isArray(s.text) || !s.text.every(l => l && typeof l.text === 'string' && num(l.at) && l.at >= 0))) out.push('text must be lines { at, text }, at in ms from 0');
   if (s.anchor !== undefined && !(num(s.anchor) && s.anchor >= 0 && s.anchor <= 1)) out.push('anchor must be a number from 0 to 1');
   if (s.say !== undefined && s.say !== 'line') out.push(`say can only be 'line'`);
+  if (s.enter !== undefined) { // (how the scene is come into: past something close by, or a cross-fade)
+    const e = s.enter || {};
+    if (e.fade !== undefined ? e.fade !== true || Object.keys(e).length !== 1
+      : !(pictureThere(e.wipe) && Array.isArray(e.size) && e.size.length === 2 && e.size.every(v => num(v) && v > 0)
+        && Array.isArray(e.core) && e.core.length === 2 && e.core.every(num) && e.core[0] >= 0 && e.core[1] > e.core[0] && e.core[1] <= e.size[0]
+        && (e.cover === undefined || typeof e.cover === 'boolean'))) {
+      out.push('enter must be { fade: true }, or { wipe, size: [w, h], core: [from, to], cover } with its picture under sprites/');
+    }
+  }
   if (s.canvas !== undefined) return Array.isArray(s.layers) && !s.layers.length ? out : out.concat('a drawn scene has no layers');
   if (!Array.isArray(s.layers) || !s.layers.length) return out.concat('the scene has no layers');
   const ids = new Set();
@@ -91,6 +100,11 @@ function sceneText(scenes, opening) {
     if (s.anchor !== undefined) lines.push(`    anchor: ${round(s.anchor)},`);
     if (s.format !== undefined) lines.push(`    format: ${typeof s.format === 'string' ? q(s.format) : round(s.format)},`);
     if (s.say !== undefined) lines.push(`    say: ${q(s.say)},`);
+    if (s.enter !== undefined) {
+      const e = s.enter;
+      lines.push(e.fade ? '    enter: { fade: true },' : `    enter: { wipe: ${q(e.wipe)}, size: [${e.size.map(v => round(v)).join(', ')}], `
+        + `core: [${e.core.map(v => round(v)).join(', ')}]${e.cover ? ', cover: true' : ''} },`);
+    }
     const said = (s.text || []).filter(l => l.text.trim());
     if (said.length) lines.push('    text: [', ...said.map(l => `      { at: ${Math.round(l.at)}, text: ${q(l.text.trim()).replace(/\n/g, '\\n')} },`), '    ],');
     if (!s.layers.length) { lines.push('    layers: [],', '  },'); continue; }
@@ -134,7 +148,7 @@ function install(files, { dry = false } = {}) {
       camera: drawn ? { from: scene.camera.from } : scene.camera,
       ...(drawn ? { canvas: scene.canvas, picture: scene.picture, ms: scene.ms, hold: scene.hold } : {}),
       ...(scene.anchor !== undefined ? { anchor: scene.anchor } : {}), ...(scene.format !== undefined ? { format: scene.format } : {}),
-      ...(scene.say !== undefined ? { say: scene.say } : {}), ...(scene.text ? { text: scene.text } : {}), layers: scene.layers };
+      ...(scene.say !== undefined ? { say: scene.say } : {}), ...(scene.enter !== undefined ? { enter: scene.enter } : {}), ...(scene.text ? { text: scene.text } : {}), layers: scene.layers };
   }
   // (the order: only scenes the game has, each once)
   let dropped = [];

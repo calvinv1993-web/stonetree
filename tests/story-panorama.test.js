@@ -1,9 +1,11 @@
-// The opening (EMVORI, The Age of Legends: js/story-intro.js on js/story-panorama.js) in a real browser: its seven scenes
+// The opening (EMVORI, The Age of Legends: js/story-intro.js on js/story-panorama.js) in a real browser: its eight scenes
 // after ChatGPT's art (STORY_SCENES in js/story-scenes.js), each far, mid and near at the artist's paces every frame, as
-// painted with the view in the middle, near composed apart for a phone held upright; no bare spot anywhere on four
-// screens; the picture half the screen, the words in the other half, a line at a time, in English; 120 s in all; stop 1 through
-// black to stop 2; Continue, back, the arrow keys, a swipe and Skip intro; reduced motion; played by itself on to Choose
-// Your Path; none of the old panorama's files fetched. (The golden dragon, the fire and the burning city, the opening
+// painted with the view in the middle, near composed apart for a phone held upright, and the flight to Kelvressa from
+// straight above (the hawk whole in view); no bare spot anywhere on five screens; the picture half the screen, the words
+// in the other half, a line at a time, in English; 120 s in all; one journey to the right, each scene come into past
+// something close by whose opaque core covers the whole picture at the change (or a cross-fade), back through black;
+// Continue, back, the arrow keys, a swipe and Skip intro; reduced motion; played by itself on to Choose Your Path; none
+// of the old panorama's files fetched. (The golden dragon, the fire and the burning city, the opening
 // before it, are kept in STORY_SCENES for the editor; their checks went with them out of the opening: see git history.)
 // Run: node tests/story-panorama.test.js   (needs Playwright, as the other browser tests)
 'use strict';
@@ -43,27 +45,36 @@ let URL;
   URL = await serve();
   const browser = await pw.chromium.launch();
 
-  const TITLES = ['The Eternal Flame', 'Creation', 'The Golden Age', 'Stolen Power', 'The Awakening', 'The Age of Legends', 'Your Journey on Kelvressa'];
-  const PLAN = [10, 25, 16, 20, 22, 14, 13]; // (s: ChatGPT's timing, each with the cut into it; 120 in all)
+  const TITLES = ['The Eternal Flame', 'Creation', 'The Golden Age', 'Stolen Power', 'The Awakening', 'The Age of Legends', 'Your Journey on Kelvressa',
+    'Your Journey on Kelvressa'];
+  const PLAN = [10, 21.25, 15.25, 19.25, 21.25, 13.25, 12.75, 8.75]; // (s: each with the way into it, half a wipe; 120 in all)
+  // how each scene is come into: past what (and whether it hides the change), or a cross-fade
+  const ENTER = ['', 'gold cover', 'mist', 'pillar cover', 'fade', 'trunk cover', 'cloud cover', 'sail cover'];
+  // (the opening's pictures by scene, and their layers)
+  const SCENE_FILES = [['01-eternal-flame'], ['02-creation'], ['03-golden-age'], ['04-stolen-power'], ['05-awakening'], ['06-age-of-legends'],
+    ['08-flight-kelvressa', ['far', 'mid', 'near']], ['07-your-journey-kelvressa']];
 
-  // the opening's data: seven scenes, all through black, the whole screen, their pictures and nothing else
+  // the opening's data: eight scenes, the whole screen, each come into as planned, their pictures and nothing else
   {
     const { context, page, errors, asked } = await openStory(browser, SCREENS[0][1], '');
     const data = await page.evaluate(() => ({ stops: STORY_INTRO.script.stops.map(s => [s.title, !!s.cut, !!s.full, s.canvas || '']), planes: Intro.panorama.planes().map(p => p.src),
+      enter: STORY_INTRO.script.stops.map(s => (!s.enter ? '' : s.enter.fade ? 'fade' : s.enter.wipe.split('/').pop().replace('.webp', '') + (s.enter.cover ? ' cover' : ''))),
+      wipes: STORY_INTRO.script.stops.filter(s => s.enter && s.enter.wipe).map(s => s.enter.core[1] - s.enter.core[0]),
       dots: siDots.children.length, old: ['STORY_MANIFEST', 'STORY_SCRIPT', 'STORY_DEMO', 'STORY_EMVORI', 'emvoriPreview'].filter(k => k in window), form: !!document.getElementById('siForm'),
       fx: document.querySelectorAll('.si-fx').length, title: siTitle.textContent }));
-    check(JSON.stringify(data.stops) === JSON.stringify(TITLES.map(t => [t, true, true, ''])), `seven scenes, each through black, the whole screen (${JSON.stringify(data.stops)})`);
-    const files = ['01-eternal-flame', '02-creation', '03-golden-age', '04-stolen-power', '05-awakening', '06-age-of-legends', '07-your-journey-kelvressa']
-      .flatMap(k => ['far', 'mid', 'near', 'near-mobile'].map(l => `ui/story/emvori/legends/${k}/${l}.webp`));
+    check(JSON.stringify(data.stops) === JSON.stringify(TITLES.map(t => [t, true, true, ''])), `eight scenes, the whole screen (${JSON.stringify(data.stops)})`);
+    check(data.enter.join() === ENTER.join(), `each scene come into as planned: ${data.enter.join(', ')}`);
+    check(data.wipes.every(w => w >= 950), `every hiding core at least 950 px wide (${data.wipes.join(' ')})`);
+    const files = SCENE_FILES.flatMap(([k, layers = ['far', 'mid', 'near', 'near-mobile']]) => layers.map(l => `ui/story/emvori/legends/${k}/${l}.webp`));
     check(data.planes.join() === files.join(), `its pictures, and only those (${data.planes.length})`);
-    check(data.dots === 7 && data.title === TITLES[0], 'it starts at the Eternal Flame, a dot for each scene');
+    check(data.dots === 8 && data.title === TITLES[0], 'it starts at the Eternal Flame, a dot for each scene');
     check(!data.old.length && !data.form && !data.fx, `no old story left in the page (${data.old}, name form ${data.form}, weather ${data.fx})`);
     check(!asked.some(u => OLD.test(u)), `no old panorama file fetched (${asked.filter(u => OLD.test(u)).slice(0, 3)})`);
-    // 120 s: each scene as long as the plan gives it, with the cut into it (the picture out and in again; the first
-    // with the wordmark's moment, 5.4 s, before its words)
+    // 120 s: each scene as long as the plan gives it, with the way into it (half a wipe: the scene starts at the change;
+    // the first with the wordmark's moment, 5.4 s, before its words)
     const lengths = await page.evaluate(() => STORY_INTRO.script.stops.map(storySceneLength));
-    const total = lengths.reduce((a, b) => a + b, 0) + 5400 + 6 * 1500;
-    check(lengths.every((l, i) => Math.abs(l + (i ? 1500 : 5400) - PLAN[i] * 1000) < 600) && Math.abs(total - 120000) < 3000, `120 s in all, each scene as planned (${lengths.map(l => (l / 1000).toFixed(1)).join(' ')}; ${(total / 1000).toFixed(1)} s)`);
+    const total = lengths.reduce((a, b) => a + b, 0) + 5400 + 7 * 750;
+    check(lengths.every((l, i) => Math.abs(l + (i ? 750 : 5400) - PLAN[i] * 1000) < 600) && Math.abs(total - 120000) < 3000, `120 s in all, each scene as planned (${lengths.map(l => (l / 1000).toFixed(1)).join(' ')}; ${(total / 1000).toFixed(1)} s)`);
     // the words: the canon's approved English, a line at a time (each in place of the one before), each given time to be read
     const said = await page.evaluate(() => STORY_INTRO.script.stops.map(s => s.beats.filter(b => b.text).map(b => [b.text, !!b.clear])));
     check(said.every(st => st.every(([, c], i) => c === (i > 0))), 'the words a line at a time: each in place of the one before');
@@ -87,7 +98,15 @@ let URL;
     check(sides, `${name}: nothing sideways past the screen`);
     // (near-mobile where the picture's box is taller than wide: a phone's top half, a computer's left half)
     const tall = await page.evaluate(() => { const r = document.querySelector('.si-world').getBoundingClientRect(); return r.height > r.width; }), seen = [];
-    for (let i = 0; i < 7; i++) {
+    // (at each change behind something close by: how far its opaque core reaches past the picture's edges, px)
+    await page.evaluate(() => { window.covers = []; new MutationObserver(() => {
+      const st = STORY_INTRO.script.stops[Intro.step], e = document.querySelector('.si-wipe');
+      if (!st.enter || !st.enter.cover) return;
+      if (!e) { covers.push([Intro.step, -99]); return; }
+      const w = document.querySelector('.si-world').getBoundingClientRect(), r = e.getBoundingClientRect(), k = r.width / st.enter.size[0];
+      covers.push([Intro.step, Math.min(w.left - (r.left + st.enter.core[0] * k), r.left + st.enter.core[1] * k - w.right, w.top - r.top, r.bottom - w.bottom)]);
+    }).observe(siTitle, { childList: true, characterData: true, subtree: true }); });
+    for (let i = 0; i < 8; i++) {
       await page.evaluate(n => Intro.go(n, true), i); await settled(page);
       seen.push(await page.evaluate(() => { const w = document.querySelector('.si-world').getBoundingClientRect(), t = siTitle.getBoundingClientRect(), m = document.querySelector('.si-mark').getBoundingClientRect();
         const on = Intro.panorama.planes().filter(p => { const e = document.querySelector(`[data-id="${p.id}"]`); return e && e.style.display !== 'none'; }).map(p => p.id.replace(/^emvori-\w+-/, ''));
@@ -97,7 +116,16 @@ let URL;
         return { on: on.join(' '), full: half }; }));
     }
     const want = `far mid ${tall ? 'near-mobile' : 'near'}`;
-    check(seen.every(v => v.on === want), `${name}: every scene its far, mid and ${tall ? 'near-mobile (its picture taller than wide)' : 'near'}, nothing else (${[...new Set(seen.map(v => v.on))].join(' | ')})`);
+    check(seen.every((v, i) => v.on === (i === 6 ? 'far hawk clouds' : want)), `${name}: every scene its far, mid and ${tall ? 'near-mobile (its picture taller than wide)' : 'near'}, the flight its sea, hawk and clouds, nothing else (${[...new Set(seen.map(v => v.on))].join(' | ')})`);
+    const cover = await page.evaluate(() => covers);
+    check(cover.length === 5 && cover.every(([, m]) => m >= 2), `${name}: at every change behind something close by, its opaque core covers the whole picture (${cover.map(([i, m]) => `${i}: ${m.toFixed(0)} px`).join(', ')})`);
+    // the flight: the hawk whole in view, from where the camera sets off to where it ends
+    const hawk = await page.evaluate(async () => { const p = Intro.panorama, c = p.stop(6), out = [];
+      for (const at of [c, c.looks.way]) { p.halt(); p.place(at);
+        const w = document.querySelector('.si-world').getBoundingClientRect(), h = document.querySelector('[data-id="emvori-flight-hawk"]').getBoundingClientRect(), k = h.width / 2400;
+        out.push(Math.min(h.left + 817 * k - w.left, w.right - h.left - 1265 * k, h.top + 170 * k - w.top, w.bottom - h.top - 669 * k)); }
+      return out; });
+    check(hawk.every(m => m > 0), `${name}: the flight's hawk whole in view all the way (${hawk.map(m => m.toFixed(0)).join(', ')} px to spare)`);
     check(seen.every(v => v.full), `${name}: every scene's picture half the screen (upright the top half, wide the left), its title and words the other half`);
     // every line of every scene in its place: the title and the line whole on the screen, beside or under the picture
     // (never over it), the way on under them, nothing cut off
@@ -160,8 +188,9 @@ let URL;
     await context.close();
   }
 
-  // stop 1 to stop 2 through black: the picture fades out, the camera and the scene change only while it's black, the
-  // next fades in; back the same way; at once with reduced motion; the words a line at a time
+  // stop 1 to stop 2 past golden light: no black, the camera and the scene change only while its opaque core covers the
+  // whole picture; back through black: the picture fades out, changes only while it's black, the next fades in; at once
+  // with reduced motion; the words a line at a time
   for (const rm of ['no-preference', 'reduce']) {
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '', { reducedMotion: rm });
     const label = `stop 1 to stop 2${rm === 'reduce' ? ' (reduced motion)' : ''}`;
@@ -170,7 +199,11 @@ let URL;
     await page.evaluate(() => {
       window.cutChanges = []; let x = Intro.panorama.camera.x;
       // (a jump of the camera to another scene: its slow drift may go on while the picture fades out)
-      new MutationObserver(() => { const next = Intro.panorama.camera.x, jump = Math.abs(next - x) > 50; x = next; if (!jump) return; cutChanges.push({ x, veil: +getComputedStyle(document.querySelector('.si-veil')).opacity }); })
+      new MutationObserver(() => { const next = Intro.panorama.camera.x, jump = Math.abs(next - x) > 50; x = next; if (!jump) return;
+        const w = document.querySelector('.si-world').getBoundingClientRect(), e = document.querySelector('.si-wipe'), en = STORY_INTRO.script.stops[1].enter;
+        const r = e && e.getBoundingClientRect(), k = r && r.width / en.size[0];
+        cutChanges.push({ x, veil: +getComputedStyle(document.querySelector('.si-veil')).opacity,
+          covered: !!r && r.left + en.core[0] * k <= w.left && r.left + en.core[1] * k >= w.right && r.top <= w.top && r.bottom >= w.bottom }); })
         .observe(document.querySelector('.sp-main'), { attributes: true, attributeFilter: ['style'] });
     });
     const watch = async () => {
@@ -182,14 +215,16 @@ let URL;
       }
       return { seen, changes: await page.evaluate(() => cutChanges.splice(0)) };
     };
-    const judge = ({ seen, changes }, to, x, what) => {
+    const judge = ({ seen, changes }, to, x, what, wipe) => {
       const end = seen[seen.length - 1];
       if (rm === 'reduce') check(seen.every(v => v.veil < 0.01), `${label}: ${what}: at once, no black`);
+      else if (wipe) check(changes.length > 0 && changes.every(v => v.covered && v.veil < 0.01) && seen.every(v => v.veil < 0.01),
+        `${label}: ${what}: no black, the camera changes only while the golden light covers the whole picture (${changes.map(v => v.covered).join(' ')})`);
       else check(changes.length > 0 && changes.every(v => v.veil >= 0.98) && seen.some(v => v.veil > 0.05 && v.veil < 0.95),
         `${label}: ${what}: fades to black, the camera changes only while black (${changes.map(v => v.veil.toFixed(2)).join(' ')}), fades in`);
       check(end.veil < 0.01 && end.title === to && (x === null || Math.abs(end.x - x) < 0.5), `${label}: ${what}: landed at ${to}, nothing dark left`);
     };
-    await page.click('#siNext'); judge(await watch(), TITLES[1], rm === 'reduce' ? null : b, 'on');
+    await page.click('#siNext'); judge(await watch(), TITLES[1], rm === 'reduce' ? null : b, 'on', true);
     await page.waitForFunction(() => siCopy.textContent.trim(), null, { timeout: 4000 }).catch(() => {});
     const copy = await page.evaluate(() => siCopy.textContent.trim());
     if (rm === 'reduce') check(copy === 'When their work was done, they fell into a deep sleep.', `${label}: all at once: the scene's last line only (${copy})`);
@@ -225,16 +260,16 @@ let URL;
     const { context, page, errors } = await openStory(browser, SCREENS[0][1], '&autoplay&pickpath', { reducedMotion: 'reduce' });
     await page.waitForTimeout(3000);
     check(await page.evaluate(t => siTitle.textContent === t, TITLES[0]), 'reduced motion: the first scene waits for Continue');
-    for (let i = 0; i < 7; i++) { await page.click('#siNext'); await page.waitForTimeout(150); }
+    for (let i = 0; i < 8; i++) { await page.click('#siNext'); await page.waitForTimeout(150); }
     await page.waitForSelector('#pathPick:not([hidden])', { timeout: 15000 }).catch(() => {});
-    check(await page.evaluate(() => !pathPick.hidden), 'reduced motion: Continue through the seven, then Choose Your Path');
+    check(await page.evaluate(() => !pathPick.hidden && !document.querySelector('.si-wipe, .si-ghost')), 'reduced motion: Continue through the eight (nothing passing by), then Choose Your Path');
     check(!errors.length, `reduced motion: no errors (${errors.join(' | ')})`);
     await context.close();
   }
 
-  // played by itself, as a player sees it: from the gate the first scene, then by itself through black to the second
-  // after its 10 s; and from the last scene on to Choose Your Path after its 13 s; on an iPhone and on a computer; not
-  // one old panorama file fetched
+  // played by itself, as a player sees it: from the gate the first scene, then by itself past the golden light to the
+  // second after its 10 s; and from the last scene on to Choose Your Path after its 8 s; on an iPhone and on a computer;
+  // not one old panorama file fetched
   for (const [name, device] of [['iPhone', SCREENS[0][1]], ['desktop', SCREENS[3][1]]]) {
     const { context, page, errors, asked } = await openStory(browser, device, '&autoplay&pickpath');
     const until = async (fn, arg, ms) => { const t0 = Date.now(); await page.waitForFunction(fn, arg, { timeout: ms, polling: 100 }).catch(() => {}); return Date.now() - t0; };
@@ -242,10 +277,10 @@ let URL;
     await until(landed, TITLES[0], 15000);
     const a = await until(t => siTitle.textContent === t, TITLES[1], 30000);
     check(await page.evaluate(t => siTitle.textContent === t, TITLES[1]) && a > 8000 && a < 13000, `played by itself, ${name}: the first scene, then by itself to the second (${(a / 1000).toFixed(1)} s)`);
-    await page.evaluate(() => Intro.go(6, true));
-    await until(landed, TITLES[6], 15000);
+    await page.evaluate(() => Intro.go(7, true));
+    await until(landed, TITLES[7], 15000);
     const b = await until(() => !pathPick.hidden, null, 40000);
-    check(await page.evaluate(() => !pathPick.hidden) && b > 9000 && b < 16000, `played by itself, ${name}: the last scene, then Choose Your Path (${(b / 1000).toFixed(1)} s)`);
+    check(await page.evaluate(() => !pathPick.hidden) && b > 6000 && b < 12000, `played by itself, ${name}: the last scene, then Choose Your Path (${(b / 1000).toFixed(1)} s)`);
     check(!asked.some(u => OLD.test(u)), `played by itself, ${name}: no old panorama file fetched (${asked.filter(u => OLD.test(u)).slice(0, 3)})`);
     check(!errors.length, `played by itself, ${name}: no errors (${errors.join(' | ')})`);
     await context.close();

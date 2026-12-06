@@ -2836,11 +2836,11 @@ const ParchmentPanel = (() => {
 
 // a story picture's address, by its own version (only the pictures that changed are fetched again after an update)
 const storyArt = image => { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES[`ui/story/${image}.webp`]; return `sprites/ui/story/${image}.webp${h ? `?h=${h}` : ''}`; };
-// ---- the opening: EMVORI (js/story-intro.js: its two stops; docs/emvori/README.md) -------------------------------------
-// One panorama behind it (js/story-panorama.js), its camera going from stop to stop through black: the golden dragon over
-// the town (the camera travelling the scene), then the first fire over the roof (drawn on a canvas of its own,
-// js/story-fire.js). Playing by itself it goes on from the one to the other and, after the fire, on to what comes next
-// (the new character's path; offline without a name, Sister Ama asks it first). Continue, a sideways swipe and the arrow
+// ---- the opening: EMVORI (js/story-intro.js: its stops; docs/emvori/README.md) -----------------------------------------
+// One panorama behind it (js/story-panorama.js), its camera going from stop to stop: on into a stop past something close
+// by (its enter: wipeInto below), else through black; a stop may be drawn on a canvas of its own (js/story-fire.js).
+// Playing by itself it goes on from one to the next and, after the last, on to what comes next (the new character's
+// path; offline without a name, Sister Ama asks it first). Continue, a sideways swipe and the arrow
 // keys go on at once (back to the one before); Skip intro goes straight on. With reduced motion every stop is a still
 // picture and waits for Continue. Browser tests go straight on unless they ask for it with ?story.
 const Intro = (() => {
@@ -2888,6 +2888,77 @@ const Intro = (() => {
   }
   // how long the picture takes to fade out and in at a cut (css/intro.css: 550 and 750 ms)
   const CUT_OUT = 550 + 200, CUT_IN = 750; // (out, then a moment all black)
+  // Into a scene without black (its stop's enter, js/story-scenes.js), going on to the next: something close by passes
+  // across the picture from right to left in WIPE_MS as the journey goes on to the right, and the scene changes behind
+  // it, at a frame where its opaque core covers the whole picture (enter.cover: scaled for that, a quarter wider than the
+  // picture so a frame always lands there), or half way with the scene before fading out over the new one under it (no
+  // cover, or enter.fade: only the fade). The new scene's camera and words start at the change. Going back, and with
+  // reduced motion, it's the cut through black.
+  const WIPE_MS = 1500;
+  const wipes = {};
+  let wipeReq = 0;
+  function wipePicture(src) {
+    if (!wipes[src]) {
+      wipes[src] = new Promise(done => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => done(img));
+        img.onerror = () => { console.warn(`Story: ${src} did not load`); delete wipes[src]; done(null); };
+        img.src = StoryPanorama.pictureUrl(src);
+      });
+    }
+    return wipes[src];
+  }
+  // the scene before, as it was at the change, fading out (and drifting on to the left) over the new one
+  function ghost(world, ms) {
+    const g = document.createElement('div');
+    g.className = 'si-ghost';
+    for (const layer of world.querySelectorAll(':scope > .sp-layer')) {
+      const copy = layer.cloneNode(true);
+      for (const p of copy.querySelectorAll('.sp-plane')) if (p.style.display === 'none' || !p.querySelector('img[src]')) p.remove();
+      g.append(copy);
+    }
+    world.append(g);
+    const gone = () => g.remove();
+    g.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-Math.round(world.clientWidth * 0.08)}px)` }],
+      { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished.then(gone, gone);
+  }
+  function wipeOff() {
+    cancelAnimationFrame(wipeReq);
+    const world = $('sortiaIntro').querySelector('.si-world');
+    for (const el of world.querySelectorAll('.si-wipe, .si-ghost')) el.remove();
+  }
+  function wipeInto(to, enter, turn, land) {
+    const box = $('sortiaIntro'), world = box.querySelector('.si-world');
+    box.classList.add('moving');
+    Promise.all([pano.prepare(to), enter.wipe ? wipePicture(enter.wipe) : null]).then(([, img]) => {
+      if (turn !== landing) return;
+      const change = fade => { if (fade) ghost(world, fade); stage(to); pano.place(spot(to)); stateTo(to, true); land(); };
+      if (!img) { change(WIPE_MS); return; } // (a fade; or its picture didn't load: a fade all the same)
+      const el = img.cloneNode();
+      el.className = 'si-wipe'; el.alt = ''; el.draggable = false;
+      world.append(el);
+      const [nw, nh] = enter.size, [c0, c1] = enter.core, W = world.clientWidth, H = world.clientHeight;
+      const s = Math.max((H + 4) / nh, enter.cover ? 1.25 * (W + 4) / (c1 - c0 - 4) : 0), mid = (c0 + c1) / 2 * s;
+      const top = (H - nh * s) / 2, centred = W / 2 - mid, way = W / 2 + Math.max(mid, nw * s - mid) + 8;
+      Object.assign(el.style, { width: `${nw * s}px`, height: `${nh * s}px` });
+      const covers = x => x + c0 * s <= -2 && x + c1 * s >= W + 2; // (a pixel or two to spare: no hairline at an edge)
+      let changed = false;
+      const t0 = performance.now();
+      const frame = now => {
+        if (turn !== landing) { el.remove(); return; }
+        const t = Math.min(1, Math.max(0, now - t0) / WIPE_MS);
+        let x = centred + way * (1 - 2 * t);
+        if (!changed && enter.cover && t >= 0.35 && (covers(x) || t >= 0.5)) {
+          if (!covers(x)) x = centred; // (a slow frame went past the moment: the change where it's covered all the same)
+          changed = true; change(0);
+        } else if (!changed && !enter.cover && t >= 0.5) { changed = true; change(WIPE_MS * 0.6); }
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
+        if (t < 1) wipeReq = requestAnimationFrame(frame); else el.remove();
+      };
+      wipeReq = requestAnimationFrame(frame);
+    });
+  }
   // the dramatic opening (css/intro.css si-opening): out of black, the wordmark, then the picture; anything of your own
   // shows everything at once
   const AUTO_WAIT = 2500, OPENING_MS = 7000;
@@ -2958,8 +3029,9 @@ const Intro = (() => {
   function stateTo(to, ...rest) {
     pano.state(to, ...rest);
     if (live && live.i !== to) { cancelAnimationFrame(live.req); live.c.el.hidden = true; live = null; }
-    const next = canvasOf(to + 1);
+    const next = canvasOf(to + 1), enter = stops()[to + 1] && stops()[to + 1].enter;
     if (next) mountCanvas(next); // (fetched ahead)
+    if (enter && enter.wipe && !still()) wipePicture(enter.wipe); // (and what passes by on the way to it)
     const name = canvasOf(to);
     if (!name || (live && live.i === to)) return;
     const c = mountCanvas(name), me = live = { i: to, c, t0: performance.now(), req: 0, w: 0, h: 0 };
@@ -2987,7 +3059,7 @@ const Intro = (() => {
     const from = at, to = i, box = $('sortiaIntro');
     at = i;
     const turn = ++landing;
-    pano.halt();
+    pano.halt(); wipeOff();
     box.classList.remove('si-cut', 'si-waking');
     const land = () => {
       if (turn !== landing) return;
@@ -2995,6 +3067,8 @@ const Intro = (() => {
       tell(to, resume);
     };
     if (from === to || still()) { stage(to); pano.place(spot(to)); stateTo(to, true); land(); return; }
+    const enter = to === from + 1 && stops()[to].enter;
+    if (enter) { wipeInto(to, enter, turn, land); return; }
     box.classList.add('moving');
     pano.prepare(to).then(() => {
       if (turn !== landing) return;
@@ -3032,7 +3106,7 @@ const Intro = (() => {
   function close(onward) {
     stopAuto(); opening(false); tellStop(); told = null;
     const done = opts && opts.onDone, box = $('sortiaIntro'); opts = null;
-    pano.halt();
+    pano.halt(); wipeOff();
     clearTimeout(leaveTimer);
     box.classList.remove('moving', 'si-cut', 'si-waking');
     canvasOff();

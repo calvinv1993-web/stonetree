@@ -112,9 +112,19 @@ const planeLeft = (page, id) => page.evaluate(id => {
 
     // the opening: all its scenes listed in order; the fire opened from it, drawn by its own renderer, its layers not
     // offered; moved first, and the order sent with an export
-    const OPENING = 'The Eternal Flame|Creation|The Golden Age|Stolen Power|The Awakening|The Age of Legends|Your Journey on Kelvressa';
+    const OPENING = 'The Eternal Flame|Creation|The Golden Age|Stolen Power|The Awakening|The Age of Legends|Your Journey on Kelvressa|Your Journey on Kelvressa';
     const rows = (await page.locator('#peOpening .pe-op-name').allInnerTexts()).join('|');
-    check(rows === `${OPENING}|De gouden draak|De eerste vuurstoot|Boven de brandende stad`, `${name}: the opening's seven scenes in order, the three left out after them (${rows})`);
+    check(rows === `${OPENING}|De gouden draak|De eerste vuurstoot|Boven de brandende stad`, `${name}: the opening's eight scenes in order, the three left out after them (${rows})`);
+    // how the opening comes into a scene: chosen here, exported with it (Creation: past the golden light)
+    await page.locator('#peOpening .pe-op-name', { hasText: 'Creation' }).click();
+    await page.waitForFunction(() => PanoramaEditor.key === 'creation' && PanoramaEditor.scene.title === 'Creation' && peEnter.value, null, { timeout: 10000 });
+    const entered = await page.evaluate(() => [peEnter.value, [...peEnter.options].map(o => o.textContent).join('|')]);
+    check(/wipes\/gold\.webp$/.test(entered[0]) && /Door zwart.*Overvloeien.*Langs gouden licht \(dekt het hele beeld\)/.test(entered[1]), `${name}: Creation is come into past the golden light, and the ways to choose from (${entered[0]}: ${entered[1]})`);
+    await page.evaluate(() => { peEnter.value = 'fade'; peEnter.dispatchEvent(new Event('change')); });
+    const faded = await page.evaluate(async () => (await PanoramaEditor.exported(false)).scene.enter);
+    check(JSON.stringify(faded) === '{"fade":true}', `${name}: a cross-fade chosen and exported (${JSON.stringify(faded)})`);
+    await page.evaluate(v => { peEnter.value = v; peEnter.dispatchEvent(new Event('change')); }, entered[0]);
+    check(await page.evaluate(async () => (await PanoramaEditor.exported(false)).scene.enter.core.join()) === '145,1318', `${name}: and back past the golden light, its core kept`);
     await page.locator('#peOpening .pe-op-name', { hasText: 'vuurstoot' }).click();
     await page.waitForFunction(() => PanoramaEditor.key === 'fire', null, { timeout: 10000 });
     await page.waitForFunction(() => { const c = document.querySelector('#peWorld canvas.si-canvas'); return c && c.width > 0; }, null, { timeout: 15000 });
@@ -122,7 +132,7 @@ const planeLeft = (page, id) => page.evaluate(id => {
     await page.locator('#peOpening .pe-op', { hasText: 'Creation' }).getByRole('button', { name: 'Eerder' }).click();
     await page.waitForTimeout(200);
     const out2 = await page.evaluate(() => PanoramaEditor.exported(false));
-    check(JSON.stringify(out2.opening.slice(0, 3)) === JSON.stringify(['creation', 'flame', 'golden']) && out2.opening.length === 7 && out2.scene.canvas === 'EmvoriStop02', `${name}: the order changed and exported (${JSON.stringify(out2.opening)})`);
+    check(JSON.stringify(out2.opening.slice(0, 3)) === JSON.stringify(['creation', 'flame', 'golden']) && out2.opening.length === 8 && out2.scene.canvas === 'EmvoriStop02', `${name}: the order changed and exported (${JSON.stringify(out2.opening)})`);
     const told2 = await page.evaluate(() => storyOpening(['fire', 'dragon', 'city'], { idPrefix: 'x', stage: 1.5 }).script.stops.map(s => s.title).join('|'));
     check(told2 === 'De eerste vuurstoot|De gouden draak|Boven de brandende stad', `${name}: the game tells the scenes in that order (${told2})`);
     await page.locator('#peOpening .pe-op', { hasText: 'Creation' }).getByRole('button', { name: 'Later' }).click();

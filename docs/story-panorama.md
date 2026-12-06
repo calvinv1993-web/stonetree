@@ -58,6 +58,11 @@ manifest: {
   under it and the two together in the middle of the screen (`stage()` in `Intro`, `.si-stage` in `css/intro.css`).
 - `half`: (with `full`, a scene in the format 'half') the picture half the screen, upright the top half, on a wide screen
   the left half; the title and words the other half (`si-half` in `css/intro.css`).
+- `enter`: (a scene's `enter`) how the story comes into this stop from the one before, without black: `{ wipe, size,
+  core, cover }`, a picture of something close by passing across the picture from right to left (`wipeInto` in
+  `Intro`), the stop changing at a frame where the opaque `core` covers the whole picture (`cover`), or half way with the
+  stop before fading out over it (a copy of its planes, `.si-ghost`); or `{ fade: true }`, only that fade. Going back, and
+  with reduced motion, the cut through black.
 - `full`: (a scene in the format 'full') the picture fills the whole screen, a computer's too, the title and words over its
   foot on a shade (game-ui.js Intro stage(): the column's class `si-full`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,
@@ -75,7 +80,8 @@ A scene with layers that each keep their own pace with the camera (the golden dr
 text `[{ at, text }]` (each line told at its time, after the ones before), layers `{ id, src, x, y, w, h, factor, cover }`,
 back to front, each optionally for one `screen`), optionally `anchor` (where the layers lie as painted with the view's
 middle there, 0 to 1 across the scene, instead of with the view's left edge on the scene's left end) and `say: 'line'`
-(each line of words in place of the one before: a beat with `clear`). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
+(each line of words in place of the one before: a beat with `clear`), and `enter` (how the opening comes into it: past
+something close by, or a cross-fade; chosen in the editor as *Overgang naar deze scène*). `storyScene(scene, at, { idPrefix, z, stage })` turns one into planes and a stop at world x `at`, and
 `js/story-intro.js` builds its first stop with it.
 
 `panorama.html` (`js/panorama-editor.js`, `css/panorama-editor.css`) shows a scene with the same function on the same

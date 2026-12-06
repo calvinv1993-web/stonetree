@@ -302,11 +302,28 @@ const PanoramaEditor = (() => {
     $('peTo').value = scene.camera.to; $('peToVal').textContent = nl(scene.camera.to, 2);
     $('peMs').value = scene.camera.ms; $('peMsVal').textContent = `${nl(scene.camera.ms / 1000)} s`;
     $('peFormat').value = String(formatOf(scene));
+    renderEnter();
     const drawn = !!scene.canvas;
     $('peCamBits').hidden = drawn; $('peDrawnBits').hidden = !drawn;
     $('peLayersBox').hidden = drawn; $('peDrawnNote').hidden = !drawn;
     if (drawn) { $('peHold').value = scene.hold || 0; $('peHoldVal').textContent = `${nl((scene.hold || 0) / 1000)} s`; $('peAnimVal').textContent = `${nl((scene.ms || 0) / 1000)} s`; }
     $('peLength').textContent = `De scène duurt ${nl(length() / 1000)} s.`;
+  }
+  // How the opening comes into this scene from the one before (a scene's enter, js/story-scenes.js): through black, a
+  // cross-fade, or past one of the things close by the opening's scenes pass (each with its measured opaque core). The
+  // opening plays it (game-ui.js Intro wipeInto); here it's only chosen.
+  const WIPE_NAME = { gold: 'gouden licht', mist: 'nevel van de waterval', pillar: 'een stenen pilaar', trunk: 'een boomstam', cloud: 'een wolkenbank', sail: 'een zeil' };
+  const wipesKnown = () => {
+    const out = new Map();
+    for (const s of [...Object.values(STORY_SCENES), scene]) if (s && s.enter && s.enter.wipe && !out.has(s.enter.wipe)) out.set(s.enter.wipe, s.enter);
+    return out;
+  };
+  function renderEnter() {
+    const sel = $('peEnter'), known = wipesKnown(), name = src => { const k = src.split('/').pop().replace(/\.\w+$/, ''); return WIPE_NAME[k] || k; };
+    sel.replaceChildren(...[['', 'Door zwart (een snede)'], ['fade', 'Overvloeien'],
+      ...[...known].map(([src, e]) => [src, `Langs ${name(src)}${e.cover ? ' (dekt het hele beeld)' : ' (vloeit eronder over)'}`])]
+      .map(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; }));
+    sel.value = !scene.enter ? '' : scene.enter.fade ? 'fade' : scene.enter.wipe;
   }
   // the words, a line at a time (rebuilt only when lines come or go, so typing in one keeps its place)
   let linesShown = '';
@@ -630,6 +647,11 @@ const PanoramaEditor = (() => {
       const v = e.target.value === 'full' || e.target.value === 'half' ? e.target.value : Number(e.target.value);
       if (v === STAGE) delete scene.format; else scene.format = v;
       renderDevices(); fitStage(); changed(true);
+    };
+    $('peEnter').onchange = e => {
+      const v = e.target.value, known = wipesKnown();
+      if (!v) delete scene.enter; else scene.enter = v === 'fade' ? { fade: true } : clone(known.get(v));
+      changed(false);
     };
     $('peAddLine').onclick = () => {
       play(false);

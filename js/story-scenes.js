@@ -16,6 +16,12 @@
 //   text      the words (optional): [{ at, text }], each line told at `at` ms after the scene comes in, after the lines
 //             before it (the camera sets off at 250 ms)
 //   say       (optional) 'line': each line told in place of the one before (a narration), not added after it
+//   enter     (optional) how the opening comes into the scene from the one before, without black (with reduced motion,
+//             and going back, it's a plain cut): something close by passing across the picture from right to left as
+//             the camera goes on to the right, { wipe, size, core, cover }: wipe its picture under sprites/, size its
+//             [width, height] in pixels, core the [from, to] x of its part that's opaque from top to bottom, cover true
+//             when that part hides the change (scaled to cover the whole picture at the moment of the change; without
+//             it the scene before fades out under it); or { fade: true }, the scene before fading into this one
 //   canvas    (a scene drawn by a renderer of its own, as the fire and the city: flames, embers, smoke, a flying dragon)
 //             the renderer's name on window (js/story-fire.js, js/story-city.js), drawn on a canvas over `picture` (its
 //             approved still, shown while it loads); such a scene has no layers to move here, only its words and times:
@@ -38,8 +44,10 @@
 // The opening: EMVORI, The Age of Legends (art/inbox/2026-12-06-intro-panorama-for-sortia on art/chatgpt: ChatGPT's seven scenes
 // after the canon, Master_Bible_v1.md): far, mid and near at the artist's paces (0.25, 0.65, 1.5), as painted with the
 // view in the middle, near composed apart for a picture taller than wide. Its words are the canon's approved English
-// (art/inbox/2026-12-06-intro-120-seconds-english: 19 lines and their cues), a line at a time; the scenes 10, 25, 16, 20,
-// 22, 14 and 13 s with the cut into each (the first with the wordmark's 5.4 s), 120 s in all
+// (art/inbox/2026-12-06-intro-120-seconds-english: 19 lines and their cues), a line at a time. One journey to the right
+// (art/inbox/2026-12-06-intro-continuous-topdown): each scene come into past something close by (golden light, the
+// waterfall's mist, a stone pillar, the hall waking, a tree, a bank of clouds, a sail), and the flight to Kelvressa seen
+// from straight above (the sea gliding under the hawk, the clouds faster); about 120 s in all
 // (the golden dragon, the fire and the burning city, the opening before it, are kept here, out of STORY_OPENING, for the editor)
 const STORY_SCENES = {
   flame: {
@@ -62,15 +70,16 @@ const STORY_SCENES = {
   creation: {
     title: 'Creation',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 22900 },
+    camera: { from: 0.35, to: 0.65, ms: 19900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
+    enter: { wipe: 'ui/story/emvori/legends/wipes/gold.webp', size: [1500, 941], core: [145, 1318], cover: true },
     text: [
       { at: 500, text: 'From it came the primordial beings.' },
-      { at: 5000, text: 'Where they walked, mountains rose, rivers flowed, and life began.' },
-      { at: 11000, text: 'They gave their creation the power to grow.' },
-      { at: 16500, text: 'When their work was done, they fell into a deep sleep.' },
+      { at: 4700, text: 'Where they walked, mountains rose, rivers flowed, and life began.' },
+      { at: 9700, text: 'They gave their creation the power to grow.' },
+      { at: 14400, text: 'When their work was done, they fell into a deep sleep.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/02-creation/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -86,6 +95,7 @@ const STORY_SCENES = {
     anchor: 0.5,
     format: 'half',
     say: 'line',
+    enter: { wipe: 'ui/story/emvori/legends/wipes/mist.webp', size: [1500, 941], core: [156, 1343] },
     text: [
       { at: 500, text: 'For centuries, Emvori flourished. People built cities, discovered magic, and founded mighty kingdoms.' },
       { at: 8000, text: 'But what they had been given was not enough.' },
@@ -104,6 +114,7 @@ const STORY_SCENES = {
     anchor: 0.5,
     format: 'half',
     say: 'line',
+    enter: { wipe: 'ui/story/emvori/legends/wipes/pillar.webp', size: [1500, 941], core: [119, 1381], cover: true },
     text: [
       { at: 500, text: 'Deep beneath the earth, they found the sleeping creators.' },
       { at: 7500, text: 'Kings drew power from them and built realms unlike any the world had seen.' },
@@ -122,6 +133,7 @@ const STORY_SCENES = {
     anchor: 0.5,
     format: 'half',
     say: 'line',
+    enter: { fade: true },
     text: [
       { at: 500, text: 'Then the earth began to shake.' },
       { at: 4500, text: 'The first primordial being had awakened.' },
@@ -142,6 +154,7 @@ const STORY_SCENES = {
     anchor: 0.5,
     format: 'half',
     say: 'line',
+    enter: { wipe: 'ui/story/emvori/legends/wipes/trunk.webp', size: [1500, 941], core: [170, 1368], cover: true },
     text: [
       { at: 400, text: 'A new age dawned. Adventurers crossed the borders of their kingdoms.' },
       { at: 6000, text: 'Some sought riches, knowledge, freedom, or fame.' },
@@ -154,17 +167,34 @@ const STORY_SCENES = {
       { id: 'near-mobile', src: 'ui/story/emvori/legends/06-age-of-legends/near-mobile.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.5, screen: 'tall' },
     ],
   },
-  kelvressa: {
+  flight: {
     title: 'Your Journey on Kelvressa',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 10900 },
+    camera: { from: 0.35, to: 0.65, ms: 11400 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
+    enter: { wipe: 'ui/story/emvori/legends/wipes/cloud.webp', size: [1500, 941], core: [204, 1223], cover: true },
     text: [
       { at: 400, text: 'Far from the mainland lies the island of Kelvressa.' },
-      { at: 4250, text: 'Your story begins here. Who you become is up to you.' },
-      { at: 8050, text: 'Welcome to Emvori. The Age of Legends.' },
+    ],
+    layers: [
+      { id: 'far', src: 'ui/story/emvori/legends/08-flight-kelvressa/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1, cover: true },
+      { id: 'hawk', src: 'ui/story/emvori/legends/08-flight-kelvressa/mid.webp', x: 0, y: 40, w: 1672, h: 941, factor: 0.05 },
+      { id: 'clouds', src: 'ui/story/emvori/legends/08-flight-kelvressa/near.webp', x: 0, y: 0, w: 1672, h: 941, factor: 1.6 },
+    ],
+  },
+  kelvressa: {
+    title: 'Your Journey on Kelvressa',
+    size: [1672, 941],
+    camera: { from: 0.35, to: 0.65, ms: 7400 },
+    anchor: 0.5,
+    format: 'half',
+    say: 'line',
+    enter: { wipe: 'ui/story/emvori/legends/wipes/sail.webp', size: [1500, 941], core: [89, 1390], cover: true },
+    text: [
+      { at: 400, text: 'Your story begins here. Who you become is up to you.' },
+      { at: 4200, text: 'Welcome to Emvori. The Age of Legends.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/07-your-journey-kelvressa/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -202,7 +232,7 @@ const STORY_SCENES = {
   },
 };
 // The opening: its scenes in the order they're told (keys of STORY_SCENES)
-const STORY_OPENING = ['flame', 'creation', 'golden', 'stolen', 'awakening', 'legends', 'kelvressa'];
+const STORY_OPENING = ['flame', 'creation', 'golden', 'stolen', 'awakening', 'legends', 'flight', 'kelvressa'];
 
 // How long a line of words is given to be read, ms (as the opening's own: game-ui.js Intro readMs)
 const storyReadMs = text => Math.max(1600, Math.min(4200, text.trim().length * 55));
@@ -250,10 +280,11 @@ function storyScene(scene, at, { idPrefix = 'scene', z = 10, stage } = {}) {
     if (i === times.length - 1) b.hold = end - t;
     return b;
   });
+  const enter = scene.enter && (scene.enter.fade ? { fade: true } : scene.enter.wipe ? { ...scene.enter } : null);
   const shape = format === 'full' ? { full: true } : format === 'half' ? { full: true, half: true } : format ? { stage: format } : {};
   const stop = drawn
-    ? { title: scene.title, cut: true, at: [xAt(cam.from || 0), H / 2], frame: [at, 0, W, H], ...shape, text: '', canvas: scene.canvas, beats }
-    : { title: scene.title, cut: true, at: [xAt(cam.from), H / 2], looks: { way: [xAt(cam.to), H / 2] }, frame: [at, 0, W, H], ...shape, text: '', beats,
+    ? { title: scene.title, cut: true, ...(enter ? { enter } : {}), at: [xAt(cam.from || 0), H / 2], frame: [at, 0, W, H], ...shape, text: '', canvas: scene.canvas, beats }
+    : { title: scene.title, cut: true, ...(enter ? { enter } : {}), at: [xAt(cam.from), H / 2], looks: { way: [xAt(cam.to), H / 2] }, frame: [at, 0, W, H], ...shape, text: '', beats,
       // (a scene laid out from its middle keeps room for its camera's way, up to 12% of its width: a screen as wide as it
       // comes that much closer, at most about 14%, and its camera travels at least that far)
       ...(Number.isFinite(scene.anchor) ? { roam: Math.min(0.12, Math.abs(cam.to - cam.from)) } : {}) };

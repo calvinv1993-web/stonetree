@@ -123,5 +123,7 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .si-stage .si-copy { margin: 0; min-block-size: 0; }
 .si-stage .si-copy:empty { display: none; }
 .si-stage .si-foot { margin-top: 12px; }
+.si-ghost { position: absolute; inset: 0; z-index: 5; pointer-events: none; } /* the scene before, fading out over the next (game-ui.js Intro ghost) */
+.si-wipe { position: absolute; left: 0; top: 0; z-index: 6; max-width: none; pointer-events: none; will-change: transform; } /* something close by passing (Intro wipeInto) */
 .si-canvas { position: absolute; inset: 0; z-index: 4; display: block; width: 100%; height: 100%; } /* a stop drawn on a canvas of its own (EMVORI stop 2) */
 .si-canvas[hidden] { display: none; }

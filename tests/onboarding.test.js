@@ -21,7 +21,8 @@ const shots = process.argv[2];
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 const SCREENS = [['320', phone(320, 568)], ['375', phone(375, 667)], ['390', phone(390, 844)], ['430', phone(430, 932)],
   ['tablet', phone(820, 1180)], ['desktop', { viewport: { width: 1440, height: 900 } }]];
-const STOPS = ['The Eternal Flame', 'Creation', 'The Golden Age', 'Stolen Power', 'The Awakening', 'The Age of Legends', 'Your Journey on Kelvressa'];
+const STOPS = ['The Eternal Flame', 'Creation', 'The Golden Age', 'Stolen Power', 'The Awakening', 'The Age of Legends', 'Your Journey on Kelvressa',
+  'Your Journey on Kelvressa']; // (the flight to Kelvressa, then its harbour, under one title)
 let failed = 0, passed = 0;
 const check = (ok, what) => { if (ok) passed++; else { failed++; console.log(`  FAIL ${what}`); } };
 
@@ -99,11 +100,11 @@ const fits = page => page.evaluate(() => {
       check(g.pano, `${name}: stop ${i + 1}: its picture behind it`);
       check(g.sides && g.way, `${name}: stop ${i + 1}: nothing past the sides, the way on 44px (${JSON.stringify(g)})`);
       await step(`story${i + 1}`);
-      if (i < STOPS.length - 1) { await page.click('#siNext'); await page.waitForFunction(t => siTitle.textContent !== t && !sortiaIntro.classList.contains('moving'), seen[i], { timeout: 5000 }).catch(() => {}); }
+      if (i < STOPS.length - 1) { await page.click('#siNext'); await page.waitForFunction(n => Intro.step === n && !sortiaIntro.classList.contains('moving'), i + 1, { timeout: 5000 }).catch(() => {}); }
     }
     check(seen.join() === STOPS.join(), `${name}: the stops in order (${seen})`);
-    await page.click('#siBack'); check(await title() === STOPS[STOPS.length - 2], `${name}: back goes back`);
-    await page.keyboard.press('ArrowRight'); check(await title() === STOPS[STOPS.length - 1], `${name}: the arrow key goes on`);
+    await page.click('#siBack'); check(await title() === STOPS[STOPS.length - 2] && await page.evaluate(() => Intro.step) === STOPS.length - 2, `${name}: back goes back`);
+    await page.keyboard.press('ArrowRight'); check(await title() === STOPS[STOPS.length - 1] && await page.evaluate(() => Intro.step) === STOPS.length - 1, `${name}: the arrow key goes on`);
     await page.click('#siNext');
     await page.waitForTimeout(600);
 
