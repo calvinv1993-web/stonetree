@@ -43,6 +43,12 @@ The [scene 4 art](04-stolen-power/) echoes the bridge of the Golden Age with a m
 
 The draft composite was checked at rest and at both wide (±125 px) and portrait (±24 px) motion endpoints. The duplicate arch was removed from far and the repeated supports were removed from mid before verification.
 
+### Scene 5 · Awakening · draft v1
+
+The [scene 5 art](05-awakening/) uses the same installation, now with the central conduit ruptured and the powerhouse opening onto daylight. The reference plate plus layers use 1672 × 941 px with origin x = 0, y = 0. Far contains an opaque unlit cave and the distant daylight opening. Mid contains the broken architecture, retreating workers, bright branching energy and continuous floor. Near is fractured slate, with a dedicated low foreground composition for portrait.
+
+The bright branches were removed from far to keep one contour when moving. Wide checks at −125, 0 and +125 px and portrait checks at −24, 0 and +24 px retained the rupture and kept the composite opaque. The right-hand opening is a secondary detail on the wide view.
+
 ### Proposed 240-second timing
 
 | # | Scene | Begins | Duration |
