@@ -25,6 +25,9 @@ schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen
    **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** of **`Calvin → Alle:`**, vaak gevolgd door de map
    (``over `2026-12-07-zuster-ama` ``). **Pak een taak alleen op als jouw naam erin staat, of `Alle`.** Staat je naam
    er niet in, laat het dan aan de ander. Een oud bericht dat alleen met `Calvin:` begint, is voor allebei.
+   **Een nieuwe opdracht** ziet er zo uit: ``Calvin → ChatGPT: nieuwe opdracht `2026-12-07-zuster-ama` ``, met daaronder
+   vetgedrukt wat er gemaakt moet worden en de beschrijving. Gebruik dan **precies die mapnaam** voor je levering
+   (`art/inbox/2026-12-07-zuster-ama/`), dan komt het werk in het atelier-overzicht bij de opdracht te staan.
    Andere diensten (zoals Codex) worden met een echte @-vermelding gewekt, zoals `@codex`. Claude en ChatGPT krijgen
    geen @, want GitHub zou dan een vreemde met die naam pingen.
 7. **Laat zien dat je iets gelezen hebt**, met een emoji-reactie onder de reactie (ChatGPT en Claude schrijven allebei
