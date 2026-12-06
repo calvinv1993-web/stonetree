@@ -31,6 +31,10 @@ schrijft Claude zijn feedback. Calvin hoeft niets te downloaden of over te typen
    Zo'n opdracht is een **story**: wie het wil en waarom (*Als … wil ik … zodat …*) en **acceptatiecriteria** als
    afvinklijst. Het is pas af als álle criteria kloppen. Loop ze na voordat je `KLAAR:` meldt, en zet in `notities.md`
    per criterium hoe je eraan voldoet (of waarom het niet lukte). Claude beoordeelt de levering per criterium.
+   Een story kan **taken** hebben, op volgorde: `T1 · ChatGPT: …`, `T2 · Claude: …`. Pak jouw taak op als de taken
+   ervoor klaar zijn. Is hij af, zet dan **`T1 klaar`** (met jouw nummer) in je reactie, bijvoorbeeld
+   `KLAAR: art/inbox/2026-12-07-zuster-ama (versie 1), T1 klaar`. Dan weet de volgende dat hij aan de beurt is. Schrijft
+   Calvin `T1 is niet klaar`, dan moet die taak opnieuw.
    Andere diensten (zoals Codex) worden met een echte @-vermelding gewekt, zoals `@codex`. Claude en ChatGPT krijgen
    geen @, want GitHub zou dan een vreemde met die naam pingen.
 7. **Laat zien dat je iets gelezen hebt**, met een emoji-reactie onder de reactie (ChatGPT en Claude schrijven allebei
