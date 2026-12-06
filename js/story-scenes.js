@@ -36,20 +36,21 @@
 //             there every layer is where it was painted, on any screen, and each moves its factor of the camera's way
 //             from there. Without it the layers lie as painted with the view's left edge on the scene's left end.
 // The opening: EMVORI, The Age of Legends (art/inbox/2026-12-06-intro-panorama-for-sortia on art/chatgpt: ChatGPT's seven scenes
-// after the canon, Master_Bible_v1.md, its approved Dutch words a line at a time): far, mid and near at the artist's
-// paces (0.25, 0.65, 1.5), as painted with the view in the middle, near composed apart for a phone held upright; the
-// scenes 16, 54, 32, 41, 43, 28 and 26 s with the cut into each (the first with the wordmark's 5.4 s), 240 s in all
+// after the canon, Master_Bible_v1.md): far, mid and near at the artist's paces (0.25, 0.65, 1.5), as painted with the
+// view in the middle, near composed apart for a picture taller than wide. Its words are the canon's approved English
+// (art/inbox/2026-12-06-intro-120-seconds-english: 19 lines and their cues), a line at a time; the scenes 10, 25, 16, 20,
+// 22, 14 and 13 s with the cut into each (the first with the wordmark's 5.4 s), 120 s in all
 // (the golden dragon, the fire and the burning city, the opening before it, are kept here, out of STORY_OPENING, for the editor)
 const STORY_SCENES = {
   flame: {
-    title: 'De Eeuwige Vlam',
+    title: 'The Eternal Flame',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 10000 },
+    camera: { from: 0.35, to: 0.65, ms: 4000 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 500, text: 'Lang geleden, voordat de eerste koninkrijken bestonden, brandde de Eeuwige Vlam.' },
+      { at: 400, text: 'Before the first kingdoms, the Eternal Flame burned.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/01-eternal-flame/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -59,17 +60,17 @@ const STORY_SCENES = {
     ],
   },
   creation: {
-    title: 'De Schepping',
+    title: 'Creation',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 51900 },
+    camera: { from: 0.35, to: 0.65, ms: 22900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 1500, text: 'Uit haar ontstonden de oerwezens.' },
-      { at: 11000, text: 'Waar zij wandelden, verrezen bergen, stroomden rivieren en ontstond leven.' },
-      { at: 23000, text: 'Aan hun schepping schonken zij hun kostbaarste gave: het vermogen om te groeien.' },
-      { at: 37000, text: 'Toen hun werk voltooid was, vielen zij in een diepe slaap.' },
+      { at: 500, text: 'From it came the primordial beings.' },
+      { at: 5000, text: 'Where they walked, mountains rose, rivers flowed, and life began.' },
+      { at: 11000, text: 'They gave their creation the power to grow.' },
+      { at: 16500, text: 'When their work was done, they fell into a deep sleep.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/02-creation/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -79,15 +80,15 @@ const STORY_SCENES = {
     ],
   },
   golden: {
-    title: 'De Gouden Eeuw',
+    title: 'The Golden Age',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 29900 },
+    camera: { from: 0.35, to: 0.65, ms: 13900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 1500, text: 'Eeuwenlang bloeide Emvori. Mensen bouwden steden, ontdekten magie en stichtten machtige koninkrijken.' },
-      { at: 18000, text: 'Maar wat hun gegeven was, bleek niet genoeg.' },
+      { at: 500, text: 'For centuries, Emvori flourished. People built cities, discovered magic, and founded mighty kingdoms.' },
+      { at: 8000, text: 'But what they had been given was not enough.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/03-golden-age/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -97,15 +98,15 @@ const STORY_SCENES = {
     ],
   },
   stolen: {
-    title: 'De Gestolen Kracht',
+    title: 'Stolen Power',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 38900 },
+    camera: { from: 0.35, to: 0.65, ms: 17900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 1500, text: 'Diep onder de aarde ontdekten zij de slapende scheppers.' },
-      { at: 13000, text: 'Koningen onttrokken hun krachten en bouwden rijken zoals de wereld nooit eerder had gezien.' },
+      { at: 500, text: 'Deep beneath the earth, they found the sleeping creators.' },
+      { at: 7500, text: 'Kings drew power from them and built realms unlike any the world had seen.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/04-stolen-power/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -115,17 +116,17 @@ const STORY_SCENES = {
     ],
   },
   awakening: {
-    title: 'Het Ontwaken',
+    title: 'The Awakening',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 40900 },
+    camera: { from: 0.35, to: 0.65, ms: 19900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 1500, text: 'Totdat de aarde begon te beven.' },
-      { at: 9000, text: 'Het eerste oerwezen was ontwaakt.' },
-      { at: 17000, text: 'Bergen braken open. Vergeten gebieden werden toegankelijk. Krachten die eeuwenlang gevangen waren gehouden, stroomden opnieuw door de wereld.' },
-      { at: 31000, text: 'De macht van koningen was niet langer vanzelfsprekend.' },
+      { at: 500, text: 'Then the earth began to shake.' },
+      { at: 4500, text: 'The first primordial being had awakened.' },
+      { at: 8500, text: 'Mountains split. Lost lands opened, and long-imprisoned magic flowed back into the world.' },
+      { at: 16000, text: 'The kings no longer held that power alone.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/05-awakening/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -135,17 +136,16 @@ const STORY_SCENES = {
     ],
   },
   legends: {
-    title: 'Het Tijdperk der Legenden',
+    title: 'The Age of Legends',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 25900 },
+    camera: { from: 0.35, to: 0.65, ms: 11900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 1500, text: 'Een nieuw tijdperk brak aan.' },
-      { at: 7000, text: 'Avonturiers trokken voorbij de grenzen van hun koninkrijken. Sommigen zochten rijkdom, anderen kennis, vrijheid of roem.' },
-      { at: 15500, text: 'Velen keerden nooit terug.' },
-      { at: 20000, text: 'Anderen werden legendes.' },
+      { at: 400, text: 'A new age dawned. Adventurers crossed the borders of their kingdoms.' },
+      { at: 6000, text: 'Some sought riches, knowledge, freedom, or fame.' },
+      { at: 9300, text: 'Many never returned. Others became legends.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/06-age-of-legends/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },
@@ -155,18 +155,16 @@ const STORY_SCENES = {
     ],
   },
   kelvressa: {
-    title: 'Jouw reis op Kelvressa',
+    title: 'Your Journey on Kelvressa',
     size: [1672, 941],
-    camera: { from: 0.35, to: 0.65, ms: 23900 },
+    camera: { from: 0.35, to: 0.65, ms: 10900 },
     anchor: 0.5,
     format: 'half',
     say: 'line',
     text: [
-      { at: 1500, text: 'Ver van het mainland ligt het kleine eiland Kelvressa.' },
-      { at: 7000, text: 'Daar begint jouw verhaal.' },
-      { at: 11500, text: 'Wie je wordt en hoe ver je komt, bepaal je zelf.' },
-      { at: 17500, text: 'Welcome to Emvori.' },
-      { at: 17500, text: 'The Age of Legends.' },
+      { at: 400, text: 'Far from the mainland lies the island of Kelvressa.' },
+      { at: 4250, text: 'Your story begins here. Who you become is up to you.' },
+      { at: 8050, text: 'Welcome to Emvori. The Age of Legends.' },
     ],
     layers: [
       { id: 'far', src: 'ui/story/emvori/legends/07-your-journey-kelvressa/far.webp', x: 0, y: 0, w: 1672, h: 941, factor: 0.25, cover: true },

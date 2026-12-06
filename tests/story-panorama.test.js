@@ -1,7 +1,7 @@
 // The opening (EMVORI, The Age of Legends: js/story-intro.js on js/story-panorama.js) in a real browser: its seven scenes
 // after ChatGPT's art (STORY_SCENES in js/story-scenes.js), each far, mid and near at the artist's paces every frame, as
 // painted with the view in the middle, near composed apart for a phone held upright; no bare spot anywhere on four
-// screens; the picture the whole screen, the words under its people, a line at a time; 240 s in all; stop 1 through
+// screens; the picture half the screen, the words in the other half, a line at a time, in English; 120 s in all; stop 1 through
 // black to stop 2; Continue, back, the arrow keys, a swipe and Skip intro; reduced motion; played by itself on to Choose
 // Your Path; none of the old panorama's files fetched. (The golden dragon, the fire and the burning city, the opening
 // before it, are kept in STORY_SCENES for the editor; their checks went with them out of the opening: see git history.)
@@ -43,8 +43,8 @@ let URL;
   URL = await serve();
   const browser = await pw.chromium.launch();
 
-  const TITLES = ['De Eeuwige Vlam', 'De Schepping', 'De Gouden Eeuw', 'De Gestolen Kracht', 'Het Ontwaken', 'Het Tijdperk der Legenden', 'Jouw reis op Kelvressa'];
-  const PLAN = [16, 54, 32, 41, 43, 28, 26]; // (s: ChatGPT's timing, each with the cut into it; 240 in all)
+  const TITLES = ['The Eternal Flame', 'Creation', 'The Golden Age', 'Stolen Power', 'The Awakening', 'The Age of Legends', 'Your Journey on Kelvressa'];
+  const PLAN = [10, 25, 16, 20, 22, 14, 13]; // (s: ChatGPT's timing, each with the cut into it; 120 in all)
 
   // the opening's data: seven scenes, all through black, the whole screen, their pictures and nothing else
   {
@@ -59,17 +59,21 @@ let URL;
     check(data.dots === 7 && data.title === TITLES[0], 'it starts at the Eternal Flame, a dot for each scene');
     check(!data.old.length && !data.form && !data.fx, `no old story left in the page (${data.old}, name form ${data.form}, weather ${data.fx})`);
     check(!asked.some(u => OLD.test(u)), `no old panorama file fetched (${asked.filter(u => OLD.test(u)).slice(0, 3)})`);
-    // 240 s: each scene as long as the plan gives it, with the cut into it (the picture out and in again; the first
+    // 120 s: each scene as long as the plan gives it, with the cut into it (the picture out and in again; the first
     // with the wordmark's moment, 5.4 s, before its words)
     const lengths = await page.evaluate(() => STORY_INTRO.script.stops.map(storySceneLength));
     const total = lengths.reduce((a, b) => a + b, 0) + 5400 + 6 * 1500;
-    check(lengths.every((l, i) => Math.abs(l + (i ? 1500 : 5400) - PLAN[i] * 1000) < 600) && Math.abs(total - 240000) < 3000, `240 s in all, each scene as planned (${lengths.map(l => (l / 1000).toFixed(1)).join(' ')}; ${(total / 1000).toFixed(1)} s)`);
-    // the words: the approved Dutch text of the canon, a line at a time (each in place of the one before)
+    check(lengths.every((l, i) => Math.abs(l + (i ? 1500 : 5400) - PLAN[i] * 1000) < 600) && Math.abs(total - 120000) < 3000, `120 s in all, each scene as planned (${lengths.map(l => (l / 1000).toFixed(1)).join(' ')}; ${(total / 1000).toFixed(1)} s)`);
+    // the words: the canon's approved English, a line at a time (each in place of the one before), each given time to be read
     const said = await page.evaluate(() => STORY_INTRO.script.stops.map(s => s.beats.filter(b => b.text).map(b => [b.text, !!b.clear])));
     check(said.every(st => st.every(([, c], i) => c === (i > 0))), 'the words a line at a time: each in place of the one before');
     const all = said.flat().map(([t]) => t.trim()).join(' ');
-    check(/^Lang geleden, voordat de eerste koninkrijken bestonden, brandde de Eeuwige Vlam\. .* Welcome to Emvori\. The Age of Legends\.$/.test(all) && all.split('. ').length > 25,
-      `the canon's words, first to last (${all.length} characters)`);
+    check(/^Before the first kingdoms, the Eternal Flame burned\. .* Welcome to Emvori\. The Age of Legends\.$/.test(all) && said.flat().length === 19,
+      `the canon's English, first to last, 19 lines (${said.flat().length})`);
+    const shown = await page.evaluate(() => STORY_INTRO.script.stops.flatMap(st => { let t = 0; const out = []; st.beats.forEach((b, i) => { t += b.wait || 0;
+      if (!b.text) return; let next = st.beats.slice(i + 1).findIndex(x => x.text); const end = next < 0 ? storySceneLength(st) : st.beats.slice(i + 1, i + 2 + next).reduce((n, x) => n + (x.wait || 0), t);
+      out.push([b.text.trim(), (end - t) / 1000]); }); return out; }));
+    check(shown.every(([t, s]) => s >= 3.2 && t.split(' ').length / s * 60 <= 200), `every line on screen 3.2 s or more, at most 200 words a minute (${shown.map(([, s]) => s.toFixed(1)).join(' ')})`);
     check(!errors.length, `no errors (${errors.join(' | ')})`);
     await context.close();
   }
@@ -95,6 +99,19 @@ let URL;
     const want = `far mid ${tall ? 'near-mobile' : 'near'}`;
     check(seen.every(v => v.on === want), `${name}: every scene its far, mid and ${tall ? 'near-mobile (its picture taller than wide)' : 'near'}, nothing else (${[...new Set(seen.map(v => v.on))].join(' | ')})`);
     check(seen.every(v => v.full), `${name}: every scene's picture half the screen (upright the top half, wide the left), its title and words the other half`);
+    // every line of every scene in its place: the title and the line whole on the screen, beside or under the picture
+    // (never over it), the way on under them, nothing cut off
+    const placed = await page.evaluate(() => { const bad = [];
+      STORY_INTRO.script.stops.forEach((st, i) => { st.beats.filter(x => x.text).forEach(x => {
+        siTitle.textContent = st.title; siCopy.textContent = x.text.trim();
+        const w = document.querySelector('.si-world').getBoundingClientRect(), t = siTitle.getBoundingClientRect(), c = siCopy.getBoundingClientRect(),
+          f = siFoot.getBoundingClientRect(), upright = innerWidth / innerHeight <= 1.25;
+        const inside = r => r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.top >= -0.5 && r.bottom <= innerHeight + 0.5;
+        const clear = upright ? t.top >= w.bottom - 1 : t.left >= w.right - 1 && c.left >= w.right - 1;
+        if (!(inside(t) && inside(c) && inside(f) && clear && c.bottom <= f.top + 0.5 && t.bottom <= c.top + 0.5)) bad.push(`${i + 1}: ${x.text.trim().slice(0, 30)}`);
+      }); });
+      return bad; });
+    check(!placed.length, `${name}: every line of every scene whole, beside or under the picture, the way on under it (${placed.slice(0, 3).join(' | ')})`);
     // room for the camera's way on every screen (a screen as wide as the picture comes closer), at least 150 px
     const ways = await page.evaluate(() => STORY_INTRO.script.stops.map((st, i) => { const c = Intro.panorama.stop(i); return Math.abs(c.looks.way.x - c.x) * Intro.panorama.scale * c.zoom; }));
     check(ways.every(w => w >= 150), `${name}: every scene's camera travels at least 150 px (${ways.map(w => w.toFixed(0)).join(' ')})`);
@@ -110,7 +127,7 @@ let URL;
     const label = `parallax, ${name}`, still = !!extra.reducedMotion;
     await page.evaluate(still => { window.rec = []; const defs = STORY_INTRO.manifest.layers.main.planes.filter(p => /emvori-flame/.test(p.id));
       const f = () => { const s = Intro.panorama.scale, w = document.querySelector('.si-world').getBoundingClientRect(), hw = w.width / 2 / s, cam = Intro.panorama.camera;
-        if (siTitle.textContent === 'De Eeuwige Vlam' && !sortiaIntro.classList.contains('si-cut') && !sortiaIntro.classList.contains('si-waking'))
+        if (siTitle.textContent === 'The Eternal Flame' && !sortiaIntro.classList.contains('si-cut') && !sortiaIntro.classList.contains('si-waking'))
           rec.push({ x: cam.x, off: defs.map(d => { const e = document.querySelector(`[data-id="${d.id}"]`);
             if (!e || e.style.display === 'none') return null;
             const want = d.x + (still ? 0 : StoryPanorama.depthShift(d.depth, cam, hw)) - (cam.x - hw); // (world units from the view's left edge)
@@ -132,7 +149,7 @@ let URL;
   for (const [name, device] of [['iPhone', SCREENS[0][1]], ['16:9', SCREENS[4][1]]]) {
     const { context, page, errors } = await openStory(browser, device, '&autoplay');
     await page.evaluate(() => Intro.go(1, true));
-    await page.waitForFunction(() => siTitle.textContent === 'De Schepping' && !sortiaIntro.classList.contains('moving'), null, { timeout: 15000 });
+    await page.waitForFunction(() => siTitle.textContent === 'Creation' && !sortiaIntro.classList.contains('moving'), null, { timeout: 15000 });
     const at = () => page.evaluate(() => ['far', 'mid', 'near', 'near-mobile'].map(l => { const e = document.querySelector('[data-id="emvori-creation-' + l + '"]');
       return e && e.style.display !== 'none' ? e.getBoundingClientRect().left : null; }));
     const a = await at(); await page.waitForTimeout(3000); const b = await at();
@@ -175,8 +192,8 @@ let URL;
     await page.click('#siNext'); judge(await watch(), TITLES[1], rm === 'reduce' ? null : b, 'on');
     await page.waitForFunction(() => siCopy.textContent.trim(), null, { timeout: 4000 }).catch(() => {});
     const copy = await page.evaluate(() => siCopy.textContent.trim());
-    if (rm === 'reduce') check(copy === 'Toen hun werk voltooid was, vielen zij in een diepe slaap.', `${label}: all at once: the scene's last line only (${copy})`);
-    else check(copy === 'Uit haar ontstonden de oerwezens.', `${label}: its first line (${copy})`);
+    if (rm === 'reduce') check(copy === 'When their work was done, they fell into a deep sleep.', `${label}: all at once: the scene's last line only (${copy})`);
+    else check(copy === 'From it came the primordial beings.', `${label}: its first line (${copy})`);
     await page.click('#siBack'); const back = await watch(); judge(back, TITLES[0], null, 'back');
     check(!errors.length, `${label}: no errors (${errors.join(' | ')})`);
     await context.close();
@@ -216,7 +233,7 @@ let URL;
   }
 
   // played by itself, as a player sees it: from the gate the first scene, then by itself through black to the second
-  // after its 16 s; and from the last scene on to Choose Your Path after its 26 s; on an iPhone and on a computer; not
+  // after its 10 s; and from the last scene on to Choose Your Path after its 13 s; on an iPhone and on a computer; not
   // one old panorama file fetched
   for (const [name, device] of [['iPhone', SCREENS[0][1]], ['desktop', SCREENS[3][1]]]) {
     const { context, page, errors, asked } = await openStory(browser, device, '&autoplay&pickpath');
@@ -224,11 +241,11 @@ let URL;
     const landed = t => !sortiaIntro.classList.contains('moving') && !sortiaIntro.classList.contains('si-cut') && siTitle.textContent === t;
     await until(landed, TITLES[0], 15000);
     const a = await until(t => siTitle.textContent === t, TITLES[1], 30000);
-    check(await page.evaluate(t => siTitle.textContent === t, TITLES[1]) && a > 12000 && a < 19000, `played by itself, ${name}: the first scene, then by itself to the second (${(a / 1000).toFixed(1)} s)`);
+    check(await page.evaluate(t => siTitle.textContent === t, TITLES[1]) && a > 8000 && a < 13000, `played by itself, ${name}: the first scene, then by itself to the second (${(a / 1000).toFixed(1)} s)`);
     await page.evaluate(() => Intro.go(6, true));
     await until(landed, TITLES[6], 15000);
     const b = await until(() => !pathPick.hidden, null, 40000);
-    check(await page.evaluate(() => !pathPick.hidden) && b > 21000 && b < 30000, `played by itself, ${name}: the last scene, then Choose Your Path (${(b / 1000).toFixed(1)} s)`);
+    check(await page.evaluate(() => !pathPick.hidden) && b > 9000 && b < 16000, `played by itself, ${name}: the last scene, then Choose Your Path (${(b / 1000).toFixed(1)} s)`);
     check(!asked.some(u => OLD.test(u)), `played by itself, ${name}: no old panorama file fetched (${asked.filter(u => OLD.test(u)).slice(0, 3)})`);
     check(!errors.length, `played by itself, ${name}: no errors (${errors.join(' | ')})`);
     await context.close();

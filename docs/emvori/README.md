@@ -3,14 +3,16 @@
 A new character's story is EMVORI's opening, *The Age of Legends*: seven scenes, each reached through black, then Choose
 Your Path (offline, without a name yet, Sister Ama first asks it). The scenes are `STORY_OPENING` in
 `js/story-scenes.js`, told by `Intro` in `js/game-ui.js` on the panorama of `js/story-panorama.js`
-(`docs/story-panorama.md`). Played by itself it takes 240 s; Continue, back, a sideways swipe, the arrow keys and Skip
+(`docs/story-panorama.md`). Played by itself it takes 120 s; Continue, back, a sideways swipe, the arrow keys and Skip
 intro take over. With reduced motion each scene is a still picture and waits for Continue.
 
 - **The Age of Legends** (ChatGPT's delivery `art/inbox/2026-12-06-intro-panorama-for-sortia` on the branch
   `art/chatgpt`: the canon, `Master_Bible_v1.md`, its notes and the source PNGs, 1672 x 941; here as WebP, 4.6 MB for all
-  28, in `sprites/ui/story/emvori/legends/<scene>/`): De Eeuwige Vlam, De Schepping, De Gouden Eeuw, De Gestolen Kracht,
-  Het Ontwaken, Het Tijdperk der Legenden and Jouw reis op Kelvressa, 16, 54, 32, 41, 43, 28 and 26 s with the cut into
-  each (ChatGPT's timing). Each has three planes at the artist's paces, far 0.25, mid 0.65, near 1.5, registered on one
+  28, in `sprites/ui/story/emvori/legends/<scene>/`): The Eternal Flame, Creation, The Golden Age, Stolen Power, The
+  Awakening, The Age of Legends and Your Journey on Kelvressa, 10, 25, 16, 20, 22, 14 and 13 s with the cut into each,
+  120 s in all, and the canon's approved English, 19 lines at ChatGPT's cues, each on screen 3.2 s or more
+  (`art/inbox/2026-12-06-intro-120-seconds-english`: the owner asked for 120 s and English; the first cut was 240 s,
+  in Dutch). Each has three planes at the artist's paces, far 0.25, mid 0.65, near 1.5, registered on one
   canvas: they lie as painted with the view in the middle of the scene (`anchor: 0.5`) and each moves its pace of the
   camera's way from there; the camera drifts from 0.35 to 0.65 of the scene's width over the scene (±250 units,
   where ChatGPT checked ±24, so the depth shows: the owner saw no movement at ±33). A screen as wide as the picture (16:9
@@ -23,7 +25,7 @@ intro take over. With reduced motion each scene is a still picture and waits for
   words the right; the picture fades into the ground at the edge it shares with them. A picture's box taller than wide
   (a phone's top half, a computer's left half) takes `near-mobile`. Being smaller, the pictures are enlarged less: on an
   iPhone about 1.35 times (2.7 when they filled the screen); on a computer they keep the screen's height, as sharp as
-  before (at 16:9 sharper: no longer brought closer). The canon's Dutch words are told a line at a time (`say: 'line'`). Checked on four screens
+  before (at 16:9 sharper: no longer brought closer). The canon's words are told a line at a time (`say: 'line'`). Checked on four screens
   (`tests/story-panorama.test.js`). The golden dragon, the fire and the burning city below, the opening before it, are
   still in `STORY_SCENES` (left out of the opening in the panorama editor; tick them to bring them back).
 

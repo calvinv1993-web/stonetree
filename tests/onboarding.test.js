@@ -21,7 +21,7 @@ const shots = process.argv[2];
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 const SCREENS = [['320', phone(320, 568)], ['375', phone(375, 667)], ['390', phone(390, 844)], ['430', phone(430, 932)],
   ['tablet', phone(820, 1180)], ['desktop', { viewport: { width: 1440, height: 900 } }]];
-const STOPS = ['De Eeuwige Vlam', 'De Schepping', 'De Gouden Eeuw', 'De Gestolen Kracht', 'Het Ontwaken', 'Het Tijdperk der Legenden', 'Jouw reis op Kelvressa'];
+const STOPS = ['The Eternal Flame', 'Creation', 'The Golden Age', 'Stolen Power', 'The Awakening', 'The Age of Legends', 'Your Journey on Kelvressa'];
 let failed = 0, passed = 0;
 const check = (ok, what) => { if (ok) passed++; else { failed++; console.log(`  FAIL ${what}`); } };
 
