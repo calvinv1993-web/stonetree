@@ -37,6 +37,12 @@ The [scene 3 art](03-golden-age/) follows the river from Creation into an inhabi
 
 Checked the plate against the stacked planes at rest. The wide composite stayed opaque and the near plane remained visible at −125, 0 and +125 px. The portrait composite passed at −24, 0 and +24 px with the separate near variant. These are draft-resolution still checks.
 
+### Scene 4 · Stolen Power · draft v1
+
+The [scene 4 art](04-stolen-power/) echoes the bridge of the Golden Age with a masonry arch over the royal extraction apparatus. The P﻿NGs share a 1672 × 941 px canvas, x = 0 and y = 0. The plate shows the intended dress. Far contains an opaque natural cavern. Mid carries the complete arch, workers and conduits with continuous flooring under the near props. Near contains only corner timbers and stone. The near-mobile variant places a few pieces of site equipment low in the mobile frame.
+
+The draft composite was checked at rest and at both wide (±125 px) and portrait (±24 px) motion endpoints. The duplicate arch was removed from far and the repeated supports were removed from mid before verification.
+
 ### Proposed 240-second timing
 
 | # | Scene | Begins | Duration |
