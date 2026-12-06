@@ -87,8 +87,8 @@ html body #sortiaIntro .si-arrow { font-family: var(--si-sans) !important; }
 .si-col.si-full .si-copy { min-block-size: 4.7em; }
 .si-col.si-full .si-shade { background: linear-gradient(180deg, transparent 64%, #0b12195e 74%, #0b1219ee 88%, var(--si-ground) 100%); }
 @media (max-aspect-ratio: 5/4) { /* (upright: the picture ends above the foot and fades into the ground, the words under its people) */
-  .si-col.si-full .si-world { bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
-  .si-col.si-full .si-shade { background: linear-gradient(180deg, transparent 70%, #0b12197a 80%, var(--si-ground) 92%); }
+  .si-col.si-full .si-world { bottom: 150px; -webkit-mask-image: linear-gradient(180deg, #000 93%, transparent); mask-image: linear-gradient(180deg, #000 93%, transparent); }
+  .si-col.si-full .si-shade { background: linear-gradient(180deg, transparent 72%, #0b12195e 80%, var(--si-ground) 94%); }
 }
 @media (min-aspect-ratio: 5/4) {
   .si-col.si-full .si-content { justify-self: start; width: min(100%, 540px); margin-left: 4vw; }

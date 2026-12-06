@@ -43,7 +43,7 @@ const STORY_SCENES = {
   flame: {
     title: 'De Eeuwige Vlam',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 10000 },
+    camera: { from: 0.43, to: 0.57, ms: 10000 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -60,7 +60,7 @@ const STORY_SCENES = {
   creation: {
     title: 'De Schepping',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 51900 },
+    camera: { from: 0.43, to: 0.57, ms: 51900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -80,7 +80,7 @@ const STORY_SCENES = {
   golden: {
     title: 'De Gouden Eeuw',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 29900 },
+    camera: { from: 0.43, to: 0.57, ms: 29900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -98,7 +98,7 @@ const STORY_SCENES = {
   stolen: {
     title: 'De Gestolen Kracht',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 38900 },
+    camera: { from: 0.43, to: 0.57, ms: 38900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -116,7 +116,7 @@ const STORY_SCENES = {
   awakening: {
     title: 'Het Ontwaken',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 40900 },
+    camera: { from: 0.43, to: 0.57, ms: 40900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -136,7 +136,7 @@ const STORY_SCENES = {
   legends: {
     title: 'Het Tijdperk der Legenden',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 25900 },
+    camera: { from: 0.43, to: 0.57, ms: 25900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
@@ -156,7 +156,7 @@ const STORY_SCENES = {
   kelvressa: {
     title: 'Jouw reis op Kelvressa',
     size: [1672, 941],
-    camera: { from: 0.48, to: 0.52, ms: 23900 },
+    camera: { from: 0.43, to: 0.57, ms: 23900 },
     anchor: 0.5,
     format: 'full',
     say: 'line',
