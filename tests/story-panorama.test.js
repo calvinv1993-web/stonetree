@@ -1,7 +1,7 @@
 // The opening (EMVORI, js/story-intro.js on js/story-panorama.js) in a real browser: the golden dragon's three planes
 // where the package puts them every frame of the camera's travel and no bare spot anywhere on four screens; stop 1
 // through black to stop 2; the fire drawn on its canvas, burning on after its impact until the story moves on; stop 3,
-// the burning city; every stop's 3:1 picture whole, the same size, under the wordmark, played to its end and again; Continue,
+// the burning city; every stop's 1.5:1 picture whole, the same size, under the wordmark, played to its end and again; Continue,
 // back, the arrow keys, a swipe and Skip intro; reduced motion; played by itself from the gate on to Choose Your Path; and
 // none of the old panorama's files fetched.
 // Run: node tests/story-panorama.test.js   (needs Playwright, as the other browser tests)
@@ -64,15 +64,15 @@ let URL;
     check(!gaps.length, `${name}: no bare spot anywhere the camera can be (${gaps.slice(0, 3).map(g => `x ${g.cam.x.toFixed(0)}: ${(g.bare * 100).toFixed(0)}%`).join(', ')})`);
     const sides = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && sortiaIntro.scrollWidth <= sortiaIntro.clientWidth);
     check(sides, `${name}: nothing sideways past the screen`);
-    // every stop on the same stage: its whole 3:1 picture, the same size, the wordmark above and its title under it
+    // every stop on the same stage: its 1.5:1 picture, the same size, the wordmark above and its title under it
     const boxes = [];
     for (const i of [0, 1, 2]) {
       await page.evaluate(n => Intro.go(n, true), i); await settled(page);
       boxes.push(await page.evaluate(() => { const w = document.querySelector('.si-world').getBoundingClientRect(), m = document.querySelector('.si-mark').getBoundingClientRect(),
         t = siTitle.getBoundingClientRect(); return [Math.round(w.width), Math.round(w.height), m.bottom <= w.top + 0.5 && t.top >= w.bottom - 0.5]; }));
     }
-    check(boxes.every(b => b[0] === boxes[0][0] && b[1] === boxes[0][1] && b[2] && Math.abs(b[0] / b[1] - 3) < 0.02),
-      `${name}: every stop's picture whole, 3:1 and the same size, between the wordmark and its title (${boxes.map(b => b.join(' ')).join(' | ')})`);
+    check(boxes.every(b => b[0] === boxes[0][0] && b[1] === boxes[0][1] && b[2] && Math.abs(b[0] / b[1] - 1.5) < 0.02),
+      `${name}: every stop's picture whole, 1.5:1 and the same size, between the wordmark and its title (${boxes.map(b => b.join(' ')).join(' | ')})`);
     check(!errors.length, `${name}: no errors (${errors.join(' | ')})`);
     await context.close();
   }
@@ -174,8 +174,7 @@ let URL;
 
   // stop 3, above the burning city (docs/emvori/stop-03-city, js/story-city.js): from the fire through black (the scene
   // starting in the black), its 6.4 s played from its start to its end and then on to Choose Your Path; the approved 3:1
-  // picture whole on the screen, under the wordmark (so the whole dragon is in view: the renderer keeps him within x 64
-  // to 971, y 16 to 467 of its 1440 x 480 all through the shot); the city moving under him; played again from its start
+  // composition filling the stage's 1.5:1 under the wordmark, its height whole, the view going across it; the city moving under him; played again from its start
   // after going back and on; with reduced motion one still moment (3.2 s)
   for (const [name, device, extra] of [['iPhone', SCREENS[0][1], {}], ['320 px', SCREENS[1][1], {}], ['desktop', SCREENS[3][1], {}], ['reduced motion', SCREENS[0][1], { reducedMotion: 'reduce' }]]) {
     const { context, page, errors } = await openStory(browser, device, extra.reducedMotion ? '&pickpath' : '&autoplay&pickpath', extra);
@@ -195,8 +194,8 @@ let URL;
     await page.waitForFunction(() => siTitle.textContent === 'Boven de brandende stad' && !sortiaIntro.classList.contains('moving'), null, { timeout: 30000 }).catch(() => {});
     if (still) await page.waitForTimeout(800);
     const g1 = await geo(); await page.waitForTimeout(still ? 1000 : 1500); const g2 = await geo();
-    check(!!g1 && Math.abs(g1.box[2] / g1.box[3] - 3) < 0.02 && g1.box[0] >= -0.5 && g1.box[0] + g1.box[2] <= g1.vw + 0.5 && g1.box[1] >= 0 && g1.box[1] + g1.box[3] <= g1.vh + 0.5,
-      `${label}: the whole 3:1 picture on the screen (${g1 && `${g1.box[2].toFixed(0)} x ${g1.box[3].toFixed(0)} at ${g1.box[1].toFixed(0)}`})`);
+    check(!!g1 && Math.abs(g1.box[2] / g1.box[3] - 1.5) < 0.02 && g1.box[0] >= -0.5 && g1.box[0] + g1.box[2] <= g1.vw + 0.5 && g1.box[1] >= 0 && g1.box[1] + g1.box[3] <= g1.vh + 0.5,
+      `${label}: the stage's 1.5:1 picture whole on the screen (${g1 && `${g1.box[2].toFixed(0)} x ${g1.box[3].toFixed(0)} at ${g1.box[1].toFixed(0)}`})`);
     check(!!g1 && g1.markBottom <= g1.box[1] && g1.titleTop >= g1.box[1] + g1.box[3] - 0.5 && g1.first > 25 && g1.last > 25,
       `${label}: under the wordmark, its title under it, the scene from its top to its foot (rows ${g1 && g1.first.toFixed(0)} ${g1 && g1.last.toFixed(0)})`);
     check(still ? g1.sig === g2.sig : g1.sig !== g2.sig, `${label}: ${still ? 'one still moment' : 'the city moving under the dragon'}`);

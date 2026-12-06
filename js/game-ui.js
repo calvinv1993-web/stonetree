@@ -2896,8 +2896,8 @@ const Intro = (() => {
     $('sortiaIntro').classList.toggle('si-opening', on);
     if (on) openingTimer = setTimeout(() => opening(false), OPENING_MS);
   }
-  // A stop on the stage (the stop's stage: its picture's width to its height, 3 for EMVORI's): its picture whole, as one
-  // film shot, as wide as the screen allows (the screen's width, or three times the height left once the wordmark, the
+  // A stop on the stage (the stop's stage: its picture's width to its height, 1.5 for EMVORI's): its picture as one
+  // film shot, as wide as the screen allows (the screen's width, or that many times the height left once the wordmark, the
   // title and the way on have their room; at most 1600 px), the title and the way on right under it, the two together in
   // the middle of the screen, the wordmark above. Every stop the same, so every scene is seen at the same size.
   let staged = false;

@@ -49,7 +49,7 @@ manifest: {
   for it to fill the screen); `looks`: other framings of the stop, for its beats.
 - `cut`: reached through black (the picture fades out, the camera and the scene change while black, the new one fades
   in). All of the opening's stops are.
-- `stage`: the stop's picture whole at that width-to-height ratio, the same size at every stop that has it: as wide as
+- `stage`: the stop's picture as one film shot at that width-to-height ratio, the same size at every stop that has it: as wide as
   the screen (1600 px at most) and as tall as the room left by the wordmark, the title and the way on allow, those right
   under it and the two together in the middle of the screen (`stage()` in `Intro`, `.si-stage` in `css/intro.css`).
 - `canvas`: the name of a renderer on `window` (`{ mount(canvas, { url }) → Promise<{ renderAt(seconds), resize() }>,

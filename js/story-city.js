@@ -3,8 +3,9 @@
 // golden dragon (the camera's 1908 x 636 view of it going from (44, 84) to (226, 16) over 6.4 s), the fires' glow, the
 // dragon's shadow gliding over the square, the smoke drifting under his wings, and the dragon himself, his wings beating
 // and banking a little, almost in one place. As delivered, with two changes for the game, each marked: the pictures by
-// their own versions (options.url); and the wings, smoke and flicker going on after 6.4 s for as long as it's shown (the
-// camera's way held). Its canvas is the story's 3:1 stage, so the approved composition fills it whole.
+// their own versions (options.url); the wings, smoke and flicker going on after 6.4 s for as long as it's shown (the
+// camera's way held); and the composition filling a canvas narrower than 3:1 (the story's stage is 1.5:1), its height
+// whole, the view going across it from its left (the dragon) to its right (the square and its fires) over the 6.4 s.
 // Its still moment (reduced motion) is the preview's: 3.2 s.
 (function () {
   'use strict';
@@ -97,8 +98,9 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
-      scale = Math.min(canvas.width / WIDTH, canvas.height / HEIGHT);
-      insetX = (canvas.width - WIDTH * scale) / 2;
+      // (game: the composition fills the canvas, its height whole; renderAt moves across what's left over)
+      scale = Math.max(canvas.width / WIDTH, canvas.height / HEIGHT);
+      insetX = 0;
       insetY = (canvas.height - HEIGHT * scale) / 2;
     }
 
@@ -109,6 +111,8 @@
       const progress = clamp(t, 0, DURATION) / DURATION;
       const cameraX = 44 + 182 * progress;
       const cameraY = 84 - 68 * progress;
+      const across = 0.5 - 0.5 * Math.cos(Math.PI * progress); // (game: from the composition's left to its right, easing in and out)
+      insetX = Math.min(0, canvas.width - WIDTH * scale) * across;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.fillStyle = '#111a22';
       c.fillRect(0, 0, canvas.width, canvas.height);
