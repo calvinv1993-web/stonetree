@@ -28,6 +28,8 @@ function problems(data) {
   if (!Array.isArray(s.size) || s.size.length !== 2 || !s.size.every(v => num(v) && v > 0)) out.push('size must be [width, height]');
   const c = s.camera || {};
   if (![c.from, c.to, c.ms].every(num) || c.ms <= 0) out.push('camera must be { from, to, ms }');
+  if (s.format !== undefined && s.format !== 'full' && !(num(s.format) && s.format >= 0.5 && s.format <= 5)) out.push(`format must be a number (the picture's width to its height) or 'full'`);
+  if (s.text !== undefined && (!Array.isArray(s.text) || !s.text.every(l => l && typeof l.text === 'string' && num(l.at) && l.at >= 0))) out.push('text must be lines { at, text }, at in ms from 0');
   if (!Array.isArray(s.layers) || !s.layers.length) return out.concat('the scene has no layers');
   const ids = new Set();
   for (const l of s.layers) {
@@ -63,7 +65,11 @@ function sceneText(scenes) {
   for (const [k, s] of Object.entries(scenes)) {
     const c = s.camera;
     lines.push(`  ${key(k)}: {`, `    title: ${q(s.title)},`, `    size: [${s.size.map(v => round(v)).join(', ')}],`,
-      `    camera: { from: ${round(c.from)}, to: ${round(c.to)}, ms: ${Math.round(c.ms)} },`, '    layers: [');
+      `    camera: { from: ${round(c.from)}, to: ${round(c.to)}, ms: ${Math.round(c.ms)} },`);
+    if (s.format !== undefined) lines.push(`    format: ${s.format === 'full' ? q('full') : round(s.format)},`);
+    const said = (s.text || []).filter(l => l.text.trim());
+    if (said.length) lines.push('    text: [', ...said.map(l => `      { at: ${Math.round(l.at)}, text: ${q(l.text.trim()).replace(/\n/g, '\\n')} },`), '    ],');
+    lines.push('    layers: [');
     for (const l of s.layers) {
       lines.push(`      { id: ${q(l.id)}, src: ${q(l.src)}, x: ${round(l.x)}, y: ${round(l.y)}, w: ${round(l.w)}, h: ${round(l.h)}, factor: ${round(l.factor)}`
         + `${l.cover ? ', cover: true' : ''}${l.hidden ? ', hidden: true' : ''} },`);
@@ -92,7 +98,8 @@ function install(data, { dry = false } = {}) {
   }
   const scenes = currentScenes();
   const was = Object.hasOwn(scenes, data.key);
-  scenes[data.key] = { title: scene.title, size: scene.size, camera: scene.camera, layers: scene.layers };
+  scenes[data.key] = { title: scene.title, size: scene.size, camera: scene.camera,
+    ...(scene.format !== undefined ? { format: scene.format } : {}), ...(scene.text ? { text: scene.text } : {}), layers: scene.layers };
   const old = fs.readFileSync(SCENES, 'utf8');
   const start = old.indexOf('const STORY_SCENES = {'), end = old.indexOf('\n};', start);
   if (start < 0 || end < 0) throw new Error('STORY_SCENES not found in js/story-scenes.js');

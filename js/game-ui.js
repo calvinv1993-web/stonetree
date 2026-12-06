@@ -2899,18 +2899,21 @@ const Intro = (() => {
   // A stop on the stage (the stop's stage: its picture's width to its height, 1.5 for EMVORI's): its picture as one
   // film shot, as wide as the screen allows (the screen's width, or that many times the height left once the wordmark, the
   // title and the way on have their room; at most 1600 px), the title and the way on right under it, the two together in
-  // the middle of the screen, the wordmark above. Every stop the same, so every scene is seen at the same size.
-  let staged = false;
+  // the middle of the screen, the wordmark above. Every stop the same, so every scene is seen at the same size. A stop
+  // without a stage fills the column (a phone's whole screen); one with full (a scene in the format 'full') the whole screen.
+  let staged = false, fullNow = false;
   function stage(i) {
     const st = stops()[i], box = $('sortiaIntro'), col = box.querySelector('.si-col'), on = !!(st && st.stage);
     col.classList.toggle('si-stage', on);
+    col.classList.toggle('si-full', !!(st && st.full)); // (a stop with full: its picture the whole screen, its words over its foot)
     if (on) {
       const content = col.querySelector('.si-content'), head = col.querySelector('.si-head');
       const room = Math.max(320, box.clientHeight) - head.offsetHeight - content.offsetHeight - 24;
       const w = Math.floor(Math.min(col.clientWidth, Math.max(120, room) * st.stage, 1600));
       col.style.setProperty('--si-pic-w', `${w}px`); col.style.setProperty('--si-pic-h', `${Math.round(w / st.stage)}px`);
     } else { col.style.removeProperty('--si-pic-w'); col.style.removeProperty('--si-pic-h'); }
-    if (on || on !== staged) pano.relayout();
+    if (on || on !== staged || !!(st && st.full) !== fullNow) pano.relayout();
+    fullNow = !!(st && st.full);
     staged = on;
   }
   // the words and controls of the stop now: changed once the camera has landed

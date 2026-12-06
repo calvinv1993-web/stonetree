@@ -85,3 +85,25 @@
 .pe-ask-box { width: min(100%, 420px); background: #13202c; border: 1px solid #34465a; border-radius: 14px; padding: 16px; box-shadow: 0 16px 40px #000c; }
 .pe-ask-box p { margin: 0 0 10px; }
 .pe-ask-box .pe-row { justify-content: flex-end; }
+
+/* the words in the preview, where the game puts them (css/intro.css): under the film shot, or over the foot of a picture
+   that fills the screen, on its shade */
+.pe-words h3 { margin: 0; color: #efd09a; font: 600 26px / 1.13 'Cinzel', Georgia, serif; }
+.pe-words p { margin: 8px 0 0; line-height: 1.55; max-width: 42ch; white-space: pre-wrap; }
+.pe-words p:empty { display: none; }
+.pe-words-out { margin-top: 10px; padding: 0 4px; }
+.pe-words-out[hidden], .pe-words-in[hidden] { display: none; }
+.pe-words-in { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 40% 26px 92px; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0, #0b12195e 25%, #0b1219ee 62%, #0b1219 100%); }
+.pe-words-in h3, .pe-words-in p { max-width: 668px; margin-inline: auto; }
+.pe-words-in h3 { font-size: var(--pe-title, 30px); }
+.pe-words-in p { font-size: 15px; max-width: min(668px, 42ch); margin-inline: 0; }
+.pe-full .pe-words-in p { margin-left: max(0px, calc((100% - 668px) / 2)); }
+
+.pe-lines { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.pe-line { display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: #172431; border: 1px solid #22313f; }
+.pe .pe-line textarea { font: inherit; color: #f4eee3; background: #121c26; border: 1px solid #34465a; border-radius: 8px; padding: 8px 9px;
+  width: 100%; resize: vertical; min-height: 60px; }
+.pe-line-when { display: flex; align-items: center; gap: 8px; color: #c2bbaf; font-size: 13px; }
+.pe .pe-line-when input { width: 84px; }
+.pe .pe-line-when .pe-danger { margin-left: auto; }

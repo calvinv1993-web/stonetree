@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b1219">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="css/intro.css?v=ui565">
-  <link rel="stylesheet" href="css/panorama-editor.css?v=ui565">
+  <link rel="stylesheet" href="css/intro.css?v=ui566">
+  <link rel="stylesheet" href="css/panorama-editor.css?v=ui566">
   <link rel="icon" type="image/png" sizes="32x32" href="sprites/ui/icon/icon-32.png?v=seal">
   <link rel="apple-touch-icon" sizes="180x180" href="sprites/ui/icon/icon-180.png?v=seal">
   <title>SORTIA Panorama-editor</title>
@@ -42,8 +42,11 @@
         <label class="pe-check"><input id="peLoop" type="checkbox" checked> Herhalen</label>
       </div>
       <div id="peFit" class="pe-fit">
-        <div id="peStage" class="pe-stage"><div class="si-world" id="peWorld"></div><div id="peDrag" class="pe-drag"></div></div>
+        <div id="peStage" class="pe-stage"><div class="si-world" id="peWorld"></div>
+          <div id="peWordsIn" class="pe-words pe-words-in" hidden><h3 class="pe-w-title"></h3><p class="pe-w-text"></p></div>
+          <div id="peDrag" class="pe-drag"></div></div>
       </div>
+      <div id="peWordsOut" class="pe-words pe-words-out"><h3 class="pe-w-title"></h3><p class="pe-w-text"></p></div>
       <div class="pe-play">
         <button id="pePlay" class="pe-round" aria-label="Afspelen">▶</button>
         <input id="peTime" type="range" min="0" max="1000" step="1" value="0" aria-label="Tijd">
@@ -56,6 +59,12 @@
       <details class="pe-box" id="peSceneBox">
         <summary>Scène en camera</summary>
         <label>Titel <input id="peTitle" maxlength="60"></label>
+        <label>Beeldformaat
+          <select id="peFormat">
+            <option value="1.5">Filmbeeld 1,5 : 1, tekst eronder (zoals nu)</option>
+            <option value="2">Breed 2 : 1, tekst eronder</option>
+            <option value="full">Volledig scherm, tekst over het beeld</option>
+          </select></label>
         <div class="pe-two">
           <label>Breedte <input id="peW" type="number" min="100" max="20000" step="1"></label>
           <label>Hoogte <input id="peH" type="number" min="100" max="4000" step="1"></label>
@@ -64,7 +73,17 @@
         <label>Camera eindigt <span class="pe-val" id="peToVal"></span><input id="peTo" type="range" min="0" max="1" step="0.01"></label>
         <label>Duur <span class="pe-val" id="peMsVal"></span><input id="peMs" type="range" min="1000" max="30000" step="250"></label>
         <p class="pe-hint">0 is de linkerkant van de scène, 1 de rechterkant. De camera gaat er in een gelijkmatig tempo overheen, net als in de game.</p>
+        <p class="pe-hint" id="peLength"></p>
       </details>
+
+      <div class="pe-box">
+        <div class="pe-head">
+          <h2>Verhaaltekst</h2>
+          <button id="peAddLine">+ Regel</button>
+        </div>
+        <p class="pe-hint">Elke regel komt op zijn tijd achter de vorige, zoals in de game. Zet het voorbeeld op het goede moment en tik op <b>Nu</b>. Geen regels: alleen de titel.</p>
+        <ol id="peLines" class="pe-lines"></ol>
+      </div>
 
       <div class="pe-box">
         <div class="pe-head">
@@ -113,9 +132,9 @@
     </div>
   </div>
 
-  <script src="sprites/versions.js?v=ui565"></script>
-  <script src="js/story-panorama.js?v=ui565"></script>
-  <script src="js/story-scenes.js?v=ui565"></script>
-  <script src="js/panorama-editor.js?v=ui565"></script>
+  <script src="sprites/versions.js?v=ui566"></script>
+  <script src="js/story-panorama.js?v=ui566"></script>
+  <script src="js/story-scenes.js?v=ui566"></script>
+  <script src="js/panorama-editor.js?v=ui566"></script>
 </body>
 </html>

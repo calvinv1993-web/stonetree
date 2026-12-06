@@ -41,7 +41,7 @@ const planeLeft = (page, id) => page.evaluate(id => {
     check(await page.locator('#peLayers li').count() === 3, `${name}: three layers listed`);
     await page.waitForFunction(() => document.getElementById('peCheck').innerText.trim(), null, { timeout: 5000 });
     const said = await page.locator('#peCheck').innerText();
-    check(/Alles in orde/.test(said), `${name}: the dragon passes the check (${said})`);
+    check(!(await page.locator('#peCheck .pe-check-line.bad').count()), `${name}: the dragon passes the check, at most a warning (${said})`);
     const fit = await page.evaluate(() => { const s = document.getElementById('peStage').getBoundingClientRect(); return [s.width, s.height, innerWidth]; });
     check(fit[0] <= fit[2] && Math.abs(fit[0] / fit[1] - 1.5) < 0.02, `${name}: the stage fits the screen at 1.5:1 (${fit.map(Math.round)})`);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `panorama-editor-${name}.png`), fullPage: true });
@@ -56,7 +56,7 @@ const planeLeft = (page, id) => page.evaluate(id => {
     check((await page.evaluate(() => PanoramaEditor.scene.layers.find(l => l.id === 'far').factor)) === 1.6, `${name}: the depth slider sets the factor`);
     check(before !== null && after !== null && Math.abs(after - before) > 5, `${name}: the plane moves with its depth (${before} -> ${after})`);
     await page.waitForTimeout(500); // (the check runs a moment after a change)
-    check(!/Alles in orde/.test(await page.locator('#peCheck').innerText()), `${name}: a back layer that runs too far ahead shows its edge in the check`);
+    check(await page.locator('#peCheck .pe-check-line.bad').count() > 0, `${name}: a back layer that runs too far ahead shows its edge in the check`);
     await page.click('#peUndo');
     check(await page.evaluate(() => PanoramaEditor.scene.layers.find(l => l.id === 'far').factor) === 0.9, `${name}: undo brings the depth back`);
     await page.click('#peRedo');
@@ -82,6 +82,32 @@ const planeLeft = (page, id) => page.evaluate(id => {
     const local = out.scene.layers[3].src.slice('local:'.length);
     check(/^data:image\/png;base64,/.test((out.pictures || {})[local] || ''), `${name}: the export holds the added picture`);
     if (name === 'phone' && SHOTS) fs.writeFileSync(path.join(SHOTS, 'scene-dragon.json'), JSON.stringify(out));
+
+    // the words: a line added at 2 s, shown under the film shot from then on
+    await page.evaluate(() => PanoramaEditor.seek(2000));
+    await page.click('#peAddLine');
+    await page.locator('#peLines textarea').first().fill('De nacht viel over de stad.');
+    await page.locator('#peLines textarea').first().blur();
+    const line = await page.evaluate(() => PanoramaEditor.scene.text);
+    check(line && line.length === 1 && line[0].at === 2000 && line[0].text === 'De nacht viel over de stad.', `${name}: a line of words at 2 s (${JSON.stringify(line)})`);
+    const wordsAt = async ms => { await page.evaluate(ms => PanoramaEditor.seek(ms), ms); return page.locator('#peWordsOut .pe-w-text').innerText(); };
+    check((await wordsAt(1000)) === '' && (await wordsAt(2500)) === 'De nacht viel over de stad.', `${name}: the line shows from its time on, under the picture`);
+    // the whole screen: the screens' sizes follow, the words go over the picture's foot
+    await page.locator('#peSceneBox summary').click();
+    await page.selectOption('#peFormat', 'full');
+    check(await page.evaluate(() => PanoramaEditor.scene.format) === 'full', `${name}: the format set to the whole screen`);
+    check(/390 × 844/.test(await page.locator('#peDevice').innerText()), `${name}: a phone's whole screen is shown`);
+    await page.evaluate(() => PanoramaEditor.seek(2500));
+    check(await page.locator('#peWordsIn').isVisible() && !(await page.locator('#peWordsOut').isVisible())
+      && (await page.locator('#peWordsIn .pe-w-text').innerText()) === 'De nacht viel over de stad.', `${name}: the words over the picture`);
+    const fullFit = await page.evaluate(() => { const r = document.getElementById('peStage').getBoundingClientRect(); return r.width / r.height; });
+    check(Math.abs(fullFit - 390 / 844) < 0.02, `${name}: the preview is a phone's shape (${fullFit.toFixed(3)})`);
+    const told = await page.evaluate(() => storyScene(PanoramaEditor.scene, 0, {}).stop);
+    check(told.full === true && !told.stage && told.beats.map(b => b.text).join('') === ' De nacht viel over de stad.'.trim(), `${name}: the game is given the whole screen and the line (${JSON.stringify(told.beats)})`);
+    await page.waitForTimeout(500); // (the check runs a moment after a change)
+    const checked = await page.locator('#peCheck').innerText();
+    check(/844/.test(checked) && !/260/.test(checked), `${name}: the check looks at the whole screens (${checked.slice(0, 200)})`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `panorama-editor-${name}-full.png`), fullPage: true });
 
     // back to the version in the game
     await page.click('#peMenu');

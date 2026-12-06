@@ -13,14 +13,20 @@ const PanoramaEditor = (() => {
   const $ = id => document.getElementById(id);
   const STAGE = 1.5; // (the opening's stage: INTRO_STAGE in js/story-intro.js)
   const AT = 4000; // where the scene lies in the editor's world (room on its left for layers that reach past it)
-  // The screens to look at: each the opening's stage as big as it is there (game-ui.js Intro stage(): the screen's width,
-  // or 1.5 times the height left under the wordmark and over the title, at most 1600 px)
-  const DEVICES = [
-    { id: 'phone', name: 'Telefoon (390 × 260)', w: 390 },
-    { id: 'small', name: 'Kleine telefoon (320 × 213)', w: 320 },
-    { id: 'laptop', name: 'Computer (975 × 650)', w: 975 },
-    { id: 'wide', name: 'Groot scherm (1600 × 1067)', w: 1600 },
+  // The screens to look at, for the scene's format: a film shot as big as the opening's stage is there (game-ui.js Intro
+  // stage(): the screen's width, or 1.5 times the height left under the wordmark and over the title, at most 1600 px), or,
+  // for 'full', the whole screen
+  const SCREENS = [
+    { id: 'phone', name: 'Telefoon', w: 390, full: [390, 844] },
+    { id: 'small', name: 'Kleine telefoon', w: 320, full: [320, 568] },
+    { id: 'laptop', name: 'Computer', w: 975, full: [1440, 900] },
+    { id: 'wide', name: 'Groot scherm', w: 1600, full: [1920, 1080] },
   ];
+  const formatOf = s => (s && s.format !== undefined ? s.format : STAGE);
+  const devices = () => SCREENS.map(d => {
+    const f = formatOf(scene), [w, h] = f === 'full' ? d.full : [d.w, Math.round(d.w / f)];
+    return { id: d.id, name: `${d.name} (${w} × ${h})`, w, h };
+  });
   const clone = v => JSON.parse(JSON.stringify(v));
   const round = (v, d = 0) => { const k = 10 ** d; return Math.round(v * k) / k; };
   const nl = (v, d = 1) => v.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -63,7 +69,7 @@ const PanoramaEditor = (() => {
   const thumbOf = src => (src.startsWith('local:') ? shownSrc(src) : StoryPanorama.pictureUrl(src));
 
   // ---------- The editor's state ----------
-  let key = 'dragon', scene = null, selected = null, device = DEVICES[0], t = 0, playing = false, pano = null, built = null;
+  let key = 'dragon', scene = null, selected = null, deviceId = 'phone', t = 0, playing = false, pano = null, built = null;
   // undo and redo: the scene as text at each step (committed: as it was after the last step)
   let history = [], future = [], committed = '';
 
@@ -74,14 +80,20 @@ const PanoramaEditor = (() => {
     return { manifest: { world: [AT + reach + 4000, s.size[1]], view: s.size[1], layers: { main: { factor: 1, planes: st.planes } } }, stop: st.stop };
   }
 
+  const device = () => devices().find(d => d.id === deviceId) || devices()[0];
   // The stage laid out at the device's own size, scaled to fit the room it has here
   function fitStage() {
-    const stage = $('peStage'), w = device.w, h = Math.round(w / STAGE), room = $('peFit').clientWidth || w;
+    const { w, h } = device(), stage = $('peStage'), room = $('peFit').clientWidth || w;
     // (on a big screen a small device is shown larger, as far as the window's height allows)
     const k = Math.max(0.1, Math.min(room / w, (innerHeight * 0.62) / h));
     Object.assign(stage.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${k})` });
     $('peFit').style.height = `${Math.ceil(h * k)}px`;
     stage.dataset.k = String(k);
+    // the words where the game puts them: over the picture's foot (full), or under it
+    const full = formatOf(scene) === 'full';
+    stage.classList.toggle('pe-full', full);
+    stage.style.setProperty('--pe-title', `${Math.min(34, Math.max(25, w * 0.074))}px`);
+    $('peWordsIn').hidden = !full; $('peWordsOut').hidden = full;
   }
 
   // Built again from scratch (layers added, removed, reordered, a picture changed), or only laid out again (numbers)
@@ -106,18 +118,31 @@ const PanoramaEditor = (() => {
     pano.relayout();
     show();
   }
-  // the camera where it is at time t (ms) of the scene's travel: from its start to its end at the game's steady pace
+  // the camera where it is at time t (ms after the scene came in): setting off a moment later (STORY_CAMERA_WAIT), from
+  // its start to its end at the game's steady pace
   function camAt(ms) {
     const c0 = pano.stop(0), c1 = (c0.looks && c0.looks.way) || c0, dur = scene.camera.ms;
-    return StoryPanorama.lerpCam(c0, c1, StoryPanorama.EASE.steady(Math.max(0, Math.min(1, ms / dur))));
+    return StoryPanorama.lerpCam(c0, c1, StoryPanorama.EASE.steady(Math.max(0, Math.min(1, (ms - STORY_CAMERA_WAIT) / dur))));
+  }
+  const length = () => (built ? storySceneLength(built.stop) : scene.camera.ms);
+  // the words told by time t, as the game tells them (its beats)
+  function wordsAt(ms) {
+    let when = 0, text = '';
+    for (const b of built.stop.beats) { when += b.wait || 0; if (when <= ms) text += b.text; }
+    return text;
   }
   function show() {
     if (!pano) return;
     pano.place(camAt(t));
     pano.prepare(0, 0); // (the pictures the scene shows fetched, once)
-    $('peTime').max = String(scene.camera.ms);
+    $('peTime').max = String(length());
     $('peTime').value = String(Math.round(t));
     $('peClock').textContent = `${nl(t / 1000)} s`;
+    const text = wordsAt(t);
+    for (const box of [$('peWordsIn'), $('peWordsOut')]) {
+      box.querySelector('.pe-w-title').textContent = scene.title || '';
+      box.querySelector('.pe-w-text').textContent = text;
+    }
   }
 
   // ---------- Playing ----------
@@ -128,12 +153,12 @@ const PanoramaEditor = (() => {
     $('pePlay').setAttribute('aria-label', on ? 'Pauzeren' : 'Afspelen');
     cancelAnimationFrame(req);
     if (!on) return;
-    if (t >= scene.camera.ms) t = 0;
+    if (t >= length()) t = 0;
     last = performance.now();
     const step = now => {
       t += now - last; last = now;
-      if (t >= scene.camera.ms) {
-        if ($('peLoop').checked) t = 0; else { t = scene.camera.ms; show(); return play(false); }
+      if (t >= length()) {
+        if ($('peLoop').checked) t = 0; else { t = length(); show(); return play(false); }
       }
       show();
       req = requestAnimationFrame(step);
@@ -149,14 +174,14 @@ const PanoramaEditor = (() => {
     const f = (cam.x - c0.x) / span;
     let lo = 0, hi = 1;
     for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (StoryPanorama.EASE.steady(mid) < f) lo = mid; else hi = mid; }
-    return lo * scene.camera.ms;
+    return STORY_CAMERA_WAIT + lo * scene.camera.ms;
   }
   function check() {
     const out = [], m = built.manifest, stop = built.stop, [W, H] = scene.size;
     if (!scene.layers.length) { out.push({ bad: true, text: 'Er zijn nog geen lagen. Voeg er een toe met + Laag.' }); return out; }
     if (!scene.layers.some(l => l.cover && !l.hidden)) out.push({ bad: true, text: 'Geen enkele laag staat op “Dekkend”. Zet het aan bij de achterste laag (de lucht), dan kan de controle gaten vinden.' });
-    for (const d of DEVICES) {
-      const w = d.w, h = Math.round(w / STAGE);
+    for (const d of devices()) {
+      const { w, h } = d;
       const gaps = StoryPanorama.gaps(m, [stop], w, h);
       if (gaps.length) {
         const worst = gaps.reduce((a, b) => (b.bare > a.bare ? b : a));
@@ -216,6 +241,7 @@ const PanoramaEditor = (() => {
     renderLayers();
     renderSceneBox();
     renderLayerBox();
+    renderLines();
     clearTimeout(keepTimer);
     keepTimer = setTimeout(() => db.put('scenes', key, clone(scene)), 300);
   }
@@ -254,7 +280,37 @@ const PanoramaEditor = (() => {
     $('peFrom').value = scene.camera.from; $('peFromVal').textContent = nl(scene.camera.from, 2);
     $('peTo').value = scene.camera.to; $('peToVal').textContent = nl(scene.camera.to, 2);
     $('peMs').value = scene.camera.ms; $('peMsVal').textContent = `${nl(scene.camera.ms / 1000)} s`;
+    $('peFormat').value = String(formatOf(scene));
+    $('peLength').textContent = `De scène duurt ${nl(length() / 1000)} s.`;
   }
+  // the words, a line at a time (rebuilt only when lines come or go, so typing in one keeps its place)
+  let linesShown = '';
+  function renderLines(force) {
+    const list = $('peLines'), lines = scene.text || [], shape = lines.map((l, i) => i).join() + key;
+    if (!force && shape === linesShown && list.contains(document.activeElement)) return;
+    linesShown = shape;
+    list.replaceChildren(...lines.map(l => {
+      const li = document.createElement('li'); li.className = 'pe-line';
+      const text = document.createElement('textarea'); text.rows = 2; text.value = l.text; text.placeholder = 'Wat de verteller zegt…';
+      text.setAttribute('aria-label', 'Tekst');
+      text.oninput = () => { l.text = text.value; changed(false, { record: false }); };
+      text.onchange = end;
+      const at = document.createElement('input'); at.type = 'number'; at.min = '0'; at.step = '0.1'; at.value = String(round((l.at || 0) / 1000, 1));
+      at.setAttribute('aria-label', 'Verschijnt na (seconden)');
+      at.onchange = () => { const v = Number(at.value); if (Number.isFinite(v) && v >= 0) { l.at = Math.round(v * 1000); sortLines(); changed(false); } };
+      const nowBtn = document.createElement('button'); nowBtn.textContent = 'Nu'; nowBtn.title = 'Op de tijd van het voorbeeld zetten';
+      nowBtn.onclick = () => { l.at = Math.round(t); sortLines(); changed(false); renderLines(true); };
+      const del = document.createElement('button'); del.textContent = '✕'; del.className = 'pe-danger'; del.setAttribute('aria-label', 'Regel verwijderen');
+      del.onclick = () => { scene.text.splice(scene.text.indexOf(l), 1); if (!scene.text.length) delete scene.text; changed(false); renderLines(true); };
+      const when = document.createElement('div'); when.className = 'pe-line-when';
+      const lab = document.createElement('span'); lab.textContent = 'na';
+      const sec = document.createElement('span'); sec.textContent = 's';
+      when.append(lab, at, sec, nowBtn, del);
+      li.append(text, when);
+      return li;
+    }));
+  }
+  const sortLines = () => { if (scene.text) scene.text.sort((a, b) => (a.at || 0) - (b.at || 0)); };
   function renderLayerBox() {
     const l = selected && layerOf(selected);
     $('peLayerBox').hidden = !l;
@@ -413,18 +469,24 @@ const PanoramaEditor = (() => {
     scene = given ? clone(given) : (await db.get('scenes', k)) || clone(STORY_SCENES[k] || blank(k));
     scene.camera = { from: 0, to: 1, ms: 9000, ...(scene.camera || {}) };
     history = []; future = []; committed = JSON.stringify(scene); selected = null; t = 0;
-    localStorage.setItem('sortia.panorama.scene', k);
+    try { localStorage.setItem('sortia.panorama.scene', k); } catch { /* (not kept) */ }
     await renderScenePicker();
+    fitStage();
     await build();
-    renderLayers(); renderSceneBox(); renderLayerBox(); showCheck();
+    renderDevices(); renderLayers(); renderSceneBox(); renderLayerBox(); renderLines(true); showCheck();
   }
 
   function setDevice(id) {
-    device = DEVICES.find(d => d.id === id) || DEVICES[0];
-    $('peDevice').value = device.id;
-    localStorage.setItem('sortia.panorama.device', device.id);
+    deviceId = SCREENS.some(d => d.id === id) ? id : 'phone';
+    $('peDevice').value = deviceId;
+    try { localStorage.setItem('sortia.panorama.device', deviceId); } catch { /* (not kept) */ }
     fitStage();
     if (pano) { pano.relayout(); show(); }
+  }
+  // the screens' names (their sizes follow the format)
+  function renderDevices() {
+    $('peDevice').replaceChildren(...devices().map(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = d.name; return o; }));
+    $('peDevice').value = deviceId;
   }
 
   // A question in the page itself (a page shown inside another, as on claude.ai, may not be allowed confirm() or prompt()):
@@ -454,7 +516,6 @@ const PanoramaEditor = (() => {
 
   // ---------- Wiring ----------
   function wire() {
-    $('peDevice').replaceChildren(...DEVICES.map(d => { const o = document.createElement('option'); o.value = d.id; o.textContent = d.name; return o; }));
     $('peDevice').onchange = e => setDevice(e.target.value);
     $('peOutlines').onchange = outlines;
     $('pePlay').onclick = () => play(!playing);
@@ -501,6 +562,18 @@ const PanoramaEditor = (() => {
 
     // the scene's fields
     $('peTitle').onchange = e => { scene.title = e.target.value.trim(); changed(false); };
+    $('peFormat').onchange = e => {
+      const v = e.target.value === 'full' ? 'full' : Number(e.target.value);
+      if (v === STAGE) delete scene.format; else scene.format = v;
+      renderDevices(); fitStage(); changed(true);
+    };
+    $('peAddLine').onclick = () => {
+      play(false);
+      (scene.text = scene.text || []).push({ at: Math.round(t), text: '' });
+      sortLines(); changed(false); renderLines(true);
+      const box = [...$('peLines').querySelectorAll('textarea')].find(a => !a.value);
+      if (box) box.focus();
+    };
     $('peW').onchange = e => { scene.size[0] = Math.max(100, Math.round(Number(e.target.value) || scene.size[0])); changed(false); };
     $('peH').onchange = e => { scene.size[1] = Math.max(100, Math.round(Number(e.target.value) || scene.size[1])); changed(false); };
     const slide = (id, apply) => {
