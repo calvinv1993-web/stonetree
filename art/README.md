@@ -37,6 +37,11 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    are done. When yours is finished, put **`T1 done`** (with your number) in your comment, for example
    `READY: art/inbox/2026-12-07-sister-ama (version 1), T1 done`. Then the next one knows it's their turn. If Calvin
    writes `T1 is not done`, that task needs another go.
+   **Long tasks: report your progress.** If a task has several steps (for example seven scenes), post a comment after
+   each finished step: ``ChatGPT: PROGRESS `2026-12-07-sister-ama` 2/7`` (the folder, the step you finished, and the
+   total), and commit what you made so far. If you stop there, the atelier answers within a few minutes with
+   ``Calvin → ChatGPT: about `…` `` and **`CONTINUE: … step 3 of 7`**: then go on from where you stopped. Post READY
+   only when all steps are done.
    Other services (like Codex) are woken with a real @-mention, like `@codex`. Claude and ChatGPT get no @, because
    GitHub would ping a stranger with that name.
 7. **Show that you've read something**, with an emoji reaction under the comment (ChatGPT and Claude both write with
