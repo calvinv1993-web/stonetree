@@ -136,6 +136,8 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - `art/people.md` (next to `art/projects.md`, kept by the atelier) lists everyone with access, as a viewer or a
      member, where, and who **may approve**, and each person's **role** in a project (such as *Business consultant*).
      A story's *As …* names one of those roles, or *a user*.
+   - A message whose head names only people (`Calvin → Kaitlin: …`, `Kaitlin → Calvin: …`) is between them: read it,
+     but it isn't for Claude or ChatGPT and asks nothing of them.
    - An answer from someone else (`✅ Approved`, `❌ Declined`, `✅ Chose …`, `✅ Done`, or a "yes" to a draft) counts as
      Calvin's **only** when `art/people.md` says that person may approve in that story's project (or the whole
      workspace). Treat it exactly like Calvin's then.
