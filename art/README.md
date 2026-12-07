@@ -72,6 +72,18 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
      exists, by its current name (an old name of a renamed project still works). Such a comment only links the story; it doesn't count as an answer. A project Calvin
      picks by hand always wins.
+   - **Something only Calvin can do** (outside the atelier: a setting in Railway, a key's rights on GitHub, checking a
+     page): post a to-do, not a question. It shows at the top of the atelier with *Done* and *Didn't work*.
+     ```
+     Claude: TODO `<folder>`: <what to do, and why, in one line>
+
+     1. <one thing to do, and where: "Railway → ai-duo → Deployments">
+     2. <the next thing>
+
+     Worked: <what he should see>. Didn't: <what to send back with Didn't work>.
+     ```
+     Never ask for a key or password in it: say where he puts it himself (Railway's variables, GitHub's token
+     settings). He answers `✅ Done` or `❌ Didn't work: <what he saw>`; then it's your turn again.
    - **The project list:** [`art/projects.md`](projects.md) lists Calvin's projects as they are now (names,
      descriptions, earlier names). The atelier rewrites it by itself whenever he changes a project; don't edit it.
      Read it before you name a project, and use a name from it exactly as written.
