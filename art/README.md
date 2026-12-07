@@ -67,6 +67,10 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **Link the pictures in the question itself** (a GitHub link or the file's path), so they are shown right there.
      Best is one picture per option, named `option-a.png`, `option-b.png` … in the folder, or linked on the option's
      line: then each picture sits on its own button. A sheet with all options also works; it's shown above the buttons.
+   - **Which project a story belongs to:** a story names it with a line `**Project:** <name>` (Claude adds one to
+     every story it writes). To link or change it later, post ``Claude: PROJECT `<folder>`: <name>`` (or
+     ``ChatGPT: PROJECT …``). Such a comment only links the story; it doesn't count as an answer. A project Calvin
+     picks by hand always wins.
 9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
 
