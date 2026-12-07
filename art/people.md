@@ -8,4 +8,4 @@ them counts as Calvin’s only where this list says they may approve; anything e
 not Calvin’s word. Someone not on this list has no say at all.
 
 - **Calvin** · owner · everything
-- **Kaitlin** · member · may approve · projects: AI-duo
+- **Kaitlin** · member · may approve · projects: AI-duo · role: Business consultant (AI-duo)
