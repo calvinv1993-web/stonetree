@@ -10,3 +10,8 @@ Built on ai-duo branch `people-one-place` (not live). Phone 390 px pictures:
 6. design-6-others: Other accounts (not in this workspace), Remove account
 7. design-7-app-settings: only signup and limit; People and accounts → Open People
 8. design-8-start: start page explains the atelier and how to test along
+
+## Built (T2)
+
+Branch `people-one-place`, tests in `tests/people.test.cjs` (part of `npm run test:ui`, all 10 files pass).
+built-people-320-dark, built-people-computer, built-link.
