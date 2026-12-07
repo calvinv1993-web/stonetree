@@ -45,3 +45,21 @@ The app icon’s central 80% safe square is approximately x/y 102–922 px. The 
 - **C · Licht electrum** — pale sculpted lettering with flared terminals and restrained violet patina on the tall oval seal.
 
 This revision follows [Claude’s feedback](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7475001517) after [Calvin declined v1](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7474993251). The three proofs use bespoke illustrated lettering, metal bevels and a much larger Eternal Flame. Checked the spelling in all three PNG proofs. The valley column shows the title at the requested mobile scale and exposes differences in subtitle contrast. The selected lockup will get a final 280 px readability pass and seven production PNG exports after Calvin chooses a direction.
+
+## Version 2 · final assets · Forged Gold
+
+Calvin chose A in [comment 7475203610](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7475203610). This delivery applies [Claude’s final feedback, comment 7475213415](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7475213415). Use the seven files in `v2/` as production masters. The v1 assets and the v2 comparison remain accessible for reference.
+
+| Asset | Size | Use |
+| --- | --- | --- |
+| [logo-lockup.png](v2/logo-lockup.png) | 1920 × 656 · transparent | EMVORI with the larger small-cap subtitle and matching metal bars |
+| [wordmark.png](v2/wordmark.png) | 2400 × 660 · transparent | Identical title letters, no subtitle. Set the title baseline at y≈495/660 versus y≈495/656 for the lockup. |
+| [mark.png](v2/mark.png) | 1024 × 1024 · transparent | Standalone, thickened rendering of the title’s closed flame seal |
+| [app-icon.png](v2/app-icon.png) | 1024 × 1024 · opaque | Dark square field. The seal is 574 px high, about 70% of the central 80% safe square, which spans roughly x/y 102–922. |
+| [favicon.png](v2/favicon.png) | 64 × 64 · opaque | Plain round seal with a simplified white-heart flame. Reviewed at 16 and 32 px. |
+| [wordmark-mono-light.png](v2/wordmark-mono-light.png) | 2400 × 660 · transparent | Warm ivory silhouette, with a transparent flame cutout |
+| [wordmark-mono-dark.png](v2/wordmark-mono-dark.png) | 2400 × 660 · transparent | Deep umber silhouette, with the same cutout |
+
+The revised bespoke painted letterforms use more even optical spacing, pale-gold highlights and fewer cracks. The ring now closes around the white-hot flame. The title’s main forms have about 4% horizontal padding, with a soft brown shadow inside the canvas. The subtitle was enlarged to roughly 22% of capital height. The dark shadow is #21140F, mono colors are #FFF2D3 and #251B19, and app field colors are #232831 and #0D1118. The favicon uses #121720, #211814, #EBC477, #E8A748 and #FFF2D3. The layered animation files are optional and are omitted. The flame is baked into the rendered metal seal.
+
+Verified the requested dimensions, alpha extrema, opaque app/favicon fields, true single-color mono layers, transparent flame cutout and the icon safe zone. Checked the exact title and subtitle at 280 px on composites of the daylight login valley, the dusk loading art and black. Device playback and integration remain with Claude.
