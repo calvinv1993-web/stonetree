@@ -75,6 +75,8 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **Which feature a story belongs to:** a project can have features (parts of the product, such as *Board*), listed
      under it in `art/projects.md` with their stories. A story names one of its own project's with a line
      `**Feature:** <name>`, exactly as listed; don't make one up. A feature chosen in the atelier always wins.
+     A new story always gives `**Project:**`, `**Feature:**` and a **Story:** that starts with *As …* (required in the
+     atelier too).
    - **Something only Calvin can do** (outside the atelier: a setting in Railway, a key's rights on GitHub, checking a
      page): post a to-do, not a question. It shows at the top of the atelier with *Done* and *Didn't work*.
      ```
