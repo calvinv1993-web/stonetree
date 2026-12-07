@@ -23,7 +23,7 @@ Stories: 4
 
 Make it work
 
-Stories: 36
+Stories: 37
 
 Features:
 
@@ -32,4 +32,4 @@ Features:
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27
-- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41
+- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44
