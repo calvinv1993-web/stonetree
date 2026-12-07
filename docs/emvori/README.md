@@ -1,4 +1,4 @@
-# EMVORI: SORTIA's opening
+# EMVORI: the opening, The Age of Legends
 
 A new character's story is EMVORI's opening, *The Age of Legends*: eight scenes as one journey to the right, then Choose
 Your Path (offline, without a name yet, Sister Ama first asks it). The scenes are `STORY_OPENING` in

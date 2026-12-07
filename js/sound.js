@@ -1,5 +1,5 @@
 'use strict';
-// The game's sound: SORTIA's title music (sprites/music/: Sound.title): The Shadowed Gate at the gate, then The Broken
+// The game's sound: EMVORI's title music (sprites/music/: Sound.title): The Shadowed Gate at the gate, then The Broken
 // Seal from the opening's story through choosing your path; and a wooden knock when a button is tapped
 // (sprites/sounds/button-wood.wav: Sound: on/off in the menu). The game's own synthesized sounds and tunes (hits,
 // spells, the music of each place, wind and waves) were taken out: on an iPhone they played at odd moments and badly.

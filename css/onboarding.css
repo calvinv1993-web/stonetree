@@ -265,7 +265,7 @@ body.welcome #outfit .outfit-sec-title { margin: 6px 0 4px; }
   body.welcome #outfit .dialog-buttons { margin-top: 4px; padding-top: 6px; }
 }
 
-/* ---- choosing your path (game-ui.js askPath): its own look, SORTIA's vocation screen, is css/sortia.css; here only the
+/* ---- choosing your path (game-ui.js askPath): its own look, EMVORI's vocation screen, is css/sortia.css; here only the
    confirmation, a word on parchment over it ---- */
 /* the confirmation: a word on parchment over the hall */
 .cp-ask { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 16px; background: rgba(8, 6, 4, 0.62); }

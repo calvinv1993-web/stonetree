@@ -26,7 +26,7 @@ const Net = (() => {
   const savedLogin = () => storage(() => JSON.parse(localStorage.getItem(LOGIN_KEY)));
   const forget = () => storage(() => localStorage.removeItem(LOGIN_KEY));
 
-  // Logging in: SORTIA's gate (game-ui.js Gate), Create account or Log in to an account, then its character select
+  // Logging in: EMVORI's gate (game-ui.js Gate), Create account or Log in to an account, then its character select
   // (the server's t: 'account'): play one, or make a new one. The server says what's wrong (a name taken, a wrong
   // password), and that's said on the form. The account's token is kept (LOGIN_KEY), so a page opened again goes straight
   // to the characters; the character played is kept for this tab (PLAYING_KEY), so a reload (an update, a lost

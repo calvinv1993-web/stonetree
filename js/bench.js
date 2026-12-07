@@ -197,7 +197,7 @@ const Bench = (() => {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(done, () => fallback());
         else fallback();
       } else if (b === 'share') {
-        if (navigator.share) navigator.share({ title: `SORTIA performance ${r.page}`, text: json }).catch(() => {});
+        if (navigator.share) navigator.share({ title: `EMVORI performance ${r.page}`, text: json }).catch(() => {});
         else note('Sharing isn\'t possible here: use Copy.');
       } else if (b === 'base') { store(BASE, r.id); note('Marked as the baseline: later runs are compared with this one.'); }
       else if (b === 'again') { session('1'); location.reload(); }

@@ -1,5 +1,5 @@
 'use strict';
-// SORTIA's opening, EMVORI (docs/emvori/README.md): the scenes of STORY_OPENING (js/story-scenes.js, its order and
+// EMVORI's opening, The Age of Legends (docs/emvori/README.md): the scenes of STORY_OPENING (js/story-scenes.js, its order and
 // its scenes set in the panorama editor, panorama.html): The Age of Legends, eight scenes after ChatGPT's art and the
 // canon, 120 s, one journey to the right (each come into past something close by: a scene's enter), told by Intro in
 // js/game-ui.js on the panorama of js/story-panorama.js (its format: docs/story-panorama.md). After the last the

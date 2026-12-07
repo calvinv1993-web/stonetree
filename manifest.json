@@ -1,6 +1,6 @@
 {
-  "name": "SORTIA: The Broken Seal",
-  "short_name": "SORTIA",
+  "name": "EMVORI: The Age of Legends",
+  "short_name": "EMVORI",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -10,19 +10,19 @@
   "theme_color": "#1b1a17",
   "icons": [
     {
-      "src": "sprites/ui/icon/icon-192.png?v=seal",
+      "src": "sprites/ui/icon/icon-192.png?v=emvori",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "sprites/ui/icon/icon-512.png?v=seal",
+      "src": "sprites/ui/icon/icon-512.png?v=emvori",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "sprites/ui/icon/icon-512.png?v=seal",
+      "src": "sprites/ui/icon/icon-512.png?v=emvori",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

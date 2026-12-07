@@ -1,6 +1,6 @@
-/* SORTIA's gate (game-ui.js Gate): the first thing a page shows. The painted valley at dusk (the loading screen's
+/* EMVORI's gate (game-ui.js Gate): the first thing a page shows. The painted valley at dusk (the loading screen's
    pictures), the logo high in the sky; low on the path first a thin gold bar while the game gets ready (its fonts and
-   pictures and the title music), "Tap to begin", then the way in: SORTIA's account page (below). Titles in Cinzel, words
+   pictures and the title music), "Tap to begin", then the way in: EMVORI's account page (below). Titles in Cinzel, words
    in Inter, as in the opening (css/intro.css). A phone upright, a tablet or a wide screen; a short screen scrolls. */
 
 #sortiaGate {
@@ -51,8 +51,8 @@ html body #sortiaGate, html body #sortiaGate * { font-family: var(--sg-sans) !im
 html body #sortiaGate .sg-begin { font-family: var(--sg-serif) !important; }
 @keyframes sg-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
-/* the way in: SORTIA's account page (after docs/sortia/login: index.html, login.css). Over the loading screen, the whole
-   screen its own: Oakvale by night with the wordmark and "The Broken Seal" above the form on a phone, beside it on a
+/* the way in: EMVORI's account page (after docs/sortia/login: index.html, login.css). Over the loading screen, the whole
+   screen its own: Oakvale by night with the wordmark and "The Age of Legends" above the form on a phone, beside it on a
    computer. Log in or Create account in one form; the button an arched gold frame round a dark green. Everything is
    scoped to #sortiaGate .sg-auth (the demo's page-wide rules too). */
 #sortiaGate .sg-auth {

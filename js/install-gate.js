@@ -24,10 +24,10 @@
     ? ['Open this page in <b>Safari</b> (or Chrome) first: tap the menu of this app and choose <b>Open in browser</b>.', 'Then add it to your home screen from there.']
     : ios
       ? [`In <b>Safari</b>, tap <b>Share</b> ${share} in the bar at the bottom (on newer iPhones: <b>⋯</b>, then <b>Share</b>). Opened from a link in another app? Choose <b>Open in Safari</b> first.`,
-        `Choose <b>Add to Home Screen</b> ${plus} (scroll down the list, or tap <b>More</b>, if you don't see it).`, 'Open <b>SORTIA</b> from your home screen.']
+        `Choose <b>Add to Home Screen</b> ${plus} (scroll down the list, or tap <b>More</b>, if you don't see it).`, 'Open <b>EMVORI</b> from your home screen.']
       : samsung
-        ? ['Tap the menu <b>≡</b> (bottom right).', 'Choose <b>Add page to</b>, then <b>Home screen</b> (or tap <b>Install</b> if it\'s offered).', 'Open <b>SORTIA</b> from your home screen.']
-        : ['Tap the browser\'s menu <b>⋮</b> (top right).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Open <b>SORTIA</b> from your home screen.'];
+        ? ['Tap the menu <b>≡</b> (bottom right).', 'Choose <b>Add page to</b>, then <b>Home screen</b> (or tap <b>Install</b> if it\'s offered).', 'Open <b>EMVORI</b> from your home screen.']
+        : ['Tap the browser\'s menu <b>⋮</b> (top right).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Open <b>EMVORI</b> from your home screen.'];
   const gate = document.createElement('div');
   gate.id = 'installGate';
   gate.innerHTML = `
@@ -51,10 +51,10 @@
         animation: gate-bob 1s ease-in-out infinite; pointer-events: none; }
       @keyframes gate-bob { 50% { transform: translateY(8px); } }
     </style>
-    <img src="sprites/ui/loading/logo.png" alt="SORTIA: The Broken Seal">
-    <h1>Play SORTIA as an app</h1>
+    <img src="sprites/ui/loading/logo.png" alt="EMVORI: The Age of Legends">
+    <h1>Play EMVORI as an app</h1>
     <p>On a phone the game is played from your home screen: the whole screen for the game, and it stays upright.</p>
-    <button id="installNow" hidden>Install SORTIA</button>
+    <button id="installNow" hidden>Install EMVORI</button>
     <ol>${steps.map(s => `<li><span>${s}</span></li>`).join('')}</ol>
     ${ios && !inApp ? '<svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}`;
   document.body.prepend(gate);

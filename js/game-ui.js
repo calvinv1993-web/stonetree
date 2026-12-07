@@ -1357,7 +1357,7 @@ function maybeAskPath() {
   if (typeof Preload !== 'undefined' && !Preload.ready) return; // (once the world is ready: not behind the loading screen)
   askPath();
 }
-// Choosing a path: SORTIA's vocation screen (css/sortia.css), after the owner's reference (docs/sortia/vocation-select.png):
+// Choosing a path: EMVORI's vocation screen (css/sortia.css), after the owner's reference (docs/sortia/vocation-select.png):
 // the title over a large picture of the path looked at, three cards under it (Hawk, Bastion, Ember: emblem and name),
 // what the path is in a few lines, "Your choice is permanent." and one button, Choose Bastion (or Hawk, or Ember), that asks once more ("for
 // good"). A tap on a card, a sideways swipe on the picture or the arrow keys go through the paths; looking chooses nothing.
@@ -3139,7 +3139,7 @@ const Intro = (() => {
   function setup() {
     const box = $('sortiaIntro'), { manifest, script } = STORY_INTRO;
     LAST = script.stops.length - 1;
-    { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES['ui/intro/sortia-wordmark.webp']; if (h) box.querySelector('.si-mark').src = `sprites/ui/intro/sortia-wordmark.webp?h=${h}`; }
+    { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES['ui/intro/emvori-wordmark.webp']; if (h) box.querySelector('.si-mark').src = `sprites/ui/intro/emvori-wordmark.webp?h=${h}`; }
     // the panorama, and a dot for every stop
     pano = StoryPanorama.create(box.querySelector('.si-world'), manifest, script.stops);
     $('siDots').replaceChildren(...script.stops.map((_, i) => { const d = document.createElement('span'); d.setAttribute('aria-label', `Scene ${i + 1}`); return d; }));
@@ -3290,7 +3290,7 @@ function nameSheet(dialog) {
   dialog.append(art, h('div', { className: 'ns-writing' }, h('div', { className: 'ns-talk' }, talk), form));
 }
 
-// SORTIA's gate (index.html #sortiaGate, css/gate.css): the first thing a page shows. While the game gets ready (its
+// EMVORI's gate (index.html #sortiaGate, css/gate.css): the first thing a page shows. While the game gets ready (its
 // fonts and the opening's pictures) a gold line fills under the logo; then the way in: Create account or Log in. What
 // an account is depends on where the game runs (game.js startOffline, net.js): this only shows the screen, checks
 // what's typed and passes it on (ask's onSubmit), saying under the form what's wrong.
@@ -3312,7 +3312,7 @@ const Gate = (() => {
       const prompt = $('sgBegin'), go = () => {
         if (begun) return;
         begun = true;
-        Sound.title.start('gate'); // (in the tap itself: SORTIA's title music, The Shadowed Gate; the story has its own)
+        Sound.title.start('gate'); // (in the tap itself: EMVORI's title music, The Shadowed Gate; the story has its own)
         removeEventListener('keydown', key, true);
         prompt.hidden = true;
         $('sortiaGate').classList.remove('sg-ready');
@@ -3340,7 +3340,7 @@ const Gate = (() => {
       document.fonts && document.fonts.ready,
       fetchPicture(el.querySelector('.sg-logo').src),
       ...Intro.pictures().map(fetchPicture), // (the story's first pictures, decoded before they're seen)
-      fetchPicture(hashed('ui/intro/sortia-wordmark.webp')),
+      fetchPicture(hashed('ui/intro/emvori-wordmark.webp')),
       begun ? null : audioWait(),
       new Promise(done => setTimeout(done, 900)),
     ].map(p => Promise.resolve(p).catch(() => {}));
@@ -3358,7 +3358,7 @@ const Gate = (() => {
     $('sgAuth').dataset.authMode = create ? 'register' : 'login';
     $('sgHeading').textContent = title;
     $('sgGoLabel').textContent = title;
-    $('sgSwitchHint').textContent = create ? 'Already have an account?' : 'New to SORTIA?';
+    $('sgSwitchHint').textContent = create ? 'Already have an account?' : 'New to EMVORI?';
     $('sgSwitch').textContent = create ? 'Log in' : 'Create account';
     $('sgConfirmRow').hidden = !create;
     $('sgPass').autocomplete = create ? 'new-password' : 'current-password';
@@ -3547,7 +3547,7 @@ const Gate = (() => {
       chars.onCreate(name);
     });
     { const h = typeof SPRITE_HASHES !== 'undefined' && SPRITE_HASHES; // (the account page's pictures, by their own versions)
-      if (h) { for (const img of el.querySelectorAll('.sga-over img')) img.src = hashed(img.dataset.pic); el.querySelector('.sga-mark').src = hashed('ui/login/sortia-wordmark.webp'); } }
+      if (h) { for (const img of el.querySelectorAll('.sga-over img')) img.src = hashed(img.dataset.pic); el.querySelector('.sga-mark').src = hashed('ui/login/emvori-wordmark.webp'); } }
     for (const id of ['sgName', 'sgPass', 'sgPass2']) {
       $(id).addEventListener('input', () => { if ($('sgHint').textContent && !$('sgHint').classList.contains('sg-warn')) hint(''); });
       $(id).addEventListener('keydown', e => e.stopPropagation()); // (the game's keys don't fire while you type)

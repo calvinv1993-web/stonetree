@@ -1,6 +1,6 @@
 # The story panorama
 
-SORTIA's opening (EMVORI, `docs/emvori/README.md`) is told over one panorama. The engine is `js/story-panorama.js`; what
+EMVORI's opening (The Age of Legends, `docs/emvori/README.md`) is told over one panorama. The engine is `js/story-panorama.js`; what
 it shows is plain data in `js/story-intro.js` (`STORY_INTRO = { manifest, script }`). `Intro` in `js/game-ui.js` tells
 it and drives the camera; the login before it and Choose Your Path after it are their own.
 

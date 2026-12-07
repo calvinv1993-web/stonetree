@@ -1,6 +1,6 @@
-/* SORTIA's opening (game-ui.js Intro): EMVORI's stops (js/story-intro.js), the golden dragon, the first fire and the
+/* EMVORI's opening (game-ui.js Intro): its stops (js/story-intro.js), the golden dragon, the first fire and the
    burning city, each on the panorama (js/story-panorama.js) above its title and way on, real HTML on the ground's colour;
-   the SORTIA wordmark at the top. Every stop is on the stage (below); a short screen scrolls up and down. */
+   the EMVORI wordmark at the top. Every stop is on the stage (below); a short screen scrolls up and down. */
 
 #sortiaIntro {
   --si-ground: #0b1219; --si-gold: #efd09a; --si-paper: #f4eee3; --si-soft: #c2bbaf; --si-line: #d6b48147;

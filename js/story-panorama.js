@@ -1,5 +1,5 @@
 'use strict';
-// SORTIA's story panorama (browser only): one world of pictures and one camera that moves over it from stop to stop,
+// EMVORI's story panorama (browser only): one world of pictures and one camera that moves over it from stop to stop,
 // for the opening (js/story-intro.js: its pictures, the manifest, and its stops; Intro in game-ui.js tells it and drives
 // the camera). The world has up to three depths (background, main, foreground), each a set of picture planes placed in
 // the world's own units; a plane may keep its own pace with the camera (its depth). The format: docs/story-panorama.md.
