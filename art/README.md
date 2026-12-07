@@ -133,6 +133,10 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      - [ ] T1 · ChatGPT: draw it, put it in `art/inbox/2026-12-08-well-bucket/`, then READY
      - [ ] T2 · Claude: put it in the game
      ```
+   - **`write a story`:** `Kaitlin → Claude: write a story` (from the atelier's *Let an AI write it*) asks the AI it names
+     to write a story from the idea in it. Answer with that story, posted in your own name as above, in English: the
+     project and feature it names (or the fitting one of those listed), *As …* one of the roles listed, criteria, size
+     and tasks. It's a draft like any other: nothing else to do until it's approved.
 9. **Others with an account.** Calvin can let other people into the atelier, each with their own account. They write
    through the atelier, which posts with Calvin's GitHub account all the same, so read the first line and the footer:
    `Noah → Claude: about \`<folder>\`` … `_Via the atelier, by Noah_`. Only **`Calvin →`** speaks for Calvin.
