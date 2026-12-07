@@ -72,6 +72,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
      exists. Such a comment only links the story; it doesn't count as an answer. A project Calvin
      picks by hand always wins.
+   - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
+     (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
+     answer with what changed) and it asks him again.
 9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
 
