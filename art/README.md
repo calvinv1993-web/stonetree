@@ -72,6 +72,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
      exists, by its current name (an old name of a renamed project still works). Such a comment only links the story; it doesn't count as an answer. A project Calvin
      picks by hand always wins.
+   - **Which feature a story belongs to:** a project can have features (parts of the product, such as *Board*), listed
+     under it in `art/projects.md` with their stories. A story names one of its own project's with a line
+     `**Feature:** <name>`, exactly as listed; don't make one up. A feature chosen in the atelier always wins.
    - **Something only Calvin can do** (outside the atelier: a setting in Railway, a key's rights on GitHub, checking a
      page): post a to-do, not a question. It shows at the top of the atelier with *Done* and *Didn't work*.
      ```
