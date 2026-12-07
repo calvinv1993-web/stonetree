@@ -85,8 +85,11 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      - The band's title is cut with a 2-line clamp in `atelier.css`; A renders the text with `notesHtml`.
      ```
    - **Link the pictures in the question itself** (a GitHub link or the file's path), so they are shown right there.
-     Best is one picture per option, named `option-a.png`, `option-b.png` … in the folder, or linked on the option's
-     line: then each picture sits on its own button. A sheet with all options also works; it's shown above the buttons.
+     Best is one picture per option, named `option-a.png`, `option-b.png` … in the folder, or with its path in the
+     details: then each picture sits on its own button. A sheet with all options also works; it's shown above the buttons.
+   - **Picture paths go under `### Details for developers`**, an option's on a line of its own (`- A: art/inbox/<folder>/a.png`,
+     which goes before a picture named `option-a.png`). In the plain part, name a picture in words ("the list on a phone").
+     The atelier shows the pictures themselves, and hides any path or picture link left in the plain part.
    - **Which project a story belongs to:** a story names it with a line `**Project:** <name>` (Claude adds one to
      every story it writes). To link or change it later, post ``Claude: PROJECT `<folder>`: <name>`` (or
      ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
