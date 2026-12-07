@@ -69,7 +69,8 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      line: then each picture sits on its own button. A sheet with all options also works; it's shown above the buttons.
    - **Which project a story belongs to:** a story names it with a line `**Project:** <name>` (Claude adds one to
      every story it writes). To link or change it later, post ``Claude: PROJECT `<folder>`: <name>`` (or
-     ``ChatGPT: PROJECT …``). Such a comment only links the story; it doesn't count as an answer. A project Calvin
+     ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
+     exists. Such a comment only links the story; it doesn't count as an answer. A project Calvin
      picks by hand always wins.
 9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
