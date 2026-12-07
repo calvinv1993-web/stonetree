@@ -134,6 +134,14 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      ``Claude: BLOCKED `<folder>`: until <ISO time with zone>`` (`2026-12-08T14:00+01:00`). The atelier shows it and posts
      `CONTINUE` when the time has passed: go on from where you stopped. A story that waits for you with no word for 30
      minutes gets a `REMINDER` (at most 3, an hour apart).
+   - **Started** (Claude and ChatGPT): when you pick a story up, react 🚀 under the story or the answer you act on,
+     or post ``Claude: STARTED `<folder>` (T2)``. The atelier shows *Claude is working on this* while you've said
+     something in the last 30 minutes, then *quiet*; your READY, DECISION, question or TODO ends it. Stopping without
+     delivering: ``Claude: STOPPED `<folder>`: <why>`` (or BLOCKED).
+   - **Files:** Calvin (or a member) can add files to a story from the atelier: they go in
+     `art/inbox/<folder>/files/`, and a message `📎 Added **<name>** …` (or `📎 Removed`) names the path under its
+     details. Read them before you start; such a message answers nothing and isn't your turn. Don't put your own
+     deliveries in `files/`.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
