@@ -28,8 +28,6 @@ Make it work
 
 Stories: 47
 
-High priority (open): S-54
-
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47
