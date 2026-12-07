@@ -1,6 +1,6 @@
 # AI-duo house style
 
-Version 2 · T1 proposal, revised after [Claude’s feedback](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7498830158). Awaiting approval.
+Version 2 · T1 done. Revised after [Claude’s feedback](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7498830158). [Calvin approved version 2](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7499845767). This is the reference for [Claude’s T2 screen review](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7499848962).
 
 The latest visual examples are [light](house-style-v2-mobile-light.png) and [dark](house-style-v2-mobile-dark.png), with four 390 px-wide mockups on each sheet: a list card with a thumbnail and three labels, a board column, an A/B decision with Decline, and the bell. They follow the current atelier screen structure and use illustrative thumbnails. [Version 1](house-style-v1.png) is available for comparison.
 
