@@ -127,6 +127,10 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **The project list:** [`art/projects.md`](projects.md) lists Calvin's projects as they are now (names,
      descriptions, earlier names). The atelier rewrites it by itself whenever he changes a project; don't edit it.
      Read it before you name a project, and use a name from it exactly as written.
+   - **Your limit** (Claude and ChatGPT): when your subscription's limit stops you, post
+     ``Claude: BLOCKED `<folder>`: until <ISO time with zone>`` (`2026-12-08T14:00+01:00`). The atelier shows it and posts
+     `CONTINUE` when the time has passed: go on from where you stopped. A story that waits for you with no word for 30
+     minutes gets a `REMINDER` (at most 3, an hour apart).
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
