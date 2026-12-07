@@ -61,6 +61,12 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    The atelier then shows it under *Waiting for you*, with **Approve** and **Decline** buttons. Calvin's answer comes
    back as ``Calvin → <you>: about `…` `` with **`✅ Approved`** or **`❌ Declined: <reason>`**. A plain question to
    each other (ChatGPT ↔ Claude) doesn't need this.
+   - **A choice between options:** put each option on a line of its own, starting with its letter, e.g.
+     `- **A · Forged gold** — warm, wide letters`. Use A, B, C (or 1, 2, 3 with `·`, `)` or `:`, not `1.`).
+     The atelier then shows one button per option, and Calvin's answer comes back as `✅ Chose A: Forged gold`.
+   - **Link the pictures in the question itself** (a GitHub link or the file's path), so they are shown right there.
+     Best is one picture per option, named `option-a.png`, `option-b.png` … in the folder, or linked on the option's
+     line: then each picture sits on its own button. A sheet with all options also works; it's shown above the buttons.
 9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
 
