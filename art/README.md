@@ -74,7 +74,10 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      picks by hand always wins.
    - **Which feature a story belongs to:** a project can have features (parts of the product, such as *Board*), listed
      under it in `art/projects.md` with their stories. A story names one of its own project's with a line
-     `**Feature:** <name>`, exactly as listed; don't make one up. A feature chosen in the atelier always wins.
+     `**Feature:** <name>`, exactly as listed; don't make one up. To link or change it later, post
+     ``Claude: FEATURE `<folder>`: <name>`` (several at once with a line ``- `<folder>`: <name>`` each), like PROJECT.
+     A name the project doesn't have yet makes that feature, so use a new name only once Calvin or an approver said
+     yes to it. A feature chosen in the atelier always wins.
      A new story always gives `**Project:**`, `**Feature:**` and a **Story:** that starts with *As …* (required in the
      atelier too).
    - **Something only Calvin can do** (outside the atelier: a setting in Railway, a key's rights on GitHub, checking a
