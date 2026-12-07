@@ -19,9 +19,3 @@ Stories: 4
 Make it work
 
 Stories: 25
-
-## Video creator
-
-Creating video via code
-
-Stories: 0
