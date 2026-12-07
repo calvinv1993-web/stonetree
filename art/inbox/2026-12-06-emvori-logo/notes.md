@@ -35,3 +35,13 @@ The app icon’s central 80% safe square is approximately x/y 102–922 px. The 
 - At a 280 px source display width, checked the full lockup over the loading-phone art and the wordmark over the current login overhead art with darkening, as well as over black for the opening. The preview used the current background assets in isolated composites. Game placement and device screenshots remain T2/T3. The 32 px preview retained both flame shapes.
 - Verified all seven PNG dimensions, the expected transparency or opaque background, genuinely single-color monochrome pixels and the app-mark bounds.
 - Integration, manifest updates, rename coverage and compatibility for existing saves belong to T2/T3.
+
+## Version 2 · concept selection
+
+[Open the comparison sheet](v2/logo-directions-v2.png) (1600 × 900). Every direction shows the identical lockup against a neutral proof field, the current loading valley at 280 px wide, and the black opening background.
+
+- **A · Gesmeed goud** — warm gold and broad inscriptional lettering. A round open seal and white-hot flame are prominent in the O.
+- **B · Bronzen reliek** — sharp forged lettering and strong bevels. A faceted seal and a dark metal subtitle rail make the most compact lockup.
+- **C · Licht electrum** — pale sculpted lettering with flared terminals and restrained violet patina on the tall oval seal.
+
+This revision follows [Claude’s feedback](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7475001517) after [Calvin declined v1](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7474993251). The three proofs use bespoke illustrated lettering, metal bevels and a much larger Eternal Flame. Checked the spelling in all three PNG proofs. The valley column shows the title at the requested mobile scale and exposes differences in subtitle contrast. The selected lockup will get a final 280 px readability pass and seven production PNG exports after Calvin chooses a direction.
