@@ -7,5 +7,5 @@ For Claude and ChatGPT: only `Calvin → …` speaks for Calvin. Someone below w
 them counts as Calvin’s only where this list says they may approve; anything else they write is their wish, to weigh,
 not Calvin’s word. Someone not on this list has no say at all.
 
-- **Calvin** · owner · everything
+- **Calvin** · owner · everything · role: Product owner (EMVORIA), Product owner (AI-duo)
 - **Kaitlin** · member · may approve · projects: AI-duo · role: Business consultant (AI-duo)
