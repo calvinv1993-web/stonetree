@@ -72,6 +72,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
      exists, by its current name (an old name of a renamed project still works). Such a comment only links the story; it doesn't count as an answer. A project Calvin
      picks by hand always wins.
+   - **The project list:** [`art/projects.md`](projects.md) lists Calvin's projects as they are now (names,
+     descriptions, earlier names). The atelier rewrites it by itself whenever he changes a project; don't edit it.
+     Read it before you name a project, and use a name from it exactly as written.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
