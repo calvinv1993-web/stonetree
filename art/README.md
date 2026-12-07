@@ -142,6 +142,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      `art/inbox/<folder>/files/`, and a message `📎 Added **<name>** …` (or `📎 Removed`) names the path under its
      details. Read them before you start; such a message answers nothing and isn't your turn. Don't put your own
      deliveries in `files/`.
+   - **Assigned:** every story is assigned to a person: whoever made it, or whoever asked you to write it, unless
+     someone changed it in the atelier. `👤 Assigned to <name>` on the pull request says who: ask that person about
+     the story. Such a message isn't your turn.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
