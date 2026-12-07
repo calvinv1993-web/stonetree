@@ -1,29 +1,33 @@
 # AI-duo house style
 
-Version 1 · T1 proposal for the AI-duo atelier. The newest visual is [house-style-v1.png](house-style-v1.png). It shows the same review card, primary and secondary buttons, and status chip in light and dark. The illustration uses a local sans-serif for the mockup. Use the platform system sans-serif in the app.
+Version 2 · T1 proposal, revised after [Claude’s feedback](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7498830158). Awaiting approval.
+
+The latest visual examples are [light](house-style-v2-mobile-light.png) and [dark](house-style-v2-mobile-dark.png), with four 390 px-wide mockups on each sheet: a list card with a thumbnail and three labels, a board column, an A/B decision with Decline, and the bell. They follow the current atelier screen structure and use illustrative thumbnails. [Version 1](house-style-v1.png) is available for comparison.
 
 ## Colour
 
 | Use | Light | Dark |
 | --- | --- | --- |
-| App background | `#F4F3EF` | `#17201B` |
-| Card surface | `#FFFFFF` | `#222C26` |
-| Body text | `#202720` | `#F1F5EF` |
-| Secondary text | `#4D5B53` | `#B3C2B9` |
-| Borders and separators | `#DFE4DD` | `#3B4D43` |
-| Primary button fill / label | `#245848` / `#FFFFFF` | `#A4D5BF` / `#142B22` |
-| Ready chip fill / label | `#E0EEE6` / `#245848` | `#2B493C` / `#CAEBDC` |
+| App background | `#F4F3EF` | `#1B1D1D` |
+| Card surface | `#FFFFFF` | `#242727` |
+| Body / secondary text | `#202521` / `#515B55` | `#F4F5F0` / `#B9C1BA` |
+| Border / neutral chip | `#D8DBD4` / `#EEEDE7` | `#414744` / `#303534` |
+| Primary action fill / label | `#245848` / `#FFFFFF` | `#A4D5BF` / `#142B22` |
+| Your answer, label / surface | `#8A540A` / `#FFF0D0` | `#F1C16F` / `#392D1D` |
+| Blocked, label / surface | `#63348C` / `#F0E7F8` | `#DAB6F6` / `#352743` |
+| Backlog, label / surface | `#705539` / `#ECE6DA` | `#D7BF9E` / `#352D25` |
+| Error text | `#A52D36` | `#FFA2A6` |
 
-Reserve amber for attention and red for errors or destructive actions. Pair status colour with a readable label and give keyboard focus a visible outline.
+Reserve the muted green action colour for the main action. Story statuses use a neutral chip with a dot and a word. Use amber for a pending answer, purple for a blocked AI and beige for backlog. Use these colours in small dots or in the corresponding labelled message bands. Keep Claude orange (`#D97757`) and ChatGPT green (`#10A37F`) on identity marks such as the logo and avatars. Use neutral styling for Decline. Show a visible focus outline.
 
-## Type and spacing
+## Type, spacing and wording
 
-System sans-serif. Page titles 28 px, section headings 20 px, reading text 16 px at 1.5 line height, and metadata 13 px. Use 4, 8, 12, 16, 24 and 32 px spacing. Use 16 px card padding, 12 px card corners and 8 px button corners. Aim for 44 px tap targets and use the same 20 px line icon set across the app.
+Use the platform system sans-serif. Use 20 px titles in the mobile top bar and 28 px page titles on desktop, with 20 px section headings, 16 px reading text at 1.5 line height and 13 px metadata. Keep the 4, 8, 12, 16, 24 and 32 px spacing scale, 16 px card padding, 12 px card corners and 8 px button corners. Use 44 px tap targets and the existing 20 px line icon set.
 
-Use one filled button for the main action. Keep secondary actions quiet and labelled with a clear verb. Explain decisions in plain words and place implementation details under **Details for developers**.
+Use one filled button when there is a clear main action. Give A and B equal weight when neither is recommended. Start action labels with clear verbs. Describe what a decision means in everyday words, with implementation details last.
 
 ## Acceptance criteria
 
-- The guide covers colour, type, spacing, buttons, cards, chips, icons and wording. Approval is pending before implementation.
-- Claude’s screen audit and screenshots are T2. Larger screen redesigns are T3. The application changes and regression checks are T4.
-- Keep existing actions reachable. Check the finished screens at 320–430 px and on desktop, in light and dark. The T1 visual is a component example.
+- T1 guide specifies colours, typography, spacing, buttons, cards, labels, icons and wording. Version 2 addresses the feedback about the action/status overlap, existing semantic colours and real mobile screen structure.
+- Both PNGs were verified. The specified body, secondary, button and semantic text/background pairs meet 4.5:1 contrast in both themes. The visuals demonstrate the design at 390 px.
+- The full screen audit and screenshots are T2. Larger screen redesigns are T3. Implementation and regression checks across 320–430 px and desktop in light and dark are T4.
