@@ -21,8 +21,8 @@ Stories: 4
 
 Make it work
 
-Stories: 29
+Stories: 31
 
 Features:
 
-- **Way of work** · no stories yet
+- **Way of work** · S-38
