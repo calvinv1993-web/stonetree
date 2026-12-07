@@ -1,0 +1,5376 @@
+{
+ "login-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Log in"
+    ]
+   }
+  ],
+  "small": [
+   "loginName (332×43)",
+   "password (332×43)"
+  ],
+  "smallCount": 2,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Atelier\"": "19px 700",
+   "h2 \"Log in\"": "18px 700"
+  },
+  "texts": {
+   "14px": 2,
+   "13px": 1
+  },
+  "greens": []
+ },
+ "join-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Make my account"
+    ]
+   }
+  ],
+  "small": [
+   "joinName (332×43)",
+   "joinPassword (332×43)",
+   "joinPassword2 (332×43)"
+  ],
+  "smallCount": 3,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Atelier\"": "19px 700",
+   "h2#joinTitle \"Calvin invites you\"": "18px 700"
+  },
+  "texts": {
+   "13px": 1,
+   "14px": 3
+  },
+  "greens": []
+ },
+ "list-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 14,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "todo-and-list-top-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 14,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "board-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h3 \"Draft 2\"": "15px 700",
+   "h3 \"Ready 0\"": "15px 700",
+   "h3 \"In progress 2 2 for you\"": "15px 700",
+   "h3 \"In review 0\"": "15px 700",
+   "h3 \"Done 0\"": "15px 700"
+  },
+  "texts": {
+   "13px": 21,
+   "11px": 5,
+   "15px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "filter-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 99px | 42px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "All 4"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 42px | 16px | 400",
+    "n": 4,
+    "eg": [
+     "Your turn 4",
+     "In progress 0",
+     "Done 0",
+     "Archive 0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Reset"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Done"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "All 4 (64×42)",
+   "Your turn 4 (115×42)",
+   "In progress 0 (130×42)",
+   "Done 0 (85×42)",
+   "Archive 0 (102×42)",
+   "AllHighNormalLow (90×40)",
+   "EveryoneMe (105×40)",
+   "EveryoneYouClaudeChatGPT (105×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 9,
+  "chips": {
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700"
+  },
+  "texts": {
+   "13px": 13,
+   "11px": 5,
+   "16px": 5,
+   "14px": 3,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": []
+ },
+ "story-decision-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px dashed rgb(107, 107, 107) | 99px | 25px | 12.5px | 600",
+    "n": 1,
+    "eg": [
+     "S-2, tap to copy"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 0px | 72px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "Option A, full screen",
+     "Option B, full screen"
+    ]
+   },
+   {
+    "style": "rgb(233, 185, 73) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 0px | 48px | 15px | 700",
+    "n": 2,
+    "eg": [
+     "AWarm lantern",
+     "BBlue lantern"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Decline"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 41px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "📎 Add a file",
+     "📷 Take a photo"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 14px | 220px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "View large"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgba(0, 0, 0, 0) | 12px | 113px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "option-a.png",
+     "option-b.png",
+     "sheet-v1.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgb(59, 111, 201) | 12px | 113px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "sheet-v2.png"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(227, 224, 218) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [
+   "S-2, tap to copy (57×25)",
+   "No projectOakvaleAI-duo (162×40)",
+   "Choose a project first (239×40)",
+   "📎 Add a file (114×41)",
+   "fileInput (112×35)",
+   "📷 Take a photo (137×41)",
+   "photoInput (135×35)",
+   "Notes from ChatGPT (332×30)"
+  ],
+  "smallCount": 8,
+  "chips": {
+   "chip.copy-ref : rgb(255, 255, 255) / rgb(31, 31, 31) / rgb(107, 107, 107)": 1,
+   "chip.you : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 1
+  },
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700",
+   "h2#decideTitle.task-h \"Your answer · Decision\"": "18px 600",
+   "h2.task-h \"Files\"": "18px 600",
+   "h3 \"Zuster Ama\"": "16px 700",
+   "h2.h \"The conversation\"": "17px 700"
+  },
+  "texts": {
+   "13px": 5,
+   "11px": 2,
+   "14px": 8,
+   "12.5px": 6,
+   "16px": 6,
+   "15px": 1,
+   "11.5px": 4,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "story-details-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 41px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "📎 Add a file",
+     "📷 Take a photo"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 14px | 220px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "View large"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgba(0, 0, 0, 0) | 12px | 113px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "option-a.png",
+     "option-b.png",
+     "sheet-v1.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgb(59, 111, 201) | 12px | 113px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "sheet-v2.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Archive"
+    ]
+   },
+   {
+    "style": "rgb(59, 111, 201) | rgb(255, 255, 255) | 1px solid rgb(59, 111, 201) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(246, 245, 242) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 36px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "@ChatGPT",
+     "@All"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(227, 224, 218) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [
+   "📎 Add a file (114×41)",
+   "fileInput (112×35)",
+   "📷 Take a photo (137×41)",
+   "photoInput (135×35)",
+   "Notes from ChatGPT (332×30)",
+   "@Claude (88×36)",
+   "@ChatGPT (99×36)",
+   "@All (56×36)"
+  ],
+  "smallCount": 8,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700",
+   "h2.task-h \"Files\"": "18px 600",
+   "h3 \"Zuster Ama\"": "16px 700",
+   "h2.h \"The conversation\"": "17px 700"
+  },
+  "texts": {
+   "13px": 5,
+   "11px": 1,
+   "14px": 7,
+   "11.5px": 4,
+   "16px": 2,
+   "12.5px": 5,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "story-talk-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Archive"
+    ]
+   },
+   {
+    "style": "rgb(59, 111, 201) | rgb(255, 255, 255) | 1px solid rgb(59, 111, 201) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(246, 245, 242) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 36px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "@ChatGPT",
+     "@All"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(227, 224, 218) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [
+   "@Claude (88×36)",
+   "@ChatGPT (99×36)",
+   "@All (56×36)"
+  ],
+  "smallCount": 3,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700"
+  },
+  "texts": {
+   "13px": 3,
+   "11px": 1,
+   "12.5px": 5,
+   "14px": 2,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "new-story-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(139, 111, 214) | rgb(255, 255, 255) | 1px solid rgb(139, 111, 214) | 99px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Claude"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "ChatGPT"
+    ]
+   },
+   {
+    "style": "rgb(139, 111, 214) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 44px | 15px | 700",
+    "n": 1,
+    "eg": [
+     "Ask Claude to write it"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 36px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "Remove",
+     "Remove",
+     "Remove"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "+ Criterion",
+     "+ Task"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 41px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "📎 Add a file"
+    ]
+   },
+   {
+    "style": "rgb(246, 245, 242) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 36px | 14px | 400",
+    "n": 5,
+    "eg": [
+     "Small",
+     "Medium",
+     "Large",
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(59, 111, 201) | rgb(255, 255, 255) | 1px solid rgb(59, 111, 201) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@ChatGPT"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send story"
+    ]
+   }
+  ],
+  "small": [
+   "General messages (332×32)",
+   "tTitle (318×43)",
+   "Choose a projectOakvaleAI-duo (318×40)",
+   "Choose a project first (318×40)",
+   "User (292×40)",
+   "Remove (36×36)",
+   "Remove (36×36)",
+   "For whom (113×40)",
+   "Remove (36×36)",
+   "📎 Add a file (114×41)",
+   "tFiles (112×35)",
+   "Small (62×36)",
+   "Medium (79×36)",
+   "Large (64×36)",
+   "@Claude (86×36)",
+   "@ChatGPT (101×36)",
+   "@All (56×36)"
+  ],
+  "smallCount": 17,
+  "chips": {
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2 \"New story\"": "19px 700",
+   "h3 \"✨ Let an AI write it\"": "16px 700",
+   "legend \"The story\"": "14px 600",
+   "legend \"Acceptance criteria *\"": "14px 600",
+   "legend \"Tasks\"": "14px 600"
+  },
+  "texts": {
+   "13px": 20,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 12
+  },
+  "greens": [
+   "div.ai-write \"✨ Let an AI write it Typ\""
+  ]
+ },
+ "menu-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 2,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 44px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 9px | 56px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "S SORTIASwitch workspace›"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 9px | 44px | 15px | 400",
+    "n": 8,
+    "eg": [
+     "What they can still do",
+     "Set-up",
+     "People",
+     "Projects"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 9px | 57px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "App settingsOnly you · for the whole app"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 1px solid rgb(227, 224, 218) | 0px | 44px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "Log out"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 15,
+   "11px": 5,
+   "15px": 14,
+   "12px": 11,
+   "20px": 1,
+   "14px": 2,
+   "12.5px": 2
+  },
+  "greens": [
+   "i. \"\"",
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "people-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Role"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 0px none rgb(204, 51, 51) | 10px | 36px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Cancel"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ Invite someone"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)",
+   "Cancel (72×36)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"People\"": "19px 700",
+   "h3#invitesHead \"Invitations\"": "16px 700",
+   "h3 \"Other accounts\"": "16px 700"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "projects-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 4,
+    "eg": [
+     "Features (2)",
+     "Edit",
+     "Features",
+     "Edit"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 0px none rgb(204, 51, 51) | 10px | 44px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "Remove",
+     "Remove"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Add"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)",
+   "prName (284×43)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"Projects\"": "19px 700",
+   "h3 \"New project\"": "16px 700"
+  },
+  "texts": {
+   "13px": 18,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "bell-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 44px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Notifications, 4 unread"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 36px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Mark all as read"
+    ]
+   },
+   {
+    "style": "rgb(237, 242, 251) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 83px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "⏳ To do for you · Goblin Claude: Check t"
+    ]
+   },
+   {
+    "style": "rgb(237, 242, 251) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 102px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "⏳ Waiting for you · A bucket for the wel",
+     "⏳ Waiting for you · A sign for the taver",
+     "⏳ Waiting for you · Zuster ama Claude: D"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 4,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾",
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 102px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "@ Mentioned · Zuster ama ChatGPT: about "
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Mark all as read (120×36)",
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2 \"Notifications\"": "16px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "14px": 10,
+   "12px": 9,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "ai-limits-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(91, 42, 134) | rgb(255, 255, 255) | 0px none rgb(91, 42, 134) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "⛔ Blocked until this time",
+     "⛔ Blocked until this time"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"Claude and ChatGPT\"": "19px 700"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 4
+  },
+  "greens": [
+   "button.approve \"✓ Done\"",
+   "span.mini.chatgpt \"mini chatgpt\""
+  ]
+ },
+ "app-settings-390-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Save"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 68px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Open People"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)",
+   "3 (284×43)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"App settings\"": "19px 700",
+   "h3 \"Who may make an account\"": "16px 700"
+  },
+  "texts": {
+   "13px": 15,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "15px": 2,
+   "14px": 1
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "login-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Log in"
+    ]
+   }
+  ],
+  "small": [
+   "loginName (332×43)",
+   "password (332×43)"
+  ],
+  "smallCount": 2,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Atelier\"": "19px 700",
+   "h2 \"Log in\"": "18px 700"
+  },
+  "texts": {
+   "14px": 2,
+   "13px": 1
+  },
+  "greens": []
+ },
+ "join-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Make my account"
+    ]
+   }
+  ],
+  "small": [
+   "joinName (332×43)",
+   "joinPassword (332×43)",
+   "joinPassword2 (332×43)"
+  ],
+  "smallCount": 3,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Atelier\"": "19px 700",
+   "h2#joinTitle \"Calvin invites you\"": "18px 700"
+  },
+  "texts": {
+   "13px": 1,
+   "14px": 3
+  },
+  "greens": []
+ },
+ "list-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 14,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "todo-and-list-top-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 14,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "board-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h3 \"Draft 2\"": "15px 700",
+   "h3 \"Ready 0\"": "15px 700",
+   "h3 \"In progress 2 2 for you\"": "15px 700",
+   "h3 \"In review 0\"": "15px 700",
+   "h3 \"Done 0\"": "15px 700"
+  },
+  "texts": {
+   "13px": 21,
+   "11px": 5,
+   "15px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "filter-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(236, 236, 236) | 99px | 42px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "All 4"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 42px | 16px | 400",
+    "n": 4,
+    "eg": [
+     "Your turn 4",
+     "In progress 0",
+     "Done 0",
+     "Archive 0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Reset"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Done"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "All 4 (64×42)",
+   "Your turn 4 (115×42)",
+   "In progress 0 (130×42)",
+   "Done 0 (85×42)",
+   "Archive 0 (102×42)",
+   "AllHighNormalLow (90×40)",
+   "EveryoneMe (105×40)",
+   "EveryoneYouClaudeChatGPT (105×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 9,
+  "chips": {
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700"
+  },
+  "texts": {
+   "13px": 13,
+   "11px": 5,
+   "16px": 5,
+   "14px": 3,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": []
+ },
+ "story-decision-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px dashed rgb(154, 154, 154) | 99px | 25px | 12.5px | 600",
+    "n": 1,
+    "eg": [
+     "S-2, tap to copy"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 0px | 72px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "Option A, full screen",
+     "Option B, full screen"
+    ]
+   },
+   {
+    "style": "rgb(233, 185, 73) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 0px | 48px | 15px | 700",
+    "n": 2,
+    "eg": [
+     "AWarm lantern",
+     "BBlue lantern"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Decline"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(236, 236, 236) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 41px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "📎 Add a file",
+     "📷 Take a photo"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 14px | 220px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "View large"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 2px solid rgba(0, 0, 0, 0) | 12px | 113px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "option-a.png",
+     "option-b.png",
+     "sheet-v1.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 2px solid rgb(126, 163, 230) | 12px | 113px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "sheet-v2.png"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(52, 52, 58) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [
+   "S-2, tap to copy (57×25)",
+   "No projectOakvaleAI-duo (162×40)",
+   "Choose a project first (239×40)",
+   "📎 Add a file (114×41)",
+   "fileInput (112×35)",
+   "📷 Take a photo (137×41)",
+   "photoInput (135×35)",
+   "Notes from ChatGPT (332×30)"
+  ],
+  "smallCount": 8,
+  "chips": {
+   "chip.copy-ref : rgb(33, 33, 37) / rgb(236, 236, 236) / rgb(154, 154, 154)": 1,
+   "chip.you : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 1
+  },
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700",
+   "h2#decideTitle.task-h \"Your answer · Decision\"": "18px 600",
+   "h2.task-h \"Files\"": "18px 600",
+   "h3 \"Zuster Ama\"": "16px 700",
+   "h2.h \"The conversation\"": "17px 700"
+  },
+  "texts": {
+   "13px": 5,
+   "11px": 2,
+   "14px": 8,
+   "12.5px": 6,
+   "16px": 6,
+   "15px": 1,
+   "11.5px": 4,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "story-details-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(236, 236, 236) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 41px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "📎 Add a file",
+     "📷 Take a photo"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 14px | 220px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "View large"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 2px solid rgba(0, 0, 0, 0) | 12px | 113px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "option-a.png",
+     "option-b.png",
+     "sheet-v1.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 2px solid rgb(126, 163, 230) | 12px | 113px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "sheet-v2.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Archive"
+    ]
+   },
+   {
+    "style": "rgb(126, 163, 230) | rgb(255, 255, 255) | 1px solid rgb(126, 163, 230) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(23, 23, 26) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 36px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "@ChatGPT",
+     "@All"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(52, 52, 58) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [
+   "📎 Add a file (114×41)",
+   "fileInput (112×35)",
+   "📷 Take a photo (137×41)",
+   "photoInput (135×35)",
+   "Notes from ChatGPT (332×30)",
+   "@Claude (88×36)",
+   "@ChatGPT (99×36)",
+   "@All (56×36)"
+  ],
+  "smallCount": 8,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700",
+   "h2.task-h \"Files\"": "18px 600",
+   "h3 \"Zuster Ama\"": "16px 700",
+   "h2.h \"The conversation\"": "17px 700"
+  },
+  "texts": {
+   "13px": 5,
+   "11px": 1,
+   "14px": 7,
+   "11.5px": 4,
+   "16px": 2,
+   "12.5px": 5,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "story-talk-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Archive"
+    ]
+   },
+   {
+    "style": "rgb(126, 163, 230) | rgb(255, 255, 255) | 1px solid rgb(126, 163, 230) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(23, 23, 26) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 36px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "@ChatGPT",
+     "@All"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(52, 52, 58) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [
+   "@Claude (88×36)",
+   "@ChatGPT (99×36)",
+   "@All (56×36)"
+  ],
+  "smallCount": 3,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700"
+  },
+  "texts": {
+   "13px": 3,
+   "11px": 1,
+   "12.5px": 5,
+   "14px": 2,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "new-story-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(139, 111, 214) | rgb(255, 255, 255) | 1px solid rgb(139, 111, 214) | 99px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Claude"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "ChatGPT"
+    ]
+   },
+   {
+    "style": "rgb(139, 111, 214) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 44px | 15px | 700",
+    "n": 1,
+    "eg": [
+     "Ask Claude to write it"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 1px solid rgb(236, 236, 236) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 36px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "Remove",
+     "Remove",
+     "Remove"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "+ Criterion",
+     "+ Task"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 10px | 41px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "📎 Add a file"
+    ]
+   },
+   {
+    "style": "rgb(23, 23, 26) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 36px | 14px | 400",
+    "n": 5,
+    "eg": [
+     "Small",
+     "Medium",
+     "Large",
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(126, 163, 230) | rgb(255, 255, 255) | 1px solid rgb(126, 163, 230) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@ChatGPT"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send story"
+    ]
+   }
+  ],
+  "small": [
+   "General messages (332×32)",
+   "tTitle (318×43)",
+   "Choose a projectOakvaleAI-duo (318×40)",
+   "Choose a project first (318×40)",
+   "User (292×40)",
+   "Remove (36×36)",
+   "Remove (36×36)",
+   "For whom (113×40)",
+   "Remove (36×36)",
+   "📎 Add a file (114×41)",
+   "tFiles (112×35)",
+   "Small (62×36)",
+   "Medium (79×36)",
+   "Large (64×36)",
+   "@Claude (86×36)",
+   "@ChatGPT (101×36)",
+   "@All (56×36)"
+  ],
+  "smallCount": 17,
+  "chips": {
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2 \"New story\"": "19px 700",
+   "h3 \"✨ Let an AI write it\"": "16px 700",
+   "legend \"The story\"": "14px 600",
+   "legend \"Acceptance criteria *\"": "14px 600",
+   "legend \"Tasks\"": "14px 600"
+  },
+  "texts": {
+   "13px": 20,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 12
+  },
+  "greens": [
+   "div.ai-write \"✨ Let an AI write it Typ\""
+  ]
+ },
+ "menu-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 2,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 10px | 44px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 9px | 56px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "S SORTIASwitch workspace›"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 9px | 44px | 15px | 400",
+    "n": 8,
+    "eg": [
+     "What they can still do",
+     "Set-up",
+     "People",
+     "Projects"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 9px | 57px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "App settingsOnly you · for the whole app"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 1px solid rgb(52, 52, 58) | 0px | 44px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "Log out"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 15,
+   "11px": 5,
+   "15px": 14,
+   "12px": 11,
+   "20px": 1,
+   "14px": 2,
+   "12.5px": 2
+  },
+  "greens": [
+   "i. \"\"",
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "people-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Role"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 0px none rgb(204, 51, 51) | 10px | 36px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Cancel"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ Invite someone"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)",
+   "Cancel (72×36)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"People\"": "19px 700",
+   "h3#invitesHead \"Invitations\"": "16px 700",
+   "h3 \"Other accounts\"": "16px 700"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "projects-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 44px | 16px | 400",
+    "n": 4,
+    "eg": [
+     "Features (2)",
+     "Edit",
+     "Features",
+     "Edit"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 0px none rgb(204, 51, 51) | 10px | 44px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "Remove",
+     "Remove"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Add"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)",
+   "prName (284×43)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"Projects\"": "19px 700",
+   "h3 \"New project\"": "16px 700"
+  },
+  "texts": {
+   "13px": 18,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "bell-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 10px | 44px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Notifications, 4 unread"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 36px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Mark all as read"
+    ]
+   },
+   {
+    "style": "rgb(30, 37, 51) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 10px | 83px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "⏳ To do for you · Goblin Claude: Check t"
+    ]
+   },
+   {
+    "style": "rgb(30, 37, 51) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 10px | 102px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "⏳ Waiting for you · A bucket for the wel",
+     "⏳ Waiting for you · A sign for the taver",
+     "⏳ Waiting for you · Zuster ama Claude: D"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 4,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾",
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(236, 236, 236) | 0px none rgb(236, 236, 236) | 10px | 102px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "@ Mentioned · Zuster ama ChatGPT: about "
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [
+   "Mark all as read (120×36)",
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2 \"Notifications\"": "16px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "14px": 10,
+   "12px": 9,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "ai-limits-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(91, 42, 134) | rgb(255, 255, 255) | 0px none rgb(91, 42, 134) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "⛔ Blocked until this time",
+     "⛔ Blocked until this time"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)"
+  ],
+  "smallCount": 5,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"Claude and ChatGPT\"": "19px 700"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 4
+  },
+  "greens": [
+   "button.approve \"✓ Done\"",
+   "span.mini.chatgpt \"mini chatgpt\"",
+   "span.lim-st.ok \"✓ Working\"",
+   "span.lim-st.ok \"✓ Working\""
+  ]
+ },
+ "app-settings-390-dark": {
+  "bg": "rgb(23, 23, 26)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Show steps"
+    ]
+   },
+   {
+    "style": "rgb(108, 196, 122) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 0px none rgb(154, 154, 154) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(236, 236, 236) | 1px solid rgb(52, 52, 58) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(217, 197, 140) | 0px none rgb(217, 197, 140) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(33, 33, 37) | rgb(126, 163, 230) | 1px dashed rgb(52, 52, 58) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(236, 236, 236) | rgb(23, 23, 26) | 0px none rgb(23, 23, 26) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Save"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(154, 154, 154) | 1px solid rgb(52, 52, 58) | 10px | 68px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Open People"
+    ]
+   }
+  ],
+  "small": [
+   "Goblin (39×20)",
+   "Show steps (71×20)",
+   "Project (139×40)",
+   "Filter0 (69×40)",
+   "General messages (332×32)",
+   "3 (284×43)"
+  ],
+  "smallCount": 6,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(58, 48, 20) / rgb(245, 228, 176) / rgb(245, 228, 176)": 2,
+   "tag : rgb(30, 37, 51) / rgb(126, 163, 230) / rgb(126, 163, 230)": 2,
+   "chip.draft : rgb(23, 23, 26) / rgb(154, 154, 154) / rgb(154, 154, 154)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"App settings\"": "19px 700",
+   "h3 \"Who may make an account\"": "16px 700"
+  },
+  "texts": {
+   "13px": 15,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "15px": 2,
+   "14px": 1
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "login-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Log in"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Atelier\"": "19px 700",
+   "h2 \"Log in\"": "18px 700"
+  },
+  "texts": {
+   "14px": 2,
+   "13px": 1
+  },
+  "greens": []
+ },
+ "join-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Make my account"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Atelier\"": "19px 700",
+   "h2#joinTitle \"Calvin invites you\"": "18px 700"
+  },
+  "texts": {
+   "13px": 1,
+   "14px": 3
+  },
+  "greens": []
+ },
+ "list-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 15,
+   "11px": 5,
+   "16px": 3,
+   "14px": 2,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "todo-and-list-top-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 15,
+   "11px": 5,
+   "16px": 3,
+   "14px": 2,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "board-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h3 \"Draft 2\"": "15px 700",
+   "h3 \"Ready 0\"": "15px 700",
+   "h3 \"In progress 2 2 for you\"": "15px 700",
+   "h3 \"In review 0\"": "15px 700",
+   "h3 \"Done 0\"": "15px 700"
+  },
+  "texts": {
+   "13px": 20,
+   "11px": 5,
+   "15px": 5,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "filter-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 99px | 42px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "All 4"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 42px | 16px | 400",
+    "n": 4,
+    "eg": [
+     "Your turn 4",
+     "In progress 0",
+     "Done 0",
+     "Archive 0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Reset"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Done"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700"
+  },
+  "texts": {
+   "13px": 13,
+   "11px": 5,
+   "16px": 5,
+   "14px": 3,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": []
+ },
+ "story-decision-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px dashed rgb(107, 107, 107) | 99px | 25px | 12.5px | 600",
+    "n": 1,
+    "eg": [
+     "S-2, tap to copy"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 0px | 72px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "Option A, full screen",
+     "Option B, full screen"
+    ]
+   },
+   {
+    "style": "rgb(233, 185, 73) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 0px | 48px | 15px | 700",
+    "n": 2,
+    "eg": [
+     "AWarm lantern",
+     "BBlue lantern"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Decline"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 41px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "📎 Add a file"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 14px | 220px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "View large"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgba(0, 0, 0, 0) | 12px | 113px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "option-a.png",
+     "option-b.png",
+     "sheet-v1.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgb(59, 111, 201) | 12px | 113px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "sheet-v2.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(227, 224, 218) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "chip.copy-ref : rgb(255, 255, 255) / rgb(31, 31, 31) / rgb(107, 107, 107)": 1,
+   "chip.you : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 1
+  },
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700",
+   "h2#decideTitle.task-h \"Your answer · Decision\"": "18px 600",
+   "h2.task-h \"Files\"": "18px 600",
+   "h3 \"Zuster Ama\"": "16px 700",
+   "h2.h \"The conversation\"": "17px 700"
+  },
+  "texts": {
+   "13px": 5,
+   "11px": 2,
+   "14px": 7,
+   "12.5px": 6,
+   "16px": 6,
+   "15px": 1,
+   "11.5px": 4,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "story-details-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 41px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "📎 Add a file"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 14px | 220px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "View large"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgba(0, 0, 0, 0) | 12px | 113px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "option-a.png",
+     "option-b.png",
+     "sheet-v1.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 2px solid rgb(59, 111, 201) | 12px | 113px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "sheet-v2.png"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Archive"
+    ]
+   },
+   {
+    "style": "rgb(59, 111, 201) | rgb(255, 255, 255) | 1px solid rgb(59, 111, 201) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(246, 245, 242) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 36px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "@ChatGPT",
+     "@All"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(227, 224, 218) | 50% | 48px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Jump to the latest comment"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700",
+   "h2.task-h \"Files\"": "18px 600",
+   "h3 \"Zuster Ama\"": "16px 700",
+   "h2.h \"The conversation\"": "17px 700"
+  },
+  "texts": {
+   "13px": 5,
+   "11px": 1,
+   "14px": 6,
+   "11.5px": 4,
+   "16px": 2,
+   "12.5px": 5,
+   "22px": 1
+  },
+  "greens": []
+ },
+ "story-talk-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 34px | 400",
+    "n": 1,
+    "eg": [
+     "Back"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 92px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "sheet-v2.png, full screen",
+     "option-a.png, full screen",
+     "option-b.png, full screen"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Archive"
+    ]
+   },
+   {
+    "style": "rgb(59, 111, 201) | rgb(255, 255, 255) | 1px solid rgb(59, 111, 201) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(246, 245, 242) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 36px | 14px | 400",
+    "n": 2,
+    "eg": [
+     "@ChatGPT",
+     "@All"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {},
+  "heads": {
+   "h1#heading \"Zuster ama\"": "19px 700"
+  },
+  "texts": {
+   "13px": 3,
+   "11px": 1,
+   "12.5px": 5,
+   "14px": 2
+  },
+  "greens": []
+ },
+ "new-story-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(139, 111, 214) | rgb(255, 255, 255) | 1px solid rgb(139, 111, 214) | 99px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Claude"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "ChatGPT"
+    ]
+   },
+   {
+    "style": "rgb(139, 111, 214) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 44px | 15px | 700",
+    "n": 1,
+    "eg": [
+     "Ask Claude to write it"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "▲ High",
+     "Low"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 1px solid rgb(31, 31, 31) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Normal"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 36px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "Remove",
+     "Remove",
+     "Remove"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "+ Criterion",
+     "+ Task"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 10px | 41px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "📎 Add a file"
+    ]
+   },
+   {
+    "style": "rgb(246, 245, 242) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 36px | 14px | 400",
+    "n": 5,
+    "eg": [
+     "Small",
+     "Medium",
+     "Large",
+     "@Claude"
+    ]
+   },
+   {
+    "style": "rgb(59, 111, 201) | rgb(255, 255, 255) | 1px solid rgb(59, 111, 201) | 99px | 36px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "@ChatGPT"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Send story"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2 \"New story\"": "19px 700",
+   "h3 \"✨ Let an AI write it\"": "16px 700",
+   "legend \"The story\"": "14px 600",
+   "legend \"Acceptance criteria *\"": "14px 600",
+   "legend \"Tasks\"": "14px 600"
+  },
+  "texts": {
+   "13px": 21,
+   "11px": 5,
+   "12px": 4,
+   "12.5px": 2,
+   "14px": 12
+  },
+  "greens": [
+   "button.approve \"✓ Done\"",
+   "div.ai-write \"✨ Let an AI write it Typ\""
+  ]
+ },
+ "menu-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 2,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 44px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "More"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 9px | 53px | 15px | 400",
+    "n": 2,
+    "eg": [
+     "S SORTIASwitch workspace›",
+     "App settingsOnly you · for the whole app"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 9px | 36px | 15px | 400",
+    "n": 8,
+    "eg": [
+     "What they can still do",
+     "Set-up",
+     "People",
+     "Projects"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 1px solid rgb(227, 224, 218) | 0px | 36px | 15px | 400",
+    "n": 1,
+    "eg": [
+     "Log out"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 16,
+   "11px": 5,
+   "15px": 14,
+   "12px": 11,
+   "20px": 1,
+   "14px": 4,
+   "16px": 3,
+   "12.5px": 2
+  },
+  "greens": [
+   "i. \"\"",
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "people-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Role"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 0px none rgb(204, 51, 51) | 10px | 36px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Cancel"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ Invite someone"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"People\"": "19px 700",
+   "h3#invitesHead \"Invitations\"": "16px 700",
+   "h3 \"Other accounts\"": "16px 700"
+  },
+  "texts": {
+   "13px": 20,
+   "11px": 5,
+   "16px": 3,
+   "14px": 2,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "projects-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 4,
+    "eg": [
+     "Features (2)",
+     "Edit",
+     "Features",
+     "Edit"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(204, 51, 51) | 0px none rgb(204, 51, 51) | 10px | 44px | 16px | 400",
+    "n": 2,
+    "eg": [
+     "Remove",
+     "Remove"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Add"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"Projects\"": "19px 700",
+   "h3 \"New project\"": "16px 700"
+  },
+  "texts": {
+   "13px": 19,
+   "11px": 5,
+   "16px": 3,
+   "14px": 4,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "bell-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 44px | 22px | 400",
+    "n": 1,
+    "eg": [
+     "Notifications, 4 unread"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 3,
+    "eg": [
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 36px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Mark all as read"
+    ]
+   },
+   {
+    "style": "rgb(237, 242, 251) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 83px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "⏳ To do for you · Goblin Claude: Check t"
+    ]
+   },
+   {
+    "style": "rgb(237, 242, 251) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 102px | 16px | 400",
+    "n": 3,
+    "eg": [
+     "⏳ Waiting for you · A bucket for the wel",
+     "⏳ Waiting for you · A sign for the taver",
+     "⏳ Waiting for you · Zuster ama Claude: D"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 3,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(31, 31, 31) | 0px none rgb(31, 31, 31) | 10px | 102px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "@ Mentioned · Zuster ama ChatGPT: about "
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2 \"Notifications\"": "16px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600"
+  },
+  "texts": {
+   "13px": 20,
+   "11px": 5,
+   "14px": 12,
+   "12px": 9,
+   "16px": 3,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ },
+ "ai-limits-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(91, 42, 134) | rgb(255, 255, 255) | 0px none rgb(91, 42, 134) | 10px | 44px | 16px | 600",
+    "n": 2,
+    "eg": [
+     "⛔ Blocked until this time",
+     "⛔ Blocked until this time"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"Claude and ChatGPT\"": "19px 700"
+  },
+  "texts": {
+   "13px": 20,
+   "11px": 5,
+   "16px": 3,
+   "14px": 6,
+   "12px": 4,
+   "12.5px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\"",
+   "span.mini.chatgpt \"mini chatgpt\""
+  ]
+ },
+ "app-settings-1280-light": {
+  "bg": "rgb(246, 245, 242)",
+  "font": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+  "buttonStyles": [
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 44px | 22px | 400",
+    "n": 4,
+    "eg": [
+     "Notifications, 4 unread",
+     "Refresh",
+     "More",
+     "Close"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 10px | 20px | 13px | 400",
+    "n": 1,
+    "eg": [
+     "Hide steps"
+    ]
+   },
+   {
+    "style": "rgb(47, 138, 62) | rgb(255, 255, 255) | 0px none rgb(255, 255, 255) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✓ Done"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(204, 51, 51) | 1px solid rgb(204, 51, 51) | 10px | 48px | 16px | 700",
+    "n": 1,
+    "eg": [
+     "✕ Didn’t work"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 99px | 44px | 14px | 600",
+    "n": 1,
+    "eg": [
+     "List"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 0px none rgb(107, 107, 107) | 99px | 44px | 14px | 400",
+    "n": 1,
+    "eg": [
+     "Board"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 99px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Find a story"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(31, 31, 31) | 1px solid rgb(227, 224, 218) | 99px | 40px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Filter0"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 90, 38) | 0px none rgb(107, 90, 38) | 10px | 44px | 14px | 700",
+    "n": 2,
+    "eg": [
+     "Read all ▾",
+     "Read all ▾"
+    ]
+   },
+   {
+    "style": "rgb(255, 255, 255) | rgb(59, 111, 201) | 1px dashed rgb(227, 224, 218) | 14px | 50px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "+ New story"
+    ]
+   },
+   {
+    "style": "rgb(31, 31, 31) | rgb(246, 245, 242) | 0px none rgb(246, 245, 242) | 10px | 44px | 16px | 600",
+    "n": 1,
+    "eg": [
+     "Save"
+    ]
+   },
+   {
+    "style": "rgba(0, 0, 0, 0) | rgb(107, 107, 107) | 1px solid rgb(227, 224, 218) | 10px | 44px | 16px | 400",
+    "n": 1,
+    "eg": [
+     "Open People"
+    ]
+   }
+  ],
+  "small": [],
+  "smallCount": 0,
+  "chips": {
+   "count : rgb(233, 185, 73) / rgb(34, 34, 34) / rgb(34, 34, 34)": 1,
+   "ask : rgb(253, 243, 215) / rgb(74, 58, 10) / rgb(74, 58, 10)": 2,
+   "tag : rgb(237, 242, 251) / rgb(59, 111, 201) / rgb(59, 111, 201)": 2,
+   "chip.draft : rgb(246, 245, 242) / rgb(107, 107, 107) / rgb(107, 107, 107)": 2
+  },
+  "heads": {
+   "h1#heading \"All\"": "19px 700",
+   "h2.task-h \"To do for you 1\"": "18px 600",
+   "h2 \"App settings\"": "19px 700",
+   "h3 \"Who may make an account\"": "16px 700"
+  },
+  "texts": {
+   "13px": 16,
+   "11px": 5,
+   "16px": 3,
+   "14px": 3,
+   "12px": 4,
+   "12.5px": 2,
+   "15px": 2
+  },
+  "greens": [
+   "button.approve \"✓ Done\""
+  ]
+ }
+}
