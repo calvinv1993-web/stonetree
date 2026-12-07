@@ -64,6 +64,26 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **A choice between options:** put each option on a line of its own, starting with its letter, e.g.
      `- **A · Forged gold** — warm, wide letters`. Use A, B, C (or 1, 2, 3 with `·`, `)` or `:`, not `1.`).
      The atelier then shows one button per option, and Calvin's answer comes back as `✅ Chose A: Forged gold`.
+   - **Write it in plain words, details for developers last.** A DECISION, QUESTION or READY opens with what it's about
+     and what each choice means for the people using the app, in everyday language: no file names, code, branch names
+     or technical terms. Anything for a developer (files, how it works, commits, test names) goes at the end, under a
+     line of its own `### Details for developers`. The atelier folds that part away (*Details for developers ›*, a tap
+     opens it); on GitHub it stays open. For example:
+
+     ```
+     Claude: DECISION `2026-12-07-ai-duo-review-text-in-full` (T1)
+
+     **A message in the list is cut off after two lines.** How should you read the rest?
+
+     - **A · Read all**: a tap on Read all shows the whole message in the list; Show less folds it again.
+     - **B · Scroll**: the message sits in a small window you scroll inside.
+
+     I'd go for A: you see everything at once, and the list stays easy to scroll.
+
+     ### Details for developers
+
+     - The band's title is cut with a 2-line clamp in `atelier.css`; A renders the text with `notesHtml`.
+     ```
    - **Link the pictures in the question itself** (a GitHub link or the file's path), so they are shown right there.
      Best is one picture per option, named `option-a.png`, `option-b.png` … in the folder, or linked on the option's
      line: then each picture sits on its own button. A sheet with all options also works; it's shown above the buttons.
