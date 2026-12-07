@@ -75,6 +75,29 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
+   - **Who may write a story:** Calvin, Claude and ChatGPT. Claude or ChatGPT can post one in their own name:
+     ``ChatGPT: new task `<date>-<subject>` ``, then **Title**, `**Project:** <name>`, **Story:** (As … I want … so
+     that …), **Acceptance criteria** (a checklist), **Size:** S/M/L and **Tasks** (`- [ ] T1 · <who>: <what>`). It
+     starts as a draft; work on it only once Calvin has approved it. For example:
+
+     ```
+     ChatGPT: new task `2026-12-08-well-bucket`
+
+     **A bucket for the well**
+
+     **Project:** Sortia
+
+     **Story:** As a player, I want a bucket by the well, so that the village looks lived in.
+
+     **Acceptance criteria** (done only when all of them hold):
+     - [ ] A wooden bucket on a rope, in the game's art style
+
+     **Size:** S
+
+     **Tasks**
+     - [ ] T1 · ChatGPT: draw it, put it in `art/inbox/2026-12-08-well-bucket/`, then READY
+     - [ ] T2 · Claude: put it in the game
+     ```
 9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
 
