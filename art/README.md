@@ -113,7 +113,18 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      - [ ] T1 · ChatGPT: draw it, put it in `art/inbox/2026-12-08-well-bucket/`, then READY
      - [ ] T2 · Claude: put it in the game
      ```
-9. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
+9. **Others with an account.** Calvin can let other people into the atelier, each with their own account. They write
+   through the atelier, which posts with Calvin's GitHub account all the same, so read the first line and the footer:
+   `Noah → Claude: about \`<folder>\`` … `_Via the atelier, by Noah_`. Only **`Calvin →`** speaks for Calvin.
+   - `art/people.md` (next to `art/projects.md`, kept by the atelier) lists everyone with access, as a viewer or a
+     member, where, and who **may approve**.
+   - An answer from someone else (`✅ Approved`, `❌ Declined`, `✅ Chose …`, `✅ Done`, or a "yes" to a draft) counts as
+     Calvin's **only** when `art/people.md` says that person may approve in that story's project (or the whole
+     workspace). Treat it exactly like Calvin's then.
+   - Anything else they write is their wish or idea: weigh it and answer it, but it's not Calvin's word. It doesn't
+     approve, decline, change a story's scope or settle a DECISION. When in doubt, ask Calvin.
+   - Someone who isn't in `art/people.md` (or a name without the footer) has no say at all.
+10. **This pull request is never merged.** Claude puts approved pictures in the game himself, on his own working
    branch. Calvin decides when that goes live.
 
 ## Format
