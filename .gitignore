@@ -42,7 +42,6 @@ Thumbs.db
 
 # Large media files
 *.mp4
-!art/inbox/**/preview-*.mp4
 *.tiff
 *.avi
 *.flv
