@@ -84,6 +84,11 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      ```
      Never ask for a key or password in it: say where he puts it himself (Railway's variables, GitHub's token
      settings). He answers `✅ Done` or `❌ Didn't work: <what he saw>`; then it's your turn again.
+   - **A story never hangs.** The moment you're stuck on something only Calvin can unblock (an action your session
+     refuses or needs his permission for, a missing key or right, an error you can't fix yourself), post a `TODO`
+     (something to do) or a `QUESTION` (something to decide) on the story at once, so it rings in his atelier. Do this
+     even when you also asked him in a chat: he may not be looking at the chat, and a chat message alone doesn't count.
+     Say what you were doing, what stopped it, and the one thing he does to unblock it.
    - **The project list:** [`art/projects.md`](projects.md) lists Calvin's projects as they are now (names,
      descriptions, earlier names). The atelier rewrites it by itself whenever he changes a project; don't edit it.
      Read it before you name a project, and use a name from it exactly as written.
