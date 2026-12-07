@@ -1,6 +1,6 @@
 # Working on EMVORI: The Age of Legends
 
-The game is EMVORI: The Age of Legends. It was called Tilequest, then Lickii Adventures, then SORTIA: The Broken Seal; the first name stays in what it stores and sends (`tilequest.*` browser storage, the `tilequest-map-*` map format, the `X-Tilequest` header, the package name), so saves, settings and maps keep working. Everything a player sees says EMVORI (its logo, the wordmark with "The Age of Legends" under it, is `sprites/ui/loading/logo.png`, from the masters in `art/inbox/2026-12-06-emvori-logo/` on `art/chatgpt`; the old brand kit's notes and the vocation screen's reference are in `docs/sortia/`).
+The game is EMVORI: The Age of Legends. It was called Tilequest, then Lickii Adventures, then SORTIA: The Broken Seal; the first name stays in what it stores and sends (`tilequest.*` browser storage, the `tilequest-map-*` map format, the `X-Tilequest` header, the package name), so saves, settings and maps keep working. Everything a player sees says EMVORI (its logo, the wordmark with "The Age of Legends" under it, is `sprites/ui/loading/logo.png`, from the masters in `art/inbox/2026-12-06-emvori-logo/v2/` on `art/chatgpt`; the old brand kit's notes and the vocation screen's reference are in `docs/sortia/`).
 
 This is a guide for AI agents (and developers) who continue the project: how the code works, the rules that keep it working, and how to check a change. `README.md` is the player-facing reference (features, controls, rules of play). `HANDOVER.md` covers setup.
 
