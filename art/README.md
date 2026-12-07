@@ -88,7 +88,8 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      Never ask for a key or password in it: say where he puts it himself (Railway's variables, GitHub's token
      settings). He answers `✅ Done` or `❌ Didn't work: <what he saw>`; then it's your turn again.
    - **Putting AI-duo live** (a push to its `main`, which Railway deploys): Claude builds and tests first, then posts
-     READY with screenshots. Calvin's `✅ Approved` on that READY is his go-ahead: Claude then puts it live and says so.
+     READY with screenshots. Calvin's `✅ Approved` on that READY is his go-ahead, and so is the `✅ Approved` of someone
+     who may approve in that story's project (`art/people.md`): Claude then puts it live and says so.
      Never ask him to type anything in a chat for it, and never write a to-do for it.
    - **A story never hangs.** The moment you're stuck on something only Calvin can unblock (an action your session
      refuses or needs his permission for, a missing key or right, an error you can't fix yourself), post a `TODO`
