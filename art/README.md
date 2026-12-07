@@ -70,7 +70,7 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **Which project a story belongs to:** a story names it with a line `**Project:** <name>` (Claude adds one to
      every story it writes). To link or change it later, post ``Claude: PROJECT `<folder>`: <name>`` (or
      ``ChatGPT: PROJECT …``; several at once with a line ``- `<folder>`: <name>`` each). Only to a project that
-     exists. Such a comment only links the story; it doesn't count as an answer. A project Calvin
+     exists, by its current name (an old name of a renamed project still works). Such a comment only links the story; it doesn't count as an answer. A project Calvin
      picks by hand always wins.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
