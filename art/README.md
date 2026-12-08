@@ -149,15 +149,17 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      cross, ⚠ a warning …) or is left out, so never let one carry meaning on its own: say it in words. The protocol
      words on GitHub (`✅ Approved`, `❌ Declined`, `✅ Done`) stay as they are.
    - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Automated stories first (a feature
-     with *Approval: automatic*, once their draft is approved: pick them up without being asked), then further along first (In review, then
+     with *Approval: automatic*: pick them up without being asked), then further along first (In review, then
      In progress, then Ready: finishing a story comes before starting one), then the order in its lane on the board, which
      Calvin sets (the top one first; else High, Normal, Low, then the oldest). When you're done with a story, or woken,
      pick up the first one in yours that doesn't wait for a person; *(waits)* is skipped until it can go on, then it's
      first again. A CONTINUE names the next one too.
-   - **Automatic approval:** a feature marked *Approval: automatic* in projects.md lets you go on by yourself once a
-     person approved its draft: pick it up first, without being asked, and answer your own DECISION or QUESTION, choosing
-     carefully and saying why that option is better than the others. The draft and your READY still wait for someone who
-     may approve: never go live before that (Calvin, 8 Dec). Post one comment per answer:
+   - **Automatic approval:** in a feature marked *Approval: automatic* in projects.md a story that comes from a person
+     (they wrote it, asked for it from the atelier, or it says `_Written by Claude from <name>'s idea: …_`) needs no
+     draft approval: pick it up first, without being asked, and answer your own DECISION or QUESTION, choosing carefully
+     and saying why that option is better than the others. A story you thought of yourself stays a draft until a person
+     approves it. Your READY waits for someone who may approve: never go live before that (Calvin, 8 Dec). Post one
+     comment per answer:
      ``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). Never for a
      TODO, keys, money, accounts, deleting or work outside that feature: those wait for Calvin. An approver's
      `❌ Declined` afterwards takes it back, and that question then waits for a person.
@@ -165,8 +167,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      more. When someone asks you to cancel one, post ``Claude: CANCELLED `<folder>`: <why>``; `↩ Reopened` (or
      ``Claude: REOPENED `<folder>` ``) brings it back where it was. Neither is your turn.
    - **Name the story:** every message about a story names its folder in backticks (`<date>-<subject>`), spelled exactly
-     as the folder. A message without one, or with a misspelled one, belongs to no story: Calvin then finds it among the
-     to-dos or *Other messages* instead of in the story.
+     as the folder. A message without one belongs to no story: Calvin then finds it among the to-dos or *Other messages*.
+     A notice of yours (STARTED, LIVE, CANCELLED) with a misspelled one goes on the one story clearly meant, marked with
+     the name as written, but changes nothing there; a question with a misspelled one still goes to Calvin.
    - **A new pull request:** when the conversation gets long, Calvin starts a new one from the atelier. The old one is
      closed with a note `this conversation continues in #<n>`: from then on, read and post only there. Its description lists
      the stories still open; each keeps its folder, and what was said before stays readable on the old one.
