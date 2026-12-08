@@ -148,13 +148,16 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **No emoji in the atelier:** it shows line icons only. An emoji in what you write becomes its icon (✅ a tick, ❌ a
      cross, ⚠ a warning …) or is left out, so never let one carry meaning on its own: say it in words. The protocol
      words on GitHub (`✅ Approved`, `❌ Declined`, `✅ Done`) stay as they are.
-   - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Further along first (In review, then
+   - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Automated stories first (a feature
+     with *Approval: automatic*, once their draft is approved: pick them up without being asked), then further along first (In review, then
      In progress, then Ready: finishing a story comes before starting one), then the order in its lane on the board, which
      Calvin sets (the top one first; else High, Normal, Low, then the oldest). When you're done with a story, or woken,
      pick up the first one in yours that doesn't wait for a person; *(waits)* is skipped until it can go on, then it's
      first again. A CONTINUE names the next one too.
-   - **Automatic approval:** a feature marked *Approval: automatic* in projects.md lets you approve its stories yourself:
-     a draft, your own DECISION or QUESTION, your READY (then go live). Post one comment per answer:
+   - **Automatic approval:** a feature marked *Approval: automatic* in projects.md lets you go on by yourself once a
+     person approved its draft: pick it up first, without being asked, and answer your own DECISION or QUESTION, choosing
+     carefully and saying why that option is better than the others. The draft and your READY still wait for someone who
+     may approve: never go live before that (Calvin, 8 Dec). Post one comment per answer:
      ``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). Never for a
      TODO, keys, money, accounts, deleting or work outside that feature: those wait for Calvin. An approver's
      `❌ Declined` afterwards takes it back, and that question then waits for a person.
