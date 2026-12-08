@@ -161,6 +161,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **Cancelled:** `⛔ Cancelled: <why>` from someone who may approve stops a story: don't pick it up or work on it any
      more. When someone asks you to cancel one, post ``Claude: CANCELLED `<folder>`: <why>``; `↩ Reopened` (or
      ``Claude: REOPENED `<folder>` ``) brings it back where it was. Neither is your turn.
+   - **A new pull request:** when the conversation gets long, Calvin starts a new one from the atelier. The old one is
+     closed with a note `this conversation continues in #<n>`: from then on, read and post only there. Its description lists
+     the stories still open; each keeps its folder, and what was said before stays readable on the old one.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
