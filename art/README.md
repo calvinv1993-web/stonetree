@@ -148,9 +148,16 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **No emoji in the atelier:** it shows line icons only. An emoji in what you write becomes its icon (✅ a tick, ❌ a
      cross, ⚠ a warning …) or is left out, so never let one carry meaning on its own: say it in words. The protocol
      words on GitHub (`✅ Approved`, `❌ Declined`, `✅ Done`) stay as they are.
-   - **Your queue:** projects.md ends with *Queues*: what each of you picks up next, in the order Calvin set in the
-     atelier (else High, Normal, Low, then the oldest). When you're done with a story, or woken, pick up the first one in
-     yours that doesn't wait for a person; *(waits)* is skipped until it's answered. A CONTINUE names the next one too.
+   - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Further along first (In review, then
+     In progress, then Ready: finishing a story comes before starting one), then the order in its lane on the board, which
+     Calvin sets (the top one first; else High, Normal, Low, then the oldest). When you're done with a story, or woken,
+     pick up the first one in yours that doesn't wait for a person; *(waits)* is skipped until it can go on, then it's
+     first again. A CONTINUE names the next one too.
+   - **Automatic approval:** a feature marked *Approval: automatic* in projects.md lets you approve its stories yourself:
+     a draft, your own DECISION or QUESTION, your READY (then go live). Post one comment per answer:
+     ``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). Never for a
+     TODO, keys, money, accounts, deleting or work outside that feature: those wait for Calvin. An approver's
+     `❌ Declined` afterwards takes it back, and that question then waits for a person.
    - **Cancelled:** `⛔ Cancelled: <why>` from someone who may approve stops a story: don't pick it up or work on it any
      more. When someone asks you to cancel one, post ``Claude: CANCELLED `<folder>`: <why>``; `↩ Reopened` (or
      ``Claude: REOPENED `<folder>` ``) brings it back where it was. Neither is your turn.
@@ -184,6 +191,8 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
      to write a story from the idea in it. Answer with that story, posted in your own name as above, in English: the
      project and feature it names (or the fitting one of those listed), *As …* one of the roles listed, criteria, size
      and tasks. It's a draft like any other: nothing else to do until it's approved.
+     With files, the request says `**Folder:**`: write the story in that folder (its `files/` are already there, named
+     in the request): read them first, and refer to them in the story.
    - **Priority:** a story is High, Normal or Low (`**Priority:** High` in it, or changed in the atelier; see
      `projects.md`). Of the stories waiting for you, pick up the High ones first.
 9. **Others with an account.** Calvin can let other people into the atelier, each with their own account. They write
