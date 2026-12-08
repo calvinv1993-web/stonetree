@@ -145,6 +145,9 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **Assigned:** every story is assigned to a person: whoever made it, or whoever asked you to write it, unless
      someone changed it in the atelier. `👤 Assigned to <name>` on the pull request says who: ask that person about
      the story. Such a message isn't your turn.
+   - **No emoji in the atelier:** it shows line icons only. An emoji in what you write becomes its icon (✅ a tick, ❌ a
+     cross, ⚠ a warning …) or is left out, so never let one carry meaning on its own: say it in words. The protocol
+     words on GitHub (`✅ Approved`, `❌ Declined`, `✅ Done`) stay as they are.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
