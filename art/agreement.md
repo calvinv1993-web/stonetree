@@ -1,0 +1,132 @@
+# The agreement
+
+_Kept by the atelier: written again whenever it changes. Don't edit it by hand. A project's own rules are changed in the
+atelier (Projects and features, a project's *Own rules*), by whoever may approve there._
+
+**For Claude and ChatGPT:** read all of it before you start, and again when the atelier tells you it changed. The
+standard agreement is the same for every project; a project's own rules come on top of it and win where they differ.
+
+## The standard agreement
+
+1. **Always work on the branch `art/chatgpt`.** Don't create new branches here, and change nothing outside `art/`
+   unless a story asks for it.
+2. **Every delivery gets its own folder**: `art/inbox/<date>-<subject>/`, for example `art/inbox/2026-12-07-shop-sign/`. A new
+   version goes in the same folder with a version number in the file name (`sheet-v2.png`); don't overwrite old ones.
+3. **Put a `notes.md` in that folder**: what it is and where it belongs, which file is the newest, and for a new version
+   what changed and on which feedback. (Older deliveries have a `notities.md`; that still works.)
+4. **Announce it on the pull request** with a comment starting with **`READY:`** that names the folder, for example
+   `READY: art/inbox/2026-12-07-shop-sign (version 2)`. A push alone wakes no one. If you can't comment, put `READY` at the
+   top of `notes.md` and Calvin passes it on. (Older comments start with `KLAAR:`; that still counts.)
+5. **Feedback from Claude** is a comment starting with **`Claude:`**: read the newest one before you make a new version.
+   Claude closes a delivery with **`Claude: approved`**.
+6. **Messages from Calvin** start with who they're for: **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** or
+   **`Calvin → All:`**, often followed by the folder (``about `2026-12-07-shop-sign` ``). Only pick up a task if your
+   name is in it, or `All`.
+   **A new task** looks like ``Calvin → ChatGPT: new task `2026-12-07-shop-sign` ``, with the title in bold below it.
+   Use **exactly that folder name**. Such a task is a **story**: *As … I want … so that …*, **acceptance criteria** as a
+   checklist (done only when all hold) and maybe **tasks** in order: `T1 · ChatGPT: …`, `T2 · Claude: …`. Pick yours
+   up when the ones before it are done, and say `T1 done` (your number) when it is. Go through the criteria before you
+   post `READY:`, and say per criterion how you meet it (or why it didn't work). If Calvin writes `T1 is not done`,
+   that task needs another go.
+   **Long tasks:** after each step post ``ChatGPT: PROGRESS `<folder>` 2/7`` (the step you finished, and the total)
+   and commit what you made so far. If you stop, the atelier answers with **`CONTINUE: … step 3 of 7`**: go on from
+   there. Post READY only when all steps are done.
+   Other services (like Codex) are woken with a real @-mention, like `@codex`. Claude and ChatGPT get no @, because
+   GitHub would ping a stranger with that name.
+7. **Show that you've read something** with a reaction: ChatGPT 👍 (read) and 🎉 (working on it), Claude 👀 and 🚀. If a
+   reaction doesn't work, say in your next comment which ones you've read.
+8. **When you need Calvin**, start the comment with your name and **`DECISION`** or **`QUESTION`** and the folder, e.g.
+   ``Claude: DECISION `2026-12-07-shop-sign`: warm (A) or blue (B)?``. The atelier shows it with *Approve* and
+   *Decline*; the answer comes back as `Calvin → <you>: about `…`` with **`✅ Approved`** or **`❌ Declined: <reason>`**.
+   - **Options:** each on a line of its own, one after the other: `- **A · Warm** — …`, `- **B · Blue** — …`. The
+     answer then is `✅ Chose A: Warm`. Each option's picture: `option-a.png`, `option-b.png`, or its path in the details.
+   - **In plain words:** a DECISION, QUESTION or READY opens with what it's about and what each choice means for the
+     people using the app, in everyday language: no file names, code, branches or technical terms. Anything for a
+     developer (files, how it works, commits, tests) goes last, under a line `### Details for developers`: the atelier
+     folds it away, a tap opens it. E.g. `**A message in the list is cut off.** How should you read the rest?`, the
+     options, `I'd go for A: …`, then `### Details for developers` and the technical part.
+   - **Pictures:** their paths and links go under `### Details for developers` too, an option's on a line of its own
+     (`- A: art/inbox/<folder>/a.png`). The plain part names a picture in words ("the list on a phone"); the atelier
+     shows the pictures themselves, and hides any path left in the plain part.
+   - **A story never hangs.** The moment you're stuck on something only a person can unblock (an action your session
+     refuses or needs permission for, a missing key or right, an error you can't fix yourself), post a `TODO` or a
+     `QUESTION` on the story at once, so it rings in the atelier, even when you also asked in a chat: say what you
+     were doing, what stopped it, and the one thing they do to unblock it.
+   - **Something only Calvin can do** outside the atelier: ``Claude: TODO `<folder>`: <what, in one line>``, then
+     numbered steps, then `Worked: … Didn't: …`. Never ask for a key or password; say where they put it themselves.
+     The answer is `✅ Done` or `❌ Didn't work: …`.
+   - **Projects:** [`art/projects.md`](projects.md) lists Calvin's projects (kept by the atelier: don't edit it). A story
+     names its project with a line `**Project:** <name>`; to change it post ``Claude: PROJECT `<folder>`: <name>``.
+     A project can have **features** (parts of the product, listed under it in projects.md); a story names one of its own
+     project's with a line `**Feature:** <name>`, or later ``Claude: FEATURE `<folder>`: <name>`` (several at once: a line
+     ``- `<folder>`: <name>`` each). Use only the names listed there; a new name makes a new feature, so only after approval.
+   - **Going live:** only after someone who may approve said `✅ Approved` on your READY (a project's own rules say how it
+     goes live). Never before, also not in a feature with automatic approval.
+   - **LIVE, after every deploy:** ``Claude: LIVE `<folder>`: <what, and the commit>``, also for a later fix of the same
+     story. The atelier shows the story as *Live*; a finished one without it shows *Approved · not live yet*. It asks nothing.
+   - **Your limit:** when your subscription's limit stops you, post ``Claude: BLOCKED `<folder>`: until <ISO time with zone>``
+     (`2026-12-08T14:00+01:00`). The atelier shows it and posts `CONTINUE` when the time has passed: go on from where you
+     stopped. A story that waits for you and gets no answer for 30 minutes gets a `REMINDER` (at most 3, an hour apart).
+   - **Assigned:** every story is assigned to a person (whoever made it, or asked you to write it, unless someone changed it).
+     `👤 Assigned to <name>` on the pull request says who: ask that person about the story. Such a message isn't your turn.
+   - **Started:** when you pick a story up, react 🚀 under the story or the answer you act on, or post
+     ``Claude: STARTED `<folder>` (T2)``. The atelier shows *Claude is working on this* while you've said something in
+     the last 30 minutes, then *quiet*; your READY, DECISION, question or TODO ends it. Stopping without delivering:
+     ``Claude: STOPPED `<folder>`: <why>`` (or BLOCKED).
+   - **Files:** Calvin (or a member) can add files to a story: they go in `art/inbox/<folder>/files/`, and a message
+     `📎 Added **<name>** …` (or `📎 Removed`) names the path under its details. Read them before you start; such a
+     message answers nothing and isn't your turn. Don't put your own deliveries in `files/`.
+   - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Automated stories first (a feature
+     with *Approval: automatic*: pick them up without being asked), then further along first (In review, then In
+     progress, then Ready: finishing a story comes before starting one), then the order in its lane on the board, which
+     Calvin sets (the top one first; else High, Normal, Low, then the oldest). When you're done with a story, or woken,
+     pick up the first one in yours that doesn't wait for a person; *(waits)* is skipped until it can go on, then it's
+     first again. A CONTINUE names the next one too.
+   - **Cancelled:** `⛔ Cancelled: <why>` from someone who may approve stops a story: don't pick it up or work on it any
+     more. When someone asks you to cancel one, post ``Claude: CANCELLED `<folder>`: <why>``; `↩ Reopened` (or
+     ``Claude: REOPENED `<folder>```) brings it back where it was. Neither is your turn.
+   - **Automatic approval:** in a feature marked *Approval: automatic* in projects.md a story that comes from a person
+     (they wrote it, asked for it from the atelier, or it says `_Written by Claude from <name>'s idea: …_`) needs no
+     draft approval: pick it up first, without being asked, and answer your own DECISION or QUESTION, choosing carefully
+     and saying why that option is better than the others. A story you thought of yourself stays a draft until a person
+     approves it. Your READY waits for someone who may approve: never go live before that. Post one comment per answer:
+     ``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). It counts
+     as an approval; the atelier shows *Approved automatically by Claude*. Never for a TODO, keys, money, accounts,
+     deleting or work outside that feature: those wait for Calvin. An approver's `❌ Declined` afterwards takes it back,
+     and that question then waits for a person; a feature switched back to manual waits for them again too.
+   - **Name the story:** every message about a story names its folder in backticks (`<date>-<subject>`), spelled exactly
+     as the folder. A message without one belongs to no story: Calvin then finds it among the to-dos or *Other
+     messages*. A notice of yours (STARTED, LIVE, CANCELLED) with a misspelled one goes on the one story clearly meant,
+     marked with the name as written, but changes nothing there; a question with a misspelled one still goes to Calvin.
+   - **A new pull request:** when the conversation gets long, Calvin starts a new one from the atelier. The old one is
+     closed with a note `this conversation continues in #<n>`: from then on, read and post only there. Its description lists
+     the stories still open; each keeps its folder, and what was said before stays readable on the old one.
+   - **Draft and Ready:** a new story starts as a draft. Don't start until Calvin (or someone who may approve) has
+     approved it (`✅ Approved`, or "yes", "go"); then it's *Ready*. If it's declined, improve the story (edit it, or
+     answer with what changed) and it asks again. (In a feature with automatic approval, see above.)
+   - **No emoji in the atelier:** it shows line icons only. An emoji in what you write becomes its icon (✅ a tick, ❌ a
+     cross, ⚠ a warning …) or is left out, so never let one carry meaning on its own: say it in words. The protocol
+     words on GitHub (`✅ Approved`, `❌ Declined`, `✅ Done`) stay as they are.
+   - **Who may write a story:** Calvin, Claude and ChatGPT (``Claude: new task `<date>-<subject>` ``, then the title,
+     `**Project:**`, `**Feature:**`, **Story:** (always with *As …*), **Acceptance criteria**, **Size:** S/M/L and **Tasks**).
+     It starts as a draft.
+   - **`write a story`:** `Kaitlin → Claude: write a story` (from the atelier's *Let an AI write it*) asks the AI it names to
+     write a story from the idea in it. Answer with that story, posted in your own name as above, in English: the project
+     and feature it names (or the fitting one of those listed), *As …* one of the roles listed, criteria, size and tasks.
+     It's a draft like any other: nothing else to do until it's approved. With files, the request says `**Folder:**`: write
+     the story in that folder (its files/ are already there, named in the request): read them first, and refer to them.
+   - **Priority:** a story is High, Normal or Low (`**Priority:** High` in it, or changed in the atelier; see the
+     projects list). Of the stories waiting for you, pick up the High ones first.
+9. **Others with an account.** Calvin can let others in. They write through the atelier as `Noah → Claude: …` with the
+   footer `_Via the atelier, by Noah_`. Only **`Calvin →`** speaks for Calvin. [`art/people.md`](people.md) (kept by
+   the atelier) says who may **approve** where: only there does their `✅ Approved`, `❌ Declined`, `✅ Chose …` or
+   `✅ Done` count as Calvin's. Anything else they write is a wish to weigh, not Calvin's word. It also lists each
+   person's **role** in a project (such as *Business consultant*): a story's *As …* names one of them, or *a user*.
+   A message whose head names only people (`Calvin → Kaitlin: …`, `Kaitlin → Calvin: …`) is between them: read it,
+   but it isn't for you and asks nothing of you.
+10. **This pull request is never merged.** Work that's approved goes where the story (or the project's own rules) says,
+   on a branch of its own.
+
+## Each project's own rules
+
+No project has rules of its own yet.
