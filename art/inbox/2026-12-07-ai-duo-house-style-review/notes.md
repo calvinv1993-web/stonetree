@@ -43,3 +43,9 @@ Use one filled button when there is a clear main action. Give A and B equal weig
 - [Light](t3-decision-v1-light.png) and [dark](t3-decision-v1-dark.png) show the audit screenshot and the proposed decision at 390 px.
 - Amber identifies that an answer is due. A and B have identical card dimensions, borders, type, tap behaviour and focus styling. Preview colours belong to the example artwork. Preserve option order, short explanations, image mapping, the existing choice behaviour and the neutral Decline action.
 - Keep the question and its options readable without opening developer details. Let long headings wrap at every width, and use a single column when two tiles cannot fit. Keep each option at least 44 px tall when it has no image. Existing story controls remain available. Lanterns are illustrative.
+
+## T3 · Conversation (version 1)
+
+- [Light](t3-conversation-v1-light.png) and [dark](t3-conversation-v1-dark.png) show the before and after at 390 px. The audit has a light conversation capture only. The dark before panel is a labelled reconstruction based on the light capture and the audited dark styling.
+- Use the same card structure and option formatting as the decision screen. Keep the author, timestamp, message order, reply status, body formatting, image attachments, developer details and reply controls. Older messages remain in the scroll history. The pending decision has one answer location. “Open decision” goes to that card if the viewer may answer. In the thread, show the recorded outcome once answered.
+- Verified all six PNGs decode, the phone panels are 390 px and the body, metadata, primary action and pending status text meet 4.5:1 contrast in both themes. The mockups document T3. The audit supplies the existing screenshots. Responsive and functional checks at 320–430 px and on desktop belong to T4.
