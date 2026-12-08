@@ -31,3 +31,9 @@ Use one filled button when there is a clear main action. Give A and B equal weig
 - T1 guide specifies colours, typography, spacing, buttons, cards, labels, icons and wording. Version 2 addresses the feedback about the action/status overlap, existing semantic colours and real mobile screen structure.
 - Both PNGs were verified. The specified body, secondary, button and semantic text/background pairs meet 4.5:1 contrast in both themes. The visuals demonstrate the design at 390 px.
 - The full screen audit and screenshots are T2. Larger screen redesigns are T3. Implementation and regression checks across 320–430 px and desktop in light and dark are T4.
+
+## T3 · New story (version 1)
+
+- [Light](t3-new-story-v1-light.png) and [dark](t3-new-story-v1-dark.png) show the audit screenshot and both proposed modes at 390 px.
+- One active mode shows one primary action. Manual entry remains the default. Keep all existing fields and their validation, including controls below the visible area. Keep entered values when switching modes. Keep both AI choices and update the button label to the selected writer.
+- The mobile form scrolls above its footer. Keep the primary action reachable with the keyboard open and make focus and errors visible. Project and feature use their existing dependency. Names and entered text in the mockup are illustrative.
