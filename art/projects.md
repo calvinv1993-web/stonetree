@@ -14,11 +14,15 @@ new name in a FEATURE comment makes that feature, so only after Calvin or an app
 A story has a priority: High, Normal or Low (Normal unless said otherwise). Pick up the open High ones first;
 each project lists them under "High priority".
 
-A feature marked *Approval: automatic* lets Claude and ChatGPT approve its stories themselves: a draft, their own
-DECISION or QUESTION, a READY (and then go live). Say so in one comment per answer:
+In a feature marked *Approval: automatic* a story that comes from a person (they wrote it, asked for it, or it says
+"_Written by Claude from <name>'s idea_") needs no draft approval: Claude and ChatGPT pick it up first and answer their
+own DECISION or QUESTION, choosing carefully and saying why that option is better. A story an AI thought of itself
+stays a draft for a person; the READY waits for someone who may approve, and nothing goes live before that. Say so in
+one comment per answer:
 ``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). It never
 answers a TODO, nor anything about keys, money, accounts or deleting, nor work outside that feature: those wait for
-Calvin or an approver. An approver can still decline afterwards; that question then waits for a person.
+Calvin or an approver. An approver can still decline afterwards; that question then waits for a person. Automated
+stories come first in your queue: once approved, pick them up without being asked.
 
 ## EMVORIA
 
@@ -32,7 +36,7 @@ Stories: 4
 
 Make it work
 
-Stories: 69
+Stories: 74
 
 Features:
 
@@ -42,13 +46,14 @@ Features:
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70
-- **Automated**: Stories that do not need member approval · S-76 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81 · *Approval: automatic*
 
 ## Queues
 
-For Claude, ChatGPT and the others: what each picks up next, in this order: further along first (In review, then
+For Claude, ChatGPT and the others: what each picks up next, in this order: automated stories first (a feature with
+*Approval: automatic*), then further along first (In review, then
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits)
-- **ChatGPT:** nothing
+- **Claude:** `2026-12-08-ai-duo-no-fixed-names` (now) · `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-08-ai-duo-new-story-at-bottom` (automated) (waits) · 2. `2026-12-08-ai-duo-stories-redesign` (automated) · 3. `2026-12-07-ai-duo-notification-choices` (waits) · 4. `2026-12-07-ai-duo-backlog` (waits) · 5. `2026-12-08-ai-duo-agreement-per-project` (waits) · 6. `2026-12-08-ai-duo-chain-health`
+- **ChatGPT:** 1. `2026-12-08-this-story-will-be-for-chatgpt` (automated)
