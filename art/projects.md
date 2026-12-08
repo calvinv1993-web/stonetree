@@ -26,9 +26,7 @@ Stories: 4
 
 Make it work
 
-Stories: 58
-
-High priority (open): S-65
+Stories: 60
 
 Features:
 
@@ -37,4 +35,12 @@ Features:
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
-- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63
+- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67
+
+## Queues
+
+For Claude, ChatGPT and the others: what each picks up next, in this order (set in the atelier). Pick up the
+first one in yours that doesn't wait for a person; one marked *waits* is skipped until it's answered.
+
+- **Claude:** 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits) · 3. `2026-12-07-ai-duo-feature-auto-approval` (waits)
+- **ChatGPT:** nothing
