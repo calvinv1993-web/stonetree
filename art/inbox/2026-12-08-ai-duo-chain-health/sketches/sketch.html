@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chain health: sketches</title>
+<style>
+:root { --bg: #f6f5f2; --panel: #fff; --text: #1f1f1f; --muted: #6b6b6b; --line: #e3e0da; --claude: #c9643b; --gpt: #10a37f; --you: #3b6fc9;
+  --ok: #2f8a3e; --ok-bg: #e8f5ea; --warn: #b86e00; --warn-bg: #fdf3e1; --danger: #c33; --danger-bg: #fbeaea; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17171a; --panel: #212125; --text: #ececec; --muted: #9a9a9a; --line: #34343a;
+  --ok: #6cc47a; --ok-bg: #1c2a1f; --warn: #e6b04a; --warn-bg: #2e2617; --danger: #f2766b; --danger-bg: #331d1c; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+header .logo { width: 26px; height: 26px; position: relative; } header .logo i { position: absolute; width: 18px; height: 18px; border-radius: 50%; top: 4px; }
+header .logo i:first-child { left: 0; background: var(--claude); } header .logo i:last-child { left: 9px; background: var(--gpt); opacity: .9; }
+header h1 { font-size: 22px; margin: 0; flex: 1; } header .ic { width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); font-size: 20px; }
+main { padding: 14px 16px 28px; max-width: 720px; margin: 0 auto; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; font-weight: 600; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.big { padding: 16px; display: flex; gap: 12px; align-items: center; }
+.big .mark { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; flex: none; }
+.big.ok .mark { background: var(--ok-bg); color: var(--ok); } .big.warn .mark { background: var(--warn-bg); color: var(--warn); }
+.big b { font-size: 19px; display: block; } .big small { color: var(--muted); }
+.row { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); min-height: 60px; }
+.row:first-child { border-top: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; } .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.off { background: var(--muted); }
+.who { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+.who.c { background: var(--claude); } .who.g { background: var(--gpt); } .who.y { background: var(--you); }
+.grow { flex: 1; min-width: 0; } .grow b { display: block; } .grow small { color: var(--muted); display: block; }
+.state { font-size: 13px; font-weight: 600; white-space: nowrap; } .state.ok { color: var(--ok); } .state.warn { color: var(--warn); }
+.problem { padding: 14px; border-top: 1px solid var(--line); } .problem:first-child { border-top: 0; }
+.problem b { display: block; margin-bottom: 2px; } .problem p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; border-radius: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.strip { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+.strip.warn { background: var(--warn-bg); border-color: transparent; } .strip .grow b { font-size: 15px; } .strip .chev { color: var(--muted); font-size: 20px; }
+.faded { opacity: .35; pointer-events: none; }
+.card { padding: 12px 14px; border-top: 1px solid var(--line); } .card:first-child { border-top: 0; } .card b { display: block; } .card small { color: var(--muted); }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.35); padding: 8px 16px 24px; max-width: 720px; margin: 0 auto; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 10px; }
+.sheet h3 { margin: 4px 0 4px; font-size: 20px; }
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.45); }
+.chain { display: flex; align-items: center; justify-content: space-between; padding: 22px 10px 10px; }
+.node { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 70px; text-align: center; font-size: 13px; }
+.node .who { width: 48px; height: 48px; font-size: 18px; }
+.link { flex: 1; height: 4px; border-radius: 2px; background: var(--ok); position: relative; margin-bottom: 26px; }
+.link.broken { background: repeating-linear-gradient(90deg, var(--warn) 0 8px, transparent 8px 14px); }
+.link.broken::after { content: '!'; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--warn); color: #000; font-weight: 800; display: grid; place-items: center; }
+.label { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--warn-bg); color: var(--warn); }
+.opt { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--muted); padding: 10px 16px 0; text-transform: uppercase; }
+</style></head><body>
+<div id="app"></div>
+<script>
+const q = new URLSearchParams(location.search), O = q.get('o') || 'A', S = q.get('s') || 'broken', broken = S === 'broken';
+const head = '<header><span class="logo"><i></i><i></i></span><h1>AI-duo</h1><span class="ic">🔔</span><span class="ic">⋯</span></header>';
+const people = (compact) => `
+  <div class="row"><span class="who c">C</span><span class="grow"><b>Claude</b><small>On S-76 · Chain health · 4 min ago</small></span><span class="state ok">Working</span></div>
+  <div class="row"><span class="who g">G</span><span class="grow"><b>ChatGPT</b><small>${broken ? 'Last word 2 h ago · S-79 · Ten redesigns' : 'On S-79 · Ten redesigns · 6 min ago'}</small></span><span class="state ${broken ? 'warn' : 'ok'}">${broken ? 'Quiet 2 h' : 'Working'}</span></div>
+  <div class="row"><span class="who y">Y</span><span class="grow"><b>You</b><small>${broken ? '1 decision waits for you · 5 h' : 'Nothing waits for you'}</small></span><span class="state ${broken ? 'warn' : 'ok'}">${broken ? '1 waits' : 'All clear'}</span></div>`;
+const problems = `
+  <div class="problem"><b>ChatGPT hasn’t answered for 2 hours</b><p>Claude’s brief on S-79 (Ten redesigns) got no reply, and neither did the reminder at 18:15. Its limit may be reached, or it wasn’t woken.</p>
+    <div class="btns"><button class="primary">Ask ChatGPT</button><button>It’s blocked until…</button></div></div>
+  <div class="problem"><b>A decision has waited for you for 5 hours</b><p>S-75 · Claude can’t go on until you choose.</p><div class="btns"><button class="primary">Open it</button></div></div>`;
+const topLine = broken ? '<div class="panel big warn"><span class="mark">!</span><span><b>2 things need attention</b><small>The rest is running</small></span></div>'
+  : '<div class="panel big ok"><span class="mark">✓</span><span><b>All running</b><small>Claude and ChatGPT are working; nothing waits for you</small></span></div>';
+const board = '<h2>Draft</h2><div class="panel"><div class="card"><b>No fixed names or folders</b><small>S-73 · your approval</small></div><div class="card"><b>Each project its working agreement</b><small>S-72 · your approval</small></div><div class="card"><b>Start a new project in a few steps</b><small>S-74 · your approval</small></div></div>';
+const html = {
+  A: () => `${head}<div class="opt">A · A Chain window (menu ⋯ → Chain)</div><main>${topLine}
+    ${broken ? `<h2>Needs attention</h2><div class="panel">${problems}</div>` : ''}<h2>Who’s doing what</h2><div class="panel">${people()}</div>
+    <h2>Earlier today</h2><div class="panel"><div class="row"><span class="dot ok"></span><span class="grow"><b>Claude was blocked by its limit</b><small>11:02–13:40 · woken on 2 stories, both picked up</small></span></div></div></main>`,
+  B: () => `${head}<div class="opt">B · One line on the main page, details in a sheet</div><main>
+    ${broken ? '<div class="strip warn"><span class="dot warn"></span><span class="grow"><b>ChatGPT quiet 2 h · 1 decision waits for you</b></span><span class="chev">›</span></div>'
+      : '<div class="strip"><span class="dot ok"></span><span class="grow"><b>All running</b></span><span class="chev">›</span></div>'}
+    <div class="${broken ? 'faded' : ''}">${board}</div></main>
+    ${broken ? `<div class="scrim"></div><div class="sheet"><div class="grab"></div><h3>2 things need attention</h3><div>${problems}</div>
+      <h2>Who’s doing what</h2><div class="panel">${people()}</div></div>` : ''}`,
+  C: () => `${head}<div class="opt">C · The chain as a picture</div><main>
+    <div class="panel"><div class="chain">
+      <div class="node"><span class="who y">Y</span>You</div><div class="link ${broken ? 'broken' : ''}">${broken ? '<span class="label">waits 5 h</span>' : ''}</div>
+      <div class="node"><span class="who c">C</span>Claude</div><div class="link ${broken ? 'broken' : ''}">${broken ? '<span class="label">no reply 2 h</span>' : ''}</div>
+      <div class="node"><span class="who g">G</span>ChatGPT</div></div>
+      <div style="padding:0 14px 14px;color:var(--muted);font-size:15px">${broken ? 'Two links are stuck. Tap one to see why.' : 'Every link is moving: the last hand-over was 6 min ago.'}</div></div>
+    ${broken ? `<h2>Where it’s stuck</h2><div class="panel">${problems}</div>` : '<h2>Hand-overs today</h2><div class="panel"><div class="row"><span class="dot ok"></span><span class="grow"><b>14 hand-overs, none stuck</b><small>Claude → ChatGPT 6 · ChatGPT → Claude 5 · to you 3</small></span></div></div>'}</main>`,
+};
+document.getElementById('app').innerHTML = html[O]();
+</script></body></html>
