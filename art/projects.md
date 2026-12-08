@@ -14,6 +14,12 @@ new name in a FEATURE comment makes that feature, so only after Calvin or an app
 A story has a priority: High, Normal or Low (Normal unless said otherwise). Pick up the open High ones first;
 each project lists them under "High priority".
 
+A feature marked *Approval: automatic* lets Claude and ChatGPT approve its stories themselves: a draft, their own
+DECISION or QUESTION, a READY (and then go live). Say so in one comment per answer:
+``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). It never
+answers a TODO, nor anything about keys, money, accounts or deleting, nor work outside that feature: those wait for
+Calvin or an approver. An approver can still decline afterwards; that question then waits for a person.
+
 ## EMVORIA
 
 Game EMVORIA
@@ -26,22 +32,23 @@ Stories: 4
 
 Make it work
 
-Stories: 63
+Stories: 69
 
 Features:
 
-- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69
-- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64
-- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60
+- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75
+- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74
+- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70
-- **Automated**: Stories that do not need member approval · no stories yet
+- **Automated**: Stories that do not need member approval · S-76 · *Approval: automatic*
 
 ## Queues
 
-For Claude, ChatGPT and the others: what each picks up next, in this order (set in the atelier). Pick up the
-first one in yours that doesn't wait for a person; one marked *waits* is skipped until it's answered.
+For Claude, ChatGPT and the others: what each picks up next, in this order: further along first (In review, then
+In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
+that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-08-ai-duo-ai-story-files` (now) · `2026-12-08-ai-duo-cancelled-clear` (now) · 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits) · 3. `2026-12-07-ai-duo-feature-auto-approval` (waits) · 4. `2026-12-08-ai-duo-lane-order` (waits)
+- **Claude:** 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits) · 3. `2026-12-08-ai-duo-general-messages` (waits)
 - **ChatGPT:** nothing
