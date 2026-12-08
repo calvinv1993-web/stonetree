@@ -43,6 +43,7 @@ Features:
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70
 - **Automated**: Stories that do not need member approval · S-76 · *Approval: automatic*
+- **Claude live test** · no stories yet · *Approval: automatic*
 
 ## Queues
 
@@ -50,5 +51,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: furt
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits) · 3. `2026-12-08-ai-duo-general-messages`
+- **Claude:** 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits)
 - **ChatGPT:** nothing
