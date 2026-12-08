@@ -36,17 +36,17 @@ Stories: 4
 
 Make it work
 
-Stories: 74
+Stories: 79
 
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75
 - **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73
-- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65
+- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86 · *Approval: automatic*
 
 ## Queues
 
@@ -55,5 +55,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-08-ai-duo-no-fixed-names` (now) · `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-08-ai-duo-new-story-at-bottom` (automated) (waits) · 2. `2026-12-08-ai-duo-stories-redesign` (automated) · 3. `2026-12-07-ai-duo-notification-choices` (waits) · 4. `2026-12-07-ai-duo-backlog` (waits) · 5. `2026-12-08-ai-duo-agreement-per-project` (waits) · 6. `2026-12-08-ai-duo-chain-health`
-- **ChatGPT:** 1. `2026-12-08-this-story-will-be-for-chatgpt` (automated)
+- **Claude:** `2026-12-08-ik-wil-dat-je-onze-app` (now) · `2026-12-08-ai-duo-no-fixed-names` (now) · `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-08-ai-duo-chatgpt-only-when-needed` (automated) (waits) · 2. `2026-12-08-ai-duo-chain-health` (waits) · 3. `2026-12-08-ai-duo-less-clutter` (waits)
+- **ChatGPT:** `2026-12-08-this-story-will-be-for-chatgpt` (now) · 1. `2026-12-08-ai-duo-agreement-per-project`
