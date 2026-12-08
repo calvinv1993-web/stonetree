@@ -26,13 +26,15 @@ Stories: 4
 
 Make it work
 
-Stories: 49
+Stories: 58
+
+High priority (open): S-65
 
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47
-- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49
-- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45
-- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56
-- **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55
-- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54
+- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64
+- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60
+- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65
+- **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
+- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63
