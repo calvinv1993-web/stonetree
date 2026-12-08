@@ -1,3 +1,9 @@
+# AI-duo mobile board redesigns — latest delivery
+
+[Version 2 — interaction flows and scores](notes-v2.md) is the current delivery. Version 1 is retained below for comparison.
+
+---
+
 # AI-duo mobile board redesigns
 
 Version 1 · T1 · Mobile board in dark mode. The supplied `files/IMG_0798.png` and `files/IMG_0799.png` show the same Draft lane at two scroll positions. The ten PNGs show the four source stories and the New story action together.
