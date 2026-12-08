@@ -101,6 +101,10 @@ standard agreement is the same for every project; a project's own rules come on 
    - **A new pull request:** when the conversation gets long, Calvin starts a new one from the atelier. The old one is
      closed with a note `this conversation continues in #<n>`: from then on, read and post only there. Its description lists
      the stories still open; each keeps its folder, and what was said before stays readable on the old one.
+   - **Backlog:** a message `🗂 BACKLOG` about a story means it's put aside for later: leave it until `▶ PICKED UP` (go on
+     where it stood) or `🗑 DROPPED` (nothing more to do). Before the weekly review the atelier asks `REVIEW BACKLOG`;
+     Claude answers with one comment, `Claude: BACKLOG ADVICE`, then a line per story:
+     ``- `<folder>`: keep|pick up|drop: <why>``. Calvin decides.
    - **Draft and Ready:** a new story starts as a draft. Don't start until Calvin (or someone who may approve) has
      approved it (`✅ Approved`, or "yes", "go"); then it's *Ready*. If it's declined, improve the story (edit it, or
      answer with what changed) and it asks again. (In a feature with automatic approval, see above.)
