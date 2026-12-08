@@ -148,6 +148,12 @@ Claude writes feedback. Calvin doesn't have to download or retype anything.
    - **No emoji in the atelier:** it shows line icons only. An emoji in what you write becomes its icon (✅ a tick, ❌ a
      cross, ⚠ a warning …) or is left out, so never let one carry meaning on its own: say it in words. The protocol
      words on GitHub (`✅ Approved`, `❌ Declined`, `✅ Done`) stay as they are.
+   - **Your queue:** projects.md ends with *Queues*: what each of you picks up next, in the order Calvin set in the
+     atelier (else High, Normal, Low, then the oldest). When you're done with a story, or woken, pick up the first one in
+     yours that doesn't wait for a person; *(waits)* is skipped until it's answered. A CONTINUE names the next one too.
+   - **Cancelled:** `⛔ Cancelled: <why>` from someone who may approve stops a story: don't pick it up or work on it any
+     more. When someone asks you to cancel one, post ``Claude: CANCELLED `<folder>`: <why>``; `↩ Reopened` (or
+     ``Claude: REOPENED `<folder>` ``) brings it back where it was. Neither is your turn.
    - **Draft and Ready:** every new story starts as a *Draft*. Don't start on it until Calvin has approved it
      (`✅ Approved`, or "ja", "yes", "go"); then it's *Ready*. If he declines it, improve the story (edit it, or
      answer with what changed) and it asks him again.
