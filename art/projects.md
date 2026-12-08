@@ -26,21 +26,22 @@ Stories: 4
 
 Make it work
 
-Stories: 60
+Stories: 63
 
 Features:
 
-- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47
+- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69
 - **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
-- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67
+- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70
+- **Automated**: Stories that do not need member approval · no stories yet
 
 ## Queues
 
 For Claude, ChatGPT and the others: what each picks up next, in this order (set in the atelier). Pick up the
 first one in yours that doesn't wait for a person; one marked *waits* is skipped until it's answered.
 
-- **Claude:** 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits) · 3. `2026-12-07-ai-duo-feature-auto-approval` (waits)
+- **Claude:** `2026-12-08-ai-duo-ai-story-files` (now) · `2026-12-08-ai-duo-cancelled-clear` (now) · 1. `2026-12-07-ai-duo-notification-choices` (waits) · 2. `2026-12-07-ai-duo-backlog` (waits) · 3. `2026-12-07-ai-duo-feature-auto-approval` (waits) · 4. `2026-12-08-ai-duo-lane-order` (waits)
 - **ChatGPT:** nothing
