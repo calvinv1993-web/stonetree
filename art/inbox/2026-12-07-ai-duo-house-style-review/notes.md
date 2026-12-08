@@ -37,3 +37,9 @@ Use one filled button when there is a clear main action. Give A and B equal weig
 - [Light](t3-new-story-v1-light.png) and [dark](t3-new-story-v1-dark.png) show the audit screenshot and both proposed modes at 390 px.
 - One active mode shows one primary action. Manual entry remains the default. Keep all existing fields and their validation, including controls below the visible area. Keep entered values when switching modes. Keep both AI choices and update the button label to the selected writer.
 - The mobile form scrolls above its footer. Keep the primary action reachable with the keyboard open and make focus and errors visible. Project and feature use their existing dependency. Names and entered text in the mockup are illustrative.
+
+## T3 · Decision card (version 1)
+
+- [Light](t3-decision-v1-light.png) and [dark](t3-decision-v1-dark.png) show the audit screenshot and the proposed decision at 390 px.
+- Amber identifies that an answer is due. A and B have identical card dimensions, borders, type, tap behaviour and focus styling. Preview colours belong to the example artwork. Preserve option order, short explanations, image mapping, the existing choice behaviour and the neutral Decline action.
+- Keep the question and its options readable without opening developer details. Let long headings wrap at every width, and use a single column when two tiles cannot fit. Keep each option at least 44 px tall when it has no image. Existing story controls remain available. Lanterns are illustrative.
