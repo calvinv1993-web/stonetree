@@ -43,13 +43,13 @@ High priority (open): S-144, S-154
 
 Features:
 
-- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-154
+- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100
 - **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124, S-137
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98, S-125, S-130, S-138, S-139, S-141
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-106, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-123, S-126, S-127, S-129, S-131, S-132, S-133, S-134, S-135, S-136, S-142, S-143, S-144, S-145, S-146, S-147, S-148, S-149, S-150, S-151, S-152, S-153 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-106, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-123, S-126, S-127, S-129, S-131, S-132, S-133, S-134, S-135, S-136, S-142, S-143, S-144, S-145, S-146, S-147, S-148, S-149, S-150, S-151, S-152, S-153, S-154 · *Approval: automatic*
 
 ## Queues
 
@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-long-columns-phone` (now) · `2026-12-09-ai-duo-closed-bar-one-line` (now) · `2026-12-09-ai-duo-open-decision-stays` (now) · 1. `2026-12-09-ai-duo-message-box-small-phone` (automated) (waits) · 2. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 3. `2026-12-09-ai-duo-writer-switch-44` (automated) (waits) · 4. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 5. `2026-12-09-ai-duo-draft-author-same` (automated) · 6. `2026-12-09-ai-duo-details-last-bits` (automated) · 7. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) · 8. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** `2026-12-09-ai-duo-going-live-list-always-right` (now) · `2026-12-09-ai-duo-long-columns-phone` (now) · 1. `2026-12-09-ai-duo-open-decision-stays` (automated) (waits) · 2. `2026-12-09-ai-duo-message-box-small-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 4. `2026-12-09-ai-duo-writer-switch-44` (automated) (waits) · 5. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 6. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) (waits) · 7. `2026-12-09-ai-duo-draft-author-same` (automated) · 8. `2026-12-09-ai-duo-details-last-bits` (automated) · 9. `2026-12-06-intro-continuous-topdown` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +66,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · builds on S-139
+- S-152 `2026-12-09-ai-duo-closed-bar-one-line` · commit `8f411ba` · waits for S-151, S-145 · builds on S-151, S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
