@@ -37,12 +37,12 @@ Stories: 4
 
 Make it work
 
-Stories: 170
+Stories: 171
 
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175, S-177
-- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-172
+- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-172, S-178
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140, S-158, S-163, S-167, S-168, S-170, S-173
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124, S-137, S-160, S-164
