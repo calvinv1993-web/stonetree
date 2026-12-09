@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** 1. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -68,3 +68,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 3. S-140 `2026-12-09-ai-duo-top-bar-plain-icons` · branch `top-bar-plain-icons` · commit `89e831c` · after S-119 · touches README.md, public/atelier.css, tests/app-style.test.cjs, tests/top-bar-plain-icons.test.cjs
 4. S-139 `2026-12-09-ai-duo-tidier-cards` · branch `tidier-cards` · after S-119, S-140 · builds on S-138 · touches README.md, public/atelier.css, public/atelier.js, tests/tidier-cards.test.cjs
 5. S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · after S-139 · builds on S-139
+6. S-133 `2026-12-09-ai-duo-review-board-stories`
