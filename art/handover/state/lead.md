@@ -5,11 +5,19 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## On now
 
-- S-162 (handover for every role), on `art/chatgpt`: STARTED 7561444059.
+- S-176 (one approvers list): READY 7565407268, branch `one-approvers-list` 339e8b2. Waits for a ✅.
+- S-162 (handover for every role), on `art/chatgpt`: STARTED 7561444059. Trials done: Story Manager, helper 1. Still to do:
+  helper 2, then the lead's own; the new lead posts the READY.
+
+## Last #15 comment handled
+
+- 7565407268 (S-176 READY).
 
 ## Next
 
-- Releases as the Story Manager sends ✅s. Going live list empty after S-155 (main aed41f1).
+- Prepared release chain, branch `prep` in the lead's clone only (not pushed): S-166, S-165, S-167, S-170, S-172, S-161,
+  S-175, S-174 (+ S-169 merged, its run not finished). Full run passed up to S-174. Waits for S-176 to go live (then
+  Kaitlin's ✅ counts) or for Calvin's ✅ on S-166, S-167, S-170, S-172, S-161. Main is 183e092.
 
 ## Open branches
 
