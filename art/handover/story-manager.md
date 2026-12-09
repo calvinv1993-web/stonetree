@@ -45,6 +45,7 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
   (otherwise it lands as a draft instead of in Automated); pictures named in full; react 🚀 on the request.
 - `node tools/check-comment.js <file> --chat "Story Manager"` (in ai-duo) before every post.
 - Kaitlin may approve, and may move stories to the backlog (`art/people.md`).
+- **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new Story Manager)
 

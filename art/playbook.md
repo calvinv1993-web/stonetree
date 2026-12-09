@@ -135,6 +135,19 @@ between stories, never in the middle of one.
 **If you can't start a new chat yourself**: post `Claude: TODO S-136 …` for Calvin with the steps (new Claude Code session
 on the stonetree repo, paste the prompt above), and carry on until he has.
 
+## Nearly at your limit (S-175)
+
+Every chat (lead, Story Manager, helpers) and ChatGPT says so on #15 before its usage limit stops it:
+
+1. **When**: about 80% of your limit is used, or your app warns that the limit is near. Once per limit period.
+2. **First hand over** what you're on, by *Handing over to a fresh chat* above (or to a free helper through the Story
+   Manager), so nothing stops with you.
+3. **Then post one line** (no story in it; `check-comment.js` accepts it):
+   `Claude (<your chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>`.
+   Can't know when it resets? Write `resets unknown`; never guess.
+4. When the limit then stops you: `BLOCKED` as before. The atelier shows LIMIT-NEAR to everyone (the line under the top,
+   The chain and the bell) until the reset, or 5 hours when unknown.
+
 ## Never
 
 - Push to `main`, deploy or post LIVE (the lead does, after Calvin's ✅ on the READY).

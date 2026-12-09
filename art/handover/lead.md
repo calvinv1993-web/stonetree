@@ -30,6 +30,7 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 - No LIVE without the ✅ under the newest READY (S-129); building on decides the order first (S-155).
 - An S-number in a commit counts only on its first line or as `(S-nn)`: never name another story in a merge message.
 - Don't touch `js/game-tales.js`; no PRs; no model names in commits; never a real `@claude` or `@chatgpt`.
+- **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new lead)
 

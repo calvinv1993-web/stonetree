@@ -28,6 +28,7 @@ Fixed: changes only when the way of work changes (S-162). What each helper is on
 - The playbook's *A story, from hand-out to Done* and *Comments on #15*.
 - `node tools/check-comment.js <file> <art checkout> --chat "helper N"` before every post.
 - Automated stories: choose yourself and say why in the READY; ask only when it can't be undone or costs money.
+- **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new helper)
 
