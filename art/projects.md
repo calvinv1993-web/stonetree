@@ -39,8 +39,6 @@ Make it work
 
 Stories: 147
 
-High priority (open): S-154
-
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100
@@ -58,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-long-columns-phone` (now) · 1. `2026-12-09-ai-duo-going-live-list-always-right` (automated) (waits) · 2. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 3. `2026-12-09-ai-duo-writer-switch-44` (automated) (waits) · 4. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 5. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) (waits) · 6. `2026-12-09-ai-duo-draft-author-same` (automated) (waits) · 7. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** `2026-12-09-ai-duo-long-columns-phone` (now) · 1. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 2. `2026-12-09-ai-duo-writer-switch-44` (automated) (waits) · 3. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 4. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) (waits) · 5. `2026-12-09-ai-duo-draft-author-same` (automated) (waits) · 6. `2026-12-06-intro-continuous-topdown` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -70,3 +68,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 - S-148 `2026-12-09-ai-duo-details-last-bits` · commit `25a4765` · waits for S-152 · after S-152 · touches README.md, public/atelier.css, public/atelier.js, tests/details-last-bits.test.cjs, tests/lane-order.test.cjs, tests/tidy-details.test.cjs
 - S-145 `2026-12-09-ai-duo-message-box-small-phone` · commit `5ebb72b` · waits for S-148 · after S-148 · touches README.md, public/atelier.css, public/atelier.js, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
 - S-144 `2026-12-09-ai-duo-open-decision-stays` · branch `open-decision-stays` · waits for S-152 · after S-145, S-148, S-152 · touches README.md, lib/atelier.js, tests/open-decision-stays.test.cjs
+- S-154 `2026-12-09-ai-duo-going-live-list-always-right` · branch `going-live-list-fix` · waits for S-152 · after S-144, S-145, S-148, S-152 · touches README.md, lib/atelier.js, public/atelier.js, server.js, tests/going-live-list-fix.test.cjs, tools/hooks/pre-push, tools/release-order.js
