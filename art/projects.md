@@ -63,10 +63,9 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-152 `2026-12-09-ai-duo-closed-bar-one-line` · commit `8f411ba` · builds on S-151, S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
-2. S-144 `2026-12-09-ai-duo-open-decision-stays` · branch `open-decision-stays` · after S-152 · touches README.md, lib/atelier.js, tests/open-decision-stays.test.cjs
-3. S-154 `2026-12-09-ai-duo-going-live-list-always-right` · branch `going-live-list-fix` · after S-144, S-152 · touches README.md, lib/atelier.js, public/atelier.js, server.js, tests/going-live-list-fix.test.cjs, tools/hooks/pre-push, tools/release-order.js
-4. S-147 `2026-12-09-ai-duo-draft-author-same` · commit `a0142c7` · after S-144, S-152, S-154 · touches README.md, lib/atelier.js, public/atelier.js, tests/draft-author-same.test.cjs
-5. S-146 `2026-12-09-ai-duo-queue-now-keeps-time` · branch `queue-now-keeps-time` · commit `646c7e7` · after S-144, S-147, S-152, S-154 · touches README.md, public/atelier.css, public/atelier.js, tests/queue-now-time.test.cjs
-6. S-150 `2026-12-09-ai-duo-long-columns-phone` · branch `long-columns-phone` · commit `7ac6740` · after S-144, S-146, S-147, S-152, S-154 · touches README.md, public/atelier.css, public/atelier.js, tests/long-columns-phone.test.cjs
-7. S-149 `2026-12-09-ai-duo-filter-and-chain-tidy` · branch `filter-and-chain-tidy` · commit `b28de9b` · after S-144, S-146, S-147, S-150, S-152, S-154 · touches README.md, public/atelier.js, tests/chain-line-numbers.test.cjs
+1. S-144 `2026-12-09-ai-duo-open-decision-stays` · branch `open-decision-stays` · touches README.md, lib/atelier.js, tests/open-decision-stays.test.cjs
+2. S-154 `2026-12-09-ai-duo-going-live-list-always-right` · branch `going-live-list-fix` · after S-144 · touches README.md, lib/atelier.js, public/atelier.js, server.js, tests/going-live-list-fix.test.cjs, tools/hooks/pre-push, tools/release-order.js
+3. S-147 `2026-12-09-ai-duo-draft-author-same` · commit `a0142c7` · after S-144, S-154 · touches README.md, lib/atelier.js, public/atelier.js, tests/draft-author-same.test.cjs
+4. S-146 `2026-12-09-ai-duo-queue-now-keeps-time` · branch `queue-now-keeps-time` · commit `646c7e7` · after S-144, S-147, S-154 · touches README.md, public/atelier.css, public/atelier.js, tests/queue-now-time.test.cjs
+5. S-150 `2026-12-09-ai-duo-long-columns-phone` · branch `long-columns-phone` · commit `7ac6740` · after S-144, S-146, S-147, S-154 · touches README.md, public/atelier.css, public/atelier.js, tests/long-columns-phone.test.cjs
+6. S-149 `2026-12-09-ai-duo-filter-and-chain-tidy` · branch `filter-and-chain-tidy` · commit `b28de9b` · after S-144, S-146, S-147, S-150, S-154 · touches README.md, public/atelier.js, tests/chain-line-numbers.test.cjs
