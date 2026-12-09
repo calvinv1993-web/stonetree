@@ -63,6 +63,5 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-130 `2026-12-09-we-zien-dat-er-overlap-is` · branch `column-headers` · commit `053dbe0` · touches public/atelier.css, tests/column-headers.test.cjs, tests/tap-targets.test.cjs
-2. S-124 `2026-12-09-ai-duo-message-box-grows` · branch `message-box-grows-2` · commit `391a97c` · builds on S-123
-3. S-126 `2026-12-09-ai-duo-status-log` · branch `status-log` · commit `7ae6417`
+1. S-124 `2026-12-09-ai-duo-message-box-grows` · branch `message-box-grows-2` · commit `391a97c` · builds on S-123
+2. S-126 `2026-12-09-ai-duo-status-log` · branch `status-log` · commit `7ae6417`
