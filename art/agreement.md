@@ -109,7 +109,8 @@ standard agreement is the same for every project; a project's own rules come on 
      pre-push hook (`git config core.hooksPath tools/hooks`) and the GitHub Action run it on every push to main.
    - **In the right order (S-127):** stories that build on each other or change the same files go live one by one, in the
      order of the atelier's *Going live* list (`art/projects.md`): after what they build on, else in the order they were
-     approved; each merged on top of the one before, the full tests after each. In your READY, put `**Builds on:** S-nn`
+     approved (building on always wins, S-155; a loop in *Builds on* stops the check until it's fixed); each merged on top
+     of the one before, the full tests after each. In your READY, put `**Builds on:** S-nn`
      when your branch starts from another story's unmerged branch, and the `**Touches:**` line that
      `node tools/release-order.js --touches` gives. Whoever merges checks `node tools/release-order.js --check S-nn` first.
    - **The full tests take minutes (S-135):** `npm run -s test:ui` runs every test file side by side, each on ports of its
