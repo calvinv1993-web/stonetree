@@ -1,53 +1,26 @@
-# Handover: AI-duo helper 2
+# State: AI-duo helper 2
 
-Kept by helper 2, updated after every READY (S-136). A fresh helper 2 reads `art/playbook.md`, `art/story-guide.md` and
-this page, and nothing else, before its first step. At most one page.
+What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
+session ids in `art/handover/chats.md`.
 
-## Role
+## Where things stand (9 December, 19:05)
 
-- A builder chat for the AI-duo atelier (`calvinv1993-web/ai-duo`). Builds the stories the Story Manager hands out, each
-  on its own branch from the latest `origin/main`; never merges to main, never deploys, never posts LIVE.
-- Names itself on #15: `Claude (helper 2): STARTED S-nn \`<folder>\` (Tn)` (first line, one story, its S-number).
-- Calvin writes Dutch in chat; GitHub comments in English, plain words. Every comment ends with the Claude Code footer.
-- Never "approved", "goedgekeurd" or "afgerond" in passing; lettered choices only in a DECISION or QUESTION; a READY names
-  its commit in backticks (`commit \`abc1234\``); no other story's S-number in a commit message (the approval check reads
-  them). Run `node tools/check-comment.js <file>` (with `CLAUDE_CHAT="helper 2"`) before every post.
-- Before asking Calvin anything, check #15: he may have answered already.
-
-## The chats (send_message session ids)
-
-| Chat | Session |
-|---|---|
-| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` (READY lines go here: "READY S-nn <folder> on branch <b>, commit <sha>") |
-| AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` (hand-outs come from here; tell it "Helper 2: free." after each READY) |
-| Helper 1 | `session_01Lw2VawDCBEuyLjQsXqQoji` |
-| Helper 2 (now) | `session_01Lw2VavD2UhTaZ6aomZdqy1` (took over from `session_01Lw2VatKCVcFTrh6pQA9Crj`) |
-
-## Setting up a fresh helper 2 (cloud session)
-
-1. `add_repo calvinv1993-web/ai-duo` with push access, clone it, `npm install` (Playwright's Chromium is there already).
-2. `add_repo calvinv1993-web/stonetree` with push access, and a clone of its `art/chatgpt` branch for pictures
-   (`git pull -q --rebase origin art/chatgpt`, then `git -c push.negotiate=true push -q origin HEAD:art/chatgpt`).
-3. Pictures: before/after pairs at 320/390/430/1280 px, light and dark, in `art/inbox/<folder>/` on `art/chatgpt`.
-4. Tests: `npm run -s test:ui` (side by side, about 6 minutes, fine while another chat runs it). A new test takes
-   `const PORT = Number(process.env.TEST_PORT) || <port>`.
-
-## Where things stand (9 December, 19:00)
-
-- **S-155** `2026-12-09-ai-duo-order-never-loops`: READY (7560926495), branch `order-never-loops` `308d9ae`. Builds-on decides
-  the Going live order first; a circle stops the check. Changed tests/live-in-right-order (S-127) to the new order. Asked
-  the lead to agree the playbook line (in the READY's details); follow up on their answer.
-- **S-158** `2026-12-09-ai-duo-icons-come-alive`: READY (7561656431), branch `icons-come-alive` `95f3849`. The READY lists
-  five more icons that could move; each its own story after Calvin's yes.
-- Live today: S-146, S-149, S-150 (and S-117, S-118 if the lead merged them; check).
+- **S-167** `2026-12-09-ai-duo-push-while-app-closed` (High, Kaitlin's): READY (7562393138), branch `push-while-app-closed`
+  `0d0c7cb`. Web Push from the server (lib/push.js, data/push.json). Not tried on a real phone: if Kaitlin or Calvin
+  reports one doesn't arrive, it's helper 2's to fix (ask which phone, and whether *Send a test* came).
+- **S-158** `2026-12-09-ai-duo-icons-come-alive`: READY (7561656431), branch `icons-come-alive` `95f3849`. Its five extra
+  icons stay ideas until Calvin says yes (the Story Manager asks him).
+- **S-155** is live (7561634734); its playbook line is in.
 - **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live.
+- **Next in my line** (Story Manager's order): S-164 microphone everywhere (7560744144, builds on S-157, live) → S-163
+  choose dark or light (7560621192) → S-169 tidy status bar (7561279202) → S-171 profile photo (7561396254).
 - Calvin said yes, in this chat, to building the Story Manager's hand-outs.
-- Main moves fast while the lead releases: merge it and run the suite again before the READY, but post once one run
-  after a merge is green (the lead runs the suite on its own merge anyway).
 
 ## Don't forget
 
-- Merge the latest `origin/main` into the branch and run the full suite before every READY; resolve `package.json` by
-  keeping main's `node tools/run-tests.cjs` line; an older test file then gets `Number(process.env.TEST_PORT) || <port>`.
-- On a story that waits for Calvin, tell the Story Manager "free" at once and take the next one.
-- Never touch another chat's branch; a change of order from the Story Manager comes first (pause with STOPPED, not a note).
+- Merge the latest `origin/main` into the branch and run the full suite before every READY; main moves fast while the
+  lead releases: post once one run after a merge is green (the lead runs the suite on its own merge anyway).
+- Check a READY with main's newest `tools/check-comment.js` (S-156 checks picture names).
+- Kill any mock server a cut-off test or script left running (`ps aux | grep "server.js --mock"`): it holds the port and
+  the next run talks to it.
+- Headless Chromium says `Notification.permission` is "denied" even after granting it: a test stubs it to "granted".
