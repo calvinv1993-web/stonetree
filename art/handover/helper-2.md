@@ -32,17 +32,19 @@ this page, and nothing else, before its first step. At most one page.
 4. Tests: `npm run -s test:ui` (side by side, about 6 minutes, fine while another chat runs it). A new test takes
    `const PORT = Number(process.env.TEST_PORT) || <port>`.
 
-## Where things stand (9 December, 14:15)
+## Where things stand (9 December, 14:50)
 
-- **S-117** `2026-12-09-ai-duo-windows-alike`: fresh READY (7551096964) after Calvin's remark 7543663966, branch
-  `windows-alike`, commit `e626bf0` (main 05de7bd merged, suite exit 0). Waits for Calvin's ✅.
-- **S-118** `2026-12-09-ai-duo-filter-sheet`: fresh READY (7551097281) after Calvin's remark 7543709138, branch
-  `filter-sheet`, commit `101ed29` (main 05de7bd merged, suite exit 0). Waits for Calvin's ✅.
-- **S-135** is live (main 05de7bd); the lead takes its playbook wording.
-- **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live. Untested on
-  a real phone: if Calvin reports a jump on his iPhone, that's helper 2's to fix.
-- **S-140** went to helper 1 (the Story Manager's move). Calvin said yes, in this chat, to taking hand-outs from the Story Manager.
-- Open branches of mine: `windows-alike`, `filter-sheet`, `keyboard-over-page` (until live).
+- **S-146** `2026-12-09-ai-duo-queue-now-keeps-time`: READY (7554168626), branch `queue-now-keeps-time` `646c7e7`.
+- **S-149** `2026-12-09-ai-duo-filter-and-chain-tidy`: READY (7554407859), branch `filter-and-chain-tidy` `b28de9b`; its U1
+  (filter pickers) is S-118's.
+- **S-150** `2026-12-09-ai-duo-long-columns-phone`: STARTED (7554421305), built on branch `long-columns-phone` `d373475`
+  (on S-141's branch + main). Waits for S-141 on main: the lead solves S-141's clash with main (computer-layout,
+  board-scrolls at 320) in its release and tells me; then rebuild S-150 on main, full suite, READY.
+- **S-117** (7551096964, `windows-alike` `e626bf0`) and **S-118** (7551097281, `filter-sheet` `101ed29`): fresh READYs,
+  wait for Calvin's ✅.
+- **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live.
+- S-144 was handed to me and cancelled before I started (the lead finished it).
+- Calvin said yes, in this chat, to building the Story Manager's hand-outs.
 
 ## Don't forget
 
