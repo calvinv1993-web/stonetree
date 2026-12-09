@@ -46,7 +46,12 @@ were approved. For each story, in that order:
    `node tools/release-order.js --from /tmp/projects.md --check S-nn`. Exit 1 means it may not go yet; it says which
    story goes first. (A branch that's already merged changes no files and blocks nothing; one that's gone keeps the
    list's own files and says so.)
-2. Merge it on top of the one before (`origin/main` as it is after the previous LIVE).
+2. Merge it on top of the one before (`origin/main` as it is after the previous LIVE), then
+   `node tools/approval-check.js --range origin/main..HEAD`: **every story in the push needs ✅ under its newest READY**
+   (also one riding along inside the branch). Exit 1 means nothing goes to main; it names the story. A yes in chat or
+   "set it live now" doesn't count: ask for the ✅ under the READY (S-129). The pre-push hook runs it too (once per clone:
+   `git config core.hooksPath tools/hooks`), and the GitHub Action on every push to main, so Railway (with *Wait for CI*
+   on) never deploys a commit that fails it.
 3. `npm run -s test:ui` on the merged result: it must end with **exit 0**.
 4. Push, deploy, post LIVE; then the next one, from step 1.
    - ❌ Declined with a remark: answer on #15 (`Claude: about S-nn \`<folder>\`: …`), fix it on the same branch, a new READY.
