@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7568852704** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7568900677** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -27,6 +27,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
+- **Draft, waiting for a ✅ on the board**: backlog off the board `2026-12-09-ai-duo-backlog-off-the-board` (story 7568900677, Calvin
+  7568894744, 🚀 done).
 - **Draft, waiting for a ✅ on the board**: feature descriptions and definitions of done `2026-12-09-ai-duo-feature-descriptions` (story
   7568852704, Kaitlin 7568846224, 🚀 done). T2 waits for S-178 live. I read "iedere feature" as AI-duo's features.
 - **S-182 handed to helper 1 (23:04)**, Kaitlin ✅ 7568788192: the bell shows live stories `2026-12-09-ai-duo-bell-shows-live` (story 7568578512, Kaitlin ❌ 7568722526 → swipe added, asked again 7568727062; Calvin
