@@ -63,7 +63,6 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-124 `2026-12-09-ai-duo-message-box-grows` · branch `message-box-grows-2` · commit `391a97c` · builds on S-123
-2. S-126 `2026-12-09-ai-duo-status-log` · branch `status-log` · commit `7ae6417`
-3. S-132 `2026-12-09-ai-duo-card-shows-builder` · branch `card-shows-builder` · commit `1c2f114` · builds on S-130 · touches README.md, lib/atelier.js, package.json, public/atelier.css, public/atelier.js, tests/card-shows-builder.test.cjs, tests/chat-names.test.cjs, tests/working-on-now.test.cjs
-4. S-131 `2026-12-09-ai-duo-keyboard-over-page` · branch `keyboard-over-page` · commit `1d1531a` · after S-124 · builds on S-124
+1. S-126 `2026-12-09-ai-duo-status-log` · branch `status-log` · commit `7ae6417`
+2. S-132 `2026-12-09-ai-duo-card-shows-builder` · branch `card-shows-builder` · commit `1c2f114` · builds on S-130 · touches README.md, lib/atelier.js, package.json, public/atelier.css, public/atelier.js, tests/card-shows-builder.test.cjs, tests/chat-names.test.cjs, tests/working-on-now.test.cjs
+3. S-131 `2026-12-09-ai-duo-keyboard-over-page` · branch `keyboard-over-page` · commit `1d1531a` · builds on S-124
