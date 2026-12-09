@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-bell-shows-live` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · `2026-12-09-ai-duo-faster-going-live` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-hide-scroll-bars` (automated) · 2. `2026-12-09-ai-duo-no-chain-line-on-board` (waits) · 3. `2026-12-09-ai-duo-feature-descriptions` · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-card-shows-last-update` · 6. `2026-12-09-ai-duo-feature-definition-of-done` · 7. `2026-12-09-ai-duo-guide-for-beginners` · 8. `2026-12-09-ai-duo-backlog-off-the-board`
+- **Claude:** `2026-12-09-ai-duo-bell-shows-live` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · `2026-12-09-ai-duo-faster-going-live` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-hide-scroll-bars` (automated) · 2. `2026-12-09-ai-duo-card-shows-last-update` (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` · 5. `2026-12-09-ai-duo-feature-definition-of-done` · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-backlog-off-the-board`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -67,3 +67,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 2. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-163 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
 3. S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` · branch `android-keyboard-write-bar` · commit `18511e1` · after S-163, S-171 · builds on S-157 · touches README.md, public/atelier.js, tests/android-keyboard-write-bar.test.cjs
 4. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · after S-163, S-171, S-173 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
+5. S-180 `2026-12-09-ai-duo-no-chain-line-on-board` · branch `no-chain-line-on-board` · commit `ca2b2d9` · after S-163, S-164, S-171, S-173 · touches README.md, public/atelier.html, public/atelier.js, tests/no-chain-line-on-board.test.cjs
