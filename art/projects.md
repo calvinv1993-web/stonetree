@@ -65,8 +65,7 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-146 `2026-12-09-ai-duo-queue-now-keeps-time` · branch `queue-now-keeps-time` · commit `646c7e7` · touches README.md, public/atelier.css, public/atelier.js, tests/queue-now-time.test.cjs
-2. S-150 `2026-12-09-ai-duo-long-columns-phone` · branch `long-columns-phone` · commit `7ac6740` · after S-146 · touches README.md, public/atelier.css, public/atelier.js, tests/long-columns-phone.test.cjs
-3. S-149 `2026-12-09-ai-duo-filter-and-chain-tidy` · branch `filter-and-chain-tidy` · commit `b28de9b` · after S-146, S-150 · touches README.md, public/atelier.js, tests/chain-line-numbers.test.cjs
-4. S-153 `2026-12-09-ai-duo-tab-name-and-settings-tidy` · commit `96acc0c` · after S-146, S-149, S-150 · builds on S-152, S-151, S-145 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs, tests/tab-name-and-settings-tidy.test.cjs
-5. S-156 `2026-12-09-ai-duo-pictures-named-in-full` · commit `f9e2449` · after S-146, S-149, S-150, S-153 · touches README.md, lib/atelier.js, public/atelier.css, public/atelier.js, tests/pictures-named-in-full.test.cjs, tools/check-comment.js
+1. S-150 `2026-12-09-ai-duo-long-columns-phone` · branch `long-columns-phone` · commit `7ac6740` · touches README.md, public/atelier.css, public/atelier.js, tests/long-columns-phone.test.cjs
+2. S-149 `2026-12-09-ai-duo-filter-and-chain-tidy` · branch `filter-and-chain-tidy` · commit `b28de9b` · after S-150 · touches README.md, public/atelier.js, tests/chain-line-numbers.test.cjs
+3. S-153 `2026-12-09-ai-duo-tab-name-and-settings-tidy` · commit `96acc0c` · after S-149, S-150 · builds on S-152, S-151, S-145 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs, tests/tab-name-and-settings-tidy.test.cjs
+4. S-156 `2026-12-09-ai-duo-pictures-named-in-full` · commit `f9e2449` · after S-149, S-150, S-153 · touches README.md, lib/atelier.js, public/atelier.css, public/atelier.js, tests/pictures-named-in-full.test.cjs, tools/check-comment.js
