@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569051733** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569062504** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -18,7 +18,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
-- **Queue**: S-183, then S-184 (Ready, unassigned).
+- **Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): Ready at once.
+- **Queue** (Automated first): project chat, then S-183, then S-184 (Ready, unassigned).
 
 ## Waits for whom
 
