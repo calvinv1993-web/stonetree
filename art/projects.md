@@ -39,8 +39,6 @@ Make it work
 
 Stories: 112
 
-High priority (open): S-110
-
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100
@@ -58,5 +56,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-only-story-manager-writes` (now) · `2026-12-09-ai-duo-full-review` (now) · `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-09-ai-duo-choice-needs-options` (automated) · 2. `2026-12-09-ai-duo-reactions-on-comments` (automated) · 3. `2026-12-09-ai-duo-projects-fit-phone` (automated) · 4. `2026-12-08-ai-duo-chatgpt-only-when-needed` (automated) · 5. `2026-12-09-ai-duo-one-clear-status` (automated) · 6. `2026-12-09-ai-duo-tap-targets-44` (automated) · 7. `2026-12-09-ai-duo-menu-shows-all` (automated) · 8. `2026-12-09-ai-duo-tidy-story-details` (automated) · 9. `2026-12-09-ai-duo-text-cut-where-it-matters` (automated) · 10. `2026-12-09-ai-duo-windows-alike` (automated) · 11. `2026-12-09-ai-duo-filter-sheet` (automated) · 12. `2026-12-09-ai-duo-computer-layout` (automated) · 13. `2026-12-09-ai-duo-words-and-small-fixes` (automated) · 14. `2026-12-08-ai-duo-project-home` (waits)
+- **Claude:** `2026-12-09-ai-duo-choice-needs-options` (now) · `2026-12-09-ai-duo-tap-targets-44` (now) · `2026-12-09-ai-duo-reactions-on-comments` (now) · `2026-12-09-ai-duo-full-review` (now) · 1. `2026-12-09-ai-duo-projects-fit-phone` (automated) · 2. `2026-12-09-ai-duo-one-clear-status` (automated) · 3. `2026-12-09-ai-duo-menu-shows-all` (automated) · 4. `2026-12-09-ai-duo-tidy-story-details` (automated) · 5. `2026-12-09-ai-duo-text-cut-where-it-matters` (automated) · 6. `2026-12-09-ai-duo-windows-alike` (automated) · 7. `2026-12-09-ai-duo-filter-sheet` (automated) · 8. `2026-12-09-ai-duo-computer-layout` (automated) · 9. `2026-12-09-ai-duo-words-and-small-fixes` (automated) · 10. `2026-12-08-ai-duo-new-project-setup` (waits) · 11. `2026-12-08-ai-duo-project-home` (waits)
 - **ChatGPT:** nothing
