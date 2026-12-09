@@ -50,17 +50,23 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Waiting on Calvin (his ✅ under the newest READY)
 
-- S-142 (lead, Automated): branch `feature-in-write-bar`. He wrote "Dit kan cleaner" (7551178030); made calmer, new READY due.
-- S-139 (lead): branch `tidier-cards`, on S-138's branch. READY due after its full run.
-- S-137 `attach-with-message` 70916f3 · S-114 `menu-shows-all` c7e1b2a · S-119 `computer-layout` 2de8e79 (helper 1, fresh READYs).
-- S-133 and S-134: reviews (no code). S-133's finding B1 (an open DECISION dropped after a later plain note) waits for
-  Calvin's word on a fix story.
-- A fix approved after a story's first LIVE (S-106) isn't in the Going live list: check the order by hand (approval
-  times, files touched).
+- **S-154** (lead, High, Automated): branch `going-live-list-fix` 0ae96b6, READY 7554859443. Calvin chose "fix the check
+  first", so it goes live FIRST. From then on the pre-push hook needs `GOING_LIVE=<projects.md>` as well as
+  `APPROVAL_COMMENTS=<dump>`.
+- **S-141** (lead, ✅ 7552451092): its release merge, conflicts solved, full run exit 0, is branch `release-141`
+  15892a5 (main 0e07e9d + S-141). After S-154: merge `release-141` onto the newest main, full run, push. S-119's
+  "page scrolls to the columns on a computer" gave way to S-141 (computer-layout test changed); say so in its LIVE.
+  Then tell helper 2: S-150 rebuilds on it.
+- **S-140's back-button fix** (✅ 7554038671): branch `back-plain-icon` e5f1c47, from the old helper 1 chat.
+- S-144 (lead) `open-decision-stays` 22d103c. Helpers: S-145 → S-151 → S-152 (✅) → S-153 (a chain, that order),
+  S-146, S-149, S-147, S-148. Their READY lines name branch and commit.
 
-## Live without a ✅ (to fix only if Calvin declines)
+## A release, how it went today
 
-- None: S-122 and S-108 are Done on his word, and S-89 has its ✅.
+- Merge conflicts were all "both added a CSS block at the end": keep both. Run a full suite on every merge: it caught two
+  real clashes (S-139 vs S-119's `.where` line; S-141 vs S-119's fitBoard).
+- One full run at a time: two at once make tests fail at random.
+- Every step stops on its exit code; never pipe a check into `tail` without testing its exit (my S-139 slip).
 
 ## Don't forget
 
@@ -71,6 +77,6 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Now
 
-- Live today: S-135 05de7bd, S-106 fix 4455cba, S-138 2c5efd3, S-118 1cf8184, S-117 ae777e3.
-- Worktrees: ai-duo-rel (releases), ai-duo-139, ai-duo-142. Run one full suite at a time: two at once make chain-health
-  fail at random.
+- Live today: S-135, S-106 fix, S-138, S-118, S-117, S-143, S-142, S-137, S-114, S-119, S-140, S-139. No-deploy: S-133,
+  S-134, S-136.
+- Handed over at 15:05 (this chat was past half full). Nothing in progress.
