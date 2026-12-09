@@ -3,14 +3,12 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 00:00)
+## Where things stand (10 December, 00:30)
 
 - **S-179** `2026-12-09-ai-duo-card-shows-last-update` (Kaitlin's): declined (7568627711: decisions off the board cards too),
   fixed and READY again (7569021334), branch `card-shows-last-update` `186dbcd`. Offered: off the list's cards too, if she wants.
-- **S-178** `2026-12-09-ai-duo-feature-definition-of-done` (Kaitlin's, Projects and features): STARTED (7567985251), DECISION
-  (7567985624): A on the feature itself, B a sheet of its own; advice B. Sketches `sketch-*` in its art/inbox folder (made
-  by injecting HTML into the real home page). Waits for Kaitlin; then T2 builds the chosen one on branch
-  `feature-definition-of-done` (from main, nothing pushed yet).
+- **S-178** `2026-12-09-ai-duo-feature-definition-of-done` (Kaitlin chose B, a sheet of its own): READY (7569279877), branch
+  `feature-definition-of-done` `ec54ff7`. New server data settings.atelierDone; route POST /api/atelier/feature-done.
 - **S-164** `2026-12-09-ai-duo-microphone-everywhere`: declined (7566992769, no microphone in search bars), fixed and READY
   again (7567923252), branch `microphone-everywhere` `f1eee26`. Offered to take it out of short name fields too, if Calvin wants.
 - **S-173** `2026-12-09-ai-duo-android-keyboard-write-bar` (Kaitlin's): READY (7566332357), branch `android-keyboard-write-bar`
