@@ -3,8 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 00:30)
+## Where things stand (10 December, 00:55)
 
+- **S-188** `2026-12-09-ai-duo-picture-preview-swipe`: READY (7569895506), branch `picture-preview-swipe` `d228d24`. The preview
+  keeps its touches (preventDefault/stopPropagation on #viewerBox); with Calvin's 7569393323, a swipe on the story's big
+  picture (#stageImg) goes to the next/previous one. Not reproduced in Chromium: asked Calvin to try it on his phone.
 - **S-179** `2026-12-09-ai-duo-card-shows-last-update` (Kaitlin's): declined (7568627711: decisions off the board cards too),
   fixed and READY again (7569021334), branch `card-shows-last-update` `186dbcd`. Offered: off the list's cards too, if she wants.
 - **S-178** `2026-12-09-ai-duo-feature-definition-of-done` (Kaitlin chose B, a sheet of its own): READY (7569279877), branch
