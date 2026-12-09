@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 9 December 2026, 23:40, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 10 December 2026, 00:20, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
@@ -22,8 +22,12 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
-- **S-182**, the bell shows a story gone live (Check it out, × on a computer, swipe on a phone; LIVEs of the last 3
-  days): READY 7569032388; branch `bell-shows-live` (`5755aa0`), from main `6026443`.
+- **S-185**, swipe the board anywhere (cause: `.col ul` overscroll-behavior contain on both axes; now y only): READY
+  7569764137; branch `board-swipe-everywhere` (`cb1c6ad`), from main `b13d4c7`.
+- **S-186** (Automated), no scroll bars: READY 7569505261; branch `hide-scroll-bars` (`c63c43a`), from main `ac9352b`.
+- **S-182**, the bell shows a story gone live, in Calvin's words ("S-12 is live, CHECK IT OUT!", no buttons, swipe left;
+  a computer drags it left or opens it): new READY 7569503948 after his remark 7569167363; branch `bell-shows-live`
+  (`6d41957`). A worktree of it is at /home/user/ai-duo-182 (gone with the container).
 
 - **S-180**, no chain line on the board (the list and the menu keep the chain): READY 7568468679; branch
   `no-chain-line-on-board` (`ca2b2d9`), from main `b8e517f`. Built while S-177 was parked (the lead's yes).
