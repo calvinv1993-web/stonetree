@@ -14,6 +14,7 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
+- **S-169**, the status bar under a story's title, neater (from helper 2's line): READY 7564684911; branch `tidy-status-bar` (`0d7554b`), from main.
 - **S-175** T1, the LIMIT-NEAR notice (word, atelier, agreement; rules in the playbook and role cards, `ce8f489`): READY 7564418912; branch `ai-near-its-limit` (`0b540b6`), from main. T2 is ChatGPT's.
 - **S-174**, the phone board's column in the middle with blurred neighbours, snapping: READY 7563734779; branch `board-columns-centred-peek` (`844a26f`), from main. Headless Chromium can't drive a finger's scroll on the board (also on main): the test scrolls part way and checks the snap.
 - **S-172**, features on a project's home as names and counts, a tap opening one with its details and stories: READY 7562938979; branch `features-names-and-counts` (`a965269`), from main. It changed four older tests (they open the feature first).
