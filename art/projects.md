@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-tidy-previous-next` (now) · `2026-12-09-ai-duo-icons-come-alive` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · 1. `2026-12-09-ai-duo-push-while-app-closed` · 2. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 3. `2026-12-09-ai-duo-cursor-in-right-place` (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-choose-dark-or-light` · 6. `2026-12-09-ai-duo-microphone-everywhere` · 7. `2026-12-09-ai-duo-handover-every-role` · 8. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-handover-every-role` (now) · `2026-12-09-ai-duo-tidy-previous-next` (now) · `2026-12-09-ai-duo-icons-come-alive` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · 1. `2026-12-09-ai-duo-push-while-app-closed` · 2. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 3. `2026-12-09-ai-duo-cursor-in-right-place` (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-choose-dark-or-light` · 6. `2026-12-09-ai-duo-microphone-everywhere` · 7. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
