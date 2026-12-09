@@ -1,27 +1,20 @@
 # State: helper 1
 
-Updated 9 December 2026, 22:15, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 9 December 2026, 22:30, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-**STOPPED, waits for the board.** Calvin (7567092980): S-177 is still a Draft on the board, so nobody may build it.
-The Story Manager handed it out on his yes in its chat, which isn't a yes on the board. Build nothing more and post
-nothing more about it until the Story Manager says the board shows it past Draft. The branch stays as it is.
-
-**When S-177 is past Draft, also:** Calvin's *How it works* (7567397546): the lanes Draft, Ready, In progress, In review
-(his "Review"), Done, Cancelled, Backlog, in his meaning, near the top of the README. A cancelled story going to the archive
-24 hours later already exists (`autoArchiveAt` in `server.js`, *Archived in 5 hours* on its card).
-
-**S-177** README clean-up `2026-12-09-ai-duo-readme-clean-up`. Calvin chose **B** (7566937113: "maintainable … never
-contradictions or doubles"); my answer 7566951839 (taking P1–P5; P6–P8 left to the lead), STARTED T2 7566952178.
-Branch `readme-clean-up` (`f8d5d43`, from main `aa0e982`): README 7.7 KB (For AI agents first), `docs/features.md`
-(every feature once, 11 subjects), `tests/docs-clean.test.cjs`, `tests/words-and-small-fixes.test.cjs` reads the guide.
-**No READY yet, on purpose:** the ten stories on Going live (S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163,
-S-171, S-173) all add README bullets. When they're on main (the lead tells me): rebase onto `origin/main`, move each one's
-new README bullet into its subject in the guide (rewrite the bullet in place), run the docs test and the full suite,
-then READY with the contradictions resolved (C1–C14) and what was left out as outdated (O1–O4).
+**S-177** README clean-up `2026-12-09-ai-duo-readme-clean-up`, past Draft since Calvin's ✅ 7567493652 (scope:
+7567495728). STARTED T2 again 7567506667. Branch `readme-clean-up` (`959b46f`, rebased on main `3bf558f`, S-165 folded
+into the guide): README with *For AI agents* then Calvin's *How it works* (7567397546, "In review" per 7567449508), the
+guide `docs/features.md`, `tests/docs-clean.test.cjs` (also checks the lanes against `LOG_LANES`). Full suite on the
+first commit: 135 files, 8064 checks, exit 0. **Next:** when the lead says Going live is empty: rebase, fold each story's
+new README bullet into its subject in the guide, run the docs test and the full suite, make the before and after
+pictures (`readme-before/after-<390|1280>-<light|dark>.png`, `features-after-…`, from a scratch script rendering the
+markdown with marked + github-markdown-css; push them to `art/inbox/2026-12-09-ai-duo-readme-clean-up/`), then READY
+listing C1–C14 resolved and O1–O4 removed, naming every picture in full.
 
 ## My line after S-161
 
