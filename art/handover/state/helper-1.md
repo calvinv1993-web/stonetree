@@ -14,13 +14,13 @@ bell, "1 of 2" between) and **B · at the end of the story** (the tidy row under
 (the test `tests/tidy-previous-next.test.cjs` checks the row; change it to the chosen place), and post a new READY naming
 his choice. S-161's feature is *Board and list* (not Automated): a DECISION is right there.
 
-## My line after S-161 (from the Story Manager)
+## My line after S-161
 
-1. **S-172** `2026-12-09-ai-duo-features-names-and-counts` (story 7561678068, Kaitlin's ✅ 7561898434, size M).
-S-164 (microphone everywhere) is helper 2's.
+Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170 and S-172 were built by the old chat while this one waited for ai-duo access.)
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
+- **S-172**, features on a project's home as names and counts, a tap opening one with its details and stories: READY 7562938979; branch `features-names-and-counts` (`a965269`), from main. It changed four older tests (they open the feature first).
 - **S-170**, a paperclip instead of the + in the write bar: READY 7562559873; branch `paperclip-in-write-bar` (`7fdac4e`), from main. Built by the old chat while the new one waited for ai-duo access.
 - **S-166** (High), each field once in New story (cause: S-125's request cards were `.req`, the form star's class):
   READY 7561872385; branch `form-field-once` (`94f22de`). A commit message names S-125 (told the lead).
