@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 2. `2026-12-09-ai-duo-cursor-in-right-place` (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-choose-dark-or-light` · 5. `2026-12-09-ai-duo-microphone-everywhere` · 6. `2026-12-09-ai-duo-tidy-previous-next` · 7. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-tidy-previous-next` · 6. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +66,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-158 `2026-12-09-ai-duo-icons-come-alive` · branch `icons-come-alive` · commit `95f3849` · touches README.md, public/atelier.css, public/atelier.js, tests/icons-come-alive.test.cjs
+2. S-160 `2026-12-09-ai-duo-cursor-in-right-place` · commit `7bbac65` · after S-158 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/cursor-in-right-place.test.cjs
