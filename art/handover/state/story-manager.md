@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7567504382** (start the next check after it).
+**Last #15 comment handled: 7567560407** (start the next check after it).
 
 ## On now
 
@@ -16,7 +16,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped), Calvin ✅ 7565647772, routed to the lead.
 - **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257, Calvin ❌ 7566992769 ("not in search bars"), routed to helper 2 to fix; S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` READY 7566332357, Kaitlin ✅ 7567014738, routed to the lead. Free; asked to hand over to a fresh chat now.
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
-- **Queue**: empty after these. Nothing Ready is unassigned.
+- **Queue**: S-178 (Ready, unassigned).
 
 ## Waits for whom
 
@@ -25,8 +25,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
-- **Draft, waiting for a ✅ on the board**: definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done` (story
-  7567455580, Kaitlin's request 7567444906, 🚀 done). I read "closed" as a new Closed state for a feature.
+- **S-178 READY TO HAND OUT** (Kaitlin ✅ 7567560407): definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done`
+  (story 7567455580). Goes to the first helper that says free. I read "closed" as a new Closed state for a feature.
 - **Draft, waiting for a ✅ on the board**: cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382,
   Kaitlin's request 7567497247, 🚀 done).
 - **S-177 README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; Calvin ✅ 7567493652 (after stopping it 7567092980 as a draft), handed back to helper 1, scope 7567495728; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
