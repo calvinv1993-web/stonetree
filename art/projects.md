@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-long-columns-phone` (now) · 1. `2026-12-09-ai-duo-open-decision-stays` (automated) (waits) · 2. `2026-12-09-ai-duo-going-live-list-always-right` (automated) (waits) · 3. `2026-12-09-ai-duo-message-box-small-phone` (automated) (waits) · 4. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 5. `2026-12-09-ai-duo-writer-switch-44` (automated) (waits) · 6. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 7. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) (waits) · 8. `2026-12-09-ai-duo-draft-author-same` (automated) (waits) · 9. `2026-12-09-ai-duo-details-last-bits` (automated) (waits) · 10. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** `2026-12-09-ai-duo-long-columns-phone` (now) · 1. `2026-12-09-ai-duo-open-decision-stays` (automated) (waits) · 2. `2026-12-09-ai-duo-going-live-list-always-right` (automated) (waits) · 3. `2026-12-09-ai-duo-message-box-small-phone` (automated) (waits) · 4. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 5. `2026-12-09-ai-duo-writer-switch-44` (automated) (waits) · 6. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 7. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) (waits) · 8. `2026-12-09-ai-duo-draft-author-same` (automated) (waits) · 9. `2026-12-06-intro-continuous-topdown` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -67,3 +67,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · builds on S-139
 - S-152 `2026-12-09-ai-duo-closed-bar-one-line` · commit `8f411ba` · waits for S-151, S-145 · builds on S-151, S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
+- S-148 `2026-12-09-ai-duo-details-last-bits` · commit `25a4765` · waits for S-152 · after S-152 · touches README.md, public/atelier.css, public/atelier.js, tests/details-last-bits.test.cjs, tests/lane-order.test.cjs, tests/tidy-details.test.cjs
