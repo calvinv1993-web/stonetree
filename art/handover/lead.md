@@ -50,16 +50,8 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Waiting on Calvin (his ✅ under the newest READY)
 
-- **S-154** (lead, High, Automated): branch `going-live-list-fix` 0ae96b6, READY 7554859443. Calvin chose "fix the check
-  first", so it goes live FIRST. From then on the pre-push hook needs `GOING_LIVE=<projects.md>` as well as
-  `APPROVAL_COMMENTS=<dump>`.
-- **S-141** (lead, ✅ 7552451092): its release merge, conflicts solved, full run exit 0, is branch `release-141`
-  15892a5 (main 0e07e9d + S-141). After S-154: merge `release-141` onto the newest main, full run, push. S-119's
-  "page scrolls to the columns on a computer" gave way to S-141 (computer-layout test changed); say so in its LIVE.
-  Then tell helper 2: S-150 rebuilds on it.
-- **S-140's back-button fix** (✅ 7554038671): branch `back-plain-icon` e5f1c47, from the old helper 1 chat.
-- S-144 (lead) `open-decision-stays` 22d103c. Helpers: S-145 → S-151 → S-152 (✅) → S-153 (a chain, that order),
-  S-146, S-149, S-147, S-148. Their READY lines name branch and commit.
+- Nothing of the lead's. S-146, S-147, S-149, S-150, S-153 (helpers) still wait; their READY lines name branch and commit.
+- Pushing to main now needs both `APPROVAL_COMMENTS=<dump>` and `GOING_LIVE=<projects.md>` (S-154 is live).
 
 ## A release, how it went today
 
@@ -77,6 +69,8 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Now
 
-- Live today: S-135, S-106 fix, S-138, S-118, S-117, S-143, S-142, S-137, S-114, S-119, S-140, S-139. No-deploy: S-133,
-  S-134, S-136.
-- Handed over at 15:05 (this chat was past half full). Nothing in progress.
+- Live 2026-12-09 (this lead, main ae9d673): S-141, S-140 fix, S-148, S-145, S-151, S-152, S-144, S-154. Earlier today: S-135,
+  S-106 fix, S-138, S-118, S-117, S-143, S-142, S-137, S-114, S-119, S-140, S-139.
+- The Going live list had a loop (S-145 → S-148 → S-152 → S-151 → S-145): its "after" (approval order on shared files) went
+  against builds-on. I went by builds-on, then approval time. Told the Story Manager it's worth a story.
+- Nothing in progress.
