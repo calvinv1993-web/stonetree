@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-feature-in-write-bar` (now) · `2026-12-09-ai-duo-tidier-cards` (now) · `2026-12-09-ai-duo-board-scrolls-in-columns` (now) · `2026-12-09-ai-duo-top-bar-plain-icons` (now) · `2026-12-09-ai-duo-attach-with-message` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-move-any-story-in-queue` (automated) · 4. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** `2026-12-09-ai-duo-move-any-story-in-queue` (now) · `2026-12-09-ai-duo-feature-in-write-bar` (now) · `2026-12-09-ai-duo-tidier-cards` (now) · `2026-12-09-ai-duo-board-scrolls-in-columns` (now) · `2026-12-09-ai-duo-top-bar-plain-icons` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-menu-shows-all` (automated) (waits) · 4. `2026-12-09-ai-duo-computer-layout` (automated) (waits) · 5. `2026-12-06-intro-continuous-topdown` (waits) · 6. `2026-12-09-ai-duo-attach-with-message` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,5 +64,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-136 `2026-12-09-ai-duo-fresh-chats-handover`
-2. S-118 `2026-12-09-ai-duo-filter-sheet` · branch `filter-sheet` · commit `101ed29`
-3. S-117 `2026-12-09-ai-duo-windows-alike` · branch `windows-alike` · commit `e626bf0`
+2. S-117 `2026-12-09-ai-duo-windows-alike` · branch `windows-alike` · commit `e626bf0`
