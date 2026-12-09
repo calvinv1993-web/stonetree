@@ -1,6 +1,6 @@
 # Handover: helper 1
 
-Updated 9 December 2026 by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`), after the S-161 READY. Took over from `session_01Lw2VawDCBEuyLjQsXqQoji` (comment 7553796048).
+Updated 9 December 2026 by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`), after the S-165 READY. Took over from `session_01Lw2VawDCBEuyLjQsXqQoji` (comment 7553796048).
 
 ## Role
 
@@ -40,7 +40,7 @@ on `calvinv1993-web/stonetree`, pull request #15. Pictures go to `art/chatgpt`, 
 
 ## What I'm on
 
-Nothing: free after S-161, told the Story Manager; waiting for the next hand-out.
+Nothing: free after S-165, told the Story Manager; waiting for the next hand-out.
 
 ## Waiting for Calvin's ✅ (READY posted)
 
@@ -56,6 +56,8 @@ Nothing: free after S-161, told the Story Manager; waiting for the next hand-out
 - **S-159**, a board column only as tall as its cards: READY 7560644895; branch `short-columns-stay-short` (`9d30803`), from main.
 - **S-160**, the typing cursor in its place: READY 7561379500; branch `cursor-in-right-place` (`7bbac65`), builds on S-157 (main merged in). Goes live after S-157.
 - **S-161**, Previous and Next tidy: READY 7561629298; branch `tidy-previous-next` (`44b8963`), from main.
+- **S-166** (High), each field once in New story (cause: S-125's request cards used `.req`, the form star's class): READY 7561872385; branch `form-field-once` (`94f22de`), from main.
+- **S-165**, the jump-to-newest button centred: READY 7562079196; branch `scroll-down-button-centred` (`322f820`), from main.
 - On main since: S-145, S-147, S-148, S-151, S-152, S-157.
 - **S-140** (the old chat's follow-up, Calvin asked it directly): back button a plain icon, READY 7553976661; branch `back-plain-icon` (`e5f1c47`). It merges cleanly onto the S-145 chain.
 - **S-133**, review of the board, the list and a story: comment 7549588075; folder `2026-12-09-ai-duo-review-board-stories`. Its B1 (an unanswered DECISION is dropped after a later plain note from Claude) is a live bug; the lead knows.
