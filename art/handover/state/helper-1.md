@@ -1,14 +1,18 @@
 # State: helper 1
 
-Updated 9 December 2026, 20:55, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 9 December 2026, 21:30, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: free, first in line for the next Ready story (suite on main `183e092`: 132 files, 7875 checks, exit 0).
-**S-161** was reworked after Kaitlin's ❌ 7562827649 (no buttons; swipe with a peek of the next title, an
-end note at the lane's ends; ← → on a computer): new READY 7563447341; branch `tidy-previous-next` (`0897ffd`).
+**README clean-up** `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's yes and extra wish 7566002304; no
+S-number in projects.md yet). STARTED 7566011084. **T1 DECISION 7566067648**: C1–C14 contradictions, D1–D13 repeats,
+O1–O4 outdated, a 15-part layout, the *For AI agents* part, proposals P1–P8; options **A · one README by subject**
+(advice) or **B · a short README and docs/features.md**. **Next:** when Calvin chooses, do T2 from the newest
+`origin/main`, but only once Going live is (nearly) empty (twelve stories touching README.md); check the list again
+against that version, and do only the proposals he says yes to (P6–P8 change the agreement, playbook and handover
+prompt: those go through the lead).
 
 ## My line after S-161
 
