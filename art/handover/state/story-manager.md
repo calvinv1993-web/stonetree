@@ -1,46 +1,46 @@
 # State: AI-duo Story Manager
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
-`../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 18:40 UTC.
+`../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:40 UTC.
+**Last #15 comment routed: 7565003207** (start the next check after it).
 
 ## On now
 
 - Routing #15 and handing out. No story of my own is being written.
 
-## The Queue (Ready, in order) and who has what
+## Who has what
 
-- **Lead**: S-162 `2026-12-09-ai-duo-handover-every-role` (STARTED 7561444059), then release S-155 `2026-12-09-ai-duo-order-never-loops`
-  (READY 7560926495, ✅ 7561039769).
-- **Helper 1**: S-166 `2026-12-09-wat-is-hier-nou-voor-iets` (High, story 7560806683), then S-165 `2026-12-09-ai-duo-scroll-down-button-centred` (7560778154).
-- **Helper 2**: S-167 `2026-12-09-ai-duo-push-while-app-closed` (High, story 7561003698, Kaitlin ✅ 7561045676), then S-164
-  `2026-12-09-ai-duo-microphone-everywhere` (7560744144, ✅ 7560813235, builds on S-157 which is live), then S-163
-  `2026-12-09-ai-duo-choose-dark-or-light` (7560621192).
+- **Lead**: builds S-176 `2026-12-09-ai-duo-one-approvers-list` (Automated, High, story 7564968620): one approvers list for the
+  atelier, release-order.js and the approval check. Has merged and tested S-166, S-165, S-167, S-170, S-172, S-161, S-174 (plus
+  S-175 T1, S-169 approved since), all waiting only on going-live approval (see below).
+- **Helper 1** (old chat session_01Lw2VavPC9gP7rMeXfJjuTu; new chat session_01Lw2VauwLQ8TPgbPDCiN6QV is blocked until Calvin
+  himself asks it in its chat to add ai-duo): S-171 `2026-12-09-ai-duo-profile-photo` (STARTED 7565003207).
+- **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` (STARTED 7564446229), then S-173
+  `2026-12-09-ai-duo-android-keyboard-write-bar` (story 7563083257, Kaitlin ✅ 7563123061; same write bar as S-164, so the same chat).
+  The lead asked helper 2 to hand over to a fresh chat; only between stories.
+- **Queue**: empty after these. Nothing Ready is unassigned.
 
 ## Waits for whom
 
-- **READY, waiting for Calvin's ✅**: S-143, S-160 (7561379500), S-161 (7561629298), S-158 (7561656431). A ✅ goes to the lead at once.
-- **Drafts, waiting for a ✅ (Calvin or Kaitlin)**, all written 9 Dec 18:17–18:32:
-  - status bar in a story, tidier: 7561279202 (Calvin's request 7560217839; I read "status bar" as the lane strip `dLanes`
-    and said so to Calvin in chat; he may remark)
-  - paperclip instead of + in the write bar: 7561288938 (Kaitlin)
-  - profile photo, two initials: 7561396254 (Kaitlin)
-  - features on the home page, names and counts: 7561678068 (Kaitlin)
-  - When one gets its ✅, hand it to the first free helper in queue order.
-- **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"),
-  S-7 intro. When S-168 comes back: ask Calvin which language (EN, NL or both).
-- **Questions to Calvin, in chat, not yet answered**:
-  - a fix story for the old-READY rule (S-154 put S-45, S-78, S-77 back on Going live; the lead cleared them by hand);
-  - stories for the five more icons helper 2 named in S-158's READY (Queue tab, chain warning, Send, Copy, Going live
-    rocket), one each?
+- **Going live blocked**: the approval check counts only Calvin's ✅ (the order check counts Kaitlin's too). Until S-176 is live,
+  a story only Kaitlin approved needs Calvin's ✅ under its READY as well: S-166 (7561872385), S-167 (7562393138), S-170
+  (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
+- **READY, waiting for any ✅**: S-163 (7564988769). Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
+- **S-175 T2** is ChatGPT's.
+- **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
+  Calvin the language when it comes back), S-7 intro.
+- **Questions to Calvin, not yet answered**: a fix story for the old-READY rule (S-154 put S-45, S-78, S-77 back on Going
+  live; the lead cleared them by hand); stories for the five more icons helper 2 named in S-158's READY (Queue tab, chain
+  warning, Send, Copy, Going live rocket), one each?
 
 ## Don't forget
 
-- Calvin wants every word of a request read exactly, and his own words used for places (footer, navbar = footer, top bar).
-  When a request is unclear, don't hold it: write it with your best reading and say the assumption in your message to him.
-  A request that waits shows "The Story Manager is writing this" in the atelier, which he reads as work being done.
-- Only the Story Manager writes stories. Automated only when the request names it or Calvin says so.
-- The idea line must be exactly `_Written by Claude from <Name>'s idea: "<verbatim>"_` (not "choice" or "yes").
-- `**Project:** AI-duo`, bare. Run `node tools/check-comment.js <file> --chat "Story Manager"` in ai-duo before posting.
-- React 🚀 on each request comment after its story is posted.
-- Helpers never wait: a chat whose story waits on Calvin is free for the next one.
+- Calvin wants every word of a request read exactly, his own words used for places (footer, navbar = footer, top bar). When
+  unclear, don't hold it: write it with your best reading and say the assumption. A waiting request shows "The Story Manager
+  is writing this" in the atelier.
+- Only the Story Manager writes stories. Automated only when the request names it (Feature: Automated) or Calvin says so.
+- Idea line exactly `_Written by Claude from <Name>'s idea: "<verbatim>"_`. `**Project:** AI-duo`, bare. Run
+  `node tools/check-comment.js <file> --chat "Story Manager"` in ai-duo before posting. React 🚀 on each request.
+- A chat must never wait on Calvin: if a chat says it waits (handover, permission), tell it to build its next story meanwhile.
+- New chats can't add_repo on a chat-to-chat prompt; Calvin has to type the request himself in that chat.
 - Talk to Calvin in Dutch; on GitHub in English, with the Claude Code footer.
