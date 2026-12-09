@@ -69,8 +69,11 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Now
 
-- Live 2026-12-09 (this lead, main ae9d673): S-141, S-140 fix, S-148, S-145, S-151, S-152, S-144, S-154. Earlier today: S-135,
-  S-106 fix, S-138, S-118, S-117, S-143, S-142, S-137, S-114, S-119, S-140, S-139.
-- The Going live list had a loop (S-145 → S-148 → S-152 → S-151 → S-145): its "after" (approval order on shared files) went
-  against builds-on. I went by builds-on, then approval time. Told the Story Manager it's worth a story.
-- Nothing in progress.
+- Live 2026-12-09 by this lead (main 3441578): S-141, S-140 fix, S-148, S-145, S-151, S-152, S-144, S-154, S-147, S-146,
+  S-150, S-149, S-153, S-156, S-157. Earlier today: S-135, S-106 fix, S-138, S-118, S-117, S-143, S-142, S-137, S-114, S-119,
+  S-140, S-139.
+- The Story Manager holds the #15 subscription and sends each ✅ here; the lead does not subscribe.
+- S-154's "READY newer than LIVE" rule put S-45, S-78, S-77 (live since 7–8 Dec) back on Going live; cleared with a LIVE
+  note each. Suggested a fix story to the Story Manager.
+- After a LIVE, the list is only rewritten on the next ✅/❌ or within 10 min: wait for it before checking the next story.
+- Nothing in progress. Going live list empty.
