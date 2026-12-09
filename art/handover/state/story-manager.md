@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569279877** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569393323** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -19,7 +19,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
 - **Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): Ready at once.
-- **Picture preview swipe** `2026-12-09-ai-duo-picture-preview-swipe` (Automated, a regression; Calvin 7569242930, story 7569249207, 🚀): handed to helper 2 (23:27).
+- **S-188 Picture preview swipe** `2026-12-09-ai-duo-picture-preview-swipe` (plus Calvin 7569393323: in the gallery too) (Automated, a regression; Calvin 7569242930, story 7569249207, 🚀): handed to helper 2 (23:27).
 - **Queue** (Automated first; the small regression ahead of the chat): project chat, S-183, S-184 (Ready, unassigned).
 
 ## Waits for whom
