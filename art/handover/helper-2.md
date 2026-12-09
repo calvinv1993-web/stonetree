@@ -21,7 +21,7 @@ this page, and nothing else, before its first step. At most one page.
 | AI-duo lead | `session_01Lw2VaxL9ehafZT9XbWtKcB` (READY lines go here: "READY S-nn <folder> on branch <b>, commit <sha>") |
 | AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` (hand-outs come from here; tell it "Helper 2: free." after each READY) |
 | Helper 1 | `session_01Lw2VawDCBEuyLjQsXqQoji` |
-| Helper 2 (before this note) | `session_01Lw2VatKCVcFTrh6pQA9Crj` |
+| Helper 2 (now) | `session_01Lw2VavD2UhTaZ6aomZdqy1` (took over from `session_01Lw2VatKCVcFTrh6pQA9Crj`) |
 
 ## Setting up a fresh helper 2 (cloud session)
 
@@ -29,25 +29,24 @@ this page, and nothing else, before its first step. At most one page.
 2. `add_repo calvinv1993-web/stonetree` with push access, and a clone of its `art/chatgpt` branch for pictures
    (`git pull -q --rebase origin art/chatgpt`, then `git -c push.negotiate=true push -q origin HEAD:art/chatgpt`).
 3. Pictures: before/after pairs at 320/390/430/1280 px, light and dark, in `art/inbox/<folder>/` on `art/chatgpt`.
-4. Tests: `npm run -s test:ui` (after S-135 goes live: side by side, about 4 minutes, and fine while another chat runs
-   it; before that: the old chain, about 13 minutes, alone). A new test takes
+4. Tests: `npm run -s test:ui` (side by side, about 6 minutes, fine while another chat runs it). A new test takes
    `const PORT = Number(process.env.TEST_PORT) || <port>`.
 
-## Where things stand (9 December, 12:00)
+## Where things stand (9 December, 14:15)
 
-- **S-135** `2026-12-09-ai-duo-faster-test-suite`: READY (7550217046), branch `faster-test-suite`, commit `05de7bd`. Asked the
-  lead to agree the release-step wording (`art/inbox/2026-12-09-ai-duo-faster-test-suite/playbook-and-release.md`); waits
-  for Calvin's ✅. Follow up on the lead's answer.
+- **S-117** `2026-12-09-ai-duo-windows-alike`: fresh READY (7551096964) after Calvin's remark 7543663966, branch
+  `windows-alike`, commit `e626bf0` (main 05de7bd merged, suite exit 0). Waits for Calvin's ✅.
+- **S-118** `2026-12-09-ai-duo-filter-sheet`: fresh READY (7551097281) after Calvin's remark 7543709138, branch
+  `filter-sheet`, commit `101ed29` (main 05de7bd merged, suite exit 0). Waits for Calvin's ✅.
+- **S-135** is live (main 05de7bd); the lead takes its playbook wording.
 - **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live. Untested on
   a real phone: if Calvin reports a jump on his iPhone, that's helper 2's to fix.
-- **S-134** review: handed to helper 1 with the measurements (`art/inbox/2026-12-09-ai-duo-review-footer-menu-phone/`).
-- Done today: S-117 (window titles), S-118, S-120, S-123, S-124, S-126 (status log, its own tab), S-128 test fixes on the
-  release branch.
-- Open branches of mine: `faster-test-suite`, `keyboard-over-page` (until live). Nothing else waits on me.
+- **S-140** went to helper 1 (the Story Manager's move). Calvin said yes, in this chat, to taking hand-outs from the Story Manager.
+- Open branches of mine: `windows-alike`, `filter-sheet`, `keyboard-over-page` (until live).
 
 ## Don't forget
 
 - Merge the latest `origin/main` into the branch and run the full suite before every READY; resolve `package.json` by
-  keeping both sides' tests (after S-135: keep `node tools/run-tests.cjs`).
+  keeping main's `node tools/run-tests.cjs` line; an older test file then gets `Number(process.env.TEST_PORT) || <port>`.
 - On a story that waits for Calvin, tell the Story Manager "free" at once and take the next one.
 - Never touch another chat's branch; a change of order from the Story Manager comes first (pause with STOPPED, not a note).
