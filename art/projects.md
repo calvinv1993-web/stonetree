@@ -39,6 +39,8 @@ Make it work
 
 Stories: 98
 
+High priority (open): S-86
+
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100
@@ -56,5 +58,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-08-ai-duo-chatgpt-only-when-needed` (automated) · 2. `2026-12-08-ai-duo-project-home` (waits) · 3. `2026-12-09-ai-duo-reactions-on-comments` (waits)
+- **Claude:** `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-08-ai-duo-chatgpt-only-when-needed` (automated) · 2. `2026-12-08-ai-duo-project-home` (waits) · 3. `2026-12-09-ai-duo-reactions-on-comments` (waits) · 4. `2026-12-09-ai-duo-choice-needs-options`
 - **ChatGPT:** nothing
