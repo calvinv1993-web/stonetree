@@ -1,0 +1,1922 @@
+[
+ {
+  "screen": "login",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login-keyboard",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-list",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-scrolled",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "top-story",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "footer-typing",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     445,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-typing",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     445,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-typing",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     649,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-typing",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     649,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-typing",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     737,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-typing",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     737,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-typing",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "footer-typing",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "footer-long",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     322,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-long",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     322,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-long",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     569,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-long",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     569,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-long",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     679,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-long",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     679,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-long",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "footer-long",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     22,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     22,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     269,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     269,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     379,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#fWriter “Claude” is 44×20 px (under 44 to tap)",
+    "box": [
+     20,
+     379,
+     44,
+     20
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "footer-keyboard",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "tab-hold",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "other-messages",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "menu",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openPull “Conversation on GitHub” and #logout “Log out” overlap (286×7 px)",
+    "box": [
+     19,
+     573,
+     286,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#openProjects “Projects” and #logout “Log out” overlap (286×37 px)",
+    "box": [
+     19,
+     580,
+     286,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openPull “Conversation on GitHub” and #logout “Log out” overlap (286×7 px)",
+    "box": [
+     19,
+     573,
+     286,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#openProjects “Projects” and #logout “Log out” overlap (286×37 px)",
+    "box": [
+     19,
+     580,
+     286,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openKeys “Your keys” and #logout “Log out” overlap (286×4 px)",
+    "box": [
+     89,
+     818,
+     286,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openKeys “Your keys” and #logout “Log out” overlap (286×4 px)",
+    "box": [
+     89,
+     818,
+     286,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×44 px)",
+    "box": [
+     129,
+     865,
+     286,
+     44
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×44 px)",
+    "box": [
+     129,
+     865,
+     286,
+     44
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 1280,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openKeys “Your keys” and #logout “Log out” overlap (286×23 px)",
+    "box": [
+     979,
+     741,
+     286,
+     23
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×14 px)",
+    "box": [
+     979,
+     764,
+     286,
+     14
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 1280,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openKeys “Your keys” and #logout “Log out” overlap (286×23 px)",
+    "box": [
+     979,
+     741,
+     286,
+     23
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×14 px)",
+    "box": [
+     979,
+     764,
+     286,
+     14
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #openSetup “Set-up” overlap (286×26 px)",
+    "box": [
+     19,
+     97,
+     286,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #openSetup “Set-up” overlap (286×26 px)",
+    "box": [
+     19,
+     97,
+     286,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #openLimits “Chain3” overlap (286×33 px)",
+    "box": [
+     89,
+     90,
+     286,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #openLimits “Chain3” overlap (286×33 px)",
+    "box": [
+     89,
+     90,
+     286,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #branchLink “The story folder” overlap (286×24 px)",
+    "box": [
+     129,
+     99,
+     286,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #branchLink “The story folder” overlap (286×24 px)",
+    "box": [
+     129,
+     99,
+     286,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 1280,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #branchLink “The story folder” overlap (286×36 px)",
+    "box": [
+     979,
+     71,
+     286,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu-end",
+  "w": 1280,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openSpaces “S SORTIASwitch workspace” and #branchLink “The story folder” overlap (286×36 px)",
+    "box": [
+     979,
+     71,
+     286,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "invite",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "invite",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "invite",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×10 px)",
+    "box": [
+     59,
+     759,
+     13,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×10 px)",
+    "box": [
+     59,
+     759,
+     13,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×10 px)",
+    "box": [
+     59,
+     803,
+     13,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×10 px)",
+    "box": [
+     59,
+     803,
+     13,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 1280,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×10 px)",
+    "box": [
+     420,
+     710,
+     13,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 1280,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×10 px)",
+    "box": [
+     420,
+     710,
+     13,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "chain",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "going-live",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ }
+]
