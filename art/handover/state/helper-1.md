@@ -1,18 +1,19 @@
 # State: helper 1
 
-Updated 9 December 2026, 21:30, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 9 December 2026, 22:10, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-**README clean-up** `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's yes and extra wish 7566002304; no
-S-number in projects.md yet). STARTED 7566011084. **T1 DECISION 7566067648**: C1–C14 contradictions, D1–D13 repeats,
-O1–O4 outdated, a 15-part layout, the *For AI agents* part, proposals P1–P8; options **A · one README by subject**
-(advice) or **B · a short README and docs/features.md**. **Next:** when Calvin chooses, do T2 from the newest
-`origin/main`, but only once Going live is (nearly) empty (twelve stories touching README.md); check the list again
-against that version, and do only the proposals he says yes to (P6–P8 change the agreement, playbook and handover
-prompt: those go through the lead).
+**S-177** README clean-up `2026-12-09-ai-duo-readme-clean-up`. Calvin chose **B** (7566937113: "maintainable … never
+contradictions or doubles"); my answer 7566951839 (taking P1–P5; P6–P8 left to the lead), STARTED T2 7566952178.
+Branch `readme-clean-up` (`f8d5d43`, from main `aa0e982`): README 7.7 KB (For AI agents first), `docs/features.md`
+(every feature once, 11 subjects), `tests/docs-clean.test.cjs`, `tests/words-and-small-fixes.test.cjs` reads the guide.
+**No READY yet, on purpose:** the ten stories on Going live (S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163,
+S-171, S-173) all add README bullets. When they're on main (the lead tells me): rebase onto `origin/main`, move each one's
+new README bullet into its subject in the guide (rewrite the bullet in place), run the docs test and the full suite,
+then READY with the contradictions resolved (C1–C14) and what was left out as outdated (O1–O4).
 
 ## My line after S-161
 
