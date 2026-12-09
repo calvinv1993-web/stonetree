@@ -14,6 +14,7 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
+- **S-174**, the phone board's column in the middle with blurred neighbours, snapping: READY 7563734779; branch `board-columns-centred-peek` (`844a26f`), from main. Headless Chromium can't drive a finger's scroll on the board (also on main): the test scrolls part way and checks the snap.
 - **S-172**, features on a project's home as names and counts, a tap opening one with its details and stories: READY 7562938979; branch `features-names-and-counts` (`a965269`), from main. It changed four older tests (they open the feature first).
 - **S-170**, a paperclip instead of the + in the write bar: READY 7562559873; branch `paperclip-in-write-bar` (`7fdac4e`), from main. Built by the old chat while the new one waited for ai-duo access.
 - **S-166** (High), each field once in New story (cause: S-125's request cards were `.req`, the form star's class):
