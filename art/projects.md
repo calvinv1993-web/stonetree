@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-handover-every-role` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-microphone-everywhere` · 3. `2026-12-09-ai-duo-feature-definition-of-done` · 4. `2026-12-09-ai-duo-card-shows-last-update` · 5. `2026-12-09-ai-duo-no-chain-line-on-board` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-handover-every-role` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-card-shows-last-update` · 3. `2026-12-09-ai-duo-no-chain-line-on-board` · 4. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -71,3 +71,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 6. S-163 `2026-12-09-ai-duo-choose-dark-or-light` · commit `b412ee9` · after S-161, S-169, S-172, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/choose-dark-or-light.test.cjs
 7. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-161, S-163, S-169, S-172, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
 8. S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` · branch `android-keyboard-write-bar` · commit `18511e1` · after S-161, S-163, S-169, S-171, S-172, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.js, tests/android-keyboard-write-bar.test.cjs
+9. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · after S-161, S-163, S-169, S-171, S-172, S-173, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
