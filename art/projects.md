@@ -37,14 +37,14 @@ Stories: 4
 
 Make it work
 
-Stories: 164
+Stories: 165
 
 High priority (open): S-166, S-167
 
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162
-- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89
+- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-172
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140, S-158, S-163, S-167, S-168, S-170
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124, S-137, S-160, S-164
@@ -58,5 +58,11 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-wat-is-hier-nou-voor-iets` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-push-while-app-closed` · 2. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 3. `2026-12-09-ai-duo-cursor-in-right-place` (waits) · 4. `2026-12-09-ai-duo-tidy-previous-next` (waits) · 5. `2026-12-09-ai-duo-icons-come-alive` (waits) · 6. `2026-12-06-intro-continuous-topdown` · 7. `2026-12-09-ai-duo-choose-dark-or-light` · 8. `2026-12-09-ai-duo-microphone-everywhere` · 9. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 2. `2026-12-09-ai-duo-cursor-in-right-place` (waits) · 3. `2026-12-09-ai-duo-tidy-previous-next` (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-choose-dark-or-light` · 6. `2026-12-09-ai-duo-microphone-everywhere` · 7. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
+
+## Going live
+
+Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
+
+1. S-158 `2026-12-09-ai-duo-icons-come-alive` · branch `icons-come-alive` · commit `95f3849` · touches README.md, public/atelier.css, public/atelier.js, tests/icons-come-alive.test.cjs
