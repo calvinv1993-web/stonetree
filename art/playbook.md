@@ -54,7 +54,8 @@ until those READYs are fixed (S-155).
    list's own files and says so.)
 2. Merge it on top of the one before (`origin/main` as it is after the previous LIVE), then
    `node tools/approval-check.js --range origin/main..HEAD`: **every story in the push needs ✅ under its newest READY**
-   (also one riding along inside the branch). Exit 1 means nothing goes to main; it names the story. A yes in chat or
+   (also one riding along inside the branch). Who may approve: the one list the atelier keeps, `art/people.md` (S-176); a ✅ from anyone
+   on it for the project is enough (Calvin, Kaitlin), from anyone else it counts nowhere. Exit 1 means nothing goes to main; it names the story. A yes in chat or
    "set it live now" doesn't count: ask for the ✅ under the READY (S-129). The pre-push hook runs it too (once per clone:
    `git config core.hooksPath tools/hooks`), and the GitHub Action on every push to main, so Railway (with *Wait for CI*
    on) never deploys a commit that fails it.

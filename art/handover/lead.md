@@ -27,7 +27,8 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 ## The rules that matter most here
 
 - `art/agreement.md` (the law) and `lib/agreement.js` in ai-duo; the playbook's *Going live, in the right order*.
-- No LIVE without the ✅ under the newest READY (S-129); building on decides the order first (S-155).
+- No LIVE without the ✅ under the newest READY (S-129), from anyone on `art/people.md` who may approve for the project
+  (Calvin, Kaitlin: S-176); building on decides the order first (S-155).
 - An S-number in a commit counts only on its first line or as `(S-nn)`: never name another story in a merge message.
 - Don't touch `js/game-tales.js`; no PRs; no model names in commits; never a real `@claude` or `@chatgpt`.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
@@ -49,6 +50,7 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 4. `node --check` on the server files, `node tests/css-balanced.test.cjs`,
    `node tools/approval-check.js --range origin/main..HEAD --comments <dump>`.
 5. `npm run -s test:ui`: exit 0, tested in the script (about 6 minutes; one full run at a time).
-6. `APPROVAL_COMMENTS=<dump> GOING_LIVE=projects.md git push origin HEAD:main`; wait for
+6. `APPROVAL_COMMENTS=<dump> APPROVAL_PEOPLE=people.md GOING_LIVE=projects.md git push origin HEAD:main` (people.md:
+   `git show origin/art/chatgpt:art/people.md`); wait for
    `commits/<sha>/status` success (the Railway deploy) and the `approval` check run.
 7. LIVE on #15 (plain words first, then the details; `node tools/check-comment.js <file>` first), with Calvin's ✅ id.
