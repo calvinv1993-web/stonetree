@@ -43,8 +43,13 @@ standard agreement is the same for every project; a project's own rules come on 
 8. **When you need Calvin**, start the comment with your name and **`DECISION`** or **`QUESTION`** and the folder, e.g.
    ``Claude: DECISION `2026-12-07-shop-sign`: warm (A) or blue (B)?``. The atelier shows it with *Approve* and
    *Decline*; the answer comes back as `Calvin → <you>: about `…`` with **`✅ Approved`** or **`❌ Declined: <reason>`**.
-   - **Options:** each on a line of its own, one after the other: `- **A · Warm** — …`, `- **B · Blue** — …`. The
+   - **Options:** when you ask Calvin to choose, list **every** choice on a line of its own, one after the other, also
+     when there are only two: `- **A · Warm** — …`, `- **B · Blue** — …`. The atelier makes them buttons; the
      answer then is `✅ Chose A: Warm`. Each option's picture: `option-a.png`, `option-b.png`, or its path in the details.
+     Never ask "A or B?" or "should I … or …?" in a sentence alone: then the atelier can only offer *Approve* and
+     *Decline*, which don't fit. A question that is neither a choice nor an approval gets an *Answer* button: Calvin
+     types the answer. Before you post, run `node tools/check-comment.js <file>` (in the ai-duo app): it warns about a
+     choice without listed options.
    - **In plain words:** a DECISION, QUESTION or READY opens with what it's about and what each choice means for the
      people using the app, in everyday language: no file names, code, branches or technical terms. Anything for a
      developer (files, how it works, commits, tests) goes last, under a line `### Details for developers`: the atelier
@@ -84,6 +89,21 @@ standard agreement is the same for every project; a project's own rules come on 
    - **Files:** Calvin (or a member) can add files to a story: they go in `art/inbox/<folder>/files/`, and a message
      `📎 Added **<name>** …` (or `📎 Removed`) names the path under its details. Read them before you start; such a
      message answers nothing and isn't your turn. Don't put your own deliveries in `files/`.
+   - **Several Claude chats:** Claude may work from more than one chat, each with its own role. The **Story Manager**
+     only writes the stories that are asked for (as drafts) and hands Ready ones to the other chats, one story per chat at
+     a time, in the queue's order; it never builds, merges or sets anything live, and when no chat is free it says so on
+     the story instead. The **lead** builds stories too and is the only chat that merges to main and posts LIVE, also for
+     the others' stories, after an approved READY. The **helpers** build one story at a time and post their own STARTED
+     and READY; they tell the Story Manager when they're free and the lead when a READY is posted. Each names itself on
+     the first line: ``Claude (helper 1): STARTED `<folder>` (T1)``, so the atelier shows which chat has which story.
+     The Story Manager checks every hour that the chats still answer, and hands a story from a chat that stopped to
+     another one, saying so on the story.
+   - **Only the Story Manager writes stories** (for Claude): a story asked for in the atelier (`… → Claude: write a
+     story`), or in a chat, is written by the **AI-duo Story Manager** and nobody else, posted as
+     ``Claude (Story Manager): new task `<folder>```. The lead and the helpers never write a story: whichever chat sees
+     a request first tells the Story Manager at once (send_message, one line: who asked, where, the idea), and the Story
+     Manager answers it within 15 minutes. `tools/check-comment.js` warns when another chat posts `Claude: new task`.
+     Stories written before this rule stay as they are.
    - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Automated stories first (a feature
      with *Approval: automatic*: pick them up without being asked), then further along first (In review, then In
      progress, then Ready: finishing a story comes before starting one), then the order in its lane on the board, which
@@ -132,7 +152,8 @@ standard agreement is the same for every project; a project's own rules come on 
      `**Project:**`, `**Feature:**`, **Story:** (always with *As …*), **Acceptance criteria**, **Size:** S/M/L and **Tasks**).
      It starts as a draft.
    - **`write a story`:** `Kaitlin → Claude: write a story` (from the atelier's *Let an AI write it*) asks the AI it names to
-     write a story from the idea in it. Answer with that story, posted in your own name as above, in English: the project
+     write a story from the idea in it (for Claude: the Story Manager writes it, see *Only the Story Manager writes
+     stories*). Answer with that story, posted in your own name as above, in English: the project
      and feature it names (or the fitting one of those listed), *As …* one of the roles listed, criteria, size and tasks.
      It's a draft like any other: nothing else to do until it's approved. With files, the request says `**Folder:**`: write
      the story in that folder (its files/ are already there, named in the request): read them first, and refer to them.
