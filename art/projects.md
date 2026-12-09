@@ -56,8 +56,8 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-microphone-everywhere` (now) · `2026-12-09-ai-duo-tidy-status-bar` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-board-columns-centred-peek` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-profile-photo` · 5. `2026-12-09-ai-duo-android-keyboard-write-bar` · 6. `2026-12-09-ai-duo-guide-for-beginners`
-- **ChatGPT:** `2026-12-09-ai-duo-ai-near-its-limit` (now)
+- **Claude:** `2026-12-09-ai-duo-choose-dark-or-light` (now) · `2026-12-09-ai-duo-microphone-everywhere` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-board-columns-centred-peek` (automated) (waits) · 2. `2026-12-09-ai-duo-tidy-status-bar` (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-profile-photo` · 5. `2026-12-09-ai-duo-android-keyboard-write-bar` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **ChatGPT:** nothing
 
 ## Going live
 
@@ -69,3 +69,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 4. S-170 `2026-12-09-ai-duo-paperclip-in-write-bar` · commit `7fdac4e` · after S-165, S-166, S-167 · touches README.md, public/atelier.html, tests/paperclip-in-write-bar.test.cjs
 5. S-172 `2026-12-09-ai-duo-features-names-and-counts` · commit `a965269` · after S-165, S-166, S-167, S-170 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/feature-auto-approval.test.cjs, tests/feature-new-auto.test.cjs, tests/features-names-and-counts.test.cjs, tests/project-home.test.cjs, tests/projects-fit-phone.test.cjs
 6. S-161 `2026-12-09-ai-duo-tidy-previous-next` · commit `0897ffd` · after S-165, S-166, S-167, S-170, S-172 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/next-in-lane.test.cjs, tests/tap-targets.test.cjs, tests/tidy-previous-next.test.cjs
+7. S-175 `2026-12-09-ai-duo-ai-near-its-limit` · commit `0b540b6` · after S-161, S-165, S-166, S-167, S-170, S-172 · touches README.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, tests/ai-near-its-limit.test.cjs, tests/command-words.test.cjs
