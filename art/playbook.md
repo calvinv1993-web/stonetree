@@ -20,19 +20,35 @@ when the lead says it changed. The agreement (`art/agreement.md`) is the law; th
 3. **STARTED**, before you change anything: `Claude: STARTED S-nn \`<folder>\` (Tn)`, and one line saying which chat you
    are (`Helper 1 is building …`). Also when you start straight away, also for work that changes how we work.
 4. **Branch** from the latest `origin/main` (`git fetch origin main && git checkout -b <short-name> origin/main`). When
-   the story builds on an unmerged branch, branch from that one and say so in the READY.
+   the story builds on an unmerged branch, branch from that one and say so in the READY with `**Builds on:** S-nn`.
 5. **Build it**, with:
    - a test file `tests/<name>.test.cjs` on its own free port (check `grep -h "PORT = " tests/*.cjs`), added at the end
      of `test:ui` in package.json;
    - pictures at 320, 390, 430 and 1280 px, light and dark, of what changed; look at them yourself before posting;
    - the README updated (one bullet, for users); the agreement (`lib/agreement.js`) when a rule changes.
-6. **Run the whole suite**: `npm run -s test:ui`. Every file must end with "all passed". Count them and say the number.
+6. **Run the whole suite**: `npm run -s test:ui`. It stops at the first failing file, so it only counts when it ends with
+   **exit 0**; a count of passed files without exit 0 means nothing. Say the number of files and the exit code.
 7. **Push your branch** (never `main`) and the pictures to `art/inbox/<folder>/` on `art/chatgpt`
    (`git pull --rebase origin art/chatgpt` first).
+   In the READY's developer part, put the `**Touches:**` line that `node tools/release-order.js --touches` prints (S-127).
 8. **READY** on #15 (format below), then one line to the lead:
    `READY S-nn <folder> on branch <b>, commit <sha>`. Then tell the Story Manager you're free.
 9. **After Calvin answers:**
    - ✅ Approved: nothing more for you; the lead merges it and posts LIVE.
+
+## Going live, in the right order (the lead; S-127)
+
+Stories that build on each other or change the same files go live **one at a time, in the order of the atelier's Going
+live list** (menu → *Going live*, and `art/projects.md` → *Going live*): after what they build on, else in the order they
+were approved. For each story, in that order:
+
+1. `git show origin/art/chatgpt:art/projects.md > /tmp/projects.md`, then in the ai-duo repo
+   `node tools/release-order.js --from /tmp/projects.md --check S-nn`. Exit 1 means it may not go yet; it says which
+   story goes first. (A branch that's already merged changes no files and blocks nothing; one that's gone keeps the
+   list's own files and says so.)
+2. Merge it on top of the one before (`origin/main` as it is after the previous LIVE).
+3. `npm run -s test:ui` on the merged result: it must end with **exit 0**.
+4. Push, deploy, post LIVE; then the next one, from step 1.
    - ❌ Declined with a remark: answer on #15 (`Claude: about S-nn \`<folder>\`: …`), fix it on the same branch, a new READY.
      If Calvin wrote "fix this and it's approved", say in the READY that it's fixed per his comment (with its id).
    - A question: answer it, plainly, on the story.
