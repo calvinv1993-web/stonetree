@@ -39,7 +39,7 @@ Make it work
 
 Stories: 165
 
-High priority (open): S-166, S-167
+High priority (open): S-167
 
 Features:
 
@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-scroll-down-button-centred` (now) · `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-wat-is-hier-nou-voor-iets` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-tidy-previous-next` · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-paperclip-in-write-bar` · 8. `2026-12-09-ai-duo-tidy-status-bar` · 9. `2026-12-09-ai-duo-features-names-and-counts` · 10. `2026-12-09-ai-duo-profile-photo`
+- **Claude:** `2026-12-09-ai-duo-scroll-down-button-centred` (now) · `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-choose-dark-or-light` · 3. `2026-12-09-ai-duo-microphone-everywhere` · 4. `2026-12-09-ai-duo-tidy-previous-next` · 5. `2026-12-09-ai-duo-profile-photo` · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-paperclip-in-write-bar` · 8. `2026-12-09-ai-duo-tidy-status-bar` · 9. `2026-12-09-ai-duo-features-names-and-counts`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -67,3 +67,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-158 `2026-12-09-ai-duo-icons-come-alive` · branch `icons-come-alive` · commit `95f3849` · touches README.md, public/atelier.css, public/atelier.js, tests/icons-come-alive.test.cjs
 2. S-160 `2026-12-09-ai-duo-cursor-in-right-place` · commit `7bbac65` · after S-158 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/cursor-in-right-place.test.cjs
+3. S-166 `2026-12-09-wat-is-hier-nou-voor-iets` · commit `60ca39d` · after S-158, S-160 · touches README.md, public/atelier.css, public/atelier.js, tests/form-field-once.test.cjs, tests/story-request-queue.test.cjs
