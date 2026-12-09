@@ -18,7 +18,7 @@ this page, and nothing else, before its first step. At most one page.
 
 | Chat | Session |
 |---|---|
-| AI-duo lead | `session_01Lw2VaxL9ehafZT9XbWtKcB` (READY lines go here: "READY S-nn <folder> on branch <b>, commit <sha>") |
+| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` (READY lines go here: "READY S-nn <folder> on branch <b>, commit <sha>") |
 | AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` (hand-outs come from here; tell it "Helper 2: free." after each READY) |
 | Helper 1 | `session_01Lw2VawDCBEuyLjQsXqQoji` |
 | Helper 2 (now) | `session_01Lw2VavD2UhTaZ6aomZdqy1` (took over from `session_01Lw2VatKCVcFTrh6pQA9Crj`) |
