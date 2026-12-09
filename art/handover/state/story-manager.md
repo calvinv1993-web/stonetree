@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569032388** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569051733** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -41,7 +41,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-178** (Kaitlin ✅ 7567560407): definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done` (story 7567455580),
   handed to helper 2 (22:29); DECISION 7567985624, Kaitlin chose B (sheet of its own) 7568987632, T2 routed to helper 2 after S-179. I read "closed" as a new Closed state for a feature.
 - **S-179** (Kaitlin ✅ 7567595756): cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382),
-  handed to helper 2 (22:31); READY 7568453678, Kaitlin ❌ 7568627711 (also remove decisions from board cards), fixed, READY again 7569021334 (waits for a ✅).
+  handed to helper 2 (22:31); READY 7568453678, Kaitlin ❌ 7568627711 (also remove decisions from board cards), fixed, READY again 7569021334, Kaitlin ✅ 7569051733, routed to the lead.
 - **S-177 README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; Calvin ✅ 7567493652 (after stopping it 7567092980 as a draft), handed back to helper 1, scope 7567495728; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
   I read "the readme" as ai-duo's README.md). Build it when Going live is (nearly) empty: nearly every story touches the README.
 - **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
