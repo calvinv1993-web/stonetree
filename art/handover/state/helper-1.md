@@ -5,14 +5,8 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## What I'm on
 
-**S-161** `2026-12-09-ai-duo-tidy-previous-next`, branch `tidy-previous-next` (`44b8963`). Calvin ❌ declined its READY
-(7561830974: "is this in a logical place, and is it tidier?"). Answered with **DECISION 7562127026**: tidier yes, not a
-logical place (a big row at the top, before what the story asks); options **A · in the top bar** (small ‹ › next to the
-bell, "1 of 2" between) and **B · at the end of the story** (the tidy row under the message box), advice A. Sketches
-`proposal-a-390-light.png`, `proposal-a-390-dark.png`, `proposal-b-390-light.png`, `proposal-b-390-dark.png` in its folder
-(made with a throw-away page script, not app code). **Next:** when Calvin chooses, build that option on the same branch
-(the test `tests/tidy-previous-next.test.cjs` checks the row; change it to the chosen place), and post a new READY naming
-his choice. S-161's feature is *Board and list* (not Automated): a DECISION is right there.
+Nothing: free. **S-161** was reworked after Kaitlin's ❌ 7562827649 (no buttons; swipe with a peek of the next title, an
+end note at the lane's ends; ← → on a computer): new READY 7563447341; branch `tidy-previous-next` (`0897ffd`).
 
 ## My line after S-161
 
