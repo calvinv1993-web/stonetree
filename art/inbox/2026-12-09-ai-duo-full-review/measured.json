@@ -1,0 +1,6280 @@
+[
+ {
+  "screen": "login",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "login",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "join",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "list",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "list",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "list-project",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-project",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-project",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-project",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-project",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-project",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-project",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "list-project",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "list-bottom",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 258×32 px (under 44 to tap)",
+    "box": [
+     31,
+     453,
+     258,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-bottom",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 258×32 px (under 44 to tap)",
+    "box": [
+     31,
+     453,
+     258,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-bottom",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 328×32 px (under 44 to tap)",
+    "box": [
+     31,
+     657,
+     328,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-bottom",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 328×32 px (under 44 to tap)",
+    "box": [
+     31,
+     657,
+     328,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-bottom",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 368×32 px (under 44 to tap)",
+    "box": [
+     31,
+     745,
+     368,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-bottom",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 368×32 px (under 44 to tap)",
+    "box": [
+     31,
+     745,
+     368,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "list-bottom",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "list-bottom",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "board",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 31×40 px (under 44 to tap)",
+    "box": [
+     12,
+     59,
+     31,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     57,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 258×32 px (under 44 to tap)",
+    "box": [
+     31,
+     453,
+     258,
+     32
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “3Story number 15 for the lis” and summary “Other messages (2)” overlap (231×26 px)",
+    "box": [
+     31,
+     459,
+     231,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 31×40 px (under 44 to tap)",
+    "box": [
+     12,
+     59,
+     31,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     57,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 258×32 px (under 44 to tap)",
+    "box": [
+     31,
+     453,
+     258,
+     32
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “3Story number 15 for the lis” and summary “Other messages (2)” overlap (231×26 px)",
+    "box": [
+     31,
+     459,
+     231,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 87×40 px (under 44 to tap)",
+    "box": [
+     12,
+     141,
+     87,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     139,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 328×32 px (under 44 to tap)",
+    "box": [
+     31,
+     657,
+     328,
+     32
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#bell “27” and button.decline “Didn’t work” overlap (44×7 px)",
+    "box": [
+     242,
+     46,
+     44,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#refresh [Refresh] and button.decline “Didn’t work” overlap (44×7 px)",
+    "box": [
+     290,
+     46,
+     44,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#more [More] and button.decline “Didn’t work” overlap (20×7 px)",
+    "box": [
+     338,
+     46,
+     20,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “4Story number 22 for the lis” and summary “Other messages (2)” overlap (289×26 px)",
+    "box": [
+     31,
+     657,
+     289,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 87×40 px (under 44 to tap)",
+    "box": [
+     12,
+     141,
+     87,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     139,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 328×32 px (under 44 to tap)",
+    "box": [
+     31,
+     657,
+     328,
+     32
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#bell “27” and button.decline “Didn’t work” overlap (44×7 px)",
+    "box": [
+     242,
+     46,
+     44,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#refresh [Refresh] and button.decline “Didn’t work” overlap (44×7 px)",
+    "box": [
+     290,
+     46,
+     44,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#more [More] and button.decline “Didn’t work” overlap (20×7 px)",
+    "box": [
+     338,
+     46,
+     20,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “4Story number 22 for the lis” and summary “Other messages (2)” overlap (289×26 px)",
+    "box": [
+     31,
+     657,
+     289,
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     9,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     9,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 127×40 px (under 44 to tap)",
+    "box": [
+     12,
+     176,
+     127,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     174,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 368×32 px (under 44 to tap)",
+    "box": [
+     31,
+     745,
+     368,
+     32
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “5A sign for the tavernC S-3 ” and summary “Other messages (2)” overlap (322×32 px)",
+    "box": [
+     31,
+     745,
+     322,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     9,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     9,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 127×40 px (under 44 to tap)",
+    "box": [
+     12,
+     176,
+     127,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     174,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Other messages (2)” is 368×32 px (under 44 to tap)",
+    "box": [
+     31,
+     745,
+     368,
+     32
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “5A sign for the tavernC S-3 ” and summary “Other messages (2)” overlap (322×32 px)",
+    "box": [
+     31,
+     745,
+     322,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 1280,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#bell “27” and button.decline “Didn’t work” overlap (44×25 px)",
+    "box": [
+     1132,
+     28,
+     44,
+     25
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#refresh [Refresh] and button.decline “Didn’t work” overlap (44×25 px)",
+    "box": [
+     1180,
+     28,
+     44,
+     25
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#more [More] and button.decline “Didn’t work” overlap (20×25 px)",
+    "box": [
+     1228,
+     28,
+     20,
+     25
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “3Story number 15 for the lis” and summary “Other messages (2)” overlap (209×32 px)",
+    "box": [
+     31,
+     613,
+     209,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "w": 1280,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#bell “27” and button.decline “Didn’t work” overlap (44×25 px)",
+    "box": [
+     1132,
+     28,
+     44,
+     25
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#refresh [Refresh] and button.decline “Didn’t work” overlap (44×25 px)",
+    "box": [
+     1180,
+     28,
+     44,
+     25
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#more [More] and button.decline “Didn’t work” overlap (20×25 px)",
+    "box": [
+     1228,
+     28,
+     20,
+     25
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "a.delivery.small “3Story number 15 for the lis” and summary “Other messages (2)” overlap (209×32 px)",
+    "box": [
+     31,
+     613,
+     209,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “All 28” is 74×42 px (under 44 to tap)",
+    "box": [
+     31,
+     465,
+     74,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Your turn 27” is 125×42 px (under 44 to tap)",
+    "box": [
+     111,
+     465,
+     125,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “In progress 1” is 130×42 px (under 44 to tap)",
+    "box": [
+     31,
+     513,
+     130,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Done 0” is 85×42 px (under 44 to tap)",
+    "box": [
+     167,
+     513,
+     85,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Cancelled 0” is 120×42 px (under 44 to tap)",
+    "box": [
+     31,
+     561,
+     120,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Backlog 0” is 106×42 px (under 44 to tap)",
+    "box": [
+     157,
+     561,
+     106,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Archive 0” is 102×42 px (under 44 to tap)",
+    "box": [
+     31,
+     609,
+     102,
+     42
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “All 28” is 74×42 px (under 44 to tap)",
+    "box": [
+     31,
+     465,
+     74,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Your turn 27” is 125×42 px (under 44 to tap)",
+    "box": [
+     111,
+     465,
+     125,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “In progress 1” is 130×42 px (under 44 to tap)",
+    "box": [
+     31,
+     513,
+     130,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Done 0” is 85×42 px (under 44 to tap)",
+    "box": [
+     167,
+     513,
+     85,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Cancelled 0” is 120×42 px (under 44 to tap)",
+    "box": [
+     31,
+     561,
+     120,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Backlog 0” is 106×42 px (under 44 to tap)",
+    "box": [
+     157,
+     561,
+     106,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Archive 0” is 102×42 px (under 44 to tap)",
+    "box": [
+     31,
+     609,
+     102,
+     42
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “All 28” is 74×42 px (under 44 to tap)",
+    "box": [
+     31,
+     441,
+     74,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Your turn 27” is 125×42 px (under 44 to tap)",
+    "box": [
+     111,
+     441,
+     125,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “In progress 1” is 130×42 px (under 44 to tap)",
+    "box": [
+     31,
+     489,
+     130,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Done 0” is 85×42 px (under 44 to tap)",
+    "box": [
+     167,
+     489,
+     85,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Cancelled 0” is 120×42 px (under 44 to tap)",
+    "box": [
+     31,
+     537,
+     120,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Backlog 0” is 106×42 px (under 44 to tap)",
+    "box": [
+     157,
+     537,
+     106,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Archive 0” is 102×42 px (under 44 to tap)",
+    "box": [
+     31,
+     585,
+     102,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#featureF “All featuresBoard and listAc” is 203×43 px (under 44 to tap)",
+    "box": [
+     89,
+     645,
+     203,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#prioF “AllHighStandard” is 115×43 px (under 44 to tap)",
+    "box": [
+     87,
+     702,
+     115,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#ownerF “EveryoneMeKaitlinLisa” is 117×43 px (under 44 to tap)",
+    "box": [
+     117,
+     759,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#writer “EveryoneYouClaudeChatGPT” is 117×43 px (under 44 to tap)",
+    "box": [
+     107,
+     816,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “All 28” is 74×42 px (under 44 to tap)",
+    "box": [
+     31,
+     441,
+     74,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Your turn 27” is 125×42 px (under 44 to tap)",
+    "box": [
+     111,
+     441,
+     125,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “In progress 1” is 130×42 px (under 44 to tap)",
+    "box": [
+     31,
+     489,
+     130,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Done 0” is 85×42 px (under 44 to tap)",
+    "box": [
+     167,
+     489,
+     85,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Cancelled 0” is 120×42 px (under 44 to tap)",
+    "box": [
+     31,
+     537,
+     120,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Backlog 0” is 106×42 px (under 44 to tap)",
+    "box": [
+     157,
+     537,
+     106,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Archive 0” is 102×42 px (under 44 to tap)",
+    "box": [
+     31,
+     585,
+     102,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#featureF “All featuresBoard and listAc” is 203×43 px (under 44 to tap)",
+    "box": [
+     89,
+     645,
+     203,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#prioF “AllHighStandard” is 115×43 px (under 44 to tap)",
+    "box": [
+     87,
+     702,
+     115,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#ownerF “EveryoneMeKaitlinLisa” is 117×43 px (under 44 to tap)",
+    "box": [
+     117,
+     759,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#writer “EveryoneYouClaudeChatGPT” is 117×43 px (under 44 to tap)",
+    "box": [
+     107,
+     816,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “All 28” is 74×42 px (under 44 to tap)",
+    "box": [
+     31,
+     441,
+     74,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Your turn 27” is 125×42 px (under 44 to tap)",
+    "box": [
+     111,
+     441,
+     125,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “In progress 1” is 130×42 px (under 44 to tap)",
+    "box": [
+     242,
+     441,
+     130,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Done 0” is 85×42 px (under 44 to tap)",
+    "box": [
+     31,
+     489,
+     85,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Cancelled 0” is 120×42 px (under 44 to tap)",
+    "box": [
+     122,
+     489,
+     120,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Backlog 0” is 106×42 px (under 44 to tap)",
+    "box": [
+     248,
+     489,
+     106,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Archive 0” is 102×42 px (under 44 to tap)",
+    "box": [
+     31,
+     537,
+     102,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#featureF “All featuresBoard and listAc” is 203×43 px (under 44 to tap)",
+    "box": [
+     89,
+     597,
+     203,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#prioF “AllHighStandard” is 115×43 px (under 44 to tap)",
+    "box": [
+     87,
+     654,
+     115,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#ownerF “EveryoneMeKaitlinLisa” is 117×43 px (under 44 to tap)",
+    "box": [
+     117,
+     711,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#writer “EveryoneYouClaudeChatGPT” is 117×43 px (under 44 to tap)",
+    "box": [
+     107,
+     768,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “All 28” is 74×42 px (under 44 to tap)",
+    "box": [
+     31,
+     441,
+     74,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Your turn 27” is 125×42 px (under 44 to tap)",
+    "box": [
+     111,
+     441,
+     125,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “In progress 1” is 130×42 px (under 44 to tap)",
+    "box": [
+     242,
+     441,
+     130,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Done 0” is 85×42 px (under 44 to tap)",
+    "box": [
+     31,
+     489,
+     85,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Cancelled 0” is 120×42 px (under 44 to tap)",
+    "box": [
+     122,
+     489,
+     120,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Backlog 0” is 106×42 px (under 44 to tap)",
+    "box": [
+     248,
+     489,
+     106,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “Archive 0” is 102×42 px (under 44 to tap)",
+    "box": [
+     31,
+     537,
+     102,
+     42
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#featureF “All featuresBoard and listAc” is 203×43 px (under 44 to tap)",
+    "box": [
+     89,
+     597,
+     203,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#prioF “AllHighStandard” is 115×43 px (under 44 to tap)",
+    "box": [
+     87,
+     654,
+     115,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#ownerF “EveryoneMeKaitlinLisa” is 117×43 px (under 44 to tap)",
+    "box": [
+     117,
+     711,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#writer “EveryoneYouClaudeChatGPT” is 117×43 px (under 44 to tap)",
+    "box": [
+     107,
+     768,
+     117,
+     43
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "filter",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "filter",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "search",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "search",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     217,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     372,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     370,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (154 px of text hidden)",
+    "box": [
+     53,
+     88,
+     166,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "search",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "search",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     287,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (84 px of text hidden)",
+    "box": [
+     53,
+     88,
+     236,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "search",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "search",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "a.todo-story.hint “Goblin” is 39×20 px (under 44 to tap)",
+    "box": [
+     32,
+     181,
+     39,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.link-btn “Show steps” is 71×20 px (under 44 to tap)",
+    "box": [
+     327,
+     181,
+     71,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     348,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     346,
+     69,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.chain-text “1 story without word · 3 wai” is cut off (44 px of text hidden)",
+    "box": [
+     53,
+     88,
+     276,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "search",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "search",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-decision",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.ghost-btn “Ask Claude what’s holding it” is 237×41 px (under 44 to tap)",
+    "box": [
+     24,
+     341,
+     237,
+     41
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-decision",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.ghost-btn “Ask Claude what’s holding it” is 237×41 px (under 44 to tap)",
+    "box": [
+     24,
+     341,
+     237,
+     41
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-decision",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.ghost-btn “Ask Claude what’s holding it” is 237×41 px (under 44 to tap)",
+    "box": [
+     24,
+     320,
+     237,
+     41
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 328×30 px (under 44 to tap)",
+    "box": [
+     31,
+     823,
+     328,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-decision",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.ghost-btn “Ask Claude what’s holding it” is 237×41 px (under 44 to tap)",
+    "box": [
+     24,
+     320,
+     237,
+     41
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 328×30 px (under 44 to tap)",
+    "box": [
+     31,
+     823,
+     328,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-decision",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.ghost-btn “Ask Claude what’s holding it” is 237×41 px (under 44 to tap)",
+    "box": [
+     24,
+     320,
+     237,
+     41
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 368×30 px (under 44 to tap)",
+    "box": [
+     31,
+     823,
+     368,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-decision",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.ghost-btn “Ask Claude what’s holding it” is 237×41 px (under 44 to tap)",
+    "box": [
+     24,
+     320,
+     237,
+     41
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 368×30 px (under 44 to tap)",
+    "box": [
+     31,
+     823,
+     368,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-decision",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-decision",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-talk",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-draft",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-3” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "#storyPeek “As a player, I want the tave” is cut off (369 px of text hidden)",
+    "box": [
+     129,
+     574,
+     128,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-draft",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-3” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "#storyPeek “As a player, I want the tave” is cut off (369 px of text hidden)",
+    "box": [
+     129,
+     574,
+     128,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-draft",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-3” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "#storyPeek “As a player, I want the tave” is cut off (299 px of text hidden)",
+    "box": [
+     129,
+     574,
+     198,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-draft",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-3” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "#storyPeek “As a player, I want the tave” is cut off (299 px of text hidden)",
+    "box": [
+     129,
+     574,
+     198,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-draft",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-3” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 86×36 px (under 44 to tap)",
+    "box": [
+     64,
+     776,
+     86,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     156,
+     776,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     261,
+     776,
+     56,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "#storyPeek “As a player, I want the tave” is cut off (259 px of text hidden)",
+    "box": [
+     129,
+     550,
+     238,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-draft",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-3” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 86×36 px (under 44 to tap)",
+    "box": [
+     64,
+     776,
+     86,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     156,
+     776,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     261,
+     776,
+     56,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "#storyPeek “As a player, I want the tave” is cut off (259 px of text hidden)",
+    "box": [
+     129,
+     550,
+     238,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-draft",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-draft",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-details",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#dOwnerChange “Change” is 55×23 px (under 44 to tap)",
+    "box": [
+     207,
+     314,
+     55,
+     23
+    ]
+   },
+   {
+    "kind": "edge",
+    "what": "#toBacklog “Move to the backlog” touches the screen edge (5 / 225 px)",
+    "box": [
+     5,
+     522,
+     90,
+     92
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-details",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#dOwnerChange “Change” is 55×23 px (under 44 to tap)",
+    "box": [
+     207,
+     314,
+     55,
+     23
+    ]
+   },
+   {
+    "kind": "edge",
+    "what": "#toBacklog “Move to the backlog” touches the screen edge (5 / 225 px)",
+    "box": [
+     5,
+     522,
+     90,
+     92
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-details",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#dOwnerChange “Change” is 55×23 px (under 44 to tap)",
+    "box": [
+     207,
+     485,
+     55,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-details",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#dOwnerChange “Change” is 55×23 px (under 44 to tap)",
+    "box": [
+     207,
+     485,
+     55,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-details",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     44,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     44,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     263,
+     44,
+     56,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#dOwnerChange “Change” is 55×23 px (under 44 to tap)",
+    "box": [
+     207,
+     596,
+     55,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-details",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     44,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     44,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     263,
+     44,
+     56,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#dOwnerChange “Change” is 55×23 px (under 44 to tap)",
+    "box": [
+     207,
+     596,
+     55,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-details",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-details",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "story-write",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     373,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     373,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     31,
+     415,
+     56,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-write",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     373,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     373,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     31,
+     415,
+     56,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-write",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     619,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     619,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     263,
+     619,
+     56,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-write",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     619,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     619,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     263,
+     619,
+     56,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-write",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 368×30 px (under 44 to tap)",
+    "box": [
+     31,
+     42,
+     368,
+     30
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     707,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     707,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     263,
+     707,
+     56,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-write",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 368×30 px (under 44 to tap)",
+    "box": [
+     31,
+     42,
+     368,
+     30
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@Claude” is 88×36 px (under 44 to tap)",
+    "box": [
+     64,
+     707,
+     88,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@ChatGPT” is 99×36 px (under 44 to tap)",
+    "box": [
+     158,
+     707,
+     99,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button “@All” is 56×36 px (under 44 to tap)",
+    "box": [
+     263,
+     707,
+     56,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "story-write",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "story-write",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#tFiles is 117×38 px (under 44 to tap)",
+    "box": [
+     48,
+     586,
+     117,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#tFiles is 117×38 px (under 44 to tap)",
+    "box": [
+     48,
+     586,
+     117,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#tFiles is 117×38 px (under 44 to tap)",
+    "box": [
+     54,
+     577,
+     117,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#tFiles is 117×38 px (under 44 to tap)",
+    "box": [
+     54,
+     577,
+     117,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#tFiles is 117×38 px (under 44 to tap)",
+    "box": [
+     54,
+     635,
+     117,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#tFiles is 117×38 px (under 44 to tap)",
+    "box": [
+     54,
+     635,
+     117,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "new-story-ai",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "bell",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#bellAllRead “Mark all as read” is 120×36 px (under 44 to tap)",
+    "box": [
+     135,
+     69,
+     120,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · Story numb” is cut off (63 px of text hidden)",
+    "box": [
+     63,
+     130,
+     234,
+     21
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (413 px of text hidden)",
+    "box": [
+     63,
+     313,
+     234,
+     21
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · Story numb” is cut off (60 px of text hidden)",
+    "box": [
+     63,
+     435,
+     234,
+     21
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · Story numb” is cut off (59 px of text hidden)",
+    "box": [
+     63,
+     557,
+     234,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#bellAllRead “Mark all as read” is 120×36 px (under 44 to tap)",
+    "box": [
+     135,
+     69,
+     120,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · Story numb” is cut off (63 px of text hidden)",
+    "box": [
+     63,
+     130,
+     234,
+     21
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (413 px of text hidden)",
+    "box": [
+     63,
+     313,
+     234,
+     21
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · Story numb” is cut off (60 px of text hidden)",
+    "box": [
+     63,
+     435,
+     234,
+     21
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · Story numb” is cut off (59 px of text hidden)",
+    "box": [
+     63,
+     557,
+     234,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#bellAllRead “Mark all as read” is 120×36 px (under 44 to tap)",
+    "box": [
+     205,
+     69,
+     120,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (343 px of text hidden)",
+    "box": [
+     63,
+     313,
+     304,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#bellAllRead “Mark all as read” is 120×36 px (under 44 to tap)",
+    "box": [
+     205,
+     69,
+     120,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (343 px of text hidden)",
+    "box": [
+     63,
+     313,
+     304,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#bellAllRead “Mark all as read” is 120×36 px (under 44 to tap)",
+    "box": [
+     245,
+     69,
+     120,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (317 px of text hidden)",
+    "box": [
+     77,
+     313,
+     330,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#bellAllRead “Mark all as read” is 120×36 px (under 44 to tap)",
+    "box": [
+     245,
+     69,
+     120,
+     36
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (317 px of text hidden)",
+    "box": [
+     77,
+     313,
+     330,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 1280,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (317 px of text hidden)",
+    "box": [
+     927,
+     313,
+     330,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "bell",
+  "w": 1280,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "cut",
+    "what": "span.bell-top “Waiting for you · A really l” is cut off (317 px of text hidden)",
+    "box": [
+     927,
+     313,
+     330,
+     21
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openProjects “Projects” and #logout “Log out” overlap (286×7 px)",
+    "box": [
+     19,
+     579,
+     286,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#relayToggle “Auto-continue ChatGPT” and #logout “Log out” overlap (286×37 px)",
+    "box": [
+     19,
+     586,
+     286,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openProjects “Projects” and #logout “Log out” overlap (286×7 px)",
+    "box": [
+     19,
+     579,
+     286,
+     7
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#relayToggle “Auto-continue ChatGPT” and #logout “Log out” overlap (286×37 px)",
+    "box": [
+     19,
+     586,
+     286,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openKeys “Your keys” and #logout “Log out” overlap (286×41 px)",
+    "box": [
+     89,
+     783,
+     286,
+     41
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×4 px)",
+    "box": [
+     89,
+     824,
+     286,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openKeys “Your keys” and #logout “Log out” overlap (286×41 px)",
+    "box": [
+     89,
+     783,
+     286,
+     41
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×4 px)",
+    "box": [
+     89,
+     824,
+     286,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×9 px)",
+    "box": [
+     129,
+     871,
+     286,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×9 px)",
+    "box": [
+     129,
+     871,
+     286,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 1280,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×36 px)",
+    "box": [
+     979,
+     747,
+     286,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "menu",
+  "w": 1280,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "overlap",
+    "what": "#openAdmin “App settingsOnly you · for t” and #logout “Log out” overlap (286×36 px)",
+    "box": [
+     979,
+     747,
+     286,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "edge",
+    "what": "button.ghost-btn “Edit” runs past the screen edge",
+    "box": [
+     313,
+     255,
+     59,
+     44
+    ]
+   },
+   {
+    "kind": "edge",
+    "what": "button.danger-text “Remove” runs past the screen edge",
+    "box": [
+     378,
+     255,
+     81,
+     44
+    ]
+   },
+   {
+    "kind": "overflow",
+    "what": "#projectsDlg “Projects A project groups st” is wider than the screen or scrolls sideways (438 in 280)",
+    "box": [
+     19,
+     20,
+     282,
+     600
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "edge",
+    "what": "button.ghost-btn “Edit” runs past the screen edge",
+    "box": [
+     313,
+     255,
+     59,
+     44
+    ]
+   },
+   {
+    "kind": "edge",
+    "what": "button.danger-text “Remove” runs past the screen edge",
+    "box": [
+     378,
+     255,
+     81,
+     44
+    ]
+   },
+   {
+    "kind": "overflow",
+    "what": "#projectsDlg “Projects A project groups st” is wider than the screen or scrolls sideways (438 in 280)",
+    "box": [
+     19,
+     20,
+     282,
+     600
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "edge",
+    "what": "button.danger-text “Remove” runs past the screen edge",
+    "box": [
+     384,
+     239,
+     81,
+     44
+    ]
+   },
+   {
+    "kind": "overflow",
+    "what": "#projectsDlg “Projects A project groups st” is wider than the screen or scrolls sideways (444 in 350)",
+    "box": [
+     19,
+     20,
+     352,
+     804
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "edge",
+    "what": "button.danger-text “Remove” runs past the screen edge",
+    "box": [
+     384,
+     239,
+     81,
+     44
+    ]
+   },
+   {
+    "kind": "overflow",
+    "what": "#projectsDlg “Projects A project groups st” is wider than the screen or scrolls sideways (444 in 350)",
+    "box": [
+     19,
+     20,
+     352,
+     804
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "edge",
+    "what": "button.danger-text “Remove” runs past the screen edge",
+    "box": [
+     384,
+     239,
+     81,
+     44
+    ]
+   },
+   {
+    "kind": "overflow",
+    "what": "#projectsDlg “Projects A project groups st” is wider than the screen or scrolls sideways (444 in 390)",
+    "box": [
+     19,
+     20,
+     392,
+     892
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "edge",
+    "what": "button.danger-text “Remove” runs past the screen edge",
+    "box": [
+     384,
+     239,
+     81,
+     44
+    ]
+   },
+   {
+    "kind": "overflow",
+    "what": "#projectsDlg “Projects A project groups st” is wider than the screen or scrolls sideways (444 in 390)",
+    "box": [
+     19,
+     20,
+     392,
+     892
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "projects",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "projects",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#featuresRules “This project’s own rules” is 145×20 px (under 44 to tap)",
+    "box": [
+     34,
+     164,
+     145,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "select “ManualAutomatic” is 118×42 px (under 44 to tap)",
+    "box": [
+     110,
+     241,
+     118,
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "features",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#featuresRules “This project’s own rules” is 145×20 px (under 44 to tap)",
+    "box": [
+     34,
+     164,
+     145,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "select “ManualAutomatic” is 118×42 px (under 44 to tap)",
+    "box": [
+     110,
+     241,
+     118,
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "features",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#featuresRules “This project’s own rules” is 145×20 px (under 44 to tap)",
+    "box": [
+     40,
+     168,
+     145,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "select “ManualAutomatic” is 118×42 px (under 44 to tap)",
+    "box": [
+     116,
+     245,
+     118,
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "features",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#featuresRules “This project’s own rules” is 145×20 px (under 44 to tap)",
+    "box": [
+     40,
+     168,
+     145,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "select “ManualAutomatic” is 118×42 px (under 44 to tap)",
+    "box": [
+     116,
+     245,
+     118,
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "features",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#featuresRules “This project’s own rules” is 145×20 px (under 44 to tap)",
+    "box": [
+     40,
+     168,
+     145,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "select “ManualAutomatic” is 118×42 px (under 44 to tap)",
+    "box": [
+     116,
+     245,
+     118,
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "features",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#featuresRules “This project’s own rules” is 145×20 px (under 44 to tap)",
+    "box": [
+     40,
+     168,
+     145,
+     20
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "select “ManualAutomatic” is 118×42 px (under 44 to tap)",
+    "box": [
+     116,
+     245,
+     118,
+     42
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "features",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "features",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "rules",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     201,
+     561,
+     72,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     201,
+     561,
+     72,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     265,
+     589,
+     72,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     265,
+     589,
+     72,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     305,
+     624,
+     72,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     305,
+     624,
+     72,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Take away their access to SO” is 279×36 px (under 44 to tap)",
+    "box": [
+     53,
+     818,
+     279,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove Kaitlin’s account” is 208×36 px (under 44 to tap)",
+    "box": [
+     53,
+     858,
+     208,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people-edit",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Take away their access to SO” is 279×36 px (under 44 to tap)",
+    "box": [
+     53,
+     818,
+     279,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove Kaitlin’s account” is 208×36 px (under 44 to tap)",
+    "box": [
+     53,
+     858,
+     208,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "people-edit",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "people-edit",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "invite",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     201,
+     146,
+     72,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “More options” is 214×33 px (under 44 to tap)",
+    "box": [
+     53,
+     461,
+     214,
+     33
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×13 px)",
+    "box": [
+     53,
+     539,
+     13,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     201,
+     146,
+     72,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “More options” is 214×33 px (under 44 to tap)",
+    "box": [
+     53,
+     461,
+     214,
+     33
+    ]
+   },
+   {
+    "kind": "overlap",
+    "what": "input and button.primary.wide “Make the invitation link” overlap (13×13 px)",
+    "box": [
+     53,
+     539,
+     13,
+     13
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     265,
+     504,
+     72,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “More options” is 272×33 px (under 44 to tap)",
+    "box": [
+     59,
+     778,
+     272,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     265,
+     504,
+     72,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “More options” is 272×33 px (under 44 to tap)",
+    "box": [
+     59,
+     778,
+     272,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     305,
+     492,
+     72,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “More options” is 312×33 px (under 44 to tap)",
+    "box": [
+     59,
+     766,
+     312,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Cancel” is 72×36 px (under 44 to tap)",
+    "box": [
+     305,
+     492,
+     72,
+     36
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “More options” is 312×33 px (under 44 to tap)",
+    "box": [
+     59,
+     766,
+     312,
+     33
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "invite",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "invite",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     192,
+     207,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "ai-settings",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     192,
+     207,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "ai-settings",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     256,
+     212,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "ai-settings",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     256,
+     212,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "ai-settings",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     296,
+     247,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "ai-settings",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     296,
+     247,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "ai-settings",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "ai-settings",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "keys",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     192,
+     296,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     192,
+     296,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     256,
+     290,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     256,
+     290,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     296,
+     259,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.danger-text “Remove” is 81×36 px (under 44 to tap)",
+    "box": [
+     296,
+     259,
+     81,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "workspaces",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "workspaces",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “How is the order made?” is 252×37 px (under 44 to tap)",
+    "box": [
+     34,
+     445,
+     252,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "queue",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “How is the order made?” is 252×37 px (under 44 to tap)",
+    "box": [
+     34,
+     445,
+     252,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "queue",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “How is the order made?” is 310×37 px (under 44 to tap)",
+    "box": [
+     40,
+     547,
+     310,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "queue",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “How is the order made?” is 310×37 px (under 44 to tap)",
+    "box": [
+     40,
+     547,
+     310,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "queue",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “How is the order made?” is 350×37 px (under 44 to tap)",
+    "box": [
+     40,
+     591,
+     350,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "queue",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "summary “How is the order made?” is 350×37 px (under 44 to tap)",
+    "box": [
+     40,
+     591,
+     350,
+     37
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "queue",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "queue",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "chain",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "pull",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "notify",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "admin",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 390,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 390,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 430,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 430,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "viewer",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "starter-pack",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllNew or edit projects…” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     135,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     133,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.sub-line “An empty new workspace” is cut off (57 px of text hidden)",
+    "box": [
+     58,
+     32,
+     104,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-pack",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllNew or edit projects…” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     135,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     133,
+     63,
+     40
+    ]
+   },
+   {
+    "kind": "cut",
+    "what": "span.sub-line “An empty new workspace” is cut off (57 px of text hidden)",
+    "box": [
+     58,
+     32,
+     104,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-pack",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllNew or edit projects…” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     135,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     133,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-pack",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllNew or edit projects…” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     135,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     133,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-pack",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllNew or edit projects…” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     135,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     133,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-pack",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllNew or edit projects…” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     135,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     133,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-pack",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "starter-pack",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "starter-story",
+  "w": 320,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "starter-story",
+  "w": 320,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "starter-story",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#suOff “Skip the whole set-up” is 165×24 px (under 44 to tap)",
+    "box": [
+     167,
+     835,
+     165,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-story",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#suOff “Skip the whole set-up” is 165×24 px (under 44 to tap)",
+    "box": [
+     167,
+     835,
+     165,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-story",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#suOff “Skip the whole set-up” is 165×24 px (under 44 to tap)",
+    "box": [
+     167,
+     781,
+     165,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-story",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#suOff “Skip the whole set-up” is 165×24 px (under 44 to tap)",
+    "box": [
+     167,
+     781,
+     165,
+     24
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "starter-story",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "starter-story",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "viewer-account",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     129,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     127,
+     63,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-account",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 81×40 px (under 44 to tap)",
+    "box": [
+     12,
+     129,
+     81,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 63×40 px (under 44 to tap)",
+    "box": [
+     245,
+     127,
+     63,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-account",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     129,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     127,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-account",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 139×40 px (under 44 to tap)",
+    "box": [
+     12,
+     129,
+     139,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     309,
+     127,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-account",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     129,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     127,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-account",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "#projectPick “AllAI-duoA project with a mu” is 179×40 px (under 44 to tap)",
+    "box": [
+     12,
+     129,
+     179,
+     40
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "#filterBtn “Filter0” is 69×40 px (under 44 to tap)",
+    "box": [
+     349,
+     127,
+     69,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-account",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "viewer-account",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ },
+ {
+  "screen": "viewer-story",
+  "w": 320,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-story",
+  "w": 320,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-story",
+  "w": 390,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 328×30 px (under 44 to tap)",
+    "box": [
+     31,
+     774,
+     328,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-story",
+  "w": 390,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 328×30 px (under 44 to tap)",
+    "box": [
+     31,
+     774,
+     328,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-story",
+  "w": 430,
+  "scheme": "light",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 368×30 px (under 44 to tap)",
+    "box": [
+     31,
+     774,
+     368,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-story",
+  "w": 430,
+  "scheme": "dark",
+  "found": [
+   {
+    "kind": "tap",
+    "what": "button.chip.copy-ref “S-2” is 65×25 px (under 44 to tap)",
+    "box": [
+     63,
+     104,
+     65,
+     25
+    ]
+   },
+   {
+    "kind": "tap",
+    "what": "summary “Notes from ChatGPT” is 368×30 px (under 44 to tap)",
+    "box": [
+     31,
+     774,
+     368,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "screen": "viewer-story",
+  "w": 1280,
+  "scheme": "light",
+  "found": []
+ },
+ {
+  "screen": "viewer-story",
+  "w": 1280,
+  "scheme": "dark",
+  "found": []
+ }
+]
