@@ -33,7 +33,7 @@ on `calvinv1993-web/stonetree`, pull request #15. Pictures go to `art/chatgpt`, 
 
 | Chat | Session |
 |---|---|
-| AI-duo lead (new, since S-136) | `session_01Lw2VaxL9ehafZT9XbWtKcB` |
+| AI-duo lead (since 15:02, 9 Dec) | `session_01Lw2VatdgEyoMoKnJJvT69L` |
 | AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` |
 | Helper 1 | `session_01Lw2VavPC9gP7rMeXfJjuTu` |
 | Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` |
