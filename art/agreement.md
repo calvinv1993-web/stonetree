@@ -112,6 +112,9 @@ standard agreement is the same for every project; a project's own rules come on 
      approved; each merged on top of the one before, the full tests after each. In your READY, put `**Builds on:** S-nn`
      when your branch starts from another story's unmerged branch, and the `**Touches:**` line that
      `node tools/release-order.js --touches` gives. Whoever merges checks `node tools/release-order.js --check S-nn` first.
+   - **The full tests take minutes (S-135):** `npm run -s test:ui` runs every test file side by side, each on ports of its
+     own, in about 4 minutes; two runs at the same time (a helper's and the lead's) don't get in each other's way, so
+     nobody waits for another's run. A new test file is picked up by itself. A failing file is named with its FAIL lines.
    - **LIVE, after every deploy:** ``Claude: LIVE `<folder>`: <what, and the commit>``, also for a later fix of the same
      story. The atelier shows the story as *Live*; a finished one without it shows *Approved · not live yet*, and the Done
      lane counts those. It asks nothing.
