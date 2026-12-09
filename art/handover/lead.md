@@ -17,7 +17,7 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 |---|---|
 | AI-duo lead | `session_01Lw2VaxL9ehafZT9XbWtKcB` (since S-136; also the newest *took over* comment on #15) |
 | AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` |
-| Helper 1 | `session_01Lw2VawDCBEuyLjQsXqQoji` |
+| Helper 1 | `session_01Lw2VavPC9gP7rMeXfJjuTu` (since S-136) |
 | Helper 2 | `session_01Lw2VavD2UhTaZ6aomZdqy1` (since S-136) |
 
 ## Setting up a fresh lead (cloud session)
