@@ -22,12 +22,15 @@ when the lead says it changed. The agreement (`art/agreement.md`) is the law; th
 4. **Branch** from the latest `origin/main` (`git fetch origin main && git checkout -b <short-name> origin/main`). When
    the story builds on an unmerged branch, branch from that one and say so in the READY with `**Builds on:** S-nn`.
 5. **Build it**, with:
-   - a test file `tests/<name>.test.cjs` on its own free port (check `grep -h "PORT = " tests/*.cjs`), added at the end
-     of `test:ui` in package.json;
+   - a test file `tests/<name>.test.cjs`, taking its port with `const PORT = Number(process.env.TEST_PORT) || <a port>`
+     (the runner hands every file a free one; `tests/test-ports.test.cjs` names a file that doesn't). Nothing to add to
+     `package.json`: the runner finds every test file by itself (S-135);
    - pictures at 320, 390, 430 and 1280 px, light and dark, of what changed; look at them yourself before posting;
    - the README updated (one bullet, for users); the agreement (`lib/agreement.js`) when a rule changes.
-6. **Run the whole suite**: `npm run -s test:ui`. It stops at the first failing file, so it only counts when it ends with
-   **exit 0**; a count of passed files without exit 0 means nothing. Say the number of files and the exit code.
+6. **Run the whole suite**: `npm run -s test:ui`. It runs every test file side by side, in about 4 minutes, and you
+   can run it while another chat runs it too. It only counts when it ends with **exit 0** and `all passed`; its last
+   lines say how many files and checks passed. A failing file is named with its FAIL lines, and its whole output is
+   printed again at the end. Say the number of files, the number of checks and the exit code.
 7. **Push your branch** (never `main`) and the pictures to `art/inbox/<folder>/` on `art/chatgpt`
    (`git pull --rebase origin art/chatgpt` first).
    In the READY's developer part, put the `**Touches:**` line that `node tools/release-order.js --touches` prints (S-127).

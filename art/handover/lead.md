@@ -18,7 +18,7 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 | AI-duo lead | `session_01Lw2VaxL9ehafZT9XbWtKcB` (since S-136; also the newest *took over* comment on #15) |
 | AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` |
 | Helper 1 | `session_01Lw2VawDCBEuyLjQsXqQoji` |
-| Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` |
+| Helper 2 | `session_01Lw2VavD2UhTaZ6aomZdqy1` (since S-136) |
 
 ## Setting up a fresh lead (cloud session)
 
@@ -33,26 +33,30 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 1. `git log --no-merges origin/main..origin/<branch>`: only that story's commits.
 2. Merge onto the newest `origin/main`. On conflicts:
-   - `package.json` `test:ui`: the union of both test lists, and every `tests/*.test.cjs` listed.
+   - `package.json` `test:ui`: it stays `node tools/run-tests.cjs` (S-135: the runner finds the test files itself). A
+     branch from before S-135 that still appends to the old list: keep the runner's line, and give its new test file
+     `const PORT = Number(process.env.TEST_PORT) || <port>` (`node tests/test-ports.test.cjs` checks).
    - CSS and README: keep both sides. Look for a block that ends up twice.
 3. `node --check`, `node tests/css-balanced.test.cjs`, then
    `node tools/approval-check.js --range origin/main..HEAD --comments <dump>`, which must say every story has a yes.
-4. Run the full `npm run -s test:ui` once, with nothing else running (the tests share ports). Push **only if its last line
-   is exactly `exit 0`**: test it in the script, don't read it by eye. `chain-health` sometimes fails at random: run it
-   again on its own, then run every file after it in the list.
-5. `git push origin HEAD:main`. Wait for `gh api repos/calvinv1993-web/ai-duo/commits/<sha>/status` to be `success` and the
+4. Run the full `npm run -s test:ui` once (about 4 minutes; it may run while a helper runs it too). Push **only if
+   its exit code is 0**: test it in the script, don't read it by eye. A failing file is named in the run's last
+   lines; run it again on its own with `node tools/run-tests.cjs <name>` (e.g. `chain-health`) if it may have
+   failed at random, then the whole run once more.
+5. `APPROVAL_COMMENTS=<dump> git push origin HEAD:main` (the pre-push hook gets a 403 without the dump). Wait for `gh api repos/calvinv1993-web/ai-duo/commits/<sha>/status` to be `success` and the
    `approval` check run to pass. Then curl a new line from the live app at
    https://ai-duo-production-8f094d6d.up.railway.app.
 6. LIVE on #15 citing Calvin's ✅ id. Run `node tools/check-comment.js <file>` first.
 
 ## Waiting on Calvin (his ✅ under the newest READY)
 
-- S-106 fix: branch `project-name-desc-2`, bd4e2c5, which is main d15a83f plus one commit. Calvin wrote "Approved" with
-  no ✅, and the check doesn't count that. He was asked for a ✅ (7549404159).
+- S-106 fix: branch `project-name-desc-2`, bd4e2c5 (main d15a83f plus one commit). Calvin wrote "Approved" with no ✅;
+  he was asked for one (7549404159).
 - S-114 `menu-shows-all` 1f73709 · S-119 `computer-layout` b3ce880 · S-117 `windows-alike` 23998d9 · S-118 `filter-sheet`
-  8a37bb4. Merge each onto the newest main again before releasing it.
-- S-133 and S-134: reviews (no code). S-133's finding B1 is a real bug: an open DECISION is dropped after any later plain
-  note from Claude. Calvin was asked whether he wants a fix story.
+  8a37bb4. Branches from before S-135: merge each onto the newest main again (step 2) before releasing it.
+- S-138 (the lead's own): branch `no-order-number-on-card`, on main 05de7bd.
+- S-133 and S-134: reviews (no code). S-133's finding B1 is a real bug (an open DECISION is dropped after any later
+  plain note from Claude); Calvin was asked whether he wants a fix story.
 
 ## Live without a ✅ (to fix only if Calvin declines)
 
@@ -67,6 +71,5 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Now
 
-- S-136: the handover was done (took over 7550075243), READY posted (7550075476): waits for Calvin's ✅. No code, so no
-  release: on his ✅ only the board moves.
-- Next: release the stories above one at a time, as soon as each gets its ✅.
+- Live: S-135 (05de7bd, LIVE 7550556031). S-136 has Calvin's ✅ (7550099091), no code.
+- Building S-138; READY once its full run ends with exit 0.
