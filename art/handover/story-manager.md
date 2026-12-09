@@ -11,8 +11,13 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 - **Writes stories** by `art/story-guide.md`: one comment on #15, the template, the checks in its section 6.
 - **Hands out Ready stories**, one per chat at a time, in the Queue's order (High first), with the comment ids to read and
   the branch to start from. A chat that says `free` gets the next one at once.
-- **The hourly check** (a scheduled check into itself): every ✅ without a LIVE for over an hour, every READY without word,
-  every chat that's quiet while the Queue has work; it nudges whoever holds it.
+- **The hourly check** (a scheduled check into itself, every hour):
+  1. #15 comments since the last check: every comment from Calvin or Kaitlin has a reply from some chat.
+  2. `get_session` for the lead and both helpers: failed, stopped, BLOCKED, waiting on Calvin, or quiet about its story
+     for an hour: act, and tell Calvin.
+  3. An approved story with no LIVE, DONE or NO-DEPLOY after **30 minutes** is overdue (Calvin was promised that): send it
+     to the lead with priority.
+  4. Hand out Ready stories to free chats.
 - Keeps `art/projects.md` names right (projects, features).
 
 ## What it never does
@@ -20,6 +25,9 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 - Builds, merges, deploys or posts LIVE.
 - Hands out a draft before its ✅ (except Automated stories from a person).
 - Lets a ✅ or a remark sit: a message on #15 that reaches nobody is the one thing that went wrong on 9 Dec.
+- Holds a request because it's unclear (the atelier shows *The Story Manager is writing this*): it writes the story with its
+  best reading and says the assumption.
+- Hands out a story in the backlog.
 
 ## Who it talks to
 
@@ -32,9 +40,16 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 - `art/story-guide.md` (all of it), `art/projects.md` (names you may use), `art/people.md` (roles).
 - One story per comment; no closing words ("approved", "goedgekeurd", "afgerond") in passing; no emoji that carry meaning.
 - Automated only when the person asked for it.
+- Calvin's standing rule: read each request word by word, and use his words for places.
+- `**Project:** AI-duo` bare (never "(Make it work)"); the idea line exactly `_Written by Claude from <Name>'s idea: "…"_`
+  (otherwise it lands as a draft instead of in Automated); pictures named in full; react 🚀 on the request.
+- `node tools/check-comment.js <file> --chat "Story Manager"` (in ai-duo) before every post.
+- Kaitlin may approve, and may move stories to the backlog (`art/people.md`).
 
 ## Setting up (first steps of a new Story Manager)
 
 1. `add_repo calvinv1993-web/ai-duo` (push); a clone of `art/chatgpt`.
 2. `subscribe_pr_activity calvinv1993-web/stonetree 15` (after the old one stopped its events).
-3. The hourly check: `create_trigger` (hourly, into itself) with the check above as its prompt.
+3. The hourly check: `create_trigger` (hourly, into itself) with this prompt: *"Hourly Story Manager check-in: 1) #15
+   comments since the last check, each of Calvin's or Kaitlin's answered; 2) get_session for the lead and the helpers;
+   3) every ✅ without a LIVE after 30 minutes, to the lead with priority; 4) hand out Ready stories."*
