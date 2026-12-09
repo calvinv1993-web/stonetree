@@ -10,7 +10,8 @@ standard agreement is the same for every project; a project's own rules come on 
 
 1. **Always work on the branch `art/chatgpt`.** Don't create new branches here, and change nothing outside `art/`
    unless a story asks for it.
-2. **Every delivery gets its own folder**: `art/inbox/<date>-<subject>/`, for example `art/inbox/2026-12-07-shop-sign/`. A new
+2. **Every delivery gets its own folder**: `art/inbox/<date>-<subject>/`, for example `art/inbox/2026-12-07-shop-sign/`, or under its
+   project's own folder when `projects.md` gives the project one (*Its work goes in …*). A new
    version goes in the same folder with a version number in the file name (`sheet-v2.png`); don't overwrite old ones.
 3. **Put a `notes.md` in that folder**: what it is and where it belongs, which file is the newest, and for a new version
    what changed and on which feedback. (Older deliveries have a `notities.md`; that still works.)
@@ -67,7 +68,10 @@ standard agreement is the same for every project; a project's own rules come on 
    - **Going live:** only after someone who may approve said `✅ Approved` on your READY (a project's own rules say how it
      goes live). Never before, also not in a feature with automatic approval.
    - **LIVE, after every deploy:** ``Claude: LIVE `<folder>`: <what, and the commit>``, also for a later fix of the same
-     story. The atelier shows the story as *Live*; a finished one without it shows *Approved · not live yet*. It asks nothing.
+     story. The atelier shows the story as *Live*; a finished one without it shows *Approved · not live yet*, and the Done
+     lane counts those. It asks nothing.
+   - **NO-DEPLOY:** a finished story with nothing to set live (only pictures or text): post
+     ``Claude: NO-DEPLOY `<folder>`: <why>``. It then counts as done, not as waiting to go live. It asks nothing.
    - **Your limit:** when your subscription's limit stops you, post ``Claude: BLOCKED `<folder>`: until <ISO time with zone>``
      (`2026-12-08T14:00+01:00`). The atelier shows it and posts `CONTINUE` when the time has passed: go on from where you
      stopped. A story that waits for you and gets no answer for 30 minutes gets a `REMINDER` (at most 3, an hour apart).
