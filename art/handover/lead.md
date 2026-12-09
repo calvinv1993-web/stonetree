@@ -50,13 +50,13 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Waiting on Calvin (his ✅ under the newest READY)
 
-- S-106 fix: branch `project-name-desc-2`, bd4e2c5 (main d15a83f plus one commit). Calvin wrote "Approved" with no ✅;
-  he was asked for one (7549404159).
-- S-114 `menu-shows-all` 1f73709 · S-119 `computer-layout` b3ce880 · S-117 `windows-alike` 23998d9 · S-118 `filter-sheet`
-  8a37bb4. Branches from before S-135: merge each onto the newest main again (step 2) before releasing it.
-- S-138 (the lead's own): branch `no-order-number-on-card`, on main 05de7bd.
-- S-133 and S-134: reviews (no code). S-133's finding B1 is a real bug (an open DECISION is dropped after any later
-  plain note from Claude); Calvin was asked whether he wants a fix story.
+- S-142 (lead, Automated): branch `feature-in-write-bar`. He wrote "Dit kan cleaner" (7551178030); made calmer, new READY due.
+- S-139 (lead): branch `tidier-cards`, on S-138's branch. READY due after its full run.
+- S-137 `attach-with-message` 70916f3 · S-114 `menu-shows-all` c7e1b2a · S-119 `computer-layout` 2de8e79 (helper 1, fresh READYs).
+- S-133 and S-134: reviews (no code). S-133's finding B1 (an open DECISION dropped after a later plain note) waits for
+  Calvin's word on a fix story.
+- A fix approved after a story's first LIVE (S-106) isn't in the Going live list: check the order by hand (approval
+  times, files touched).
 
 ## Live without a ✅ (to fix only if Calvin declines)
 
@@ -71,5 +71,6 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Now
 
-- Live: S-135 (05de7bd, LIVE 7550556031). S-136 has Calvin's ✅ (7550099091), no code.
-- Building S-138; READY once its full run ends with exit 0.
+- Live today: S-135 05de7bd, S-106 fix 4455cba, S-138 2c5efd3, S-118 1cf8184, S-117 ae777e3.
+- Worktrees: ai-duo-rel (releases), ai-duo-139, ai-duo-142. Run one full suite at a time: two at once make chain-health
+  fail at random.
