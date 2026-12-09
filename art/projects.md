@@ -37,11 +37,11 @@ Stories: 4
 
 Make it work
 
-Stories: 167
+Stories: 168
 
 Features:
 
-- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162
+- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175
 - **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-172
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140, S-158, S-163, S-167, S-168, S-170, S-173
@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-tidy-previous-next` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-board-columns-centred-peek` (automated) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-tidy-status-bar` · 6. `2026-12-09-ai-duo-profile-photo` · 7. `2026-12-09-ai-duo-android-keyboard-write-bar` · 8. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-board-columns-centred-peek` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-tidy-previous-next` (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-tidy-status-bar` · 6. `2026-12-09-ai-duo-profile-photo` · 7. `2026-12-09-ai-duo-android-keyboard-write-bar` · 8. `2026-12-09-ai-duo-guide-for-beginners` · 9. `2026-12-09-ai-duo-ai-near-its-limit`
 - **ChatGPT:** nothing
 
 ## Going live
