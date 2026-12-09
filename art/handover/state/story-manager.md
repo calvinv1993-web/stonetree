@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7565465464** (start the next check after it).
+**Last #15 comment handled: 7565647772** (start the next check after it).
 
 ## On now
 
@@ -14,7 +14,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   then the prepared chain goes live. Has merged and tested S-166, S-165, S-167, S-170, S-172, S-161, S-174 (plus
   S-175 T1, S-169 approved since), all waiting only on going-live approval (see below).
 - **Helper 1**: new chat session_01Lw2VauwLQ8TPgbPDCiN6QV, free, first for the next Ready story; it also holds S-171
-  `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped). S-171 waits for a ✅.
+  `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped), Calvin ✅ 7565647772, routed to the lead.
 - **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` (STARTED 7564446229), then S-173
   `2026-12-09-ai-duo-android-keyboard-write-bar` (story 7563083257, Kaitlin ✅ 7563123061; same write bar as S-164, so the same chat).
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
