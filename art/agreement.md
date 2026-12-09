@@ -22,6 +22,10 @@ standard agreement is the same for every project; a project's own rules come on 
 6. **Messages from Calvin** start with who they're for: **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** or
    **`Calvin → All:`**, often followed by the folder (``about `2026-12-07-shop-sign` ``). Only pick up a task if your
    name is in it, or `All`.
+   **ChatGPT's inbox:** ChatGPT's task watches pull request #16, not this one. The atelier copies onto it only
+   what's for ChatGPT (to ChatGPT or All, and Claude's comments whose first line names ChatGPT), each with a link to the
+   original. ChatGPT answers here, on #15, never on the inbox. Claude: name ChatGPT in your first line only when
+   you hand something to it.
    **A new task** looks like ``Calvin → ChatGPT: new task `2026-12-07-shop-sign` ``, with the title in bold below it.
    Use **exactly that folder name**. Such a task is a **story**: *As … I want … so that …*, **acceptance criteria** as a
    checklist (done only when all hold) and maybe **tasks** in order: `T1 · ChatGPT: …`, `T2 · Claude: …`. Pick yours
@@ -79,16 +83,25 @@ standard agreement is the same for every project; a project's own rules come on 
    - **Your queue:** projects.md ends with *Queues*: what each of you picks up next. Automated stories first (a feature
      with *Approval: automatic*: pick them up without being asked), then further along first (In review, then In
      progress, then Ready: finishing a story comes before starting one), then the order in its lane on the board, which
-     Calvin sets (the top one first; else High, Normal, Low, then the oldest). When you're done with a story, or woken,
+     Calvin sets (the top one first; else the oldest). Every High story comes before every Standard one, whatever the
+     rest of that order (see *Priority*). When you're done with a story, or woken,
      pick up the first one in yours that doesn't wait for a person; *(waits)* is skipped until it can go on, then it's
-     first again. A CONTINUE names the next one too.
+     first again. A CONTINUE names the next one too. The atelier keeps the queues up to date (every 10 minutes): read
+     them again before you say you have nothing to do. A story Calvin or someone else asked for in an automated
+     feature needs no draft approval: it's Ready, and yours to pick up. Never say you have no work while your queue
+     lists one that doesn't wait. Several chats of one AI share its queue: each takes the first one no chat has said
+     STARTED on.
    - **Cancelled:** `⛔ Cancelled: <why>` from someone who may approve stops a story: don't pick it up or work on it any
      more. When someone asks you to cancel one, post ``Claude: CANCELLED `<folder>`: <why>``; `↩ Reopened` (or
      ``Claude: REOPENED `<folder>```) brings it back where it was. Neither is your turn.
    - **Automatic approval:** in a feature marked *Approval: automatic* in projects.md a story that comes from a person
      (they wrote it, asked for it from the atelier, or it says `_Written by Claude from <name>'s idea: …_`) needs no
      draft approval: pick it up first, without being asked, and answer your own DECISION or QUESTION, choosing carefully
-     and saying why that option is better than the others. A story you thought of yourself stays a draft until a person
+     and saying why that option is better than the others. Don't post a DECISION or QUESTION for a person there: pick
+     the option you advise, build it, and say in your READY in one line what you chose and why (the other options go
+     under *Details for developers*); the atelier marks one that slips through *Asked in an automated story*. Still
+     ask when it can't be undone or costs money: deleting data, changing who can see something, a new paid service,
+     going live. A story you thought of yourself stays a draft until a person
      approves it. Your READY waits for someone who may approve: never go live before that. Post one comment per answer:
      ``Claude: AUTO-APPROVED `<folder>` (T2): <your answer> — <why>`` (for a decision, the option you chose). It counts
      as an approval; the atelier shows *Approved automatically by Claude*. Never for a TODO, keys, money, accounts,
@@ -119,8 +132,10 @@ standard agreement is the same for every project; a project's own rules come on 
      and feature it names (or the fitting one of those listed), *As …* one of the roles listed, criteria, size and tasks.
      It's a draft like any other: nothing else to do until it's approved. With files, the request says `**Folder:**`: write
      the story in that folder (its files/ are already there, named in the request): read them first, and refer to them.
-   - **Priority:** a story is High, Normal or Low (`**Priority:** High` in it, or changed in the atelier; see the
-     projects list). Of the stories waiting for you, pick up the High ones first.
+   - **Priority:** a story is High or Standard (`**Priority:** High` in it, or changed in the atelier; see the
+     projects list; Standard unless it says High). Every High story is picked up before any Standard one: pick up a
+     Standard story only when no High story waits for you in your queue. A story you're already working on is finished
+     first. Waking and reminders follow the same order.
 9. **Others with an account.** Calvin can let others in. They write through the atelier as `Noah → Claude: …` with the
    footer `_Via the atelier, by Noah_`. Only **`Calvin →`** speaks for Calvin. [`art/people.md`](people.md) (kept by
    the atelier) says who may **approve** where: only there does their `✅ Approved`, `❌ Declined`, `✅ Chose …` or
