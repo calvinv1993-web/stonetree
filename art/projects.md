@@ -64,9 +64,8 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-136 `2026-12-09-ai-duo-fresh-chats-handover`
-2. S-137 `2026-12-09-ai-duo-attach-with-message` · branch `attach-with-message` · commit `70916f3` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/attach-with-message.test.cjs, tests/story-files.test.cjs
-3. S-114 `2026-12-09-ai-duo-menu-shows-all` · branch `menu-shows-all` · commit `c7e1b2a` · after S-137 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/menu-shows-all.test.cjs, tests/menu.test.cjs
-4. S-119 `2026-12-09-ai-duo-computer-layout` · branch `computer-layout` · commit `2de8e79` · after S-114, S-137 · touches README.md, public/atelier.css, public/atelier.js, tests/computer-layout.test.cjs
-5. S-140 `2026-12-09-ai-duo-top-bar-plain-icons` · branch `top-bar-plain-icons` · commit `89e831c` · after S-114, S-119, S-137 · touches README.md, public/atelier.css, tests/app-style.test.cjs, tests/top-bar-plain-icons.test.cjs
-6. S-139 `2026-12-09-ai-duo-tidier-cards` · branch `tidier-cards` · after S-114, S-119, S-137, S-140 · builds on S-138 · touches README.md, public/atelier.css, public/atelier.js, tests/tidier-cards.test.cjs
-7. S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · after S-139 · builds on S-139
+2. S-114 `2026-12-09-ai-duo-menu-shows-all` · branch `menu-shows-all` · commit `c7e1b2a` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/menu-shows-all.test.cjs, tests/menu.test.cjs
+3. S-119 `2026-12-09-ai-duo-computer-layout` · branch `computer-layout` · commit `2de8e79` · after S-114 · touches README.md, public/atelier.css, public/atelier.js, tests/computer-layout.test.cjs
+4. S-140 `2026-12-09-ai-duo-top-bar-plain-icons` · branch `top-bar-plain-icons` · commit `89e831c` · after S-114, S-119 · touches README.md, public/atelier.css, tests/app-style.test.cjs, tests/top-bar-plain-icons.test.cjs
+5. S-139 `2026-12-09-ai-duo-tidier-cards` · branch `tidier-cards` · after S-114, S-119, S-140 · builds on S-138 · touches README.md, public/atelier.css, public/atelier.js, tests/tidier-cards.test.cjs
+6. S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · after S-139 · builds on S-139
