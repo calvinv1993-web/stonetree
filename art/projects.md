@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-story-request-queue` (now) · `2026-12-09-ai-duo-keyboard-over-page` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-card-shows-builder` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` (waits) · 3. `2026-12-09-ai-duo-automated-decides-itself` (waits)
+- **Claude:** `2026-12-09-ai-duo-story-request-queue` (now) · `2026-12-09-ai-duo-keyboard-over-page` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-automated-decides-itself` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -65,3 +65,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-124 `2026-12-09-ai-duo-message-box-grows` · branch `message-box-grows-2` · commit `391a97c` · builds on S-123
 2. S-126 `2026-12-09-ai-duo-status-log` · branch `status-log` · commit `7ae6417`
+3. S-132 `2026-12-09-ai-duo-card-shows-builder` · branch `card-shows-builder` · commit `1c2f114` · builds on S-130 · touches README.md, lib/atelier.js, package.json, public/atelier.css, public/atelier.js, tests/card-shows-builder.test.cjs, tests/chat-names.test.cjs, tests/working-on-now.test.cjs
