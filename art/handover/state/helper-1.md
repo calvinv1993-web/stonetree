@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 9 December 2026, 22:30, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 9 December 2026, 23:05, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
@@ -21,6 +21,9 @@ listing C1–C14 resolved and O1–O4 removed, naming every picture in full.
 Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170 and S-172 were built by the old chat while this one waited for ai-duo access.)
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- **S-180**, no chain line on the board (the list and the menu keep the chain): READY 7568468679; branch
+  `no-chain-line-on-board` (`ca2b2d9`), from main `b8e517f`. Built while S-177 was parked (the lead's yes).
 
 - **S-171**, profile photo and two initials (server routes `/api/photo`): READY 7565484875; branch `profile-photo` (`1c45dfe`), from main.
 - **S-163**, Appearance (Same as this device / Light / Dark) in App settings: READY 7564988769; branch `choose-dark-or-light` (`b412ee9`), from main.
