@@ -3,8 +3,10 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (9 December, 23:30)
+## Where things stand (10 December, 00:00)
 
+- **S-179** `2026-12-09-ai-duo-card-shows-last-update` (Kaitlin's): READY (7568453678), branch `card-shows-last-update` `a2aca60`.
+  Cards: no answered band; *Updated …* in the quiet line (a clock on the board).
 - **S-178** `2026-12-09-ai-duo-feature-definition-of-done` (Kaitlin's, Projects and features): STARTED (7567985251), DECISION
   (7567985624): A on the feature itself, B a sheet of its own; advice B. Sketches `sketch-*` in its art/inbox folder (made
   by injecting HTML into the real home page). Waits for Kaitlin; then T2 builds the chosen one on branch
