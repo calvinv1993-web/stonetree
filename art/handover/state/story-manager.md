@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7567014738** (start the next check after it).
+**Last #15 comment handled: 7567017099** (start the next check after it).
 
 ## On now
 
@@ -34,6 +34,9 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   warning, Send, Copy, Going live rocket), one each?
 
 ## Don't forget
+
+- Calvin, 9 Dec 21:52 on S-177 (7567017099): "I always want before and after pictures in the review phase". Passed to helper 1
+  and the lead (every READY). Asked Calvin whether it should go in the agreement (a story).
 
 - Calvin, 9 Dec ~21:05 in chat: "volgende keer mag je members die mogen schrijven en approven ook meetellen voor doorzetten": a ✅ from
   a member who may approve (people.md) counts for going live. Passed to the lead with S-166, S-167, S-170, S-172, S-161.
