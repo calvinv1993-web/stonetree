@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-message-box-small-phone` (now) · `2026-12-09-ai-duo-queue-now-keeps-time` (now) · `2026-12-09-ai-duo-open-decision-stays` (now) · 1. `2026-12-09-ai-duo-draft-author-same` (automated) · 2. `2026-12-09-ai-duo-details-last-bits` (automated) · 3. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) · 4. `2026-12-09-ai-duo-long-columns-phone` (automated) · 5. `2026-12-09-ai-duo-writer-switch-44` (automated) · 6. `2026-12-09-ai-duo-closed-bar-one-line` (automated) · 7. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) · 8. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** `2026-12-09-ai-duo-writer-switch-44` (now) · `2026-12-09-ai-duo-open-decision-stays` (now) · 1. `2026-12-09-ai-duo-message-box-small-phone` (automated) (waits) · 2. `2026-12-09-ai-duo-queue-now-keeps-time` (automated) (waits) · 3. `2026-12-09-ai-duo-draft-author-same` (automated) · 4. `2026-12-09-ai-duo-details-last-bits` (automated) · 5. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) · 6. `2026-12-09-ai-duo-long-columns-phone` (automated) · 7. `2026-12-09-ai-duo-closed-bar-one-line` (automated) · 8. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) · 9. `2026-12-06-intro-continuous-topdown` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
