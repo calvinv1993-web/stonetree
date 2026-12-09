@@ -68,5 +68,3 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 3. S-140 `2026-12-09-ai-duo-top-bar-plain-icons` · branch `top-bar-plain-icons` · commit `89e831c` · after S-119 · touches README.md, public/atelier.css, tests/app-style.test.cjs, tests/top-bar-plain-icons.test.cjs
 4. S-139 `2026-12-09-ai-duo-tidier-cards` · branch `tidier-cards` · after S-119, S-140 · builds on S-138 · touches README.md, public/atelier.css, public/atelier.js, tests/tidier-cards.test.cjs
 5. S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · after S-139 · builds on S-139
-6. S-133 `2026-12-09-ai-duo-review-board-stories`
-7. S-134 `2026-12-09-ai-duo-review-footer-menu-phone`
