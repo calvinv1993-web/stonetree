@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7568900677** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7568915155** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -18,7 +18,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
-- **Queue**: empty. Nothing Ready is unassigned.
+- **Queue**: S-183 (Ready, unassigned).
 
 ## Waits for whom
 
@@ -29,7 +29,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-175 T2** is ChatGPT's.
 - **Draft, waiting for a ✅ on the board**: backlog off the board `2026-12-09-ai-duo-backlog-off-the-board` (story 7568900677, Calvin
   7568894744, 🚀 done).
-- **Draft, waiting for a ✅ on the board**: feature descriptions and definitions of done `2026-12-09-ai-duo-feature-descriptions` (story
+- **S-183 READY TO HAND OUT** (Kaitlin ✅ 7568915155): feature descriptions and definitions of done `2026-12-09-ai-duo-feature-descriptions` (story
   7568852704, Kaitlin 7568846224, 🚀 done). T2 waits for S-178 live. I read "iedere feature" as AI-duo's features.
 - **S-182 handed to helper 1 (23:04)**, Kaitlin ✅ 7568788192: the bell shows live stories `2026-12-09-ai-duo-bell-shows-live` (story 7568578512, Kaitlin ❌ 7568722526 → swipe added, asked again 7568727062; Calvin
   7568572024, 🚀 done). I read "Check it out" as opening the story (its LIVE and pictures).
