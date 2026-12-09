@@ -1,6 +1,6 @@
 # Handover: helper 1
 
-Updated 9 December 2026 by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`), after the S-156 READY. Took over from `session_01Lw2VawDCBEuyLjQsXqQoji` (comment 7553796048).
+Updated 9 December 2026 by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`), after the S-157 READY. Took over from `session_01Lw2VawDCBEuyLjQsXqQoji` (comment 7553796048).
 
 ## Role
 
@@ -40,7 +40,7 @@ on `calvinv1993-web/stonetree`, pull request #15. Pictures go to `art/chatgpt`, 
 
 ## What I'm on
 
-Nothing: free after S-156, told the Story Manager; waiting for the next hand-out.
+Nothing: free after S-157, told the Story Manager; waiting for the next hand-out.
 
 ## Waiting for Calvin's ✅ (READY posted)
 
@@ -52,6 +52,8 @@ Nothing: free after S-156, told the Story Manager; waiting for the next hand-out
 - **S-147**, a draft names its writer the same way: READY 7555012994; branch `draft-author-same` (`a0142c7`), from main.
 - **S-148**, Details' last rough edges: READY 7555292148; branch `details-last-bits` (`25a4765`), from main.
 - **S-156**, every picture in a READY named in full (check-comment.js and no fallback): READY 7560031342; branch `pictures-named-in-full` (`f9e2449`), from main.
+- **S-157** (High), the write bar on an iPhone's keyboard, the microphone, files by name: READY 7560407612; branch `write-bar-above-keyboard` (`3c42e4c`), from main. Merge after S-153 (both touch the footer). Asked Calvin to try it on his iPhone.
+- On main since: S-145, S-147, S-148, S-151, S-152.
 - **S-140** (the old chat's follow-up, Calvin asked it directly): back button a plain icon, READY 7553976661; branch `back-plain-icon` (`e5f1c47`). It merges cleanly onto the S-145 chain.
 - **S-133**, review of the board, the list and a story: comment 7549588075; folder `2026-12-09-ai-duo-review-board-stories`. Its B1 (an unanswered DECISION is dropped after a later plain note from Claude) is a live bug; the lead knows.
 - **S-134**, review of the footer, the menu and the phone (taken over from helper 2): comment 7549821185; helper 2's files are kept in the folder.
