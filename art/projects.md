@@ -56,19 +56,18 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-handover-every-role` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-card-shows-last-update` · 3. `2026-12-09-ai-duo-no-chain-line-on-board` · 4. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-card-shows-last-update` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-no-chain-line-on-board` · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-172 `2026-12-09-ai-duo-features-names-and-counts` · commit `a965269` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/feature-auto-approval.test.cjs, tests/feature-new-auto.test.cjs, tests/features-names-and-counts.test.cjs, tests/project-home.test.cjs, tests/projects-fit-phone.test.cjs
-2. S-161 `2026-12-09-ai-duo-tidy-previous-next` · commit `0897ffd` · after S-172 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/next-in-lane.test.cjs, tests/tap-targets.test.cjs, tests/tidy-previous-next.test.cjs
-3. S-175 `2026-12-09-ai-duo-ai-near-its-limit` · commit `0b540b6` · after S-161, S-172 · touches README.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, tests/ai-near-its-limit.test.cjs, tests/command-words.test.cjs
-4. S-174 `2026-12-09-ai-duo-board-columns-centred-peek` · commit `844a26f` · after S-161, S-172, S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/board-columns-centred-peek.test.cjs
-5. S-169 `2026-12-09-ai-duo-tidy-status-bar` · commit `0d7554b` · after S-161, S-172, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/tidy-status-bar.test.cjs
-6. S-163 `2026-12-09-ai-duo-choose-dark-or-light` · commit `b412ee9` · after S-161, S-169, S-172, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/choose-dark-or-light.test.cjs
-7. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-161, S-163, S-169, S-172, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
-8. S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` · branch `android-keyboard-write-bar` · commit `18511e1` · after S-161, S-163, S-169, S-171, S-172, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.js, tests/android-keyboard-write-bar.test.cjs
-9. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · after S-161, S-163, S-169, S-171, S-172, S-173, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
+1. S-161 `2026-12-09-ai-duo-tidy-previous-next` · commit `0897ffd` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/next-in-lane.test.cjs, tests/tap-targets.test.cjs, tests/tidy-previous-next.test.cjs
+2. S-175 `2026-12-09-ai-duo-ai-near-its-limit` · commit `0b540b6` · after S-161 · touches README.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, tests/ai-near-its-limit.test.cjs, tests/command-words.test.cjs
+3. S-174 `2026-12-09-ai-duo-board-columns-centred-peek` · commit `844a26f` · after S-161, S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/board-columns-centred-peek.test.cjs
+4. S-169 `2026-12-09-ai-duo-tidy-status-bar` · commit `0d7554b` · after S-161, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/tidy-status-bar.test.cjs
+5. S-163 `2026-12-09-ai-duo-choose-dark-or-light` · commit `b412ee9` · after S-161, S-169, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/choose-dark-or-light.test.cjs
+6. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-161, S-163, S-169, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
+7. S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` · branch `android-keyboard-write-bar` · commit `18511e1` · after S-161, S-163, S-169, S-171, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.js, tests/android-keyboard-write-bar.test.cjs
+8. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · after S-161, S-163, S-169, S-171, S-173, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
