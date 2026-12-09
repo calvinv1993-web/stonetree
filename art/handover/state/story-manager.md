@@ -10,9 +10,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Who has what
 
-- **Lead**: S-176 `2026-12-09-ai-duo-one-approvers-list` READY 7565407268 (branch one-approvers-list 339e8b2), Calvin ✅ 7565437191, routed to the lead;
-  then the prepared chain goes live. Has merged and tested S-166, S-165, S-167, S-170, S-172, S-161, S-174 (plus
-  S-175 T1, S-169 approved since), all waiting only on going-live approval (see below).
+- **Lead**: S-176 LIVE 7566600363 (main 339e8b2); Kaitlin's ✅ counts for going live now. Releasing the chain of eleven one by one
+  (S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171), about 8–15 min each. Adds S-164 and S-173 at the end once approved.
 - **Helper 1**: new chat session_01Lw2VauwLQ8TPgbPDCiN6QV, free, first for the next Ready story; it also holds S-171
   `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped), Calvin ✅ 7565647772, routed to the lead.
 - **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257 (waits for a ✅); S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` READY 7566332357 (waits for a ✅). Free; asked to hand over to a fresh chat now.
