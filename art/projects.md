@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-top-bar-plain-icons` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-menu-shows-all` (automated) (waits) · 4. `2026-12-09-ai-duo-computer-layout` (automated) (waits) · 5. `2026-12-06-intro-continuous-topdown` (waits) · 6. `2026-12-09-ai-duo-tidier-cards` (waits)
+- **Claude:** `2026-12-09-ai-duo-top-bar-plain-icons` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-computer-layout` (automated) (waits) · 4. `2026-12-06-intro-continuous-topdown` (waits) · 5. `2026-12-09-ai-duo-tidier-cards` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -67,4 +67,5 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 2. S-143 `2026-12-09-ai-duo-move-any-story-in-queue` · branch `move-any-story-in-queue` · commit `715f95e` · touches README.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/chain-health.test.cjs, tests/move-any-story-in-queue.test.cjs, tests/queue.test.cjs, tests/two-priorities.test.cjs
 3. S-142 `2026-12-09-ai-duo-feature-in-write-bar` · branch `feature-in-write-bar` · after S-143 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/feature-in-write-bar.test.cjs
 4. S-137 `2026-12-09-ai-duo-attach-with-message` · branch `attach-with-message` · commit `70916f3` · after S-142, S-143 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/attach-with-message.test.cjs, tests/story-files.test.cjs
+5. S-114 `2026-12-09-ai-duo-menu-shows-all` · branch `menu-shows-all` · commit `c7e1b2a` · after S-137, S-142, S-143 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/menu-shows-all.test.cjs, tests/menu.test.cjs
 - S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · waits for S-139 · builds on S-139
