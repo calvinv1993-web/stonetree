@@ -16,21 +16,19 @@ his choice. S-161's feature is *Board and list* (not Automated): a DECISION is r
 
 ## My line after S-161 (from the Story Manager)
 
-1. **S-170** `2026-12-09-ai-duo-paperclip-in-write-bar` (story 7561288938, Kaitlin's ✅ 7561863751, size S).
-2. **S-172** `2026-12-09-ai-duo-features-names-and-counts` (story 7561678068, Kaitlin's ✅ 7561898434, size M).
+1. **S-172** `2026-12-09-ai-duo-features-names-and-counts` (story 7561678068, Kaitlin's ✅ 7561898434, size M).
 S-164 (microphone everywhere) is helper 2's.
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
-- **S-160**, the typing cursor in its place: READY 7561379500; branch `cursor-in-right-place` (`7bbac65`), built on S-157
-  (now on main). A commit message names S-157 (told the lead; reword if approval-check minds).
+- **S-170**, a paperclip instead of the + in the write bar: READY 7562559873; branch `paperclip-in-write-bar` (`7fdac4e`), from main. Built by the old chat while the new one waited for ai-duo access.
 - **S-166** (High), each field once in New story (cause: S-125's request cards were `.req`, the form star's class):
   READY 7561872385; branch `form-field-once` (`94f22de`). A commit message names S-125 (told the lead).
 - **S-165**, the jump-to-newest button centred: READY 7562079196; branch `scroll-down-button-centred` (`322f820`).
 - **S-133** and **S-134**, the two reviews (comments 7549588075, 7549821185): their follow-ups are built; S-133's B1 (an
   unanswered DECISION dropped after a later plain note from Claude) is a live bug the lead knows of.
 
-On main by now: S-145, S-147, S-148, S-151, S-152, S-153, S-156, S-157, S-159 (and the rest up to S-159).
+On main by now: S-160, S-145, S-147, S-148, S-151, S-152, S-153, S-156, S-157, S-159 (and the rest up to S-159).
 
 ## Don't forget
 
