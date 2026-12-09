@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-paperclip-in-write-bar` · 6. `2026-12-09-ai-duo-tidy-status-bar` · 7. `2026-12-09-ai-duo-features-names-and-counts` · 8. `2026-12-09-ai-duo-profile-photo` · 9. `2026-12-09-ai-duo-tidy-previous-next` (waits) · 10. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-paperclip-in-write-bar` (now) · `2026-12-09-ai-duo-push-while-app-closed` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-choose-dark-or-light` · 3. `2026-12-09-ai-duo-microphone-everywhere` · 4. `2026-12-09-ai-duo-tidy-status-bar` · 5. `2026-12-09-ai-duo-features-names-and-counts` · 6. `2026-12-09-ai-duo-profile-photo` · 7. `2026-12-09-ai-duo-tidy-previous-next` (waits) · 8. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +66,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-166 `2026-12-09-wat-is-hier-nou-voor-iets` · commit `60ca39d` · touches README.md, public/atelier.css, public/atelier.js, tests/form-field-once.test.cjs, tests/story-request-queue.test.cjs
+2. S-165 `2026-12-09-ai-duo-scroll-down-button-centred` · commit `322f820` · after S-166 · touches README.md, public/atelier.css, public/atelier.js, tests/scroll-down-button-centred.test.cjs
