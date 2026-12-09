@@ -1,0 +1,25 @@
+# The chats now
+
+The one place for the current session ids and for what only one chat holds. Whoever hands over or takes over updates it
+in the same push as their *took over* line (S-162). Every other note points here instead of keeping its own table.
+
+| Role | Chat | Session | Since |
+|---|---|---|---|
+| AI-duo lead | lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 9 Dec 15:02 (took over 7555363682) |
+| AI-duo Story Manager | story-manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` | 9 Dec |
+| Helper 1 | helper-1 | `session_01Lw2VavPC9gP7rMeXfJjuTu` | 9 Dec 14:10 (took over 7553796048) |
+| Helper 2 | helper-2 | `session_01Lw2VavD2UhTaZ6aomZdqy1` | 9 Dec 11:58 |
+
+## Held by one chat only (pass these on at a handover)
+
+| What | Held by | How to pass it on |
+|---|---|---|
+| Events of stonetree PR #15 (`subscribe_pr_activity`) | Story Manager | old: `unsubscribe_pr_activity`; new: `subscribe_pr_activity calvinv1993-web/stonetree 15` |
+| The hourly check of ✅s without a LIVE | Story Manager | old: `list_triggers`, then `delete_trigger` its own; new: creates it again (`create_trigger`, hourly, into itself) |
+| Merging to `main` of ai-duo, deploys, LIVE | lead | nothing to pass: the role card says so |
+
+## Repositories every chat has, from its first step
+
+- `calvinv1993-web/stonetree` (the conversation, PR #15, and `art/chatgpt`): the session's source.
+- `calvinv1993-web/ai-duo` (the app) with push access: `add_repo` in the new chat's first step (the old chat's prompt says
+  so). The old chat checks it with `get_session <new id>` (both under `session_context.sources`) before it stops.

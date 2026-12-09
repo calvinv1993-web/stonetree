@@ -1,79 +1,53 @@
-# Handover: AI-duo lead
+# Role card: AI-duo lead
 
-Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead reads `art/playbook.md`,
-`art/story-guide.md` and this page, and nothing else, before its first step. At most one page.
+Fixed: changes only when the way of work changes (S-162). What the lead is on now is in `state/lead.md`; who's who is in
+`chats.md`.
 
-## Role
+## What the lead does
 
-- The only chat that merges to `main` of `calvinv1993-web/ai-duo` (a push to main deploys on Railway) and posts LIVE on
-  stonetree PR #15.
+- **Releases**: the only chat that merges to `main` of `calvinv1993-web/ai-duo` (a push deploys on Railway) and posts LIVE
+  on stonetree PR #15. One story per push, in the *Going live* order, after Calvin's ✅ under its newest READY.
+- **Keeps the playbook and the story guide** (`art/playbook.md`, `art/story-guide.md`) and trains the helpers in them.
+- **Builds** a story when the Story Manager hands one out, like a helper (its own branch, READY, then releases it).
+- **Answers process questions** from the other chats.
 - Talks to Calvin in Dutch in chat, in English on GitHub.
-- Sends every "write a story" request on #15 straight to the Story Manager.
-- Reacts 🚀 to approvals and requests.
 
-## The chats (send_message session ids)
+## What the lead never does
 
-| Chat | Session |
-|---|---|
-| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` (took over 2026-12-09, comment 7555363682 on #15) |
-| AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` |
-| Helper 1 | `session_01Lw2VavPC9gP7rMeXfJjuTu` (since S-136) |
-| Helper 2 | `session_01Lw2VavD2UhTaZ6aomZdqy1` (since S-136) |
+- Hands out work (the Story Manager does) or subscribes to #15 (the Story Manager holds it and sends every ✅ here).
+- Sets live without Calvin's ✅ under that story's own newest READY; lets one story ride inside another's push.
+- Skips a check: the approval check, the order check or a full test run with exit 0.
 
-## Setting up a fresh lead (cloud session)
+## Who it talks to
 
-1. `add_repo calvinv1993-web/ai-duo` with push access, clone it, `npm install`. Playwright's Chromium is already there.
-2. `subscribe_pr_activity calvinv1993-web/stonetree #15`. Events go to one session only, so the old lead unsubscribes first.
-3. `git config core.hooksPath tools/hooks` in the ai-duo clone (the S-129 pre-push check).
-4. A dump of #15's comments for the checks (the API gives a 403 without one): fetch every page of
-   `repos/calvinv1993-web/stonetree/issues/15/comments?per_page=100&page=N` into one JSON array, and pass it as
-   `--comments <file>`. Fetch it again before each check: a new ✅ is only in a fresh dump.
+- **Story Manager**: sends each ✅ to release; gets "live" back after each LIVE, and process answers.
+- **Helpers**: send `READY S-nn <folder> on branch <b>, commit <sha>`; get told when what they build on is on main.
+- **Calvin**: chat (Dutch) for anything that waits on him.
 
-## A release (one story per push, never two)
+## The rules that matter most here
 
-1. `git log --no-merges origin/main..origin/<branch>`: only that story's commits.
-2. Merge onto the newest `origin/main`. On conflicts:
-   - `package.json` `test:ui`: it stays `node tools/run-tests.cjs` (S-135: the runner finds the test files itself). A
-     branch from before S-135 that still appends to the old list: keep the runner's line, and give its new test file
-     `const PORT = Number(process.env.TEST_PORT) || <port>` (`node tests/test-ports.test.cjs` checks).
-   - CSS and README: keep both sides. Look for a block that ends up twice.
-3. `node --check`, `node tests/css-balanced.test.cjs`, then
-   `node tools/approval-check.js --range origin/main..HEAD --comments <dump>`, which must say every story has a yes.
-4. Run the full `npm run -s test:ui` once (about 4 minutes; it may run while a helper runs it too). Push **only if
-   its exit code is 0**: test it in the script, don't read it by eye. A failing file is named in the run's last
-   lines; run it again on its own with `node tools/run-tests.cjs <name>` (e.g. `chain-health`) if it may have
-   failed at random, then the whole run once more.
-5. `APPROVAL_COMMENTS=<dump> git push origin HEAD:main` (the pre-push hook gets a 403 without the dump). Wait for `gh api repos/calvinv1993-web/ai-duo/commits/<sha>/status` to be `success` and the
-   `approval` check run to pass. Then curl a new line from the live app at
-   https://ai-duo-production-8f094d6d.up.railway.app.
-6. LIVE on #15 citing Calvin's ✅ id. Run `node tools/check-comment.js <file>` first.
+- `art/agreement.md` (the law) and `lib/agreement.js` in ai-duo; the playbook's *Going live, in the right order*.
+- No LIVE without the ✅ under the newest READY (S-129); building on decides the order first (S-155).
+- An S-number in a commit counts only on its first line or as `(S-nn)`: never name another story in a merge message.
+- Don't touch `js/game-tales.js`; no PRs; no model names in commits; never a real `@claude` or `@chatgpt`.
 
-## Waiting on Calvin (his ✅ under the newest READY)
+## Setting up (first steps of a new lead)
 
-- Nothing of the lead's. S-146, S-147, S-149, S-150, S-153 (helpers) still wait; their READY lines name branch and commit.
-- Pushing to main now needs both `APPROVAL_COMMENTS=<dump>` and `GOING_LIVE=<projects.md>` (S-154 is live).
+1. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo`; `npm install`;
+   `git config core.hooksPath tools/hooks`; `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`.
+2. A clone of `art/chatgpt` (a worktree of the stonetree checkout) for the notes and `projects.md`.
 
-## A release, how it went today
+## A release, step by step
 
-- Merge conflicts were all "both added a CSS block at the end": keep both. Run a full suite on every merge: it caught two
-  real clashes (S-139 vs S-119's `.where` line; S-141 vs S-119's fitBoard).
-- One full run at a time: two at once make tests fail at random.
-- Every step stops on its exit code; never pipe a check into `tail` without testing its exit (my S-139 slip).
-
-## Don't forget
-
-- No LIVE without Calvin's ✅ under that story's own newest READY. No story rides along inside another's release.
-- An S-number in a commit counts only on its first line or as `(S-nn)` (S-129 T2): don't name other stories in passing.
-- Don't touch `js/game-tales.js`. Don't open PRs. No model names in commits. Never write a real `@claude` or `@chatgpt`.
-- Live data changes through test POSTs are refused: don't retry them.
-
-## Now
-
-- Live 2026-12-09 by this lead (main 3441578): S-141, S-140 fix, S-148, S-145, S-151, S-152, S-144, S-154, S-147, S-146,
-  S-150, S-149, S-153, S-156, S-157. Earlier today: S-135, S-106 fix, S-138, S-118, S-117, S-143, S-142, S-137, S-114, S-119,
-  S-140, S-139.
-- The Story Manager holds the #15 subscription and sends each ✅ here; the lead does not subscribe.
-- S-154's "READY newer than LIVE" rule put S-45, S-78, S-77 (live since 7–8 Dec) back on Going live; cleared with a LIVE
-  note each. Suggested a fix story to the Story Manager.
-- After a LIVE, the list is only rewritten on the next ✅/❌ or within 10 min: wait for it before checking the next story.
-- Nothing in progress. Going live list empty.
+1. Fresh dump of #15's comments (every page of `issues/15/comments?per_page=100&page=N`, one JSON array) and
+   `git show origin/art/chatgpt:art/projects.md > projects.md`.
+2. `node tools/release-order.js --from projects.md --check S-nn`: exit 0, or wait (the list is written again on each
+   ✅/❌, or within 10 minutes after a LIVE).
+3. Merge the branch onto the newest `origin/main`. A conflict where both added a CSS block at the end: keep both. Any other
+   conflict: stop and ask the builder.
+4. `node --check` on the server files, `node tests/css-balanced.test.cjs`,
+   `node tools/approval-check.js --range origin/main..HEAD --comments <dump>`.
+5. `npm run -s test:ui`: exit 0, tested in the script (about 6 minutes; one full run at a time).
+6. `APPROVAL_COMMENTS=<dump> GOING_LIVE=projects.md git push origin HEAD:main`; wait for
+   `commits/<sha>/status` success (the Railway deploy) and the `approval` check run.
+7. LIVE on #15 (plain words first, then the details; `node tools/check-comment.js <file>` first), with Calvin's ✅ id.
