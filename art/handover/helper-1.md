@@ -59,6 +59,7 @@ Already on main: S-114, S-119, S-137, S-140 (LIVE 7553523067), S-143, S-111, S-1
 
 ## Don't forget
 
+- **Pictures in a READY: every file by its full name** (`slide-390-light.png`), or a GitHub link to it; never a pattern like `slide-<390|430>-<light|dark>.png`. The atelier (`picturesIn`) only finds full names, and falls back to older pictures. Check with `picturesIn` before posting (Story Manager, 9 Dec).
 - **Running tests:** since S-135, `npm run -s test:ui` is `tools/run-tests.cjs`. It runs every `tests/*.test.cjs` side by side, in about 5 minutes. A new test takes `const PORT = Number(process.env.TEST_PORT) || <port>` and isn't added to package.json. When merging main, keep the runner's line. `chain-health` can flake under load: run it alone, then rerun the full suite for an exit 0.
 - **A note isn't a READY:** after Calvin's remark, post a fresh READY that names his comment. Since S-122 only command words move a story.
 - **A review story** (like S-133 or S-134) runs on the mock of `main` with pretend data, never by signing in to the
