@@ -63,9 +63,8 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-152 `2026-12-09-ai-duo-closed-bar-one-line` · commit `8f411ba` · after S-145, S-151 · builds on S-151, S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
-2. S-148 `2026-12-09-ai-duo-details-last-bits` · commit `25a4765` · after S-152 · touches README.md, public/atelier.css, public/atelier.js, tests/details-last-bits.test.cjs, tests/lane-order.test.cjs, tests/tidy-details.test.cjs
-3. S-145 `2026-12-09-ai-duo-message-box-small-phone` · commit `5ebb72b` · after S-148 · touches README.md, public/atelier.css, public/atelier.js, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
-4. S-144 `2026-12-09-ai-duo-open-decision-stays` · branch `open-decision-stays` · after S-145, S-148, S-152 · touches README.md, lib/atelier.js, tests/open-decision-stays.test.cjs
-5. S-154 `2026-12-09-ai-duo-going-live-list-always-right` · branch `going-live-list-fix` · after S-144, S-145, S-148, S-152 · touches README.md, lib/atelier.js, public/atelier.js, server.js, tests/going-live-list-fix.test.cjs, tools/hooks/pre-push, tools/release-order.js
-6. S-151 `2026-12-09-ai-duo-writer-switch-44` · commit `7d13704` · after S-144, S-145, S-148, S-154 · builds on S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
+1. S-145 `2026-12-09-ai-duo-message-box-small-phone` · commit `5ebb72b` · touches README.md, public/atelier.css, public/atelier.js, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
+2. S-152 `2026-12-09-ai-duo-closed-bar-one-line` · commit `8f411ba` · after S-145, S-151 · builds on S-151, S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/closed-bar-one-line.test.cjs, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
+3. S-144 `2026-12-09-ai-duo-open-decision-stays` · branch `open-decision-stays` · after S-145, S-152 · touches README.md, lib/atelier.js, tests/open-decision-stays.test.cjs
+4. S-154 `2026-12-09-ai-duo-going-live-list-always-right` · branch `going-live-list-fix` · after S-144, S-145, S-152 · touches README.md, lib/atelier.js, public/atelier.js, server.js, tests/going-live-list-fix.test.cjs, tools/hooks/pre-push, tools/release-order.js
+5. S-151 `2026-12-09-ai-duo-writer-switch-44` · commit `7d13704` · after S-144, S-145, S-154 · builds on S-145 · touches README.md, public/atelier.css, public/atelier.js, tests/message-box-small-phone.test.cjs, tests/right-story.test.cjs
