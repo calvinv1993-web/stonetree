@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7567455580** (start the next check after it).
+**Last #15 comment handled: 7567504382** (start the next check after it).
 
 ## On now
 
@@ -27,7 +27,9 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-175 T2** is ChatGPT's.
 - **Draft, waiting for a ✅ on the board**: definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done` (story
   7567455580, Kaitlin's request 7567444906, 🚀 done). I read "closed" as a new Closed state for a feature.
-- **S-177 README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; BUT the board shows it as Draft: Calvin stopped it (7567092980), helper 1 stopped, waits for his approval in the atelier; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
+- **Draft, waiting for a ✅ on the board**: cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382,
+  Kaitlin's request 7567497247, 🚀 done).
+- **S-177 README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; Calvin ✅ 7567493652 (after stopping it 7567092980 as a draft), handed back to helper 1, scope 7567495728; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
   I read "the readme" as ai-duo's README.md). Build it when Going live is (nearly) empty: nearly every story touches the README.
 - **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
   Calvin the language when it comes back), S-7 intro.
