@@ -1,10 +1,14 @@
 # State: helper 1
 
-Updated 9 December 2026, 22:10, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 9 December 2026, 22:15, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
+
+**STOPPED, waits for the board.** Calvin (7567092980): S-177 is still a Draft on the board, so nobody may build it.
+The Story Manager handed it out on his yes in its chat, which isn't a yes on the board. Build nothing more and post
+nothing more about it until the Story Manager says the board shows it past Draft. The branch stays as it is.
 
 **S-177** README clean-up `2026-12-09-ai-duo-readme-clean-up`. Calvin chose **B** (7566937113: "maintainable … never
 contradictions or doubles"); my answer 7566951839 (taking P1–P5; P6–P8 left to the lead), STARTED T2 7566952178.
@@ -37,6 +41,9 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 On main by now: S-160, S-145, S-147, S-148, S-151, S-152, S-153, S-156, S-157, S-159 (and the rest up to S-159).
 
 ## Don't forget
+
+- **Hard rule (Calvin, 7567092980): build only a story the Story Manager handed out AND the atelier shows past Draft**
+  (Ready or In progress). A yes in a chat doesn't count. Check the board (or `projects.md`) before STARTED.
 
 - **No other story's S-number in a commit message** (the approval check reads them).
 - **Pictures in a comment: every file by its full name or a GitHub link**, never a pattern; `check-comment.js` refuses a
