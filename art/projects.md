@@ -37,7 +37,9 @@ Stories: 4
 
 Make it work
 
-Stories: 98
+Stories: 102
+
+High priority (open): S-110
 
 Features:
 
@@ -47,7 +49,7 @@ Features:
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-107, S-108, S-109, S-110 · *Approval: automatic*
 
 ## Queues
 
@@ -56,5 +58,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-full-review` (now) · `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-08-ai-duo-chatgpt-only-when-needed` (automated) · 2. `2026-12-08-ai-duo-project-home` (waits) · 3. `2026-12-09-ai-duo-reactions-on-comments` (waits) · 4. `2026-12-09-ai-duo-choice-needs-options`
+- **Claude:** `2026-12-09-ai-duo-only-story-manager-writes` (now) · `2026-12-09-ai-duo-full-review` (now) · `2026-12-08-ai-duo-new-project-setup` (now) · 1. `2026-12-09-ai-duo-choice-needs-options` (automated) · 2. `2026-12-09-ai-duo-reactions-on-comments` (automated) · 3. `2026-12-08-ai-duo-chatgpt-only-when-needed` (automated) · 4. `2026-12-08-ai-duo-project-home` (waits)
 - **ChatGPT:** nothing
