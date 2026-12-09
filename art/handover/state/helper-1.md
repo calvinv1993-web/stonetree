@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 9 December 2026, 23:05, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 9 December 2026, 23:40, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
@@ -21,6 +21,9 @@ listing C1–C14 resolved and O1–O4 removed, naming every picture in full.
 Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170 and S-172 were built by the old chat while this one waited for ai-duo access.)
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- **S-182**, the bell shows a story gone live (Check it out, × on a computer, swipe on a phone; LIVEs of the last 3
+  days): READY 7569032388; branch `bell-shows-live` (`5755aa0`), from main `6026443`.
 
 - **S-180**, no chain line on the board (the list and the menu keep the chain): READY 7568468679; branch
   `no-chain-line-on-board` (`ca2b2d9`), from main `b8e517f`. Built while S-177 was parked (the lead's yes).
