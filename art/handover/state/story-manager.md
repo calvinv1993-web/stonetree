@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569249207** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569279877** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -19,8 +19,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
 - **Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): Ready at once.
-- **Picture preview swipe** `2026-12-09-ai-duo-picture-preview-swipe` (Automated, a regression; Calvin 7569242930, story 7569249207, 🚀): Ready.
-- **Queue** (Automated first; the small regression ahead of the chat): picture preview swipe, project chat, S-183, S-184 (Ready, unassigned).
+- **Picture preview swipe** `2026-12-09-ai-duo-picture-preview-swipe` (Automated, a regression; Calvin 7569242930, story 7569249207, 🚀): handed to helper 2 (23:27).
+- **Queue** (Automated first; the small regression ahead of the chat): project chat, S-183, S-184 (Ready, unassigned).
 
 ## Waits for whom
 
@@ -41,7 +41,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-180** (Kaitlin ✅ 7567778207): no chain line on the board `2026-12-09-ai-duo-no-chain-line-on-board` (story 7567740533), handed to
   helper 1 (22:39), STARTED 7568229296, READY 7568468679, Kaitlin ✅ 7569031158, routed to the lead, while S-177 waits for the chain (built, branch readme-clean-up; READY after the rebase). I read "op het bord" as the board only; the list keeps its chain line.
 - **S-178** (Kaitlin ✅ 7567560407): definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done` (story 7567455580),
-  handed to helper 2 (22:29); DECISION 7567985624, Kaitlin chose B (sheet of its own) 7568987632, T2 routed to helper 2 after S-179. I read "closed" as a new Closed state for a feature.
+  handed to helper 2 (22:29); DECISION 7567985624, Kaitlin chose B (sheet of its own) 7568987632, T2 by helper 2, READY 7569279877 (waits for a ✅). I read "closed" as a new Closed state for a feature.
 - **S-179** (Kaitlin ✅ 7567595756): cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382),
   handed to helper 2 (22:31); READY 7568453678, Kaitlin ❌ 7568627711 (also remove decisions from board cards), fixed, READY again 7569021334, Kaitlin ✅ 7569051733, routed to the lead.
 - **S-177 README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; Calvin ✅ 7567493652 (after stopping it 7567092980 as a draft), handed back to helper 1, scope 7567495728; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
