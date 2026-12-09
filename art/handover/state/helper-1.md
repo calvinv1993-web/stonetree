@@ -1,11 +1,13 @@
 # State: helper 1
 
-Updated 9 December 2026, 18:55, by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`) before handing over (S-162's trial).
+Updated 9 December 2026, 20:55, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+`session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: free. **S-161** was reworked after Kaitlin's ❌ 7562827649 (no buttons; swipe with a peek of the next title, an
+Nothing: free, first in line for the next Ready story (suite on main `183e092`: 132 files, 7875 checks, exit 0).
+**S-161** was reworked after Kaitlin's ❌ 7562827649 (no buttons; swipe with a peek of the next title, an
 end note at the lane's ends; ← → on a computer): new READY 7563447341; branch `tidy-previous-next` (`0897ffd`).
 
 ## My line after S-161
