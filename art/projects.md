@@ -37,7 +37,7 @@ Stories: 4
 
 Make it work
 
-Stories: 179
+Stories: 180
 
 Features:
 
@@ -47,7 +47,7 @@ Features:
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140, S-158, S-163, S-167, S-168, S-170, S-173, S-182
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124, S-137, S-160, S-164
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98, S-125, S-130, S-138, S-139, S-141, S-159, S-161, S-169, S-179, S-180, S-184, S-185
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-106, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-123, S-126, S-127, S-129, S-131, S-132, S-133, S-134, S-135, S-136, S-142, S-143, S-144, S-145, S-146, S-147, S-148, S-149, S-150, S-151, S-152, S-153, S-154, S-155, S-156, S-157, S-165, S-166, S-174, S-176, S-181, S-186 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-106, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-123, S-126, S-127, S-129, S-131, S-132, S-133, S-134, S-135, S-136, S-142, S-143, S-144, S-145, S-146, S-147, S-148, S-149, S-150, S-151, S-152, S-153, S-154, S-155, S-156, S-157, S-165, S-166, S-174, S-176, S-181, S-186, S-187 · *Approval: automatic*
 
 ## Queues
 
@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-hide-scroll-bars` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · `2026-12-09-ai-duo-faster-going-live` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-bell-shows-live` (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-feature-descriptions` · 4. `2026-12-09-ai-duo-backlog-off-the-board` · 5. `2026-12-09-ai-duo-feature-definition-of-done` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-hide-scroll-bars` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · `2026-12-09-ai-duo-faster-going-live` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-09-ai-duo-bell-shows-live` (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` · 5. `2026-12-09-ai-duo-backlog-off-the-board` · 6. `2026-12-09-ai-duo-feature-definition-of-done` · 7. `2026-12-09-ai-duo-guide-for-beginners` · 8. `2026-12-09-ai-duo-board-swipe-everywhere`
 - **ChatGPT:** nothing
 
 ## Going live
