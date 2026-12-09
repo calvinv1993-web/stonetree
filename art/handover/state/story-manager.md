@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7565407268** (start the next check after it).
+**Last #15 comment handled: 7565437191** (start the next check after it).
 
 ## On now
 
@@ -10,8 +10,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Who has what
 
-- **Lead**: S-176 `2026-12-09-ai-duo-one-approvers-list` READY 7565407268 (branch one-approvers-list 339e8b2), needs
-  Calvin's ✅ (the rule itself, so not on Kaitlin's); then the prepared chain goes live. Has merged and tested S-166, S-165, S-167, S-170, S-172, S-161, S-174 (plus
+- **Lead**: S-176 `2026-12-09-ai-duo-one-approvers-list` READY 7565407268 (branch one-approvers-list 339e8b2), Calvin ✅ 7565437191, routed to the lead;
+  then the prepared chain goes live. Has merged and tested S-166, S-165, S-167, S-170, S-172, S-161, S-174 (plus
   S-175 T1, S-169 approved since), all waiting only on going-live approval (see below).
 - **Helper 1**: new chat session_01Lw2VauwLQ8TPgbPDCiN6QV has ai-duo and is free. The old chat session_01Lw2VavPC9gP7rMeXfJjuTu
   STARTED S-171 `2026-12-09-ai-duo-profile-photo` (7565003207); asked to hand it to the new chat now or finish it, then take nothing more.
@@ -25,7 +25,6 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **Going live blocked**: the approval check counts only Calvin's ✅ (the order check counts Kaitlin's too). Until S-176 is live,
   a story only Kaitlin approved needs Calvin's ✅ under its READY as well: S-166 (7561872385), S-167 (7562393138), S-170
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
-- **READY, waiting for Calvin's ✅**: S-176 (7565407268).
 - **READY, waiting for any ✅**: S-163 (7564988769). Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
 - **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
