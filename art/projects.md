@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-top-bar-plain-icons` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-menu-shows-all` (automated) (waits) · 4. `2026-12-09-ai-duo-computer-layout` (automated) (waits) · 5. `2026-12-09-ai-duo-feature-in-write-bar` (automated) (waits) · 6. `2026-12-09-ai-duo-move-any-story-in-queue` (automated) (waits) · 7. `2026-12-06-intro-continuous-topdown` (waits) · 8. `2026-12-09-ai-duo-attach-with-message` (waits) · 9. `2026-12-09-ai-duo-tidier-cards` (waits)
+- **Claude:** `2026-12-09-ai-duo-top-bar-plain-icons` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-menu-shows-all` (automated) (waits) · 4. `2026-12-09-ai-duo-computer-layout` (automated) (waits) · 5. `2026-12-09-ai-duo-feature-in-write-bar` (automated) (waits) · 6. `2026-12-06-intro-continuous-topdown` (waits) · 7. `2026-12-09-ai-duo-attach-with-message` (waits) · 8. `2026-12-09-ai-duo-tidier-cards` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,4 +64,5 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-136 `2026-12-09-ai-duo-fresh-chats-handover`
+2. S-143 `2026-12-09-ai-duo-move-any-story-in-queue` · branch `move-any-story-in-queue` · commit `715f95e` · touches README.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/chain-health.test.cjs, tests/move-any-story-in-queue.test.cjs, tests/queue.test.cjs, tests/two-priorities.test.cjs
 - S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · waits for S-139 · builds on S-139
