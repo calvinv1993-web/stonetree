@@ -64,4 +64,3 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-136 `2026-12-09-ai-duo-fresh-chats-handover`
-2. S-117 `2026-12-09-ai-duo-windows-alike` · branch `windows-alike` · commit `e626bf0`
