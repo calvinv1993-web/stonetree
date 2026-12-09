@@ -58,11 +58,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-nothing-live-without-yes` (now) · `2026-12-09-ai-duo-choice-needs-options` (now) · `2026-12-09-ai-duo-message-box-grows` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-story-request-queue` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-status-log` (automated) · 2. `2026-12-09-ai-duo-keyboard-over-page` (automated) · 3. `2026-12-06-intro-continuous-topdown` (waits) · 4. `2026-12-09-ai-duo-automated-decides-itself` (waits) · 5. `2026-12-09-we-zien-dat-er-overlap-is` (waits)
+- **Claude:** `2026-12-09-ai-duo-choice-needs-options` (now) · `2026-12-09-ai-duo-message-box-grows` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-story-request-queue` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-nothing-live-without-yes` (automated) (waits) · 2. `2026-12-09-ai-duo-status-log` (automated) · 3. `2026-12-09-ai-duo-keyboard-over-page` (automated) · 4. `2026-12-06-intro-continuous-topdown` (waits) · 5. `2026-12-09-ai-duo-automated-decides-itself` (waits) · 6. `2026-12-09-we-zien-dat-er-overlap-is`
 - **ChatGPT:** nothing
-
-## Going live
-
-Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
-
-1. S-123 `2026-12-09-ai-duo-footer-like-top-bar` · branch `footer-glass` · commit `729c017`
