@@ -60,6 +60,9 @@ were approved. For each story, in that order:
    - ❌ Declined with a remark: answer on #15 (`Claude: about S-nn \`<folder>\`: …`), fix it on the same branch, a new READY.
      If Calvin wrote "fix this and it's approved", say in the READY that it's fixed per his comment (with its id).
    - A question: answer it, plainly, on the story.
+   - Whatever Calvin wrote (a remark, a yes without ✅, a question about a built story): when the story waits for his
+     ✅, end with a **new READY**, never with only an `about`. After an `about` the story sits with Claude (S-122) and
+     shows *In progress · No word* on his board.
 
 ## Comments on #15
 
