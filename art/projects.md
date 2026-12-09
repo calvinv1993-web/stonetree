@@ -39,7 +39,7 @@ Make it work
 
 Stories: 160
 
-High priority (open): S-155, S-166, S-167
+High priority (open): S-166, S-167
 
 Features:
 
@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-icons-come-alive` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · `2026-12-09-ai-duo-cursor-in-right-place` (now) · 1. `2026-12-09-ai-duo-order-never-loops` (automated) (waits) · 2. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-tidy-previous-next` · 5. `2026-12-09-ai-duo-choose-dark-or-light` · 6. `2026-12-09-ai-duo-microphone-everywhere` · 7. `2026-12-09-ai-duo-handover-every-role`
+- **Claude:** `2026-12-09-ai-duo-icons-come-alive` (now) · `2026-12-09-wat-is-hier-nou-voor-iets` (now) · `2026-12-09-ai-duo-cursor-in-right-place` (now) · 1. `2026-12-09-ai-duo-scroll-down-button-centred` (automated) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-tidy-previous-next` · 4. `2026-12-09-ai-duo-choose-dark-or-light` · 5. `2026-12-09-ai-duo-microphone-everywhere` · 6. `2026-12-09-ai-duo-handover-every-role`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -67,3 +67,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-157 `2026-12-09-schrijf-een-story-over-dat-deze` · commit `3c42e4c` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/write-bar-above-keyboard.test.cjs
 2. S-159 `2026-12-09-ai-duo-short-columns-stay-short` · commit `9d30803` · after S-157 · touches README.md, public/atelier.css, tests/board-scrolls-in-columns.test.cjs, tests/short-columns-stay-short.test.cjs
+3. S-155 `2026-12-09-ai-duo-order-never-loops` · branch `order-never-loops` · commit `308d9ae` · after S-157, S-159 · touches README.md, lib/agreement.js, lib/atelier.js, public/atelier.html, public/atelier.js, tests/live-in-right-order.test.cjs, tests/order-never-loops.test.cjs, tools/release-order.js
