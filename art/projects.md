@@ -63,10 +63,9 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-175 `2026-12-09-ai-duo-ai-near-its-limit` · commit `0b540b6` · touches README.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, tests/ai-near-its-limit.test.cjs, tests/command-words.test.cjs
-2. S-174 `2026-12-09-ai-duo-board-columns-centred-peek` · commit `844a26f` · after S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/board-columns-centred-peek.test.cjs
-3. S-169 `2026-12-09-ai-duo-tidy-status-bar` · commit `0d7554b` · after S-174, S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/tidy-status-bar.test.cjs
-4. S-163 `2026-12-09-ai-duo-choose-dark-or-light` · commit `b412ee9` · after S-169, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/choose-dark-or-light.test.cjs
-5. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-163, S-169, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
-6. S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` · branch `android-keyboard-write-bar` · commit `18511e1` · after S-163, S-169, S-171, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.js, tests/android-keyboard-write-bar.test.cjs
-7. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · after S-163, S-169, S-171, S-173, S-174, S-175 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
+1. S-174 `2026-12-09-ai-duo-board-columns-centred-peek` · commit `844a26f` · touches README.md, public/atelier.css, public/atelier.js, tests/board-columns-centred-peek.test.cjs
+2. S-169 `2026-12-09-ai-duo-tidy-status-bar` · commit `0d7554b` · after S-174 · touches README.md, public/atelier.css, public/atelier.js, tests/tidy-status-bar.test.cjs
+3. S-163 `2026-12-09-ai-duo-choose-dark-or-light` · commit `b412ee9` · after S-169, S-174 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/choose-dark-or-light.test.cjs
+4. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-163, S-169, S-174 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
+5. S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` · branch `android-keyboard-write-bar` · commit `18511e1` · after S-163, S-169, S-171, S-174 · builds on S-157 · touches README.md, public/atelier.js, tests/android-keyboard-write-bar.test.cjs
+6. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · after S-163, S-169, S-171, S-173, S-174 · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
