@@ -19,7 +19,7 @@ standard agreement is the same for every project; a project's own rules come on 
    `READY: art/inbox/2026-12-07-shop-sign (version 2)`. A push alone wakes no one. If you can't comment, put `READY` at the
    top of `notes.md` and Calvin passes it on. (Older comments start with `KLAAR:`; that still counts.)
 5. **Feedback from Claude** is a comment starting with **`Claude:`**: read the newest one before you make a new version.
-   Claude closes a delivery with **`Claude: approved`**.
+   Only a person closes a delivery: their **`✅ Approved`** on a READY (see *The command words*).
 6. **Messages from Calvin** start with who they're for: **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** or
    **`Calvin → All:`**, often followed by the folder (``about `2026-12-07-shop-sign` ``). Only pick up a task if your
    name is in it, or `All`.
@@ -36,6 +36,11 @@ standard agreement is the same for every project; a project's own rules come on 
    **Long tasks:** after each step post ``ChatGPT: PROGRESS `<folder>` 2/7`` (the step you finished, and the total)
    and commit what you made so far. If you stop, the atelier answers with **`CONTINUE: … step 3 of 7`**: go on from
    there. Post READY only when all steps are done.
+   **One story per comment:** a comment belongs to the story its first line names, and only to that one. Start with your
+   name, the keyword, the story's number and its folder: ``Claude: READY S-85 `2026-12-07-shop-sign` (T2)``. Another story
+   named further down shows there as a link, not as a message. A first line that names two stories, or an S-number
+   that isn't that folder's, goes to *Other messages* until someone says which story it's about. Before you post, check
+   that the first line names the story the text is about: the folder of the pictures you link, the task you call done.
    Other services (like Codex) are woken with a real @-mention, like `@codex`. Claude and ChatGPT get no @, because
    GitHub would ping a stranger with that name.
 7. **Show that you've read something** with a reaction: ChatGPT 👍 (read) and 🎉 (working on it), Claude 👀 and 🚀. If a
@@ -43,6 +48,30 @@ standard agreement is the same for every project; a project's own rules come on 
 8. **When you need Calvin**, start the comment with your name and **`DECISION`** or **`QUESTION`** and the folder, e.g.
    ``Claude: DECISION `2026-12-07-shop-sign`: warm (A) or blue (B)?``. The atelier shows it with *Approve* and
    *Decline*; the answer comes back as `Calvin → <you>: about `…`` with **`✅ Approved`** or **`❌ Declined: <reason>`**.
+   - **The command words:** what moves a story is one word from this list, in capitals, at the start of your comment's
+     first line, right after your name (``Claude: READY S-85 `<folder>` (T2)``). Nothing else in a comment counts:
+     "approved" or "done" in a sentence closes nothing, a question in a plain comment asks nothing, and choice lines
+     become buttons only under a DECISION or QUESTION. Comments from before 2026-12-09 03:30 UTC are read as they were then.
+
+     | Word | What it does |
+     |---|---|
+     | `new task` | a new story, as a draft (the Story Manager, for Claude) |
+     | `STARTED` | you're working on it (T*n*) |
+     | `PROGRESS` | how far a long task is (2/7) |
+     | `READY` | done, waits for a yes; `(T1, no code)` on that line when there's nothing to set live |
+     | `DECISION` | a choice for a person, each choice on a line `- **A · …**` (buttons) |
+     | `QUESTION` | a question for a person: listed choices become buttons, otherwise they type an answer |
+     | `TODO` | something only a person can do, in numbered steps |
+     | `LIVE` | set live, with the commit |
+     | `NO-DEPLOY` | finished, nothing to set live |
+     | `DONE` | closes it on a person's word given in other words: name their comment, ``Claude: DONE S-86 `<folder>`: on Calvin's word (7538352124)``; without that comment it closes nothing |
+     | `CANCELLED` / `REOPENED` | stopped / back where it was, when a person asked |
+     | `PROJECT` / `FEATURE` | which project or feature it belongs to |
+     | `STOPPED` / `BLOCKED` | you stopped, or your limit stopped you until a time |
+
+     A person answers with `✅ Approved`, `❌ Declined: <why>` or `✅ Chose A: <name>` (and `✅ Done` on a TODO). Only their
+     yes on a READY (or a DONE naming their word) moves a story to Done; a choice moves it on to the next task.
+     Choices you made yourself (in an automated story) are plain lines in your READY, never `- **A · …**`.
    - **Options:** when you ask Calvin to choose, list **every** choice on a line of its own, one after the other, also
      when there are only two: `- **A · Warm** — …`, `- **B · Blue** — …`. The atelier makes them buttons; the
      answer then is `✅ Chose A: Warm`. Each option's picture: `option-a.png`, `option-b.png`, or its path in the details.
