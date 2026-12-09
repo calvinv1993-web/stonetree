@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-09-ai-duo-filter-and-chain-tidy` (automated) (waits) · 2. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) · 3. `2026-12-06-intro-continuous-topdown` (waits)
+- **Claude:** 1. `2026-12-09-ai-duo-tab-name-and-settings-tidy` (automated) · 2. `2026-12-06-intro-continuous-topdown` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -69,3 +69,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 4. S-147 `2026-12-09-ai-duo-draft-author-same` · commit `a0142c7` · after S-144, S-152, S-154 · touches README.md, lib/atelier.js, public/atelier.js, tests/draft-author-same.test.cjs
 5. S-146 `2026-12-09-ai-duo-queue-now-keeps-time` · branch `queue-now-keeps-time` · commit `646c7e7` · after S-144, S-147, S-152, S-154 · touches README.md, public/atelier.css, public/atelier.js, tests/queue-now-time.test.cjs
 6. S-150 `2026-12-09-ai-duo-long-columns-phone` · branch `long-columns-phone` · commit `7ac6740` · after S-144, S-146, S-147, S-152, S-154 · touches README.md, public/atelier.css, public/atelier.js, tests/long-columns-phone.test.cjs
+7. S-149 `2026-12-09-ai-duo-filter-and-chain-tidy` · branch `filter-and-chain-tidy` · commit `b28de9b` · after S-144, S-146, S-147, S-150, S-152, S-154 · touches README.md, public/atelier.js, tests/chain-line-numbers.test.cjs
