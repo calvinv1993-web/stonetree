@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7567985624** (start the next check after it).
+**Last #15 comment handled: 7568005779** (start the next check after it).
 
 ## On now
 
@@ -14,7 +14,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171), about 8–15 min each. Adds S-164 and S-173 at the end once approved.
 - **Helper 1**: new chat session_01Lw2VauwLQ8TPgbPDCiN6QV, free, first for the next Ready story; it also holds S-171
   `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped), Calvin ✅ 7565647772, routed to the lead.
-- **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257, Calvin ❌ 7566992769 ("not in search bars"), fixed, READY again 7567923252 (waits for a ✅); S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` READY 7566332357, Kaitlin ✅ 7567014738, routed to the lead. On S-178. Waits for Calvin's own yes in its chat to hand over (S-162 trial).
+- **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257, Calvin ❌ 7566992769 ("not in search bars"), fixed, READY again 7567923252, Calvin ✅ 7568005779, routed to the lead; S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` READY 7566332357, Kaitlin ✅ 7567014738, routed to the lead. On S-178. Waits for Calvin's own yes in its chat to hand over (S-162 trial).
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **Queue**: S-180 (Ready, unassigned).
 
