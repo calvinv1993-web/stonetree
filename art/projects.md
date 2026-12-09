@@ -56,12 +56,11 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-faster-test-suite` (now) · `2026-12-09-ai-duo-automated-decides-itself` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-fresh-chats-handover` (automated) · 4. `2026-12-06-intro-continuous-topdown` (waits) · 5. `2026-12-09-ai-duo-no-order-number-on-card`
+- **Claude:** `2026-12-09-ai-duo-faster-test-suite` (now) · `2026-12-09-ai-duo-automated-decides-itself` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-review-board-stories` (automated) (waits) · 2. `2026-12-09-ai-duo-review-footer-menu-phone` (automated) (waits) · 3. `2026-12-09-ai-duo-fresh-chats-handover` (automated) · 4. `2026-12-06-intro-continuous-topdown` (waits) · 5. `2026-12-09-ai-duo-no-order-number-on-card` · 6. `2026-12-09-ai-duo-attach-with-message`
 - **ChatGPT:** nothing
 
 ## Going live
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-131 `2026-12-09-ai-duo-keyboard-over-page` · branch `keyboard-over-page` · commit `1d1531a` · builds on S-124
-2. S-125 `2026-12-09-ai-duo-story-request-queue` · branch `story-request-queue` · commit `fc0213d` · touches README.md, package.json, public/atelier.css, public/atelier.html, public/atelier.js, tests/asked-stories.test.cjs, tests/critical-review.test.cjs, tests/footer.test.cjs, tests/general-messages.test.cjs, tests/only-story-manager.test.cjs, tests/story-request-queue.test.cjs
+1. S-125 `2026-12-09-ai-duo-story-request-queue` · branch `story-request-queue` · commit `fc0213d` · touches README.md, package.json, public/atelier.css, public/atelier.html, public/atelier.js, tests/asked-stories.test.cjs, tests/critical-review.test.cjs, tests/footer.test.cjs, tests/general-messages.test.cjs, tests/only-story-manager.test.cjs, tests/story-request-queue.test.cjs
