@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7568453678** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7568468679** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -28,7 +28,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
 - **S-180** (Kaitlin ✅ 7567778207): no chain line on the board `2026-12-09-ai-duo-no-chain-line-on-board` (story 7567740533), handed to
-  helper 1 (22:39), STARTED 7568229296, while S-177 waits for the chain (built, branch readme-clean-up; READY after the rebase). I read "op het bord" as the board only; the list keeps its chain line.
+  helper 1 (22:39), STARTED 7568229296, READY 7568468679 (waits for a ✅), while S-177 waits for the chain (built, branch readme-clean-up; READY after the rebase). I read "op het bord" as the board only; the list keeps its chain line.
 - **S-178** (Kaitlin ✅ 7567560407): definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done` (story 7567455580),
   handed to helper 2 (22:29); DECISION 7567985624 waits for Kaitlin. I read "closed" as a new Closed state for a feature.
 - **S-179** (Kaitlin ✅ 7567595756): cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382),
