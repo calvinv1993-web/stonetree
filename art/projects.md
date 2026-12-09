@@ -37,7 +37,7 @@ Stories: 4
 
 Make it work
 
-Stories: 112
+Stories: 113
 
 Features:
 
@@ -47,7 +47,7 @@ Features:
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121 · *Approval: automatic*
 
 ## Queues
 
@@ -56,5 +56,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-choice-needs-options` (now) · `2026-12-09-ai-duo-tap-targets-44` (now) · `2026-12-09-ai-duo-reactions-on-comments` (now) · `2026-12-09-ai-duo-full-review` (now) · 1. `2026-12-09-ai-duo-projects-fit-phone` (automated) · 2. `2026-12-09-ai-duo-one-clear-status` (automated) · 3. `2026-12-09-ai-duo-menu-shows-all` (automated) · 4. `2026-12-09-ai-duo-tidy-story-details` (automated) · 5. `2026-12-09-ai-duo-text-cut-where-it-matters` (automated) · 6. `2026-12-09-ai-duo-windows-alike` (automated) · 7. `2026-12-09-ai-duo-filter-sheet` (automated) · 8. `2026-12-09-ai-duo-computer-layout` (automated) · 9. `2026-12-09-ai-duo-words-and-small-fixes` (automated) · 10. `2026-12-08-ai-duo-new-project-setup` (waits) · 11. `2026-12-08-ai-duo-project-home` (waits)
+- **Claude:** `2026-12-09-zie-je-de-message-section-wat` (now) · `2026-12-09-ai-duo-projects-fit-phone` (now) · `2026-12-09-ai-duo-choice-needs-options` (now) · `2026-12-09-ai-duo-tap-targets-44` (now) · 1. `2026-12-09-ai-duo-one-clear-status` (automated) · 2. `2026-12-09-ai-duo-menu-shows-all` (automated) · 3. `2026-12-09-ai-duo-tidy-story-details` (automated) · 4. `2026-12-09-ai-duo-text-cut-where-it-matters` (automated) · 5. `2026-12-09-ai-duo-windows-alike` (automated) · 6. `2026-12-09-ai-duo-filter-sheet` (automated) · 7. `2026-12-09-ai-duo-computer-layout` (automated) · 8. `2026-12-09-ai-duo-words-and-small-fixes` (automated) · 9. `2026-12-08-ai-duo-project-home` (waits)
 - **ChatGPT:** nothing
