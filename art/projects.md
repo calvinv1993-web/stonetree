@@ -64,9 +64,8 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-136 `2026-12-09-ai-duo-fresh-chats-handover`
-2. S-143 `2026-12-09-ai-duo-move-any-story-in-queue` · branch `move-any-story-in-queue` · commit `715f95e` · touches README.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/chain-health.test.cjs, tests/move-any-story-in-queue.test.cjs, tests/queue.test.cjs, tests/two-priorities.test.cjs
-3. S-142 `2026-12-09-ai-duo-feature-in-write-bar` · branch `feature-in-write-bar` · after S-143 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/feature-in-write-bar.test.cjs
-4. S-137 `2026-12-09-ai-duo-attach-with-message` · branch `attach-with-message` · commit `70916f3` · after S-142, S-143 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/attach-with-message.test.cjs, tests/story-files.test.cjs
-5. S-114 `2026-12-09-ai-duo-menu-shows-all` · branch `menu-shows-all` · commit `c7e1b2a` · after S-137, S-142, S-143 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/menu-shows-all.test.cjs, tests/menu.test.cjs
-6. S-119 `2026-12-09-ai-duo-computer-layout` · branch `computer-layout` · commit `2de8e79` · after S-114, S-137, S-142, S-143 · touches README.md, public/atelier.css, public/atelier.js, tests/computer-layout.test.cjs
+2. S-142 `2026-12-09-ai-duo-feature-in-write-bar` · branch `feature-in-write-bar` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/feature-in-write-bar.test.cjs
+3. S-137 `2026-12-09-ai-duo-attach-with-message` · branch `attach-with-message` · commit `70916f3` · after S-142 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/attach-with-message.test.cjs, tests/story-files.test.cjs
+4. S-114 `2026-12-09-ai-duo-menu-shows-all` · branch `menu-shows-all` · commit `c7e1b2a` · after S-137, S-142 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/menu-shows-all.test.cjs, tests/menu.test.cjs
+5. S-119 `2026-12-09-ai-duo-computer-layout` · branch `computer-layout` · commit `2de8e79` · after S-114, S-137, S-142 · touches README.md, public/atelier.css, public/atelier.js, tests/computer-layout.test.cjs
 - S-141 `2026-12-09-ai-duo-board-scrolls-in-columns` · branch `board-scrolls-in-columns` · waits for S-139 · builds on S-139
