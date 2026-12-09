@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-microphone-everywhere` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-profile-photo` (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-android-keyboard-write-bar` · 4. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-microphone-everywhere` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-android-keyboard-write-bar` · 3. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -74,3 +74,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 9. S-169 `2026-12-09-ai-duo-tidy-status-bar` · commit `0d7554b` · after S-161, S-165, S-166, S-167, S-170, S-172, S-174, S-175 · touches README.md, public/atelier.css, public/atelier.js, tests/tidy-status-bar.test.cjs
 10. S-176 `2026-12-09-ai-duo-one-approvers-list` · branch `one-approvers-list` · commit `339e8b2` · after S-161, S-165, S-166, S-167, S-169, S-170, S-172, S-174, S-175 · touches README.md, lib/atelier.js, tests/fixtures/people.md, tests/going-live-list-fix.test.cjs, tests/live-approval.test.cjs, tests/nothing-live-without-yes.test.cjs, tests/one-approvers-list.test.cjs, tools/approval-check.js, tools/approval.config.json, tools/approvers.js, tools/check-approved.js, tools/hooks/pre-push
 11. S-163 `2026-12-09-ai-duo-choose-dark-or-light` · commit `b412ee9` · after S-161, S-165, S-166, S-167, S-169, S-170, S-172, S-174, S-175, S-176 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/choose-dark-or-light.test.cjs
+12. S-171 `2026-12-09-ai-duo-profile-photo` · commit `1c45dfe` · after S-161, S-163, S-165, S-166, S-167, S-169, S-170, S-172, S-174, S-175, S-176 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/profile-photo.test.cjs, tests/story-owner.test.cjs, tests/who-is-online.test.cjs
