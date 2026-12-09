@@ -39,7 +39,7 @@ Make it work
 
 Stories: 122
 
-High priority (open): S-122
+High priority (open): S-122, S-129
 
 Features:
 
@@ -58,11 +58,5 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-message-box-grows` (now) · `2026-12-09-ai-duo-microphone-every-time` (now) · `2026-12-09-we-zien-dat-er-overlap-is` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-story-request-queue` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-command-words` (automated) · 2. `2026-12-09-ai-duo-choice-needs-options` (automated) · 3. `2026-12-09-ai-duo-status-log` (automated) (waits) · 4. `2026-12-09-ai-duo-footer-like-top-bar` (automated) · 5. `2026-12-06-intro-continuous-topdown` (waits) · 6. `2026-12-09-ai-duo-automated-decides-itself` (waits) · 7. `2026-12-08-ai-duo-project-home` (waits)
+- **Claude:** `2026-12-09-ai-duo-message-box-grows` (now) · `2026-12-09-ai-duo-microphone-every-time` (now) · `2026-12-09-we-zien-dat-er-overlap-is` (now) · `2026-12-09-ai-duo-windows-alike` (now) · `2026-12-09-ai-duo-computer-layout` (now) · `2026-12-09-ai-duo-story-request-queue` (now) · `2026-12-09-ai-duo-menu-shows-all` (now) · `2026-12-09-ai-duo-filter-sheet` (now) · 1. `2026-12-09-ai-duo-command-words` (automated) · 2. `2026-12-09-ai-duo-nothing-live-without-yes` (automated) (waits) · 3. `2026-12-09-ai-duo-choice-needs-options` (automated) · 4. `2026-12-09-ai-duo-status-log` (automated) (waits) · 5. `2026-12-09-ai-duo-footer-like-top-bar` (automated) · 6. `2026-12-06-intro-continuous-topdown` (waits) · 7. `2026-12-09-ai-duo-automated-decides-itself` (waits) · 8. `2026-12-08-ai-duo-project-home` (waits)
 - **ChatGPT:** nothing
-
-## Going live
-
-Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
-
-1. S-129 `2026-12-09-ai-duo-nothing-live-without-yes` · branch `nothing-live-without-yes` · commit `f0f9ed4` · builds on S-127 · touches .github/workflows/approval-check.yml, README.md, lib/agreement.js, lib/atelier.js, package.json, tests/live-approval.test.cjs, tests/nothing-live-without-yes.test.cjs, tools/approval-check.js, tools/approval.config.json, tools/check-approved.js, tools/hooks/pre-push
