@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-picture-preview-swipe` (now) · `2026-12-09-ai-duo-hide-scroll-bars` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · `2026-12-09-ai-duo-faster-going-live` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` · 5. `2026-12-09-ai-duo-backlog-off-the-board` · 6. `2026-12-09-ai-duo-bell-shows-live` · 7. `2026-12-09-ai-duo-guide-for-beginners` · 8. `2026-12-09-ai-duo-board-swipe-everywhere`
+- **Claude:** `2026-12-09-ai-duo-board-swipe-everywhere` (now) · `2026-12-09-ai-duo-picture-preview-swipe` (now) · `2026-12-09-ai-duo-readme-clean-up` (now) · `2026-12-09-ai-duo-faster-going-live` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 3. `2026-12-09-ai-duo-bell-shows-live` (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` · 6. `2026-12-09-ai-duo-backlog-off-the-board` · 7. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +66,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 1. S-164 `2026-12-09-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `f1eee26` · builds on S-157 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/microphone-everywhere.test.cjs
 2. S-180 `2026-12-09-ai-duo-no-chain-line-on-board` · branch `no-chain-line-on-board` · commit `ca2b2d9` · after S-164 · touches README.md, public/atelier.html, public/atelier.js, tests/no-chain-line-on-board.test.cjs
 3. S-179 `2026-12-09-ai-duo-card-shows-last-update` · branch `card-shows-last-update` · commit `186dbcd` · after S-164, S-180 · touches README.md, public/atelier.css, public/atelier.js, tests/answer-once.test.cjs, tests/board.test.cjs, tests/card-shows-last-update.test.cjs, tests/less-clutter.test.cjs, tests/open-decision-stays.test.cjs, tests/review-text.test.cjs, tests/stories-redesign.test.cjs, tests/tidier-cards.test.cjs
+4. S-186 `2026-12-09-ai-duo-hide-scroll-bars` · branch `hide-scroll-bars` · commit `c63c43a` · after S-164, S-179, S-180 · touches README.md, public/atelier.css, tests/hide-scroll-bars.test.cjs
