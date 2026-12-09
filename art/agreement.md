@@ -99,8 +99,12 @@ standard agreement is the same for every project; a project's own rules come on 
      A project can have **features** (parts of the product, listed under it in projects.md); a story names one of its own
      project's with a line `**Feature:** <name>`, or later ``Claude: FEATURE `<folder>`: <name>`` (several at once: a line
      ``- `<folder>`: <name>`` each). Use only the names listed there; a new name makes a new feature, so only after approval.
-   - **Going live:** only after someone who may approve said `✅ Approved` on your READY (a project's own rules say how it
-     goes live). Never before, also not in a feature with automatic approval.
+   - **Going live:** no merge to main and no LIVE without a person's yes on your newest READY: `✅ Approved` here from
+     someone who may approve (a project's own rules say how it goes live). Never before, also not in a feature with
+     automatic approval: your own automatic approval doesn't count. A yes in a chat with you counts too, and the LIVE then
+     says so in its first line: ``Claude: LIVE `<folder>`: on Calvin's word in chat ("set it live")``. Before every
+     merge, check that yes on the story; without it, stop. A LIVE without it shows as *Live without approval* and rings
+     for whoever may approve.
    - **LIVE, after every deploy:** ``Claude: LIVE `<folder>`: <what, and the commit>``, also for a later fix of the same
      story. The atelier shows the story as *Live*; a finished one without it shows *Approved · not live yet*, and the Done
      lane counts those. It asks nothing.
