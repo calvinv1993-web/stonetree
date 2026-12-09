@@ -32,18 +32,18 @@ this page, and nothing else, before its first step. At most one page.
 4. Tests: `npm run -s test:ui` (side by side, about 6 minutes, fine while another chat runs it). A new test takes
    `const PORT = Number(process.env.TEST_PORT) || <port>`.
 
-## Where things stand (9 December, 17:00)
+## Where things stand (9 December, 19:00)
 
-- **S-146** `2026-12-09-ai-duo-queue-now-keeps-time`: READY (7554168626), branch `queue-now-keeps-time` `646c7e7`.
-- **S-149** `2026-12-09-ai-duo-filter-and-chain-tidy`: READY (7554407859), branch `filter-and-chain-tidy` `b28de9b`; its U1
-  (filter pickers) is S-118's.
-- **S-150** `2026-12-09-ai-duo-long-columns-phone`: READY (7559083722), branch `long-columns-phone` `7ac6740`, rebuilt on main
-  after S-141 went live.
-- **S-117** (7551096964, `windows-alike` `e626bf0`) and **S-118** (7551097281, `filter-sheet` `101ed29`): fresh READYs,
-  wait for Calvin's ✅.
+- **S-155** `2026-12-09-ai-duo-order-never-loops`: READY (7560926495), branch `order-never-loops` `308d9ae`. Builds-on decides
+  the Going live order first; a circle stops the check. Changed tests/live-in-right-order (S-127) to the new order. Asked
+  the lead to agree the playbook line (in the READY's details); follow up on their answer.
+- **S-158** `2026-12-09-ai-duo-icons-come-alive`: READY (7561656431), branch `icons-come-alive` `95f3849`. The READY lists
+  five more icons that could move; each its own story after Calvin's yes.
+- Live today: S-146, S-149, S-150 (and S-117, S-118 if the lead merged them; check).
 - **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live.
-- S-144 was handed to me and cancelled before I started (the lead finished it).
 - Calvin said yes, in this chat, to building the Story Manager's hand-outs.
+- Main moves fast while the lead releases: merge it and run the suite again before the READY, but post once one run
+  after a merge is green (the lead runs the suite on its own merge anyway).
 
 ## Don't forget
 
