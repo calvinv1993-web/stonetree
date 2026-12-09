@@ -10,6 +10,10 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 The Story Manager handed it out on his yes in its chat, which isn't a yes on the board. Build nothing more and post
 nothing more about it until the Story Manager says the board shows it past Draft. The branch stays as it is.
 
+**When S-177 is past Draft, also:** Calvin's *How it works* (7567397546): the lanes Draft, Ready, In progress, In review
+(his "Review"), Done, Cancelled, Backlog, in his meaning, near the top of the README. A cancelled story going to the archive
+24 hours later already exists (`autoArchiveAt` in `server.js`, *Archived in 5 hours* on its card).
+
 **S-177** README clean-up `2026-12-09-ai-duo-readme-clean-up`. Calvin chose **B** (7566937113: "maintainable … never
 contradictions or doubles"); my answer 7566951839 (taking P1–P5; P6–P8 left to the lead), STARTED T2 7566952178.
 Branch `readme-clean-up` (`f8d5d43`, from main `aa0e982`): README 7.7 KB (For AI agents first), `docs/features.md`
