@@ -15,7 +15,7 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 | Chat | Session |
 |---|---|
-| AI-duo lead | see the newest *took over* comment on #15 |
+| AI-duo lead | `session_01Lw2VaxL9ehafZT9XbWtKcB` (since S-136; also the newest *took over* comment on #15) |
 | AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` |
 | Helper 1 | `session_01Lw2VawDCBEuyLjQsXqQoji` |
 | Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` |
@@ -67,5 +67,6 @@ Kept by the AI-duo lead, updated after every READY or LIVE (S-136). A fresh lead
 
 ## Now
 
-- S-136 (this handover) is the lead's own story. After the handover, the new lead posts *took over* on #15 and the READY
-  with the cost per step before and after.
+- S-136: the handover was done (took over 7550075243), READY posted (7550075476): waits for Calvin's ✅. No code, so no
+  release: on his ✅ only the board moves.
+- Next: release the stories above one at a time, as soon as each gets its ✅.
