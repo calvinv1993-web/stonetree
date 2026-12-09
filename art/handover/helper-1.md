@@ -1,6 +1,6 @@
 # Handover: helper 1
 
-Updated 9 December 2026, 11:55, by helper 1 (`session_01Lw2VawDCBEuyLjQsXqQoji`), after the S-134 READY.
+Updated 9 December 2026, 12:50, by helper 1 (`session_01Lw2VawDCBEuyLjQsXqQoji`), after the S-137 READY and fresh READYs for S-114 and S-119.
 
 ## Role
 
@@ -46,15 +46,16 @@ Nothing: free, waiting for the Story Manager's next hand-out.
 
 - **S-133**, review of the board, the list and a story: comment 7549588075; folder `2026-12-09-ai-duo-review-board-stories`. Its B1 (an unanswered DECISION is dropped after a later plain note from Claude) is a live bug; the lead knows.
 - **S-134**, review of the footer, the menu and the phone (taken over from helper 2): comment 7549821185; helper 2's files are kept in the folder.
-- **S-114**, the menu shows all: branch `menu-shows-all` (`1f73709`), not on main.
-- **S-119**, the computer layout: branch `computer-layout` (`b3ce880`), not on main.
+- **S-137**, a file goes with your message: comment 7551396357; branch `attach-with-message` (`70916f3`).
+- **S-114**, the menu shows all: fresh READY 7551404738, answering Calvin's 7543552313; branch `menu-shows-all` (`c7e1b2a`). It also fixes the menu count pill that stretches since S-125.
+- **S-119**, the computer layout: fresh READY 7551410798, answering 7543837198; branch `computer-layout` (`2de8e79`). The top bar keeps S-123's glass now.
 
 Already on main: S-111, S-116, S-125, S-127, S-128, S-129, S-130 (T2 too), S-132.
 
 ## Don't forget
 
-- **Running tests:** test in a git worktree in the scratchpad, with `node_modules` linked, one suite at a time (in
-  parallel they flake). `test:ui` is a chain of `&&`: it stops at the first failing file.
+- **Running tests:** since S-135, `npm run -s test:ui` is `tools/run-tests.cjs`. It runs every `tests/*.test.cjs` side by side, in about 5 minutes. A new test takes `const PORT = Number(process.env.TEST_PORT) || <port>` and isn't added to package.json. When merging main, keep the runner's line. `chain-health` can flake under load: run it alone, then rerun the full suite for an exit 0.
+- **A note isn't a READY:** after Calvin's remark, post a fresh READY that names his comment. Since S-122 only command words move a story.
 - **A review story** (like S-133 or S-134) runs on the mock of `main` with pretend data, never by signing in to the
   live site. Its scripts and pictures are in those folders: start from `audit-helper1.cjs` and `marked-helper1.cjs`.
 - **Old tests:** when a change moves markup that older tests read (the board's header, the card's chips, Other
