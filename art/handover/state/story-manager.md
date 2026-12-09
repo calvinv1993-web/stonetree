@@ -18,7 +18,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
-- **Queue**: S-180 (Ready, unassigned).
+- **Queue**: empty. Nothing Ready is unassigned.
 
 ## Waits for whom
 
@@ -27,7 +27,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
-- **S-180 READY TO HAND OUT** (Kaitlin ✅ 7567778207): no chain line on the board `2026-12-09-ai-duo-no-chain-line-on-board` (story 7567740533). I read "op het bord" as the board only; the list keeps its chain line.
+- **S-180** (Kaitlin ✅ 7567778207): no chain line on the board `2026-12-09-ai-duo-no-chain-line-on-board` (story 7567740533), handed to
+  helper 1 (22:39) while S-177 waits for the chain (built, branch readme-clean-up; READY after the rebase). I read "op het bord" as the board only; the list keeps its chain line.
 - **S-178** (Kaitlin ✅ 7567560407): definition of done on a feature `2026-12-09-ai-duo-feature-definition-of-done` (story 7567455580),
   handed to helper 2 (22:29); DECISION 7567985624 waits for Kaitlin. I read "closed" as a new Closed state for a feature.
 - **S-179** (Kaitlin ✅ 7567595756): cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382),
