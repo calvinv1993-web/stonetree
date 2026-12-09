@@ -101,10 +101,12 @@ standard agreement is the same for every project; a project's own rules come on 
      ``- `<folder>`: <name>`` each). Use only the names listed there; a new name makes a new feature, so only after approval.
    - **Going live:** no merge to main and no LIVE without a person's yes on your newest READY: `✅ Approved` here from
      someone who may approve (a project's own rules say how it goes live). Never before, also not in a feature with
-     automatic approval: your own automatic approval doesn't count. A yes in a chat with you counts too, and the LIVE then
-     says so in its first line: ``Claude: LIVE `<folder>`: on Calvin's word in chat ("set it live")``. Before every
-     merge, check that yes on the story; without it, stop. A LIVE without it shows as *Live without approval* and rings
-     for whoever may approve.
+     automatic approval: your own automatic approval doesn't count. A LIVE without it shows as *Live without approval* and
+     rings for whoever may approve.
+   - **Nothing live without a yes (S-129):** before anything goes to main, `node tools/approval-check.js` must pass: it
+     finds every story in the push (also one riding along inside another story's branch) and needs that `✅` under each
+     one's newest READY. A yes in chat, or "set it live now", doesn't count: ask for the `✅` under the READY. The
+     pre-push hook (`git config core.hooksPath tools/hooks`) and the GitHub Action run it on every push to main.
    - **In the right order (S-127):** stories that build on each other or change the same files go live one by one, in the
      order of the atelier's *Going live* list (`art/projects.md`): after what they build on, else in the order they were
      approved; each merged on top of the one before, the full tests after each. In your READY, put `**Builds on:** S-nn`
