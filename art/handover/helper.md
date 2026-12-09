@@ -15,6 +15,8 @@ Fixed: changes only when the way of work changes (S-162). What each helper is on
 
 ## What a helper never does
 
+- Builds a story the atelier still shows as Draft (Calvin's hard rule, 7567092980): only past Draft, and a yes in chat
+  never makes a draft Ready.
 - Merges to `main`, deploys, posts LIVE, picks a story itself, takes a second story before READY, opens a PR.
 - Puts another story's S-number in a commit message (the approval check reads them).
 

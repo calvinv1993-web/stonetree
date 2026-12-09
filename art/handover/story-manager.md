@@ -23,7 +23,8 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 ## What it never does
 
 - Builds, merges, deploys or posts LIVE.
-- Hands out a draft before its ✅ (except Automated stories from a person).
+- Hands out a story the atelier still shows as Draft (Calvin's hard rule, 7567092980): only past Draft, after its ✅ on
+  #15; a yes in chat never makes a draft Ready.
 - Lets a ✅ or a remark sit: a message on #15 that reaches nobody is the one thing that went wrong on 9 Dec.
 - Holds a request because it's unclear (the atelier shows *The Story Manager is writing this*): it writes the story with its
   best reading and says the assumption.

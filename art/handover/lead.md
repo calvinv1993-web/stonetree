@@ -14,6 +14,7 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 
 ## What the lead never does
 
+- Builds a story the atelier still shows as Draft (Calvin's hard rule, 7567092980).
 - Hands out work (the Story Manager does) or subscribes to #15 (the Story Manager holds it and sends every ✅ here).
 - Sets live without Calvin's ✅ under that story's own newest READY; lets one story ride inside another's push.
 - Skips a check: the approval check, the order check or a full test run with exit 0.

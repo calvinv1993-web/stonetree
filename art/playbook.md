@@ -13,6 +13,7 @@ when the lead says it changed. The agreement (`art/agreement.md`) is the law; th
 
 ## A story, from hand-out to Done
 
+0. **Hard rule (Calvin, 7567092980): build only a story the atelier shows past Draft** (Ready or In progress). A yes in chat never makes a draft Ready: only its ✅ on #15 does. No STARTED, no branch, no code before that.
 1. **Get it.** Only from the Story Manager, by S-number and folder. Free? Tell the Story Manager: `free`. Never say you have
    no work without asking it first.
 2. **Read it.** The story's own comment on #15 and every later comment about it (approvals, declines, remarks). A decline
