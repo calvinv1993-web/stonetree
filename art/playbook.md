@@ -7,7 +7,7 @@ when the lead says it changed. The agreement (`art/agreement.md`) is the law; th
 
 | Chat | Does | Never |
 |---|---|---|
-| **AI-duo Story Manager** | writes the stories Calvin or Kaitlin ask for; hands out Ready stories, one per chat at a time, in the Queue's order; answers "what's next?" | builds, merges, posts LIVE |
+| **AI-duo Story Manager** | writes the stories Calvin or Kaitlin ask for; hands out Ready stories, one per chat at a time, in the Queue's order; answers "what's next?"; **holds the #15 subscription** (`subscribe_pr_activity`) and routes every message: a ✅ to the lead, a remark or decline to the builder, a request to itself | builds, merges, posts LIVE |
 | **AI-duo lead** | builds stories; is the **only** chat that merges to `main`, deploys and posts LIVE; trains the helpers; answers process questions | hands out work (the Story Manager does) |
 | **Helper 1, Helper 2** | build the story they were given, one at a time, on their own branch | merge to `main`, post LIVE, pick a story themselves, take a second story before READY |
 
@@ -72,7 +72,9 @@ were approved. For each story, in that order:
 - **Never write "approved", "goedgekeurd" or "afgerond" in passing** (e.g. "as Kaitlin approved"). Those words close a story.
   Say "Kaitlin chose B" or "after her yes".
 - **READY and DECISION**: plain words first (what changed for the user, no code words); then `### Details for developers`
-  (branch, commit, files, tests, number of test files passed, picture names); the last line a question naming Calvin:
+  (branch, commit, files, tests, number of test files passed, picture names); name every picture in full, as a GitHub
+  link or its exact file name, never as a pattern like `slide-<320|390>-<light|dark>.png` (the atelier only shows pictures
+  it can match exactly); the last line a question naming Calvin:
   `Calvin, do you approve this?`
 - **A choice** lists its options as a list, so they become buttons:
   `- **A · Short name** (picture.png): what it is. Size.` `- **B · …**`, then `**My advice: A.**`, then `Calvin, A or B?`.
@@ -96,9 +98,11 @@ handover note and hands over to a fresh chat when it gets long.
   day, whichever comes first. Only between stories, never in the middle of one.
 - **How**:
   1. Update your note and push it.
-  2. Start the new chat with `create_session`, with this prompt: *"You are the <chat>. Read art/playbook.md,
+  2. Start the new chat with `create_session`, with **both repositories** attached (stonetree as its source and
+     `calvinv1993-web/ai-duo` added with push access), so Calvin isn't asked for access again, and with this prompt: *"You are the <chat>. Read art/playbook.md,
      art/story-guide.md and art/handover/<chat>.md on art/chatgpt, set up as the note says, and carry on."*
-  3. Stop PR events in your chat (`unsubscribe_pr_activity`) so the new chat can subscribe.
+  3. Only the Story Manager subscribes to #15 (one chat gets its events). A Story Manager handing over stops PR events
+     (`unsubscribe_pr_activity`) so the new one can subscribe; every handover note says who holds the subscription.
   4. Tell the Story Manager and the lead the new session id.
   5. Stop. Your chat is closed: don't answer anything after this.
 - **The new chat** reads only those three files, takes the same name and role, and posts on #15:
