@@ -14,6 +14,7 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
+- **S-171**, profile photo and two initials (server routes `/api/photo`): READY 7565484875; branch `profile-photo` (`1c45dfe`), from main.
 - **S-163**, Appearance (Same as this device / Light / Dark) in App settings: READY 7564988769; branch `choose-dark-or-light` (`b412ee9`), from main.
 - **S-169**, the status bar under a story's title, neater (from helper 2's line): READY 7564684911; branch `tidy-status-bar` (`0d7554b`), from main.
 - **S-175** T1, the LIMIT-NEAR notice (word, atelier, agreement; rules in the playbook and role cards, `ce8f489`): READY 7564418912; branch `ai-near-its-limit` (`0b540b6`), from main. T2 is ChatGPT's.
@@ -33,6 +34,7 @@ On main by now: S-160, S-145, S-147, S-148, S-151, S-152, S-153, S-156, S-157, S
 - **No other story's S-number in a commit message** (the approval check reads them).
 - **Pictures in a comment: every file by its full name or a GitHub link**, never a pattern; `check-comment.js` refuses a
   pattern since S-156. Don't name a picture of another story either (it says "isn't in the folder").
+- **Post only after the check passes:** chain the check and the post with `&&`, never `;` (once a READY went up before its check).
 - **Check every comment:** `node tools/check-comment.js <file> /path/to/art-checkout --chat "helper 1"`. A folder with no
   pictures yet isn't known to it: then leave out the checkout argument (STARTED).
 - **Tests:** `npm run -s test:ui` (all files side by side, ~6 min, exit 0). A new test takes
