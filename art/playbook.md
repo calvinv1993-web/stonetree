@@ -45,6 +45,9 @@ Stories that build on each other or change the same files go live **one at a tim
 live list** (menu → *Going live*, and `art/projects.md` → *Going live*): after what they build on, else in the order they
 were approved. For each story, in that order:
 
+Building on decides first: a story always goes after what it builds on; a loop in Builds on stops the check (exit 1)
+until those READYs are fixed (S-155).
+
 1. `git show origin/art/chatgpt:art/projects.md > /tmp/projects.md`, then in the ai-duo repo
    `node tools/release-order.js --from /tmp/projects.md --check S-nn`. Exit 1 means it may not go yet; it says which
    story goes first. (A branch that's already merged changes no files and blocks nothing; one that's gone keeps the
