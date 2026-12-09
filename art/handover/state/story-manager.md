@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569505261** (hourly check 23:38: all answered; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569505261** (handled up to 7569580047; hourly check 23:38: all answered; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
