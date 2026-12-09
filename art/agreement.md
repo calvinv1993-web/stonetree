@@ -68,6 +68,7 @@ standard agreement is the same for every project; a project's own rules come on 
      | `CANCELLED` / `REOPENED` | stopped / back where it was, when a person asked |
      | `PROJECT` / `FEATURE` | which project or feature it belongs to |
      | `STOPPED` / `BLOCKED` | you stopped, or your limit stopped you until a time |
+     | `LIMIT-NEAR` | about 80% of your limit used: when it resets, who took your work |
 
      A person answers with `✅ Approved`, `❌ Declined: <why>` or `✅ Chose A: <name>` (and `✅ Done` on a TODO). Only their
      yes on a READY (or a DONE naming their word) moves a story to Done; a choice moves it on to the next task.
@@ -121,6 +122,10 @@ standard agreement is the same for every project; a project's own rules come on 
      lane counts those. It asks nothing.
    - **NO-DEPLOY:** a finished story with nothing to set live (only pictures or text): post
      ``Claude: NO-DEPLOY `<folder>`: <why>``. It then counts as done, not as waiting to go live. It asks nothing.
+   - **Nearly at your limit (S-175):** when about 80% of your limit is used (or your app warns that it's near), first hand
+     your work to a free chat (the playbook's handover), then post once: ``Claude (<your chat>): LIMIT-NEAR: about 80% used ·
+     resets <ISO time with zone> · handed to <chat>``, or `resets unknown` when you can't know it (don't guess). Once per
+     limit period; when the limit then stops you, BLOCKED below. The atelier shows it to everyone until the reset.
    - **Your limit:** when your subscription's limit stops you, post ``Claude: BLOCKED `<folder>`: until <ISO time with zone>``
      (`2026-12-08T14:00+01:00`). The atelier shows it and posts `CONTINUE` when the time has passed: go on from where you
      stopped. A story that waits for you and gets no answer for 30 minutes gets a `REMINDER` (at most 3, an hour apart).
