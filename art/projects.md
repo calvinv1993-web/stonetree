@@ -65,5 +65,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-156 `2026-12-09-ai-duo-pictures-named-in-full` · commit `f9e2449` · touches README.md, lib/atelier.js, public/atelier.css, public/atelier.js, tests/pictures-named-in-full.test.cjs, tools/check-comment.js
-2. S-157 `2026-12-09-schrijf-een-story-over-dat-deze` · commit `3c42e4c` · after S-156 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/write-bar-above-keyboard.test.cjs
+1. S-157 `2026-12-09-schrijf-een-story-over-dat-deze` · commit `3c42e4c` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/write-bar-above-keyboard.test.cjs
