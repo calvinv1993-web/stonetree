@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569505261** (handled up to 7569580047; hourly check 23:38: all answered; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569505261** (handled up to 7569705374; hourly check 23:38: all answered; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -36,7 +36,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   Related to the board-swipe bug (Kaitlin's "balk die het schuiven laat zien" is a scroll bar): give both to the same helper.
 - **S-183 READY TO HAND OUT** (Kaitlin ✅ 7568915155): feature descriptions and definitions of done `2026-12-09-ai-duo-feature-descriptions` (story
   7568852704, Kaitlin 7568846224, 🚀 done). T2 waits for S-178 live. I read "iedere feature" as AI-duo's features.
-- **S-182** helper 1 READY 7569032388, Calvin remark 7569167363 (no button, text "S-nn is live, CHECK IT OUT!", no ×, swipe left), fixed, READY again 7569503948 (waits for a ✅), Kaitlin ✅ 7568788192: the bell shows live stories `2026-12-09-ai-duo-bell-shows-live` (story 7568578512, Kaitlin ❌ 7568722526 → swipe added, asked again 7568727062; Calvin
+- **S-182** helper 1 READY 7569032388, Calvin remark 7569167363 (no button, text "S-nn is live, CHECK IT OUT!", no ×, swipe left), fixed, READY again 7569503948, Calvin ✅ 7569705374, routed to the lead, Kaitlin ✅ 7568788192: the bell shows live stories `2026-12-09-ai-duo-bell-shows-live` (story 7568578512, Kaitlin ❌ 7568722526 → swipe added, asked again 7568727062; Calvin
   7568572024, 🚀 done). I read "Check it out" as opening the story (its LIVE and pictures).
 - **S-180** (Kaitlin ✅ 7567778207): no chain line on the board `2026-12-09-ai-duo-no-chain-line-on-board` (story 7567740533), handed to
   helper 1 (22:39), STARTED 7568229296, READY 7568468679, Kaitlin ✅ 7569031158, routed to the lead, while S-177 waits for the chain (built, branch readme-clean-up; READY after the rebase). I read "op het bord" as the board only; the list keeps its chain line.
