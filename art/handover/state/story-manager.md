@@ -35,6 +35,9 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Don't forget
 
+- Calvin, 9 Dec ~21:05 in chat: "volgende keer mag je members die mogen schrijven en approven ook meetellen voor doorzetten": a ✅ from
+  a member who may approve (people.md) counts for going live. Passed to the lead with S-166, S-167, S-170, S-172, S-161.
+
 - Calvin wants every word of a request read exactly, his own words used for places (footer, navbar = footer, top bar). When
   unclear, don't hold it: write it with your best reading and say the assumption. A waiting request shows "The Story Manager
   is writing this" in the atelier.
