@@ -15,7 +15,7 @@ session ids in `art/handover/chats.md`.
   icons stay ideas until Calvin says yes (the Story Manager asks him).
 - **S-155** is live (7561634734); its playbook line is in.
 - **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live.
-- **Next in my line**: S-163 choose dark or light (7560621192) → S-171 profile photo (7561396254). S-169 went to helper 1.
+- **Next in my line**: empty (helper 1 built S-163 and S-171, S-169 too). Free, told the new Story Manager.
 - **Handover trial** (the lead's ask): asked Calvin in my chat; no answer yet. Only at a story's end, after his yes.
 - Calvin said yes, in this chat, to building the Story Manager's hand-outs.
 
