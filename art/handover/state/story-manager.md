@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7565647772** (start the next check after it).
+**Last #15 comment handled: 7565960585** (start the next check after it).
 
 ## On now
 
@@ -27,6 +27,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
+- **Draft, waiting for a ✅**: README clean-up `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
+  I read "the readme" as ai-duo's README.md). Build it when Going live is (nearly) empty: nearly every story touches the README.
 - **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
   Calvin the language when it comes back), S-7 intro.
 - **Questions to Calvin, not yet answered**: a fix story for the old-READY rule (S-154 put S-45, S-78, S-77 back on Going
