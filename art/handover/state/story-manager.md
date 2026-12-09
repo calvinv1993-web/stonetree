@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569062504** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569072311** (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -28,8 +28,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
-- **Draft, waiting for a ✅ on the board**: swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (story 7568953371,
-  Kaitlin 7568948817, 🚀 done; a bug).
+- **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): promised
+  to helper 1 right after the scroll-bar story (S-186, same bar).
 - **S-184 READY TO HAND OUT** (Calvin ✅ 7568955741): backlog off the board `2026-12-09-ai-duo-backlog-off-the-board` (story 7568900677).
 - **Hide scroll bars** `2026-12-09-ai-duo-hide-scroll-bars` (Automated, Calvin 7568949955, story 7568963463, 🚀): Ready at once.
   Related to the board-swipe bug (Kaitlin's "balk die het schuiven laat zien" is a scroll bar): give both to the same helper.
