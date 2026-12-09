@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-features-names-and-counts` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-paperclip-in-write-bar` (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-tidy-status-bar` · 6. `2026-12-09-ai-duo-profile-photo` · 7. `2026-12-09-ai-duo-tidy-previous-next` · 8. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-tidy-previous-next` (now) · `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-features-names-and-counts` (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-choose-dark-or-light` · 4. `2026-12-09-ai-duo-microphone-everywhere` · 5. `2026-12-09-ai-duo-tidy-status-bar` · 6. `2026-12-09-ai-duo-profile-photo` · 7. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +66,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 1. S-166 `2026-12-09-wat-is-hier-nou-voor-iets` · commit `60ca39d` · touches README.md, public/atelier.css, public/atelier.js, tests/form-field-once.test.cjs, tests/story-request-queue.test.cjs
 2. S-165 `2026-12-09-ai-duo-scroll-down-button-centred` · commit `322f820` · after S-166 · touches README.md, public/atelier.css, public/atelier.js, tests/scroll-down-button-centred.test.cjs
 3. S-167 `2026-12-09-ai-duo-push-while-app-closed` · branch `push-while-app-closed` · commit `0d0c7cb` · after S-165, S-166 · touches README.md, lib/auth.js, lib/push.js, public/atelier.html, public/atelier.js, public/sw.js, server.js, tests/push-while-app-closed.test.cjs
+4. S-170 `2026-12-09-ai-duo-paperclip-in-write-bar` · commit `7fdac4e` · after S-165, S-166, S-167 · touches README.md, public/atelier.html, tests/paperclip-in-write-bar.test.cjs
