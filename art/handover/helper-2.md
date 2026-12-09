@@ -32,14 +32,13 @@ this page, and nothing else, before its first step. At most one page.
 4. Tests: `npm run -s test:ui` (side by side, about 6 minutes, fine while another chat runs it). A new test takes
    `const PORT = Number(process.env.TEST_PORT) || <port>`.
 
-## Where things stand (9 December, 14:50)
+## Where things stand (9 December, 17:00)
 
 - **S-146** `2026-12-09-ai-duo-queue-now-keeps-time`: READY (7554168626), branch `queue-now-keeps-time` `646c7e7`.
 - **S-149** `2026-12-09-ai-duo-filter-and-chain-tidy`: READY (7554407859), branch `filter-and-chain-tidy` `b28de9b`; its U1
   (filter pickers) is S-118's.
-- **S-150** `2026-12-09-ai-duo-long-columns-phone`: STARTED (7554421305), built on branch `long-columns-phone` `d373475`
-  (on S-141's branch + main). Waits for S-141 on main: the lead solves S-141's clash with main (computer-layout,
-  board-scrolls at 320) in its release and tells me; then rebuild S-150 on main, full suite, READY.
+- **S-150** `2026-12-09-ai-duo-long-columns-phone`: READY (7559083722), branch `long-columns-phone` `7ac6740`, rebuilt on main
+  after S-141 went live.
 - **S-117** (7551096964, `windows-alike` `e626bf0`) and **S-118** (7551097281, `filter-sheet` `101ed29`): fresh READYs,
   wait for Calvin's ✅.
 - **S-131** keyboard over the page: READY (7548989796), branch `keyboard-over-page` `1d1531a`; check if live.
