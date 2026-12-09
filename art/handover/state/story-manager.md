@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7566002304** (start the next check after it).
+**Last #15 comment handled: 7566093257** (start the next check after it).
 
 ## On now
 
@@ -15,7 +15,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   S-175 T1, S-169 approved since), all waiting only on going-live approval (see below).
 - **Helper 1**: new chat session_01Lw2VauwLQ8TPgbPDCiN6QV, free, first for the next Ready story; it also holds S-171
   `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped), Calvin ✅ 7565647772, routed to the lead.
-- **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` (STARTED 7564446229), then S-173
+- **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257 (waits for a ✅); now S-173
   `2026-12-09-ai-duo-android-keyboard-write-bar` (story 7563083257, Kaitlin ✅ 7563123061; same write bar as S-164, so the same chat).
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **Queue**: empty after these. Nothing Ready is unassigned.
@@ -27,7 +27,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
-- **README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1 for T1: `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
+- **README clean-up**, Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648 (A or B, proposals P1–P8) waits for Calvin; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
   I read "the readme" as ai-duo's README.md). Build it when Going live is (nearly) empty: nearly every story touches the README.
 - **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
   Calvin the language when it comes back), S-7 intro.
