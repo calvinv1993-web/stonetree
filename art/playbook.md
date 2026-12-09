@@ -9,7 +9,7 @@ when the lead says it changed. The agreement (`art/agreement.md`) is the law; th
 |---|---|---|
 | **AI-duo Story Manager** | writes the stories Calvin or Kaitlin ask for; hands out Ready stories, one per chat at a time, in the Queue's order; answers "what's next?"; **holds the #15 subscription** (`subscribe_pr_activity`) and routes every message: a ✅ to the lead, a remark or decline to the builder, a request to itself | builds, merges, posts LIVE |
 | **AI-duo lead** | builds stories; is the **only** chat that merges to `main`, deploys and posts LIVE; trains the helpers; answers process questions | hands out work (the Story Manager does) |
-| **Helper 1, Helper 2** | build the story they were given, one at a time, on their own branch | merge to `main`, post LIVE, pick a story themselves, take a second story before READY |
+| **Helper 1, Helper 2** | build the story they were given, one at a time, on their own branch | merge to `main`, post LIVE, pick a story themselves, take a second story before READY (except when the first is built and *parked*: it waits only on the lead's releases before its READY; then the helper may take the next, and finishes the parked one first once the lead says so) |
 
 ## A story, from hand-out to Done
 
