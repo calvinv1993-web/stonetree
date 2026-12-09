@@ -1,6 +1,6 @@
 # Handover: helper 1
 
-Updated 9 December 2026 by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`), after the S-148 READY. Took over from `session_01Lw2VawDCBEuyLjQsXqQoji` (comment 7553796048).
+Updated 9 December 2026 by helper 1 (`session_01Lw2VavPC9gP7rMeXfJjuTu`), after the S-153 T2 READY. Took over from `session_01Lw2VawDCBEuyLjQsXqQoji` (comment 7553796048).
 
 ## Role
 
@@ -40,14 +40,14 @@ on `calvinv1993-web/stonetree`, pull request #15. Pictures go to `art/chatgpt`, 
 
 ## What I'm on
 
-Nothing: free after S-148, told the Story Manager; waiting for the next hand-out.
+Nothing: free after S-153 T2, told the Story Manager; waiting for the next hand-out.
 
 ## Waiting for Calvin's ✅ (READY posted)
 
 - **S-145**, the message box on a small phone: READY 7554076523; branch `message-box-small-phone` (`5ebb72b`), from main.
 - **S-151**, the Claude writes it switch 44 px: READY 7554304271; branch `writer-switch-44` (`7d13704`), builds on S-145.
 - **S-152**, the closed write bar on one line: READY 7554501169; branch `closed-bar-one-line` (`8f411ba`), builds on S-151.
-- **S-153**, a held tab's name and the settings choice: READY 7554714371; branch `tab-name-and-settings-tidy` (`366f88e`), builds on S-152.
+- **S-153**, a held tab's name and the settings choice, T2 sliding along the tabs (Calvin 7559037701): new READY 7559578932; branch `tab-name-and-settings-tidy` (`96acc0c`), builds on S-152.
   These four go live in that order. A remark on an earlier one: fix it there, then merge it up the chain.
 - **S-147**, a draft names its writer the same way: READY 7555012994; branch `draft-author-same` (`a0142c7`), from main.
 - **S-148**, Details' last rough edges: READY 7555292148; branch `details-last-bits` (`25a4765`), from main.
