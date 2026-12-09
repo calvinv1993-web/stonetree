@@ -37,7 +37,7 @@ Stories: 4
 
 Make it work
 
-Stories: 119
+Stories: 120
 
 High priority (open): S-122, S-127
 
@@ -46,10 +46,10 @@ Features:
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100
 - **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73
-- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-123
+- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98, S-125
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-126, S-127 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-123, S-126, S-127 · *Approval: automatic*
 
 ## Queues
 
