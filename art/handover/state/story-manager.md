@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569505261** (handled up to 7569705374; hourly check 23:38: all answered; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569505261** (handled up to 7569764137; hourly check 23:38: all answered; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -18,9 +18,9 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
-- **Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): Ready at once.
+- **S-187 Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): handed to helper 1 (23:51).
 - **S-188 Picture preview swipe** `2026-12-09-ai-duo-picture-preview-swipe` (plus Calvin 7569393323: in the gallery too) (Automated, a regression; Calvin 7569242930, story 7569249207, 🚀): handed to helper 2 (23:27).
-- **Queue** (Automated first; the small regression ahead of the chat): project chat, S-183, S-184 (Ready, unassigned).
+- **Queue** (Automated first; the small regression ahead of the chat): S-183, S-184 (Ready, unassigned).
 
 ## Waits for whom
 
@@ -29,8 +29,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
-- **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 started it
-  23:38 (same bar as S-186).
+- **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
+  (waits for a ✅).
 - **S-184 READY TO HAND OUT** (Calvin ✅ 7568955741): backlog off the board `2026-12-09-ai-duo-backlog-off-the-board` (story 7568900677).
 - **Hide scroll bars** `2026-12-09-ai-duo-hide-scroll-bars` (Automated, Calvin 7568949955, story 7568963463, 🚀): Ready at once.
   Related to the board-swipe bug (Kaitlin's "balk die het schuiven laat zien" is a scroll bar): give both to the same helper.
