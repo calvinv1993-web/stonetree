@@ -3,8 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 07:10)
+## Where things stand (10 December, 07:45)
 
+- **S-190** `2026-12-10-ai-duo-queue-now-line-with-date`: READY (7578655244), branch `queue-now-line-with-date` `85bf6f7`.
+  A dated time breaks once before "since" (class q-dated); undated unchanged. New tests/queue-now-date.test.cjs. Suite
+  exit 0, 152 files, 9250 checks. Calvin's 7578472078: the other half of his request is the Story Manager's (told it).
 - **S-189** `2026-12-10-ai-duo-chat-relay-labels` (urgent, Calvin's): READY (7578023938), T1 no code, art/chatgpt `c8406e6`.
   T2 is Calvin's TODO (7578026305: the environment's Repositories list). Playbook wording sent to the lead to check. On ✅:
   NO-DEPLOY (the lead). Newest READY 7578107364 (after Calvin's 7578080097: archive at handover, TODO rule; 3cbd670,
