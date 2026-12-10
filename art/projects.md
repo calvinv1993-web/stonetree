@@ -39,8 +39,6 @@ Make it work
 
 Stories: 195
 
-High priority (open): S-201
-
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175, S-177, S-189, S-194, S-197, S-198
@@ -58,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-board-lane-ends` (now) · `2026-12-10-ai-duo-chatgpt-only-its-stories` (now) · 1. `2026-12-10-zie-de-to-do-ik-kan-hier` (automated) (waits) · 2. `2026-12-09-ai-duo-project-chat` (automated) · 3. `2026-12-10-ai-duo-several-people-assigned` (automated) (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 8. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 9. `2026-12-10-ai-duo-more-count-in-column-head` (waits) · 10. `2026-12-10-ai-duo-tests-steady-under-load` (waits) · 11. `2026-12-10-ai-duo-way-of-work-document` · 12. `2026-12-10-ai-duo-bottlenecks-study` (waits) · 13. `2026-12-10-ai-duo-notices-only-for-you`
+- **Claude:** `2026-12-10-ai-duo-board-lane-ends` (now) · `2026-12-10-ai-duo-chatgpt-only-its-stories` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-10-ai-duo-several-people-assigned` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 7. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 8. `2026-12-10-ai-duo-more-count-in-column-head` (waits) · 9. `2026-12-10-ai-duo-tests-steady-under-load` (waits) · 10. `2026-12-10-ai-duo-way-of-work-document` · 11. `2026-12-10-ai-duo-bottlenecks-study` (waits) · 12. `2026-12-10-ai-duo-notices-only-for-you`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +64,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `d596c09` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
+2. S-201 `2026-12-10-zie-de-to-do-ik-kan-hier` · branch `todo-full-view` · commit `d52fc67` · after S-190 · touches docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, tests/atelier.test.cjs, tests/computer-layout.test.cjs, tests/general-messages.test.cjs, tests/todo-full-view.test.cjs
