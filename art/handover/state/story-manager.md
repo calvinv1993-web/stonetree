@@ -149,6 +149,10 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **19:27 line (hourly ok):** chain running since 19:19 on Kaitlin's ✅: S-204 19:33, S-213 19:48, S-212 20:03, S-216 20:18, S-178 20:33,
+  S-183 20:48, S-218 21:03. Helper 1 S-219 (push notifications action first), helper 2 S-220 (tag people in chat, READY ~21:30).
+  Waiting ✅: S-217 READY 7591894121. S-205 DONE (iPhone mic works). Kaitlin approves a lot in the evening; route her ✅s too.
+
 - **15:27 line (hourly ok):** LIVE also S-215, S-205 fix (Calvin: works on iPhone, DONE 7590311993), S-210. Chain: S-211 ~15:40,
   S-213 ~15:55, S-212 ~16:10, S-216 ~16:25. S-204 fix failed on top of S-209: helper 2 reworks (new ✅ needed). Helper 2 also on
   S-217 Ask the Story Manager: questions come as `<name> → Story Manager: …`, I answer `Claude (Story Manager) → <name>: …`
