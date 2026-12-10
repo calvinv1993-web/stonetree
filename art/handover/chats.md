@@ -9,7 +9,7 @@ in the same push as their *took over* line (S-162). Every other note points here
 |---|---|---|---|
 | AI-duo lead | lead | `session_01Lw2VavES3xAJaPGr5w3CAJ` | 10 Dec 07:05 (from `session_01Lw2VatdgEyoMoKnJJvT69L`, S-162's trial; archived 10 Dec 07:04) |
 | AI-duo Story Manager | story-manager | `session_01Lw2Vatzf3mao7KMGt4CWDa` | 9 Dec 20:40 (from session_01Lw2Vauz9aTQ1iYXbGQEVoD) |
-| Helper 1 | helper-1 | `session_01Lw2VauwLQ8TPgbPDCiN6QV` | 9 Dec 18:49 (from `session_01Lw2VavPC9gP7rMeXfJjuTu`, S-162's trial) |
+| Helper 1 | helper-1 | `session_01Lw2VaxFB1QohuDeVNjAGmH` | 10 Dec 09:10 (from `session_01Lw2VauwLQ8TPgbPDCiN6QV`, context 73%) |
 | Helper 2 | helper-2 | `session_01Lw2Vau2FoMamu3ndMSzFHS` | 10 Dec 06:50 (from `session_01Lw2VavD2UhTaZ6aomZdqy1`) |
 
 ## Retired, not yet archived
@@ -18,6 +18,7 @@ They do no more work and are archived as soon as the handover is done; only thes
 
 | Role | Session | Retired | Why it waits |
 |---|---|---|---|
+| Helper 1 | `session_01Lw2VauwLQ8TPgbPDCiN6QV` | 10 Dec 09:15 | nothing unpushed; can be archived |
 | Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | `get_session` shows unpushed work (branch `windows-alike`); archived once it's pushed or known to be unneeded |
 
 ## Held by one chat only (pass these on at a handover)
