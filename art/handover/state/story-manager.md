@@ -29,7 +29,8 @@ Rules I keep:
 
 Line 09:21: LIVE today also S-196, S-199, S-191. Going live: S-184 ~09:25, S-190 ~09:40 (lead posts ETA lines now). READY waiting
 for ✅: S-185, S-178, S-187 (refit), S-201 (Calvin asked: only his own notices? helper 2 checks). Helper 2: S-192 refit, then S-200 READY.
-New helper 1 session_01Lw2VaxFB1QohuDeVNjAGmH on S-193; old one archived. My handover waits for Calvin's yes (TODO 7580224629).
+READY also S-193 (7581365376), S-200 (7581368150). Helper 2: S-192 refit, then S-195. New helper 1 session_01Lw2VaxFB1QohuDeVNjAGmH:
+S-194, then S-197; old one archived. My handover waits for Calvin's yes (TODO 7580224629).
 
 Hourly check 07:38: all answered; labels right (one Active per role; helper 2 of 9 Dec stays Retired, unpushed work);
 S-184, S-187 approved >30 min but held behind S-177 on Calvin's word, S-185 and S-178 too.
