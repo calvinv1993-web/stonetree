@@ -3,7 +3,13 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 14:25)
+## Where things stand (10 December, 16:15)
+
+- **S-217** `2026-12-10-ai-duo-ask-the-story-manager`: READY 7591894121, branch `ask-the-story-manager` `84ea519`
+  (main 4abe3e5 merged). Round trip with the SM: 7590350563 → 7590838340. SM role card updated (5b4040f1).
+- **S-204 fix** on main 4abe3e5: READY 7591659529, `8e28390` (S-209 test's before count 3 → 4, S-7). 7591643366 named
+  288342d by mistake (test change uncommitted).
+- **S-212** READY 7589275048 `1bf5f27`; **S-213** READY 7588610221 `83e0095`: both in the lead's chain.
 
 - **S-204 fix** (urgent, Calvin: "fix this. For every other same cases."): READY 7588358158, branch
   `right-actions-live-closes` `cc4423e` (newest READY 7588917292: also compare-status reads chat names, guard of 212
