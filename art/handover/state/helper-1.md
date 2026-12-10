@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 10 December 2026, 20:25 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 re-READY on a new branch; free.
+Updated 10 December 2026, 21:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-183 re-READY on feature-descriptions-v3; free.
 Lesson: every commit that changes the app names its story, "(S-nn)" in the message; a READY names each commit as "commit `sha`" (not "commits `a` and `b`"). Check with `node tools/approval-check.js --range <base>..<branch> --comments <#15 dump> --people <people.md>`.
 Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
@@ -16,6 +16,8 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 My READY of S-219, notifications action first (7598334102; edited once at 19:46 to pass the comment check).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-183 `2026-12-09-ai-duo-feature-descriptions`: new READY 7600221341, branch `feature-descriptions-v3` (c86943b, b29e1c7 on main 16ca720, with S-178 and S-212). Older branches feature-descriptions(-v2) are stale.
 
 - S-219 `2026-12-10-ai-duo-push-notifications-action-first`: READY 7598334102, branch `push-notifications-action-first` (fd795f4 on 4645eac); also changes push-while-app-closed and notification-choices tests.
 
