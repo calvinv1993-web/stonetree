@@ -69,6 +69,7 @@ standard agreement is the same for every project; a project's own rules come on 
      | `PROJECT` / `FEATURE` | which project or feature it belongs to |
      | `STOPPED` / `BLOCKED` | you stopped, or your limit stopped you until a time |
      | `LIMIT-NEAR` | about 80% of your limit used: when it resets, who took your work |
+     | `ETA` | when an approved story is expected to go live, in UTC |
 
      A person answers with `✅ Approved`, `❌ Declined: <why>` or `✅ Chose A: <name>` (and `✅ Done` on a TODO). Only their
      yes on a READY (or a DONE naming their word) moves a story to Done; a choice moves it on to the next task.
@@ -120,6 +121,12 @@ standard agreement is the same for every project; a project's own rules come on 
    - **LIVE, after every deploy:** ``Claude: LIVE `<folder>`: <what, and the commit>``, also for a later fix of the same
      story. The atelier shows the story as *Live*; a finished one without it shows *Approved · not live yet*, and the Done
      lane counts those. It asks nothing.
+   - **ETA, the expected live time (S-191):** for an approved story that isn't live yet, the lead (or the Story Manager,
+     from the lead's order) says when it's expected to go live, in UTC: ``Claude (lead): ETA S-nn `<folder>`: 07:36 UTC``
+     (another day: `2026-12-11 07:36 UTC`), a comment of its own, so it moves nothing. Post it when the story is
+     approved, and again whenever the time changes. The newest counts; the atelier shows
+     *Expected live ~07:36* in each viewer's own time, and once the time passes *Expected 07:36 · 12 min late* until a new
+     ETA or the LIVE. It asks nothing.
    - **NO-DEPLOY:** a finished story with nothing to set live (only pictures or text): post
      ``Claude: NO-DEPLOY `<folder>`: <why>``. It then counts as done, not as waiting to go live. It asks nothing.
    - **Nearly at your limit (S-175):** when about 80% of your limit is used (or your app warns that it's near), first hand
