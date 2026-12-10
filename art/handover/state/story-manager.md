@@ -54,6 +54,9 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Don't forget
 
+- Lead, 10 Dec 00:04: S-166 … S-180 live; chain paused until ~00:50 UTC (a test that fails in the first hour after midnight). Lead
+  proposes a fix story (Queue's Now line at 320 px with a date); asked Calvin.
+
 - **HARD RULE (Calvin 7567092980): never hand out a story the board shows as Draft. A yes in chat doesn't make a draft Ready;
   only the approval in the atelier does.** (I broke it with S-177 on 9 Dec.)
 
