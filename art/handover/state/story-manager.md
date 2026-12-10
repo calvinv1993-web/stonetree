@@ -145,6 +145,10 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **A new chat's add_repo yes is a TODO on #15 at once** (Calvin, 10 Dec 10:25, in chat: he expected it in the atelier).
+  At a handover: the old Story Manager posts it when it starts the new chat; the new one posts it the moment add_repo is
+  refused, before or with the question in chat (playbook, *Something only Calvin can do*). Missed on 10 Dec.
+
 - **Calvin's standing rule (10 Dec 08:57, in chat; posted on #15 under S-198):** an approved story waiting for a refit doesn't
   hold other approved stories back.
 
