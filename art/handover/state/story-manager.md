@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 00:38: all answered, S-179 S-186 S-182 overdue sent to lead; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 01:38: all answered, nothing overdue; handled up to 7571720533; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -18,7 +18,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): Ready at once;
   handed to the lead, to start after the current chain (it may pass it to a helper).
-- **S-187 Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): handed to helper 1 (23:51).
+- **S-187 Project chat** `2026-12-09-ai-duo-project-chat` (Automated, Calvin 7569055114, story 7569062504, 🚀): helper 1 READY 7571720533 (waits for a ✅).
 - **S-188 Picture preview swipe** `2026-12-09-ai-duo-picture-preview-swipe` (plus Calvin 7569393323: in the gallery too) (Automated, a regression; Calvin 7569242930, story 7569249207, 🚀): helper 2 READY 7569895506 (waits for a ✅).
 - **Queue** (Automated first; the small regression ahead of the chat): empty.
 
