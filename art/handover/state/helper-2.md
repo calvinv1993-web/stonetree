@@ -11,7 +11,9 @@ session ids in `art/handover/chats.md`.
 - **S-202**: helper 1's (READY 7582108556, Calvin ✅). My duplicate branch `notices-only-for-you` stays local, unpushed
   (helper 1's branch has that name). My overwrite of its art folder was reverted (4426141).
 - **LIMIT-NEAR** posted (7582681649): the account's 7-day limit warns, resets 2026-12-12T17:00Z; shared by all chats.
-- Next: S-197 (from the Story Manager).
+- **S-197** `2026-12-10-ai-duo-way-of-work-document`: READY (7583294467), branch `way-of-work` `ccc708d`. The lead adds the
+  playbook's pointer line at LIVE.
+- Story Manager is now `session_01Lw2VawstbJpyzb9GBA2eDL`. My line is empty: told it `free`.
 - **S-195** `2026-12-10-ai-duo-board-lane-ends`: READY (7581912235), branch `board-lane-ends` `87c2d8e`.
 - **S-192** refit on dfa2e85: READY (7581577920), branch `own-name-photo` `1685457`; needs Calvin's ✅ again.
 - Helper 1 is now `session_01Lw2VaxFB1QohuDeVNjAGmH`.
