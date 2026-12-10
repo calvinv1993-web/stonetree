@@ -1,13 +1,15 @@
 # State: helper 1
 
-Updated 10 December 2026, 07:00, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`) (context past half, handover planned).
+Updated 10 December 2026, 08:40, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`) before handing over (context 73%).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: free, at a clean point (nothing half-built, nothing unpushed). **Hand over when Calvin is active** (the lead:
-tell him in chat first, so he can say yes to add_repo in the new chat), or at about 75% of the context; it's not needed
-for S-162 any more (the Story Manager's correction). Meanwhile only small stories.
+**S-193** `2026-12-10-ai-duo-more-count-in-column-head` is yours, handed out by the Story Manager at 08:35 (Calvin's ✅
+7578835465; story 7578808744): a column's *+N more* moves into the right of its header, on the line with its name and
+count; the one at the column's foot goes; it updates while scrolling, a tap scrolls down, and it says *+N* where it's
+tight at 320 px. Size S, before and after pictures. Not started: post STARTED and branch from the newest origin/main.
+(The foot pill is `.col-more`, `colMore()` in public/atelier.js; `tests/long-columns-phone.test.cjs` checks it.)
 
 ## My line after S-161
 
