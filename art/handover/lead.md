@@ -38,6 +38,10 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
   chat. The playbook's *Something only Calvin can do*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
+- **No silent waits** (Calvin, 10 Dec): within 5 minutes of a ✅ or a choice, #15 says where the story stands, with who
+  has it and when it's expected (the Story Manager posts it). The lead tells the Story Manager each LIVE at once, with its
+  ETA for the next, and says so at once when a run fails or an ETA slips.
+
 ## Setting up (first steps of a new lead)
 
 1. Check your name is `Active · AI-duo lead`. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo`; `npm install`;
