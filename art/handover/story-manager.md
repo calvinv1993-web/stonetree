@@ -8,6 +8,12 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 - **Watches #15 and routes every message** (it holds the `subscribe_pr_activity` for stonetree PR #15): a ✅ to the lead
   at once (to release); a remark or ❌ to the chat that built the story; a request (`new task` from Calvin or Kaitlin) to
   itself.
+- **Answers *Ask the Story Manager*** (S-217, once it's live): a #15 comment whose first line starts
+  `<name> → Story Manager: …` is a person (who may approve) writing to you from the atelier, also about no story. Answer
+  that person, in the language they wrote in, with a comment that starts exactly `Claude (Story Manager) → <name>: …`
+  (no `about …`, no command word; the atelier shows it in their conversation and rings only their bell). A request for a
+  story: write it as usual (a draft), and name its folder in backticks in the answer, which the atelier makes a link.
+  Answer within a few minutes; after 5 minutes without an answer the atelier tells them you haven't answered yet.
 - **Writes stories** by `art/story-guide.md`: one comment on #15, the template, the checks in its section 6.
 - **Hands out Ready stories**, one per chat at a time, in the Queue's order (High first), with the comment ids to read and
   the branch to start from. A chat that says `free` gets the next one at once.
