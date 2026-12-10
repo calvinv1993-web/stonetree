@@ -13,7 +13,7 @@ session ids in `art/handover/chats.md`.
 - **S-213** `2026-12-10-ai-duo-feature-guide-without-conflicts` (Automated, lead reviews): READY (7588021589), branch
   `feature-guide-without-conflicts` `d7d7459`. docs/features/ (111 files) → tools/build-features.js; post-merge hook
   rebuilds; older branches merged bullet by bullet.
-- **S-212** new READY after the lead's review (7587788833), `23a5964`. **S-214** new READY (7587789229), `e589526`.
+- **S-212** newest READY 7589275048, `1bf5f27` (main 6aeb7f2 with S-214 live merged in; needs a new ✅). S-214 is LIVE. **S-214** new READY (7587789229), `e589526`.
 - Two full suites at once in this container clash (shared test ports): run them one at a time.
 - Worktrees in my scratchpad: wt212 (batch-release), wtC (feature-guide-without-conflicts).
 - **S-214** `2026-12-10-ai-duo-lead-picks-up-approvals` (Automated, the lead reviews): READY (7586986836), branch
