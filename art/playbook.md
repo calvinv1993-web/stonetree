@@ -52,8 +52,8 @@ until those READYs are fixed (S-155).
 **After a READY, nothing else on that story until Calvin answers** (Calvin, 10 Dec 11:16: "In review mag NOOIT zonder
 actie staan"). No chat posts a STARTED, TODO, QUESTION, ETA, status line or `about` on a story whose READY waits for a
 ✅: it hides his Approve and Decline and drops the story out of Going live (S-187, S-200 and others on 10 Dec). If
-something must be said, say it in the Story Manager's chat, or the builder re-posts the READY last. Until S-204 and
-S-206 are live, the lead posts no ETA lines either. And the other way round (Calvin, 11:22: "In progress is ALTIJD uitvoeren"): a TODO or QUESTION for
+something must be said, say it in the Story Manager's chat, or the builder re-posts the READY last. An ETA line comes only
+after the ✅ (it moves nothing), never under a READY that still waits. And the other way round (Calvin, 11:22: "In progress is ALTIJD uitvoeren"): a TODO or QUESTION for
 Calvin goes only **while In progress** (before the READY) or **after the LIVE** (a check on the live app). Never while In
 review, and never between his ✅ and the LIVE (Calvin, 11:25).
 
