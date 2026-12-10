@@ -3,8 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 12:50)
+## Where things stand (10 December, 13:05)
 
+- **S-212** `2026-12-10-ai-duo-batch-release` (Automated, the lead reviews): READY (7586701824), branch `batch-release`
+  `c1a97b7`. tools/release-batch.js + release-order --check-range accepts an in-order batch. Real trial: 4 stories,
+  8 min 43 s. Next: E, S-214 `2026-12-10-ai-duo-lead-picks-up-approvals`.
 - **S-209** `2026-12-10-ai-duo-in-review-always-has-buttons` (High): READY (7585859242), branch
   `in-review-always-has-buttons` `4d63645`, builds on S-206 and S-197. Claude's turn is In progress now; a STOPPED drops a
   READY; `tools/in-review-check.js` + #15 fixture (3 without buttons before, 0 after); rules in WAYOFWORK.md and the
