@@ -41,13 +41,13 @@ Stories: 216
 
 Features:
 
-- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175, S-177, S-189, S-194, S-197, S-198, S-210
-- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-172, S-178, S-183, S-221
-- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171, S-192
-- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140, S-158, S-163, S-167, S-168, S-170, S-173, S-182, S-202, S-207, S-219
-- **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124, S-137, S-160, S-164, S-204, S-209, S-217, S-218, S-220, S-222, S-223
-- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98, S-125, S-130, S-138, S-139, S-141, S-159, S-161, S-169, S-179, S-180, S-184, S-185, S-190, S-191, S-193, S-195, S-206, S-208, S-215, S-216
-- **Automated**: Stories that do not need member approval · S-76, S-77, S-78, S-79, S-80, S-81, S-84, S-85, S-86, S-91, S-99, S-101, S-102, S-103, S-104, S-105, S-106, S-107, S-108, S-109, S-110, S-111, S-112, S-113, S-114, S-115, S-116, S-117, S-118, S-119, S-120, S-121, S-122, S-123, S-126, S-127, S-129, S-131, S-132, S-133, S-134, S-135, S-136, S-142, S-143, S-144, S-145, S-146, S-147, S-148, S-149, S-150, S-151, S-152, S-153, S-154, S-155, S-156, S-157, S-165, S-166, S-174, S-176, S-181, S-186, S-187, S-188, S-196, S-199, S-200, S-201, S-203, S-205, S-211, S-212, S-213, S-214 · *Approval: automatic*
+- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-78, S-86, S-94, S-97, S-100, S-101, S-105, S-106, S-110, S-122, S-127, S-129, S-135, S-136, S-154, S-155, S-162, S-175, S-177, S-181, S-189, S-194, S-197, S-198, S-210, S-211, S-212, S-214
+- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-104, S-111, S-142, S-172, S-178, S-183, S-187, S-221
+- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171, S-176, S-192, S-200
+- **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-80, S-82, S-83, S-85, S-95, S-103, S-109, S-113, S-114, S-116, S-117, S-119, S-120, S-123, S-128, S-131, S-134, S-140, S-151, S-152, S-153, S-157, S-158, S-163, S-166, S-167, S-168, S-170, S-173, S-182, S-186, S-196, S-202, S-205, S-207, S-219
+- **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-76, S-77, S-84, S-99, S-107, S-108, S-121, S-124, S-137, S-144, S-145, S-156, S-160, S-164, S-165, S-201, S-204, S-209, S-217, S-218, S-220, S-222, S-223
+- **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-79, S-81, S-88, S-90, S-92, S-93, S-96, S-98, S-102, S-112, S-115, S-118, S-125, S-126, S-130, S-132, S-133, S-138, S-139, S-141, S-143, S-146, S-147, S-148, S-149, S-150, S-159, S-161, S-169, S-174, S-179, S-180, S-184, S-185, S-188, S-190, S-191, S-193, S-195, S-199, S-203, S-206, S-208, S-215, S-216
+- **Automated**: Stories that do not need member approval · S-91, S-213 · *Approval: automatic*
 
 ## Queues
 
@@ -63,7 +63,6 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-198 `2026-12-10-ai-duo-bottlenecks-study`
-2. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same-s216` · commit `43557a1` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
-3. S-217 `2026-12-10-ai-duo-ask-the-story-manager` · branch `ask-the-story-manager` · commit `53ba8ef` · after S-216 · touches WAYOFWORK.md, docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/ask-the-story-manager.test.cjs, tests/critical-review.test.cjs
-4. S-221 `2026-12-10-ai-duo-sort-automated-stories`
+1. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same-s216` · commit `43557a1` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
+2. S-217 `2026-12-10-ai-duo-ask-the-story-manager` · branch `ask-the-story-manager` · commit `53ba8ef` · after S-216 · touches WAYOFWORK.md, docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/ask-the-story-manager.test.cjs, tests/critical-review.test.cjs
+3. S-221 `2026-12-10-ai-duo-sort-automated-stories`
