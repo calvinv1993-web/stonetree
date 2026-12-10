@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 10 December 2026, 15:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 READY; S-205's iPhone TODO posted; free.
+Updated 10 December 2026, 19:10 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-218 READY; free.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
@@ -11,9 +11,11 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## Last #15 comment handled
 
-My READY of S-216, live and a fix shown the same (7590130376).
+My READY of S-218, story numbers link in the chat (7597127076).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat`: READY 7597127076, branch `story-numbers-link-in-chat` (af048f1 on 4645eac). S-217's askText needs `chatRefs(...)` once both are in (told the lead).
 
 - S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same`: READY 7590130376, branch `live-and-fix-same` (1c5ba8f, ba3ffd9 on 6aeb7f2); also changes tests/live.test.cjs's twice-live wording.
 
