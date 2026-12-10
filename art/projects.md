@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-right-actions-always-show` (waits) · 3. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 3. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -69,3 +69,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 4. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same` · after S-212, S-213 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
 5. S-178 `2026-12-09-ai-duo-feature-definition-of-done` · branch `feature-definition-of-done` · commit `eb035e7` · after S-212, S-213, S-216 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs
 6. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-descriptions-v2` · commit `7570252` · after S-178, S-212, S-213, S-216 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-descriptions.test.cjs
+7. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-live-closes` · commit `8e28390` · after S-178, S-183, S-212, S-213, S-216 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/in-review-always-has-buttons.test.cjs, tests/live-closes-ready.test.cjs, tools/compare-status.js
