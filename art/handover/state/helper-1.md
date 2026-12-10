@@ -1,25 +1,27 @@
 # State: helper 1
 
-Updated 10 December 2026, 12:45, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) while S-206 waits on who finishes it.
+Updated 10 December 2026, 13:10, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after S-183's new READY.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-**S-206** `2026-12-10-ai-duo-started-after-ready-stays-put`, handed over from helper 2 (STARTED 7584511941). But helper 2 had already pushed it (branch `started-after-ready-stays-put`, `59600ad`, on S-204's work) before my takeover reached them. Mine is on branch `started-after-ready-h1` (`a6be310`, full suite exit 0; pictures in its inbox folder). **No READY posted**; asked the Story Manager who finishes it (advice: helper 2's).
+- **S-210** `2026-12-10-ai-duo-claude-tests-live-as-claude-test`: STARTED 7585086681, TODO for Calvin 7585087022 (store `CLAUDE_TEST_PASSWORD` in the environment's settings; the live host is already allowed). Built and tested on the mock: branch `claude-tests-live` (`aebc04e`), playbook section on art/chatgpt (657e721); helper 2 asked to add the WAYOFWORK.md line in S-197. **Parked on Calvin**: env vars reach a chat only when it restarts. Then: `node tools/as-claude-test.js say AI-duo "Hi Calvin, Claude-test here: the chat works."`, a picture of his chat, full suite, READY.
+- Next: B `2026-12-10-ai-duo-steady-tests-in-parallel` (7584631708), then C `2026-12-10-ai-duo-feature-guide-without-conflicts` (7584633965). Both Automated.
+- S-206 stopped (helper 2's stands); my second build is on `started-after-ready-h1`, pictures in that folder's `h1/`.
 
 ## Last #15 comment handled
 
-My READY S-208 (7584496775).
+My READY S-183 (7585376376).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
+- **S-183** (helper 2's, rebased by me): new READY 7585376376; branch `feature-descriptions-v2` (`7570252`, on main `fbbdb19`).
+- **S-203**, the glow: new READY 7585068603; branch `assignee-glows-on-their-turn` (`a32ed3c`, on main `d55c6de`).
 - **S-208**, swiping the row of pictures: READY 7584496775; branch `picture-strip-swipe` (`efd6027`, from main `f596ef8`).
 - **S-205**, the microphone `2026-12-10-ai-duo-microphone-everywhere` (Automated): READY re-posted 7584144520 (newest, after my TODO 7584132665, which hid Approve); branch `microphone-everywhere` (`e4cdb69`, from main `e36987c`). The iPhone check goes in a TODO only after its LIVE.
-- **The glow** `2026-12-10-ai-duo-assignee-glows-on-their-turn` (Automated, no S-number seen yet): READY 7582747239; branch `assignee-glows-on-their-turn` (`adfdc9d`). Builds on S-202 and S-200 (S-202's branch with `several-people-assigned` merged in). Edits S-200's test.
 - **S-202**, notices only for the person they're for: READY 7582108556; branch `notices-only-for-you` (`e322828`, from main `4e15eb8`). Also changes `tests/feature-auto-approval.test.cjs`.
 - **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
-- **S-193**, *+N more* in the column's header: new READY 7583172792; branch `more-count-in-column-head` (`ea2a584`, rebased on main `3848c43`). Pictures `-v2`. Pictures in `art/inbox/2026-12-10-ai-duo-more-count-in-column-head/`.
 - **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
 - **S-185**, swipe the board anywhere: new READY 7579925929; branch `board-swipe-everywhere` (`6b00510`).
 - **The see-through gap** `2026-12-10-zie-je-wat-hier-misgaat-de`: new READY 7579926283; branch `write-bar-solid-below` (`9d662f1`).
