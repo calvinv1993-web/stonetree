@@ -18,7 +18,6 @@ They do no more work and are archived as soon as the handover is done; only thes
 
 | Role | Session | Retired | Why it waits |
 |---|---|---|---|
-| Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | `get_session` shows unpushed work (branch `windows-alike`); archived once it's pushed or known to be unneeded |
 
 ## Held by one chat only (pass these on at a handover)
 
