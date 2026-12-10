@@ -27,6 +27,11 @@ Rules I keep:
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
 
+Line 09:40 (hourly check): LIVE today also S-184. Going live (lead ETAs): S-190 09:50, S-201 10:05, S-193 10:20, S-200 10:35, then S-187 on
+Calvin's existing ✅ (no new one needed; told the lead). Helper 1: S-194 READY 7581694416 (waits ✅), now S-202 (Calvin ✅ 7581641889, ETA READY ~10:25), then S-197.
+Helper 2: S-195. READY waiting for ✅: S-194, S-185, S-178, S-192. Status on #15: 7581737830. Labels right: one Active per role, all Retired archived.
+Last #15 comment handled: 7581737830.
+
 Line 09:21: LIVE today also S-196, S-199, S-191. Going live: S-184 ~09:25, S-190 ~09:40 (lead posts ETA lines now). READY waiting
 for ✅: S-185, S-178, S-187 (refit), S-201 (Calvin asked: only his own notices? helper 2 checks). Helper 2: S-192 refit, then S-200 READY.
 READY also S-193 (7581365376), S-200 (7581368150). Helper 2: S-192 refit, then S-195. New helper 1 session_01Lw2VaxFB1QohuDeVNjAGmH:
