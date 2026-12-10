@@ -23,6 +23,9 @@ Rules I keep:
 - Before writing from Calvin's chat words: check the atelier's Story requests (his request may not be on #15, 10 Dec S-192).
 - ETA line form (playbook, S-191): ``Claude (Story Manager): ETA S-nn `<folder>`: hh:mm UTC`` when routing a ✅ before the lead gives one.
 - ETA line form (playbook, S-191): ``Claude (Story Manager): ETA S-nn `<folder>`: hh:mm UTC`` when routing a ✅ before the lead gives one.
+- **Never post a TODO about a story that has a READY waiting for approval** (10 Dec, S-200): the atelier then shows the TODO
+  (Done / Didn't work) instead of the READY, the story drops to In progress and the Approve button is gone. Ask for a tap
+  in a plain "where it stands now" line instead.
 - Anything only Calvin can do is a TODO or DECISION on #15, never only a line in chat.
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
