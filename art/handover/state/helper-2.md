@@ -3,7 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 20:35)
+## Where things stand (10 December, 21:35)
+
+- **S-221** `2026-12-10-ai-duo-sort-automated-stories` (Kaitlin's): T1 READY 7600614402 (the list, no code). Waiting for
+  her yes; then T2: FEATURE lines for the 76 finished stories, check counts, update the story guide. The list and
+  counts: scratchpad sort.py / sort-list.md (rebuild from art/projects.md if the scratchpad is gone).
 
 - **S-220** `2026-12-10-ai-duo-tag-people-in-chat` (Kaitlin's): READY 7598477825, branch `tag-people-in-chat` `9d540f3`.
 - **S-213** on main 4645eac: READY 7598776447, `137af93` (its own hook merged main's guide into the files).
