@@ -7,7 +7,7 @@ session ids in `art/handover/chats.md`.
 
 - **S-217** `2026-12-10-ai-duo-ask-the-story-manager`: READY 7591894121, branch `ask-the-story-manager` `84ea519`
   (main 4abe3e5 merged). Round trip with the SM: 7590350563 → 7590838340. SM role card updated (5b4040f1).
-- **S-204 fix** on main 4abe3e5: READY 7591659529, `8e28390` (S-209 test's before count 3 → 4, S-7). 7591643366 named
+- **S-204 fix**: newest READY 7596712940 on NEW branch `right-actions-live-closes-2` `8ee1534` (first lines reworded, no other S-numbers; force-push to the old branch was refused). Before: READY 7591659529, `8e28390` (S-209 test's before count 3 → 4, S-7). 7591643366 named
   288342d by mistake (test change uncommitted).
 - **S-212** READY 7589275048 `1bf5f27`; **S-213** READY 7588610221 `83e0095`: both in the lead's chain.
 
