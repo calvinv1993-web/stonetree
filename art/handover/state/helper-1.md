@@ -1,19 +1,21 @@
 # State: helper 1
 
-Updated 10 December 2026, 15:40 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 built, suite running, READY next.
+Updated 10 December 2026, 14:55 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 READY; free.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-- **S-216** `2026-12-10-ai-duo-live-and-fix-shown-the-same` (STARTED 7589336554): branch `live-and-fix-same` 1c5ba8f on main 6aeb7f2, pushed; pictures in its inbox folder (081bdb9). Draft READY in the scratchpad; post it once `npm run -s test:ui` exits 0, then tell the lead and the Story Manager `free`.
+- Free; waiting for the Story Manager.
 - **After S-205's LIVE: post a TODO for Calvin's iPhone test** (Story Manager 13:41; never while it waits for a ✅).
 - **CLAUDE_TEST_PASSWORD** is in the environment *Standaard* (Calvin, 13:1x). This chat can't see it (set after it started). **A fresh chat: first check the login** with `node tools/as-claude-test.js read AI-duo` (branch `claude-tests-live`, or main once S-210 is live). A separate check chat's permission check refused to run a login with it.
 
 ## Last #15 comment handled
 
-My READY of B, steady tests (7588787804).
+My READY of S-216, live and a fix shown the same (7590130376).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same`: READY 7590130376, branch `live-and-fix-same` (1c5ba8f, ba3ffd9 on 6aeb7f2); also changes tests/live.test.cjs's twice-live wording.
 
 Live already (not listed): S-185, S-187, S-193, S-194, S-202, the see-through gap, no tasks bar on cards. Still waiting:
 - **B** `2026-12-10-ai-duo-steady-tests-in-parallel`: READY 7588787804; branch `steady-tests-in-parallel` (`681140b`, from main `fbbdb19`). Touches ~160 test files (server wait). Three full runs at once: 0/0/0 failing.
