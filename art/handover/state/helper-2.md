@@ -3,8 +3,16 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 02:30)
+## Where things stand (10 December, 06:45)
 
+- **Handover** (S-162's trial for helper 2): Calvin said yes in helper 2's chat; the old chat
+  (`session_01Lw2VavD2UhTaZ6aomZdqy1`) hands over to a new one now. Nothing in progress: S-183, S-184 and S-188 are READY.
+  The lead wants a message from the new helper 2: "knew / had to ask" (what it knew from these notes, what it had to ask).
+- **Open READYs:** S-188 (7569895506, Calvin), S-184 (7570681648, Calvin), S-183 T1 (7570396660, Kaitlin), S-178
+  (7569279877, Kaitlin), S-179 (7569021334, Kaitlin), S-164 (7567923252), S-173 (7566332357), S-158 (7561656431),
+  S-117/S-118 (7551096964, 7551097281), S-131 (7548989796). Check which went live (art/projects.md, #15) before acting.
+- **Known on main since midnight UTC 10 Dec:** tests/status-log.test.cjs fails (a third day, 10 December); the lead knows.
+  tests/queue-now-time.test.cjs too, fixed on S-183's branch `feature-descriptions`.
 - **S-184** `2026-12-09-ai-duo-backlog-off-the-board`: READY (7570681648), branch `backlog-off-the-board` `ca21f52`. The board
   skips the Backlog column; the fold's code and CSS are gone; backlog.test updated.
 - **S-183** `2026-12-09-ai-duo-feature-descriptions` (Kaitlin's) T1: READY (7570396660), branch `feature-descriptions` `ef32ba7`.
