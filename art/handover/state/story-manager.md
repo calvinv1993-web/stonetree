@@ -37,7 +37,8 @@ Glow story `2026-12-10-ai-duo-assignee-glows-on-their-turn` (Automated, Calvin 7
 09:56: S-202 READY 7582108556 (helper 1, waits ✅); helper 1 on glow story, READY ~11:45. S-200 refit READY 7582140754, TODO for Calvin 7582146767 (tap Approve). Helper 2 → S-197. S-195 ✅ 7582063291 routed, ETA 11:25.
 Right actions story `2026-12-10-ai-duo-right-actions-always-show` (S-204, Answering, Calvin ✅ 7582424145 → helper 2 after S-200 READY re-post, before S-197; story 7582371577, Calvin chat 10:05 "ik wil dat er juiste acties verschijnen"): waits for his approval in the atelier. Helper 2 re-posts S-200 READY so Approve shows.
 S-202 ✅ 7582386402 routed (ETA 11:15). New Story Manager session_01Lw2VawstbJpyzb9GBA2eDL started 10:07 (Calvin yes).
-Last #15 comment handled: 7582424145 (S-195 READY 7581912235 waits ✅; helper 2 now on the S-200 refit; S-192 ✅ 7581759202 and S-194 ✅ 7581772395 routed to the lead, statuses posted).
+10:17: S-187 LIVE 7582490066. S-200 READY re-posted 7582652926 (waits Calvin Approve). Helper 2: S-204 STARTED, READY ~12:30, then S-197 (~13:15); stopped a duplicate S-202 (no READY). S-202 passes the check (lead). Helper 1: S-193 refit READY due, then glow story. Account 7-day limit at warning (resets 12 Dec 17:00Z).
+Last #15 comment handled: 7582660931 (S-195 READY 7581912235 waits ✅; helper 2 now on the S-200 refit; S-192 ✅ 7581759202 and S-194 ✅ 7581772395 routed to the lead, statuses posted).
 09:42: Calvin remark on S-200 (7581743728: overlap a little, vertical; "then approved, live"): helper 2 refits first (READY ~10:15), lead holds S-200,
 S-187 takes its slot after S-193 (order S-190, S-201, S-193, S-187, S-200). Lead: a ✅ in advance does not count (S-129): ask Calvin for the tap as soon as the refit READY is up. Helper 1 STARTED S-202 7581742118, READY ~11:00. Status 7581752986.
 
