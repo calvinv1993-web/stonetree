@@ -149,6 +149,11 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **14:27 line (hourly ok):** LIVE today also S-205(1st), S-207, S-197, S-208, S-204(1st), S-203, S-193, S-206, S-209, S-214. Chain: S-215 ~14:35,
+  S-205 fix ~14:50, S-210 ~15:05, S-204 fix 15:20, S-211 15:35; S-212 (rebase on S-214, new ✅), S-213 (new READY 7588610221,
+  needs ✅), S-183 (Kaitlin/Calvin ✅). Draft: live-and-fix-shown-the-same 7589172997 (→ helper 1 after ✅). Both helpers free.
+  S-214 live: the lead picks up ✅s itself now; I still forward them. S-100 closed by DONE 7588033841.
+
 - **12:27 line (hourly check ok):** lead chain in Going live order (hook enforces it): S-205+S-197 12:40, S-207 12:55, S-208 13:10,
   S-204 13:25 (Calvin may say "S-204 first" on #15), S-203 13:40. Waiting ✅: S-209, S-215, S-206 (new READY), S-183 (Kaitlin/Calvin).
   Helper 1: B (proof ~1 h), C; S-210 parked on Calvin's CLAUDE_TEST_PASSWORD TODO + chat restart. Helper 2: A, then E.
