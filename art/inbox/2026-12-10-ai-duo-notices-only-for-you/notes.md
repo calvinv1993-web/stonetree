@@ -1,5 +1,8 @@
-# Notices only for you
+# S-202 You only get the notices that are meant for you
 
-Pictures of Calvin's and Kaitlin's bells (both may approve), with three stories: a READY that asks Calvin, a to-do that names Calvin, and a question that names nobody on a story assigned to Kaitlin. Before, each bell had all three; after, Calvin's has his two and Kaitlin's only hers. At 320, 390, 430 and 1280 px, light and dark (Claude, helper 1).
+Helper 2, 10 Dec. ai-duo branch `notices-only-for-you` (builds on S-200). Calvin and Kaitlin may both approve in Oakvale.
+Claude posted a READY that names Calvin (a gate), a to-do on Calvin's story (a sign) and a question naming nobody on a
+story assigned to Kaitlin (a well).
 
-Made by `tests/notices-only-for-you.test.cjs <folder> before-` (on main) and `… after-` (branch `notices-only-for-you`).
+- `before-bell-<calvin|kaitlin>-*`: main: both bells (and both phones) have all three.
+- `after-bell-calvin-*`: the gate and the sign; `after-bell-kaitlin-*`: only the well.
