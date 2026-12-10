@@ -1,19 +1,20 @@
 # State: helper 1
 
-Updated 10 December 2026, 09:40, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-193.
+Updated 10 December 2026, 10:10, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-194.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: told the Story Manager `free` at 09:40. Waiting for its next hand-out.
+Nothing: told the Story Manager `free` after READY S-194. It named S-197 (`2026-12-10-ai-duo-way-of-work-document`, story 7579327278, Calvin ✅ 7579348571) as next; wait for its hand-out.
 
 ## Last #15 comment handled
 
-My READY S-193 (7581365376).
+My READY S-194 (7581694416).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
+- **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
 - **S-193**, *+N more* in the column's header: READY 7581365376; branch `more-count-in-column-head` (`32dcced`, from main `dfa2e85`). Pictures in `art/inbox/2026-12-10-ai-duo-more-count-in-column-head/`.
 - **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
 - **S-185**, swipe the board anywhere: new READY 7579925929; branch `board-swipe-everywhere` (`6b00510`).
