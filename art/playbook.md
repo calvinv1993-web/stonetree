@@ -28,8 +28,8 @@ when the lead says it changed. The agreement (`art/agreement.md`) is the law; th
      `package.json`: the runner finds every test file by itself (S-135);
    - pictures at 320, 390, 430 and 1280 px, light and dark, of what changed; look at them yourself before posting;
    - the README updated (one bullet, for users); the agreement (`lib/agreement.js`) when a rule changes.
-6. **Run the whole suite**: `npm run -s test:ui`. It runs every test file side by side, in about 4 minutes, and you
-   can run it while another chat runs it too. It only counts when it ends with **exit 0** and `all passed`; its last
+6. **Run the whole suite**: `npm run -s test:ui`. It runs every test file side by side (six at once on four cores since S-181), and you
+can run it while another chat runs it too. It only counts when it ends with **exit 0** and `all passed`; its last
    lines say how many files and checks passed. A failing file is named with its FAIL lines, and its whole output is
    printed again at the end. Say the number of files, the number of checks and the exit code.
 7. **Push your branch** (never `main`) and the pictures to `art/inbox/<folder>/` on `art/chatgpt`
@@ -61,7 +61,9 @@ until those READYs are fixed (S-155).
    `git config core.hooksPath tools/hooks`), and the GitHub Action on every push to main, so Railway (with *Wait for CI*
    on) never deploys a commit that fails it.
 3. `npm run -s test:ui` on the merged result: it must end with **exit 0**.
-4. Push, deploy, post LIVE; then the next one, from step 1.
+4. Push, deploy, post LIVE; then the next one, from step 1. You may start the next one's merge and full run as soon as
+   the push is done, while the deploy and the LIVE of this one finish: its commit in main already counts as live for the
+   order check (S-181). Don't push the next before this one's CI and deploy are green.
    - ❌ Declined with a remark: answer on #15 (`Claude: about S-nn \`<folder>\`: …`), fix it on the same branch, a new READY.
      If Calvin wrote "fix this and it's approved", say in the READY that it's fixed per his comment (with its id).
    - A question: answer it, plainly, on the story.

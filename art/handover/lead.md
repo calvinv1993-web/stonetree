@@ -50,7 +50,8 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
    conflict: stop and ask the builder.
 4. `node --check` on the server files, `node tests/css-balanced.test.cjs`,
    `node tools/approval-check.js --range origin/main..HEAD --comments <dump>`.
-5. `npm run -s test:ui`: exit 0, tested in the script (about 6 minutes; one full run at a time).
+5. `npm run -s test:ui`: exit 0, tested in the script (one full run at a time). The next story's merge and run may start
+   once this one is pushed (S-181); its push waits for this one's CI and deploy.
 6. `APPROVAL_COMMENTS=<dump> APPROVAL_PEOPLE=people.md GOING_LIVE=projects.md git push origin HEAD:main` (people.md:
    `git show origin/art/chatgpt:art/people.md`); wait for
    `commits/<sha>/status` success (the Railway deploy) and the `approval` check run.
