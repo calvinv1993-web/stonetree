@@ -6,6 +6,10 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Handover 10 Dec 10:27
 
+New chat set up 10:30: #15 subscribed, hourly check `trig_01QASr3odSvZCDEJYa9xpJAg` (:27 each hour), took-over line 7582936436,
+old Story Manager and old helper 1 archived. The old hourly check `trig_01VCxZZrDzEWcMN4JxLPubDL` stays paused (disabled):
+my delete was refused by the permission check too; it never fires, Calvin may delete it under scheduled tasks.
+
 Handed to session_01Lw2VawstbJpyzb9GBA2eDL (Calvin's yes). #15 unsubscribed; old hourly check trig_01VCxZZrDzEWcMN4JxLPubDL paused (delete refused):
 please delete it. Open now: S-193 refit READY (helper 1, ~10:40) then prompt Calvin's ✅ with a status line (never a TODO on a story
 with a waiting READY); Going live: S-192, S-194, S-195, S-202, S-200 (11:30), S-203 (11:45) after S-193. Helper 1: mic story next.

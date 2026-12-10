@@ -18,8 +18,6 @@ They do no more work and are archived as soon as the handover is done; only thes
 
 | Role | Session | Retired | Why it waits |
 |---|---|---|---|
-| Helper 1 | `session_01Lw2VauwLQ8TPgbPDCiN6QV` | 10 Dec 09:15 | nothing unpushed; can be archived |
-| Story Manager | `session_01Lw2Vatzf3mao7KMGt4CWDa` | 10 Dec 10:27 | its hourly check `trig_01VCxZZrDzEWcMN4JxLPubDL` is paused, not deleted (the delete was refused): the new one deletes it; then archive |
 | Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | `get_session` shows unpushed work (branch `windows-alike`); archived once it's pushed or known to be unneeded |
 
 ## Held by one chat only (pass these on at a handover)
