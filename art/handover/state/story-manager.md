@@ -118,6 +118,9 @@ Now (07:11 UTC):
 - **Calvin's standing rule (10 Dec 08:57, in chat; posted on #15 under S-198):** an approved story waiting for a refit doesn't
   hold other approved stories back.
 
+- **Calvin's standing rule (10 Dec 08:57, in chat; posted on #15 under S-198):** an approved story waiting for a refit doesn't
+  hold other approved stories back.
+
 - **URGENT (Calvin, 10 Dec ~06:52 and ~06:56 in chat): S-177, S-162 and S-189 first, before anything else.** S-177 waits for his ✅ then goes live
   first; S-162: helper 1's handover trial, then the lead's, then the READY. Passed to the lead and helper 1.
 
