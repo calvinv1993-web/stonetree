@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-ask-the-story-manager` (now) · 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-10-ai-duo-ask-the-story-manager` (now) · 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-10-ai-duo-right-actions-always-show` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,7 +64,6 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-198 `2026-12-10-ai-duo-bottlenecks-study`
-2. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-live-closes` · commit `cc4423e` · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/live-closes-ready.test.cjs, tools/compare-status.js
-3. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `83e0095` · after S-204 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
-4. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · after S-204, S-213 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
-5. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same` · after S-204, S-212, S-213 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
+2. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `83e0095` · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
+3. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · after S-213 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
+4. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same` · after S-212, S-213 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
