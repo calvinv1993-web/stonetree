@@ -35,7 +35,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-175 T2** is ChatGPT's.
 - **Draft, waiting for a ✅ on the board**: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
   Calvin's yes in my chat to the lead's proposal).
-- **S-189** helper 2 READY 7578023938 (waits for a ✅), T2 TODO for Calvin 7578026305 (environment Repositories), Calvin ✅ 7577950835 on the draft: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
+- **S-189** helper 2 READY 7578023938, new READY 7578107364 after Calvin's question 7578080097 (archived chats stay readable; TODO rule) (waits for a ✅), T2 TODO for Calvin 7578026305 (environment Repositories), Calvin ✅ 7577950835 on the draft: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
 - **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
   (waits for a ✅).
@@ -52,7 +52,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   handed to helper 2 (22:29); DECISION 7567985624, Kaitlin chose B (sheet of its own) 7568987632, T2 by helper 2, READY 7569279877 (waits for a ✅). I read "closed" as a new Closed state for a feature.
 - **S-179** (Kaitlin ✅ 7567595756): cards show only the last update `2026-12-09-ai-duo-card-shows-last-update` (story 7567504382),
   handed to helper 2 (22:31); READY 7568453678, Kaitlin ❌ 7568627711 (also remove decisions from board cards), fixed, READY again 7569021334, Kaitlin ✅ 7569051733, routed to the lead.
-- **S-177 README clean-up** READY 7571922708, Calvin ✅ 7578005660, routed to the new lead (urgent, first), Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; Calvin ✅ 7567493652 (after stopping it 7567092980 as a draft), handed back to helper 1, scope 7567495728; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
+- **S-177 README clean-up** READY 7571922708, Calvin ✅ 7578005660, routed to the new lead; order A/B DECISION 7578112364 waits for Calvin (advice A: last in the row), Calvin's yes in chat (noted 7566002304, plus: T1 lists proposals for improvement), handed to helper 1; T1 DECISION 7566067648; Calvin chose B 7566937113 ("maintainable, up to date, clear, never contradictions or doubles"), routed to helper 1 for T2; Calvin ✅ 7567493652 (after stopping it 7567092980 as a draft), handed back to helper 1, scope 7567495728; Calvin added a "How it works" lanes text (7567397546), passed to helper 1 for later; asked him (7567403797) about a story for auto-archiving Cancelled after 24 h; `2026-12-09-ai-duo-readme-clean-up` (story 7565960585, Calvin's request in chat;
   I read "the readme" as ai-duo's README.md). Build it when Going live is (nearly) empty: nearly every story touches the README.
 - **Backlog** (don't hand out): S-168 guide for beginners (Kaitlin: "Wordt opgepakt als de app verder ontwikkeld is"; ask
   Calvin the language when it comes back), S-7 intro.
