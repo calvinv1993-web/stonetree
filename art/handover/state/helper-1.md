@@ -1,11 +1,12 @@
 # State: helper 1
 
-Updated 10 December 2026, 14:20 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): B READY; free.
+Updated 10 December 2026, 15:40 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 built, suite running, READY next.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-- Free; waiting for the Story Manager. **After S-205's LIVE: post a TODO for Calvin's iPhone test** (Story Manager 13:41; never while it waits for a ✅).
+- **S-216** `2026-12-10-ai-duo-live-and-fix-shown-the-same` (STARTED 7589336554): branch `live-and-fix-same` 1c5ba8f on main 6aeb7f2, pushed; pictures in its inbox folder (081bdb9). Draft READY in the scratchpad; post it once `npm run -s test:ui` exits 0, then tell the lead and the Story Manager `free`.
+- **After S-205's LIVE: post a TODO for Calvin's iPhone test** (Story Manager 13:41; never while it waits for a ✅).
 - **CLAUDE_TEST_PASSWORD** is in the environment *Standaard* (Calvin, 13:1x). This chat can't see it (set after it started). **A fresh chat: first check the login** with `node tools/as-claude-test.js read AI-duo` (branch `claude-tests-live`, or main once S-210 is live). A separate check chat's permission check refused to run a login with it.
 
 ## Last #15 comment handled
