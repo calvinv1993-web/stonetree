@@ -15,17 +15,11 @@ My READY S-183 (7585376376).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
-All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
+Live already (not listed): S-185, S-187, S-193, S-194, S-202, the see-through gap, no tasks bar on cards. Still waiting:
 - **S-183** (helper 2's, rebased by me): new READY 7585376376; branch `feature-descriptions-v2` (`7570252`, on main `fbbdb19`).
 - **S-203**, the glow: new READY 7585068603; branch `assignee-glows-on-their-turn` (`a32ed3c`, on main `d55c6de`).
 - **S-208**, swiping the row of pictures: READY 7584496775; branch `picture-strip-swipe` (`efd6027`, from main `f596ef8`).
 - **S-205**, the microphone `2026-12-10-ai-duo-microphone-everywhere` (Automated): READY re-posted 7584144520 (newest, after my TODO 7584132665, which hid Approve); branch `microphone-everywhere` (`e4cdb69`, from main `e36987c`). The iPhone check goes in a TODO only after its LIVE.
-- **S-202**, notices only for the person they're for: READY 7582108556; branch `notices-only-for-you` (`e322828`, from main `4e15eb8`). Also changes `tests/feature-auto-approval.test.cjs`.
-- **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
-- **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
-- **S-185**, swipe the board anywhere: new READY 7579925929; branch `board-swipe-everywhere` (`6b00510`).
-- **The see-through gap** `2026-12-10-zie-je-wat-hier-misgaat-de`: new READY 7579926283; branch `write-bar-solid-below` (`9d662f1`).
-- **No tasks bar on cards** `2026-12-10-ai-duo-no-progress-bar-on-cards`: READY 7580142732; branch `no-progress-bar-on-cards` (`47ba889`).
 - Since S-177, a story changes its feature's bullet in `docs/features.md` in place; `tests/docs-clean.test.cjs` checks it.
 
 ## Don't forget
