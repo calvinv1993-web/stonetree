@@ -58,13 +58,12 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-chatgpt-only-its-stories` (now) · 1. `2026-12-10-zie-de-to-do-ik-kan-hier` (automated) (waits) · 2. `2026-12-09-ai-duo-project-chat` (automated) · 3. `2026-12-10-ai-duo-several-people-assigned` (automated) (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 8. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 9. `2026-12-10-ai-duo-more-count-in-column-head` (waits) · 10. `2026-12-10-ai-duo-board-lane-ends` · 11. `2026-12-10-ai-duo-way-of-work-document` · 12. `2026-12-10-ai-duo-bottlenecks-study` (waits)
+- **Claude:** `2026-12-10-ai-duo-board-lane-ends` (now) · `2026-12-10-ai-duo-chatgpt-only-its-stories` (now) · 1. `2026-12-10-zie-de-to-do-ik-kan-hier` (automated) (waits) · 2. `2026-12-09-ai-duo-project-chat` (automated) · 3. `2026-12-10-ai-duo-several-people-assigned` (automated) (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 8. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 9. `2026-12-10-ai-duo-more-count-in-column-head` (waits) · 10. `2026-12-10-ai-duo-tests-steady-under-load` (waits) · 11. `2026-12-10-ai-duo-way-of-work-document` · 12. `2026-12-10-ai-duo-bottlenecks-study` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `8b7b455` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
-2. S-184 `2026-12-09-ai-duo-backlog-off-the-board` · branch `backlog-off-the-board` · commit `1d528f6` · after S-192 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/backlog.test.cjs
-3. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `d596c09` · after S-184, S-192 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
+1. S-184 `2026-12-09-ai-duo-backlog-off-the-board` · branch `backlog-off-the-board` · commit `1d528f6` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/backlog.test.cjs
+2. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `d596c09` · after S-184 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
