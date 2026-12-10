@@ -149,6 +149,10 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **11:32 line:** lead chain S-200, S-203, S-193, S-197, S-207, S-205, S-208 (~13:25); S-204 needs helper 2's rebase READY +
+  Calvin's new ✅. Helper 1: S-206 (READY ~12:45), then S-210 (Claude-test; T1 TODO for Calvin while In progress). Helper 2:
+  S-204 rebase, then S-209 (High). Waiting on Calvin: S-198 DECISION, S-178 READY. Calvin: a TODO only In progress or after LIVE.
+
 - **Until S-204 and S-206 are live (Calvin 11:16: "In review mag NOOIT zonder actie"): post nothing on a story whose READY
   waits** (no status line, no ETA, no TODO); playbook e831900. Ask Calvin for a tap in chat instead. High story for the
   app: `2026-12-10-ai-duo-in-review-always-has-buttons` (7584146575, draft). Queue 11:16: helper 1 S-208 (READY ~12:30);
