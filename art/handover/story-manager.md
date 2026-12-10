@@ -19,9 +19,9 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
      to the lead with priority.
   4. Hand out Ready stories to free chats.
   5. The relay's labels (S-189): one `Active · AI-duo <role>` per role, as `chats.md` says; put a wrong or missing name
-     right (`set_session_title`). Archive (`archive_session`, never delete) a Retired chat retired for more than a day,
-     or once a newer chat of its role has retired, unless `get_session` shows `unpushed_work: true` (then ask its
-     successor). Update `chats.md`'s *Retired* table.
+     right (`set_session_title`). Archive (`archive_session`, never delete) every Retired chat whose handover is done,
+     unless `get_session` shows `unpushed_work: true` (then ask its successor) or it's a lead finishing its release
+     chain. Update `chats.md`'s *Retired* table.
 - Keeps `art/projects.md` names right (projects, features).
 
 ## What it never does
@@ -52,6 +52,8 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 - Kaitlin may approve, and may move stories to the backlog (`art/people.md`).
 - **The relay** (S-189): the Active chat is named `Active · AI-duo Story Manager`; at a handover the old chat names the new one
   that, renames itself `Retired · AI-duo Story Manager · <d Mon>` and does no more work. The playbook's *The relay*.
+- **Something only Calvin can do** (S-189): a `TODO` on #15 with numbered steps, at once; never only a sentence in
+  chat. The playbook's *Something only Calvin can do*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new Story Manager)
@@ -61,4 +63,4 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 3. The hourly check: `create_trigger` (hourly, into itself) with this prompt: *"Hourly Story Manager check-in: 1) #15
    comments since the last check, each of Calvin's or Kaitlin's answered; 2) get_session for the lead and the helpers;
    3) every ✅ without a LIVE after 30 minutes, to the lead with priority; 4) hand out Ready stories; 5) the relay's
-   labels: one Active per role, archive Retired chats that are due (playbook, *The relay*)."*
+   labels: one Active per role, archive Retired chats whose handover is done (playbook, *The relay*)."*

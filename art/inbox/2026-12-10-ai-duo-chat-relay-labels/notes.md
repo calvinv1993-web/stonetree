@@ -22,3 +22,11 @@ Archived: `session_01Lw2VawCDe9yEuercxjHkEi` (lead, 9 Dec), `session_01Lw2VaxL9e
 `session_01Lw2VawDCBEuyLjQsXqQoji` (helper 1, 9 Dec).
 
 Left alone: Calvin's own chats that are not AI-duo roles (ServiceNow, Tilequest).
+
+## After Calvin's question (7578080097)
+
+- Tested: an archived chat's conversation can still be read (`list_events` on `session_01Lw2VaxL9ehafZT9XbWtKcB` after
+  archiving returned its last turns of 9 Dec). So a Retired chat is now archived as soon as its handover is done.
+- Archived too: `session_01Lw2VavD2UhTaZ6aomZdqy1`, `session_01Lw2Vauz9aTQ1iYXbGQEVoD`, `session_01Lw2VavPC9gP7rMeXfJjuTu`.
+  Still waiting: the retired lead (its release chain) and `session_01Lw2VatKCVcFTrh6pQA9Crj` (unpushed work).
+- New in the playbook and the role cards: *Something only Calvin can do: always a TODO*.

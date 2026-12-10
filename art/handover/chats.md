@@ -14,15 +14,12 @@ in the same push as their *took over* line (S-162). Every other note points here
 
 ## Retired, not yet archived
 
-Readable for context; they do no more work. Archived after a day, or once a newer chat of the same role retires.
+They do no more work and are archived as soon as the handover is done; only these wait (an archived chat stays readable).
 
-| Role | Session | Retired | Note |
+| Role | Session | Retired | Why it waits |
 |---|---|---|---|
-| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 10 Dec | finishes its running release chain (S-188, S-184, S-187), then nothing more |
-| AI-duo Story Manager | `session_01Lw2Vauz9aTQ1iYXbGQEVoD` | 9 Dec 20:40 | |
-| Helper 1 | `session_01Lw2VavPC9gP7rMeXfJjuTu` | 9 Dec 18:49 | |
-| Helper 2 | `session_01Lw2VavD2UhTaZ6aomZdqy1` | 10 Dec 06:50 | |
-| Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | not archived: `get_session` shows unpushed work (branch `windows-alike`); archive once it's pushed or known to be unneeded |
+| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 10 Dec | finishes its running release chain (S-188, S-184, S-187), then archived |
+| Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | `get_session` shows unpushed work (branch `windows-alike`); archived once it's pushed or known to be unneeded |
 
 ## Held by one chat only (pass these on at a handover)
 

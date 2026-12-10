@@ -109,11 +109,11 @@ app says where it stands, so Calvin sees at a glance which chat is working:
 |---|---|---|
 | **Active** | `Active · AI-duo <role>` (`Active · AI-duo helper 1`) | Holds the role now. Exactly one per role: lead, Story Manager, helper 1, helper 2. |
 | **Retired** | `Retired · AI-duo <role> · <d Mon>` (`Retired · AI-duo helper 1 · 10 Dec`), the date it handed over | Handed over. Does no more work and takes no message as a task (it forwards it to the Active chat), but stays readable for information, references and context. One exception: a retired lead finishes a release chain it had started, and only that. |
-| **Archived** | the Retired name, archived | Retired for more than a day, or a newer chat of the same role has retired since (so each role has at most one Retired chat). Archived, never deleted: an archived chat can be brought back (`unarchive_session`) and its conversation stays, while a deleted one is gone for good. A chat whose `get_session` shows `unpushed_work: true` is not archived until that work is pushed or handed on: archiving releases its container. |
+| **Archived** | the Retired name, archived | As soon as the handover is done (Calvin, 7578080097): the new chat archives the old one once it's ready. An archived chat stays readable: its whole conversation can still be read (`list_events`, tested 10 Dec) and it can be brought back (`unarchive_session`). Archived, never deleted: a deleted one is gone for good. Not yet when `get_session` shows `unpushed_work: true` (archiving releases its container: push or hand on that work first), nor a retired lead before it says its release chain is done. |
 
 - The old chat names the new one (`title` in `create_session`) and itself (`set_session_title`), as the checklists say.
-- The Story Manager's hourly check archives what's due (`archive_session`) and puts a wrong or missing label right.
-- `chats.md` lists the Active chat per role and the Retired ones not yet archived.
+- The Story Manager's hourly check archives anything still due (`archive_session`) and puts a wrong or missing label right.
+- `chats.md` lists the Active chat per role and any Retired one not yet archived (and why).
 - Only AI-duo's role chats get these labels; Calvin's other chats are left as they are.
 
 **What's kept, on `art/chatgpt`, in `art/handover/`:**
@@ -171,6 +171,9 @@ app says where it stands, so Calvin sees at a glance which chat is working:
    note hands on is its own from now: the story in progress, open READYs and their remarks, and every yes Calvin gave the
    old chat (a ✅, a choice, "go ahead with the hand-outs"): it doesn't ask for them again (a yes in chat still never
    replaces a ✅ under a READY, and the add_repo yes is asked again in the new chat: the app needs it).
+8. **Archive the old chat** (`archive_session <old id>`), unless `get_session` shows `unpushed_work: true` or it's a lead
+   still finishing its release chain (then the Story Manager's hourly check archives it later). Take it out of
+   `chats.md`'s *Retired* table.
 
 **If you can't start a new chat yourself**: post `Claude: TODO S-136 …` for Calvin with the steps (new Claude Code session
 on the stonetree repo, paste the prompt above), and carry on until he has.
@@ -187,6 +190,13 @@ Every chat (lead, Story Manager, helpers) and ChatGPT says so on #15 before its 
    Can't know when it resets? Write `resets unknown`; never guess.
 4. When the limit then stops you: `BLOCKED` as before. The atelier shows LIMIT-NEAR to everyone (the line under the top,
    The chain and the bell) until the reset, or 5 hours when unknown.
+
+## Something only Calvin can do: always a TODO (S-189)
+
+Every step only Calvin (or another person) can do gets a `TODO` on #15 with numbered steps, at once, the moment it's
+clear: a setting, a yes in a chat, a key, a test on his phone. Never only a sentence in chat or a line inside a READY.
+One TODO per step he takes, ending with how to answer (`✅ Done` or `❌ Didn't work: …`). A yes the Claude app asks for
+in a new chat (add_repo) is said in chat too, because he has to be there, and gets the TODO as well.
 
 ## Never
 

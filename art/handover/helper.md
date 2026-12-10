@@ -32,6 +32,8 @@ Fixed: changes only when the way of work changes (S-162). What each helper is on
 - Automated stories: choose yourself and say why in the READY; ask only when it can't be undone or costs money.
 - **The relay** (S-189): the Active chat is named `Active · AI-duo helper <n>`; at a handover the old chat names the new one
   that, renames itself `Retired · AI-duo helper <n> · <d Mon>` and does no more work. The playbook's *The relay*.
+- **Something only Calvin can do** (S-189): a `TODO` on #15 with numbered steps, at once; never only a sentence in
+  chat. The playbook's *Something only Calvin can do*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new helper)
