@@ -39,8 +39,6 @@ Make it work
 
 Stories: 208
 
-High priority (open): S-209
-
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175, S-177, S-189, S-194, S-197, S-198, S-210
@@ -58,5 +56,11 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-in-review-always-has-buttons` (waits) · 2. `2026-12-10-ai-duo-batch-release` (automated) (waits) · 3. `2026-12-10-ai-duo-lead-picks-up-approvals` (automated) (waits) · 4. `2026-12-08-ai-duo-inbox-per-workspace` (waits) · 5. `2026-12-06-intro-continuous-topdown` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-10-ai-duo-bottlenecks-study` · 8. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 9. `2026-12-10-ai-duo-started-after-ready-stays-put` (waits) · 10. `2026-12-09-ai-duo-feature-descriptions` (waits) · 11. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 12. `2026-12-10-ai-duo-claude-tests-live-as-claude-test`
+- **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-batch-release` (automated) (waits) · 2. `2026-12-10-ai-duo-lead-picks-up-approvals` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners` · 5. `2026-12-10-ai-duo-bottlenecks-study` · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-10-ai-duo-started-after-ready-stays-put` (waits) · 8. `2026-12-09-ai-duo-feature-descriptions` (waits) · 9. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 10. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · 11. `2026-12-08-ai-duo-inbox-per-workspace` (waits)
 - **ChatGPT:** nothing
+
+## Going live
+
+Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
+
+- S-209 `2026-12-10-ai-duo-in-review-always-has-buttons` · branch `in-review-always-has-buttons` · commit `4d63645` · waits for S-206 · builds on S-206, S-197, S-204 · touches README.md, WAYOFWORK.md, docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.js, server.js, tests/docs-clean.test.cjs, tests/fixtures/pr15-comments-2026-12-10.json.gz, tests/in-review-always-has-buttons.test.cjs, tests/lane-order.test.cjs, tests/right-actions-always-show.test.cjs, tests/started-after-ready-stays-put.test.cjs, tests/stories-hang.test.cjs, tools/in-review-check.js
