@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 01:38: all answered, nothing overdue; handled up to 7577871786; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 01:38: all answered, nothing overdue; handled up to 7577950835; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -31,7 +31,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-175 T2** is ChatGPT's.
 - **Draft, waiting for a ✅ on the board**: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
   Calvin's yes in my chat to the lead's proposal).
-- **Draft, waiting for a ✅ on the board**: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
+- **S-189** handed to helper 2 (06:55), Calvin ✅ 7577950835: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
 - **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
   (waits for a ✅).
