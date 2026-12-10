@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-chat-relay-labels` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 3. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 3. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-10-ai-duo-chat-relay-labels` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,5 +66,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 1. S-188 `2026-12-09-ai-duo-picture-preview-swipe` · branch `picture-preview-swipe` · commit `d228d24` · touches README.md, public/atelier.js, tests/picture-preview-swipe.test.cjs
 2. S-184 `2026-12-09-ai-duo-backlog-off-the-board` · branch `backlog-off-the-board` · commit `ca21f52` · after S-188 · touches README.md, public/atelier.css, public/atelier.js, tests/backlog.test.cjs
 3. S-187 `2026-12-09-ai-duo-project-chat` · branch `project-chat` · commit `cd30be4` · after S-184, S-188 · touches README.md, lib/store.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/project-chat.test.cjs
-4. S-162 `2026-12-09-ai-duo-handover-every-role` · branch `art/chatgpt`
-5. S-177 `2026-12-09-ai-duo-readme-clean-up` · branch `readme-clean-up` · commit `223e3f3` · after S-184, S-187, S-188 · touches README.md, docs/features.md, tests/docs-clean.test.cjs, tests/words-and-small-fixes.test.cjs
+4. S-177 `2026-12-09-ai-duo-readme-clean-up` · branch `readme-clean-up` · commit `223e3f3` · after S-184, S-187, S-188 · touches README.md, docs/features.md, tests/docs-clean.test.cjs, tests/words-and-small-fixes.test.cjs
