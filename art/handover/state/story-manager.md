@@ -48,6 +48,8 @@ Now (07:11 UTC):
 13. No progress bar on cards `2026-12-10-ai-duo-no-progress-bar-on-cards` (Automated, Calvin 7579589620, story 7579596448): helper 1
     from 08:26.
     S-198 DECISION 7579565574 (A-F, lead advises B, A, C, E) waits for Calvin; chosen ones become stories.
+14. Several people assigned `2026-12-10-ai-duo-several-people-assigned` (Automated, Calvin 7580023516, story 7580027643): Ready,
+    Automated, after the progress-bar story.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
