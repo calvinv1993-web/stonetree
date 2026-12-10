@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-09-ai-duo-feature-descriptions` (waits) · 2. `2026-12-10-ai-duo-emoji-in-chat` (waits) · 3. `2026-12-10-ai-duo-profile-photo-in-chat` (waits) · 4. `2026-12-10-ai-duo-sort-automated-stories` (waits) · 5. `2026-12-06-intro-continuous-topdown` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-10-ai-duo-emoji-in-chat` (waits) · 2. `2026-12-10-ai-duo-profile-photo-in-chat` (waits) · 3. `2026-12-10-ai-duo-sort-automated-stories` (waits) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -65,3 +65,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `02fcba2` · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
 2. S-220 `2026-12-10-ai-duo-tag-people-in-chat` · branch `tag-people-in-chat` · commit `857e681` · after S-213 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/tag-people-in-chat.test.cjs
+3. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-done-points` · commit `6834583` · after S-213, S-220 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs, tests/feature-descriptions.test.cjs, tests/feature-done-points.test.cjs, tests/features-names-and-counts.test.cjs
