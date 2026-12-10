@@ -58,7 +58,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Don't forget
 
-- **URGENT (Calvin, 10 Dec ~06:52 in chat): S-162 and S-177 first, before anything else.** S-177 waits for his ✅ then goes live
+- **URGENT (Calvin, 10 Dec ~06:52 and ~06:56 in chat): S-177, S-162 and S-189 first, before anything else.** S-177 waits for his ✅ then goes live
   first; S-162: helper 1's handover trial, then the lead's, then the READY. Passed to the lead and helper 1.
 
 - 10 Dec 01:28: S-179, S-186, S-182 live; Going live empty (main f8fe10d). Helper 1 finishes S-177 now (then S-187). Waiting for a ✅:
