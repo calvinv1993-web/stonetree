@@ -76,6 +76,8 @@ session ids in `art/handover/chats.md`.
 
 ## Don't forget
 
+- Never post STARTED on a story whose READY is already up (S-202: my STARTED after helper 1's READY). Draft
+  `2026-12-10-ai-duo-started-after-ready-stays-put` (7583701600) is mine once Calvin approves it.
 - Merge the latest `origin/main` into the branch and run the full suite before every READY; main moves fast while the
   lead releases: post once one run after a merge is green (the lead runs the suite on its own merge anyway).
 - Check a READY with main's newest `tools/check-comment.js` (S-156 checks picture names).
