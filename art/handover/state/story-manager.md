@@ -30,7 +30,9 @@ Rules I keep:
 Line 09:40 (hourly check): LIVE today also S-184. Going live (lead ETAs): S-190 09:50, S-201 10:05, S-193 10:20, S-200 10:35, then S-187 on
 Calvin's existing ✅ (no new one needed; told the lead). Helper 1: S-194 READY 7581694416 (waits ✅), now S-202 (Calvin ✅ 7581641889, ETA READY ~10:25), then S-197.
 Helper 2: S-195. READY waiting for ✅: S-194, S-185, S-178, S-192. Status on #15: 7581737830. Labels right: one Active per role, all Retired archived.
-Last #15 comment handled: 7581737830.
+Last #15 comment handled: 7581752986.
+09:42: Calvin remark on S-200 (7581743728: overlap a little, vertical; "then approved, live"): helper 2 refits first (READY ~10:15), lead holds S-200,
+S-187 takes its slot after S-193. Helper 1 STARTED S-202 7581742118, READY ~11:00. Status 7581752986.
 
 Line 09:21: LIVE today also S-196, S-199, S-191. Going live: S-184 ~09:25, S-190 ~09:40 (lead posts ETA lines now). READY waiting
 for ✅: S-185, S-178, S-187 (refit), S-201 (Calvin asked: only his own notices? helper 2 checks). Helper 2: S-192 refit, then S-200 READY.
