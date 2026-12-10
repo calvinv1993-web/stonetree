@@ -1,0 +1,14 @@
+ok   a good ✅ (Calvin's, Kaitlin's): their releases start, in the Going live order (S-306,S-301)
+ok   a ✅ from someone who may not approve (Noah) is left alone
+ok   a ✅ under an older READY is left alone
+ok   a story live already, and one not in the Going live list, are left alone
+ok   a repeat: the same ✅s, nothing again (nothing)
+ok   it remembers the ✅s it acted on, in its state file (2)
+ok   after a restart, only the new ✅ under the newest READY (S-303)
+ok   --run: the release command starts once, with the stories in the Going live order (S-306 S-301)
+ok   and not again for the same ✅s
+ok   WAYOFWORK.md says who does what
+ok   the agreement too
+ok   and the feature guide
+
+all passed
