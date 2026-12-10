@@ -20,6 +20,7 @@ Rules I keep:
 - **Every 15 minutes** while anything on this list is urgent or has an ETA (a send_later into myself), I check every ETA. One
   that's passed: ask the owner, then post the new ETA and why on #15. Not only once an hour.
 - A story waiting on another chat's work is never "waiting": it has a named owner and an ETA here and on #15.
+- Before writing from Calvin's chat words: check the atelier's Story requests (his request may not be on #15, 10 Dec S-192).
 - Anything only Calvin can do is a TODO or DECISION on #15, never only a line in chat.
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
@@ -30,7 +31,8 @@ Now (07:11 UTC):
 2. S-190 Queue Now line: Calvin wants it (7578472078); helper 2 pushes and posts READY now.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
-6. Draft: tests steady under load `2026-12-10-ai-duo-tests-steady-under-load` (story 7578480810; read "beide" in 7578472078 as S-190 plus this).
+6. Draft S-192 (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
+   name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
 5. Draft: expected live time in the atelier `2026-12-10-ai-duo-expected-live-time` (story 7578383001), waits for a ✅ on the board.
 
 ## Who has what
