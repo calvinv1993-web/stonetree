@@ -24,9 +24,9 @@ Rules I keep:
 
 Now (07:11 UTC):
 1. S-177 README (urgent): lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
-   posts a new READY (~15 min); then Calvin's ✅; then lead. Expected live ~08:00. Status 7578325494.
+   posts a new READY (~15 min); then Calvin's ✅; then lead. S-188 ~07:22, S-184 ~07:36, S-187 ~07:50, S-177 READY ~08:05, live ~08:15 after Calvin's ✅. Status 7578325494.
 2. S-190 Queue Now line: helper 2 built it (not pushed), held until Calvin answers A/B (7578225705).
-3. S-188 → S-184 → S-187: lead, live in that order now.
+3. S-188 → S-184 → S-187: lead, ETAs 07:22 / 07:36 / 07:50 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
 
 ## Who has what
