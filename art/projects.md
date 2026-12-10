@@ -56,15 +56,14 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-several-people-assigned` (now) · `2026-12-10-ai-duo-notices-only-for-you` (now) · `2026-12-10-ai-duo-board-lane-ends` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-feature-descriptions` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners` · 5. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-10-ai-duo-way-of-work-document` · 8. `2026-12-10-ai-duo-bottlenecks-study` (waits)
+- **Claude:** `2026-12-10-ai-duo-several-people-assigned` (now) · `2026-12-10-ai-duo-notices-only-for-you` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-feature-descriptions` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners` · 5. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-10-ai-duo-board-lane-ends` (waits) · 8. `2026-12-10-ai-duo-way-of-work-document` · 9. `2026-12-10-ai-duo-bottlenecks-study` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `d596c09` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
-2. S-201 `2026-12-10-zie-de-to-do-ik-kan-hier` · branch `todo-full-view` · commit `d52fc67` · after S-190 · touches docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, tests/atelier.test.cjs, tests/computer-layout.test.cjs, tests/general-messages.test.cjs, tests/todo-full-view.test.cjs
-3. S-193 `2026-12-10-ai-duo-more-count-in-column-head` · branch `more-count-in-column-head` · commit `32dcced` · after S-190, S-201 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/hide-scroll-bars.test.cjs, tests/long-columns-phone.test.cjs
-4. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `1685457` · after S-190, S-193, S-201 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
-5. S-194 `2026-12-10-ai-duo-chatgpt-only-its-stories` · branch `chatgpt-only-its-stories` · commit `94effa2` · after S-190, S-192, S-193, S-201 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.js, tests/chatgpt-only-its-stories.test.cjs
+1. S-201 `2026-12-10-zie-de-to-do-ik-kan-hier` · branch `todo-full-view` · commit `d52fc67` · touches docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, tests/atelier.test.cjs, tests/computer-layout.test.cjs, tests/general-messages.test.cjs, tests/todo-full-view.test.cjs
+2. S-193 `2026-12-10-ai-duo-more-count-in-column-head` · branch `more-count-in-column-head` · commit `32dcced` · after S-201 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/hide-scroll-bars.test.cjs, tests/long-columns-phone.test.cjs
+3. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `1685457` · after S-193, S-201 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
+4. S-194 `2026-12-10-ai-duo-chatgpt-only-its-stories` · branch `chatgpt-only-its-stories` · commit `94effa2` · after S-192, S-193, S-201 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.js, tests/chatgpt-only-its-stories.test.cjs
