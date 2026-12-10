@@ -28,6 +28,7 @@ Now (07:11 UTC):
 2. S-190 Queue Now line: helper 2 built it (not pushed), held until Calvin answers A/B (7578225705).
 3. S-188 → S-184 → S-187: lead, ETAs 07:22 / 07:36 / 07:50 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
+5. Draft: expected live time in the atelier `2026-12-10-ai-duo-expected-live-time` (story 7578383001), waits for a ✅ on the board.
 
 ## Who has what
 
