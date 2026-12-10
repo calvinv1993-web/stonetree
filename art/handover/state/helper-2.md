@@ -3,7 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 16:15)
+## Where things stand (10 December, 20:35)
+
+- **S-220** `2026-12-10-ai-duo-tag-people-in-chat` (Kaitlin's): READY 7598477825, branch `tag-people-in-chat` `9d540f3`.
+- **S-213** on main 4645eac: READY 7598776447, `137af93` (its own hook merged main's guide into the files).
+- **S-217** READY 7591894121 `84ea519`; **S-204 fix** READY 7596712940 on `right-actions-live-closes-2` `8ee1534`.
 
 - **S-217** `2026-12-10-ai-duo-ask-the-story-manager`: READY 7591894121, branch `ask-the-story-manager` `84ea519`
   (main 4abe3e5 merged). Round trip with the SM: 7590350563 → 7590838340. SM role card updated (5b4040f1).
