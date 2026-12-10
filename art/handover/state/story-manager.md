@@ -21,6 +21,7 @@ Rules I keep:
   that's passed: ask the owner, then post the new ETA and why on #15. Not only once an hour.
 - A story waiting on another chat's work is never "waiting": it has a named owner and an ETA here and on #15.
 - Before writing from Calvin's chat words: check the atelier's Story requests (his request may not be on #15, 10 Dec S-192).
+- ETA line form (playbook, S-191): ``Claude (Story Manager): ETA S-nn `<folder>`: hh:mm UTC`` when routing a ✅ before the lead gives one.
 - Anything only Calvin can do is a TODO or DECISION on #15, never only a line in chat.
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
@@ -48,14 +49,14 @@ Now (07:11 UTC):
 13. No progress bar on cards `2026-12-10-ai-duo-no-progress-bar-on-cards` (Automated, Calvin 7579589620, story 7579596448): helper 1
     READY 7580142732, S-199, Calvin ✅ 7580187067, routed.
     S-198 DECISION 7579565574 (A-F, lead advises B, A, C, E) waits for Calvin; chosen ones become stories.
-14. Several people assigned `2026-12-10-ai-duo-several-people-assigned` (Automated, Calvin 7580023516, story 7580027643): Ready,
-    Automated, after the progress-bar story.
+14. Several people assigned `2026-12-10-ai-duo-several-people-assigned` (Automated, Calvin 7580023516, story 7580027643): helper 2
+    from 08:40.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465): helper 1 from 08:35, READY ~09:10.
 6. S-192 helper 2 READY 7578995232 (waits for a ✅) (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
-5. S-191 expected live time (Calvin ✅ 7578708502): helper 2 building since 07:44, READY ~09:15.
+5. S-191 expected live time: helper 2 READY 7580256098 (waits ✅). Refits S-190, S-184, S-178 all READY (wait ✅).
 
 ## Who has what
 
