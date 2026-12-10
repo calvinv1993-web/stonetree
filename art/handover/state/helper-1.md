@@ -1,11 +1,11 @@
 # State: helper 1
 
-Updated 10 December 2026, 12:20, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-208.
+Updated 10 December 2026, 12:45, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) while S-206 waits on who finishes it.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: told the Story Manager (`session_01Lw2VawstbJpyzb9GBA2eDL`, new since 10:27) `free` after READY S-208. Wait for its next hand-out.
+**S-206** `2026-12-10-ai-duo-started-after-ready-stays-put`, handed over from helper 2 (STARTED 7584511941). But helper 2 had already pushed it (branch `started-after-ready-stays-put`, `59600ad`, on S-204's work) before my takeover reached them. Mine is on branch `started-after-ready-h1` (`a6be310`, full suite exit 0; pictures in its inbox folder). **No READY posted**; asked the Story Manager who finishes it (advice: helper 2's).
 
 ## Last #15 comment handled
 
