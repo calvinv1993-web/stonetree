@@ -17,7 +17,7 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 - **S-177**, README clean-up (B): goes live **last**, after S-188, S-184 and S-187 (Calvin chose A, 7578154453). When the
   lead says S-187 is live: rebase, fold those three stories' README lines into `docs/features.md`, full suite, tell the
-  lead (no new READY unless asked). READY 7571922708; branch `readme-clean-up` (`223e3f3`), rebased on main `f8fe10d`.
+  lead, and post a new READY (the lead asked: the ✅ goes under the newest READY). READY 7571922708; branch `readme-clean-up` (`223e3f3`), rebased on main `f8fe10d`.
   README 8.6 KB, `docs/features.md` (98 bullets, 13 subjects), `tests/docs-clean.test.cjs`. S-185 and S-187 change
   README lines that no longer exist: told the lead where they go in the guide.
 - **S-187** (Automated), project chat: READY 7571720533; branch `project-chat` (`cd30be4`, main `9f43098` merged in).
