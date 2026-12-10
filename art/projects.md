@@ -58,9 +58,3 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 - **Claude:** `2026-12-10-dit-gaat-mis-ik-wil-de` (now) · `2026-12-10-ai-duo-pull-to-refresh-only-on-purpose` (now) · `2026-12-10-ai-duo-notices-only-for-you` (now) · `2026-12-10-ai-duo-microphone-everywhere` (now) · 1. `2026-12-10-ai-duo-several-people-assigned` (automated) · 2. `2026-12-10-ai-duo-assignee-glows-on-their-turn` (automated) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-10-ai-duo-more-count-in-column-head` · 8. `2026-12-10-ai-duo-right-actions-always-show` · 9. `2026-12-10-ai-duo-way-of-work-document` · 10. `2026-12-10-ai-duo-started-after-ready-stays-put` · 11. `2026-12-10-ai-duo-bottlenecks-study` (waits)
 - **ChatGPT:** nothing
-
-## Going live
-
-Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
-
-1. S-185 `2026-12-09-ai-duo-board-swipe-everywhere` · branch `board-swipe-everywhere` · commit `6b00510` · touches docs/features.md, public/atelier.css, tests/board-swipe-everywhere.test.cjs
