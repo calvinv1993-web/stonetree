@@ -36,7 +36,7 @@ Now (07:11 UTC):
 4. TODO for Calvin: environment Repositories (7578026305).
 6. S-192 helper 2 building (Calvin ✅ 7578705753), READY ~08:20 (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
-5. Draft: expected live time in the atelier `2026-12-10-ai-duo-expected-live-time` (story 7578383001), waits for a ✅ on the board.
+5. S-191 expected live time (Calvin ✅ 7578708502), Ready, unassigned: first free chat, expected ~08:30.
 
 ## Who has what
 
