@@ -58,13 +58,12 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-batch-release` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-in-review-always-has-buttons` (waits) · 2. `2026-12-10-ai-duo-feature-guide-without-conflicts` (automated) · 3. `2026-12-10-ai-duo-lead-picks-up-approvals` (automated) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-10-ai-duo-bottlenecks-study` · 7. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 8. `2026-12-10-ai-duo-started-after-ready-stays-put` (waits) · 9. `2026-12-09-ai-duo-feature-descriptions` (waits) · 10. `2026-12-10-ai-duo-way-of-work-document` · 11. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 12. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` (waits)
+- **Claude:** `2026-12-10-ai-duo-lead-picks-up-approvals` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-in-review-always-has-buttons` (waits) · 2. `2026-12-10-ai-duo-batch-release` (automated) (waits) · 3. `2026-12-10-ai-duo-feature-guide-without-conflicts` (automated) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-10-ai-duo-bottlenecks-study` · 7. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 8. `2026-12-10-ai-duo-started-after-ready-stays-put` (waits) · 9. `2026-12-09-ai-duo-feature-descriptions` (waits) · 10. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 11. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-208 `2026-12-10-dit-gaat-mis-ik-wil-de` · branch `picture-strip-swipe` · commit `efd6027` · touches docs/features.md, public/atelier.js, tests/picture-strip-swipe.test.cjs
-2. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-always-show` · commit `a0f8d7b` · after S-208 · touches README.md, docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/right-actions-always-show.test.cjs
-3. S-203 `2026-12-10-ai-duo-assignee-glows-on-their-turn` · branch `assignee-glows-on-their-turn` · commit `a32ed3c` · after S-204, S-208 · touches docs/features.md, public/atelier.css, public/atelier.js, server.js, tests/assignee-glows-on-their-turn.test.cjs, tests/several-people-assigned.test.cjs
+1. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-always-show` · commit `a0f8d7b` · touches README.md, docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/right-actions-always-show.test.cjs
+2. S-203 `2026-12-10-ai-duo-assignee-glows-on-their-turn` · branch `assignee-glows-on-their-turn` · commit `a32ed3c` · after S-204 · touches docs/features.md, public/atelier.css, public/atelier.js, server.js, tests/assignee-glows-on-their-turn.test.cjs, tests/several-people-assigned.test.cjs
