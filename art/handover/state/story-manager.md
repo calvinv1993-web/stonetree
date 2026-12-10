@@ -8,6 +8,27 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 - Routing #15 and handing out. No story of my own is being written.
 
+## The line (my own queue logic, Calvin 10 Dec 07:10: "a story must NEVER hang")
+
+Every open story is on this list, in this order. Each line: who has it, the next step, and when that step should be done.
+Order: 1) Calvin's urgent ones, 2) declined or remarked stories being fixed, 3) approved, waiting to go live (Going live
+order), 4) Automated, 5) High, 6) Ready, 7) READY waiting for a ✅, 8) drafts.
+
+Rules I keep:
+- **Within 5 minutes** of any ✅, choice or remark, the story gets a line on #15 saying what happens next, who does it and
+  by when ("where it stands now"). Silence on #15 is what makes a story look stuck, even when work goes on.
+- **Every 15 minutes** while anything on this list is urgent or has an ETA (a send_later into myself), I check every ETA. One
+  that's passed: ask the owner, then post the new ETA and why on #15. Not only once an hour.
+- A story waiting on another chat's work is never "waiting": it has a named owner and an ETA here and on #15.
+- Anything only Calvin can do is a TODO or DECISION on #15, never only a line in chat.
+
+Now (07:11 UTC):
+1. S-177 README (urgent): lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
+   posts a new READY (~15 min); then Calvin's ✅; then lead. Expected live ~08:00. Status 7578325494.
+2. S-190 Queue Now line: helper 2 built it (not pushed), held until Calvin answers A/B (7578225705).
+3. S-188 → S-184 → S-187: lead, live in that order now.
+4. TODO for Calvin: environment Repositories (7578026305).
+
 ## Who has what
 
 - S-162 LIVE 7578021492. Hourly trigger now has step 5 (S-189).
