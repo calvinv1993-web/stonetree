@@ -1,5 +1,7 @@
 # The helpers' playbook (AI-duo)
 
+The way of work in general, for any workspace, is in the app's `WAYOFWORK.md`; this playbook keeps this workspace's own steps.
+
 How Claude's chats work together on the atelier. Kept by the AI-duo lead. Read it at the start of every session, and again
 when the lead says it changed. The agreement (`art/agreement.md`) is the law; this is how we follow it, step by step.
 
