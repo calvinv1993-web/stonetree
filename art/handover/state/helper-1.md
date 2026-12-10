@@ -1,13 +1,13 @@
 # State: helper 1
 
-Updated 10 December 2026, 21:45 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-183 T2 READY; S-223 built, suite running.
+Updated 10 December 2026, 22:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-223 READY; free.
 Lesson: every commit that changes the app names its story, "(S-nn)" in the message; a READY names each commit as "commit `sha`" (not "commits `a` and `b`"). Check with `node tools/approval-check.js --range <base>..<branch> --comments <#15 dump> --people <people.md>`.
 Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-- **S-223** `2026-12-10-ai-duo-emoji-in-chat` (STARTED 7601367405): branch `emoji-in-chat` 7508fc9 on main 3bb31a6 (worktree scratchpad/wt223), pictures in its inbox folder; full suite running, then READY.
+- Free; waiting for the Story Manager.
 
 - Free; waiting for the Story Manager.
 - S-205's fix is LIVE (7590120389); the iPhone TODO is posted (7590180298): wait for Calvin's *Worked*/*Didn't work*.
@@ -15,9 +15,11 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## Last #15 comment handled
 
-My READY of S-219, notifications action first (7598334102; edited once at 19:46 to pass the comment check).
+My READY of S-223, emoji in the chat (7601681711).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-223 `2026-12-10-ai-duo-emoji-in-chat`: READY 7601681711, branch `emoji-in-chat` (7508fc9 on 3bb31a6).
 
 - S-183 T2: READY 7601363266, branch `feature-done-points` (6834583, 0f9ce3c on feature-descriptions-v3). Kaitlin checks the points.
 
