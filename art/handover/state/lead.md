@@ -25,15 +25,16 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Next
 
-- Releases as the Story Manager sends ✅s. Main f8fe10d after S-182; Going live empty at 01:20 UTC 10 Dec.
-- Waiting for a ✅ (READY posted): S-185, S-188, S-178, S-183, S-184, S-187, S-177, S-181 (mine: branch
-  `faster-going-live` 0b60d6d, READY 7572605447). If S-177 goes before S-185 or S-187, their README bullets go into
-  docs/features.md (helper 1's note: S-185 under "List or board", S-187 under "Messages"), and the playbook's step 5 then
-  says "docs/features.md: that feature's bullet rewritten in place" (P7/P8 of helper 1's DECISION 7566067648).
+- Main f108a1f after S-188 (LIVE 7579039268, 07:50 UTC 10 Dec). S-162 LIVE 7578021492, S-189 NO-DEPLOY 7578137150.
+- **S-177 first** (Calvin 7578676551): helper 1 rebases on f108a1f, new READY; on Calvin's ✅ release it past the order
+  check on his word, and say so in the LIVE.
+- Then S-190 (✅ 7578875873). S-184, S-187, S-178, S-185 (✅'d) each refit their README bullet after S-177 and post a new
+  READY (S-184/S-178 helper 2, S-187/S-185 helper 1). S-192 READY 7578995232 waits for a ✅.
+- The suite runs with `TEST_JOBS=4`: at 6 jobs comment-cache's timing and accounts flake under load.
 
 ## Last #15 comment handled
 
-- 7577950835 (S-189 ✅). S-181 LIVE 7577919648 (main b9bdc0d); S-188, S-184, S-187 ✅'d, in the old lead's chain.
+- 7579039268 (S-188 LIVE).
 
 ## Don't forget
 
