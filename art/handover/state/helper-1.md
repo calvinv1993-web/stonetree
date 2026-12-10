@@ -19,6 +19,7 @@ All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/feature
 - **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
 - **S-185**, swipe the board anywhere: new READY 7579925929; branch `board-swipe-everywhere` (`6b00510`).
 - **The see-through gap** `2026-12-10-zie-je-wat-hier-misgaat-de`: new READY 7579926283; branch `write-bar-solid-below` (`9d662f1`).
+- **No tasks bar on cards** `2026-12-10-ai-duo-no-progress-bar-on-cards`: READY 7580142732; branch `no-progress-bar-on-cards` (`47ba889`).
 - Since S-177, a story changes its feature's bullet in `docs/features.md` in place; `tests/docs-clean.test.cjs` checks it.
 
 ## Don't forget
