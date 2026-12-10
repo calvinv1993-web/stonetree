@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-10-ai-duo-emoji-in-chat` (waits) · 4. `2026-12-10-ai-duo-profile-photo-in-chat` (waits) · 5. `2026-12-06-intro-continuous-topdown` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-10-ai-duo-emoji-in-chat` (waits) · 4. `2026-12-10-ai-duo-profile-photo-in-chat` (waits) · 5. `2026-12-06-intro-continuous-topdown` · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-10-ai-duo-sort-automated-stories` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -65,5 +65,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same-s216` · commit `43557a1` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
 2. S-217 `2026-12-10-ai-duo-ask-the-story-manager` · branch `ask-the-story-manager` · commit `53ba8ef` · after S-216 · touches WAYOFWORK.md, docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/ask-the-story-manager.test.cjs, tests/critical-review.test.cjs
-3. S-221 `2026-12-10-ai-duo-sort-automated-stories`
-4. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `02fcba2` · after S-216, S-217 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
+3. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `02fcba2` · after S-216, S-217 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
