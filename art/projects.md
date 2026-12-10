@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 3. `2026-12-10-ai-duo-push-notifications-action-first` (waits) · 4. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-10-ai-duo-feature-guide-without-conflicts` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` (waits) · 3. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 4. `2026-12-10-ai-duo-push-notifications-action-first` (waits) · 5. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,10 +64,9 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-198 `2026-12-10-ai-duo-bottlenecks-study`
-2. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `83e0095` · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
-3. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · after S-213 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
-4. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same` · after S-212, S-213 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
-5. S-178 `2026-12-09-ai-duo-feature-definition-of-done` · branch `feature-definition-of-done` · commit `eb035e7` · after S-212, S-213, S-216 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs
-6. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-descriptions-v2` · commit `7570252` · after S-178, S-212, S-213, S-216 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-descriptions.test.cjs
-7. S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat` · branch `story-numbers-link-in-chat` · commit `af048f1` · after S-178, S-183, S-212, S-213, S-216 · touches docs/features.md, public/atelier.js, tests/story-numbers-link-in-chat.test.cjs
-8. S-204 `2026-12-10-ai-duo-right-actions-always-show` · commit `8ee1534` · after S-178, S-183, S-212, S-213, S-216, S-218 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/in-review-always-has-buttons.test.cjs, tests/live-closes-ready.test.cjs, tools/compare-status.js
+2. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
+3. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same` · after S-212 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
+4. S-178 `2026-12-09-ai-duo-feature-definition-of-done` · branch `feature-definition-of-done` · commit `eb035e7` · after S-212, S-216 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs
+5. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-descriptions-v2` · commit `7570252` · after S-178, S-212, S-216 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-descriptions.test.cjs
+6. S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat` · branch `story-numbers-link-in-chat` · commit `af048f1` · after S-178, S-183, S-212, S-216 · touches docs/features.md, public/atelier.js, tests/story-numbers-link-in-chat.test.cjs
+7. S-204 `2026-12-10-ai-duo-right-actions-always-show` · commit `8ee1534` · after S-178, S-183, S-212, S-216, S-218 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/in-review-always-has-buttons.test.cjs, tests/live-closes-ready.test.cjs, tools/compare-status.js
