@@ -54,6 +54,9 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Don't forget
 
+- 10 Dec 01:28: S-179, S-186, S-182 live; Going live empty (main f8fe10d). Helper 1 finishes S-177 now (then S-187). Waiting for a ✅:
+  S-185, S-188, S-178, S-183, S-184.
+
 - Lead, 10 Dec 00:04: S-166 … S-180 live; chain paused until ~00:50 UTC (a test that fails in the first hour after midnight). Lead
   proposes a fix story (Queue's Now line at 320 px with a date); asked Calvin.
 
