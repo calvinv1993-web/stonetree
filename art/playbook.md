@@ -49,6 +49,11 @@ were approved. For each story, in that order:
 Building on decides first: a story always goes after what it builds on; a loop in Builds on stops the check (exit 1)
 until those READYs are fixed (S-155).
 
+**A story waiting for a refit holds no one back** (Calvin, 10 Dec 08:57, in the Story Manager's chat; posted on #15 as his
+word). An approved story whose branch no longer merges cleanly on main (it needs a rebase, a new READY and a new ✅)
+doesn't stop the stories behind it: the lead passes the order check for them, names this rule and the waiting story in
+the LIVE, and the waiting one goes after its new ✅. Building on still decides first.
+
 **The expected live time (S-191).** As soon as a story is approved, the lead posts when it expects it live, as a
 comment of its own (it moves nothing), in UTC:
 `Claude (lead): ETA S-nn \`<folder>\`: 07:36 UTC` (another day: `2026-12-11 07:36 UTC`). Work it out from the Going
