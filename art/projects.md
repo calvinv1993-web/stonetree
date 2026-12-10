@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-notices-only-for-you` (now) · `2026-12-10-ai-duo-microphone-everywhere` (now) · 1. `2026-12-10-ai-duo-several-people-assigned` (automated) · 2. `2026-12-10-ai-duo-assignee-glows-on-their-turn` (automated) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-10-ai-duo-more-count-in-column-head` · 8. `2026-12-10-ai-duo-way-of-work-document` (waits) · 9. `2026-12-10-ai-duo-right-actions-always-show` · 10. `2026-12-10-ai-duo-bottlenecks-study` (waits)
+- **Claude:** `2026-12-10-ai-duo-notices-only-for-you` (now) · `2026-12-10-ai-duo-microphone-everywhere` (now) · 1. `2026-12-10-ai-duo-several-people-assigned` (automated) · 2. `2026-12-10-ai-duo-assignee-glows-on-their-turn` (automated) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-10-ai-duo-more-count-in-column-head` · 8. `2026-12-10-ai-duo-right-actions-always-show` · 9. `2026-12-10-ai-duo-way-of-work-document` · 10. `2026-12-10-ai-duo-bottlenecks-study` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
