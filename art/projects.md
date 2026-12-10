@@ -65,8 +65,7 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-205 `2026-12-10-ai-duo-microphone-everywhere` · branch `microphone-everywhere` · commit `e4cdb69` · touches docs/features.md, public/atelier.html, public/atelier.js, tests/microphone-in-every-field.test.cjs
-2. S-207 `2026-12-10-ai-duo-pull-to-refresh-only-on-purpose` · branch `pull-to-refresh-on-purpose` · commit `1067bf4` · after S-205 · touches docs/features.md, public/atelier.js, tests/pull-to-refresh-on-purpose.test.cjs
-3. S-208 `2026-12-10-dit-gaat-mis-ik-wil-de` · branch `picture-strip-swipe` · commit `efd6027` · after S-205, S-207 · touches docs/features.md, public/atelier.js, tests/picture-strip-swipe.test.cjs
-4. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-always-show` · commit `a0f8d7b` · after S-205, S-207, S-208 · touches README.md, docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/right-actions-always-show.test.cjs
-5. S-203 `2026-12-10-ai-duo-assignee-glows-on-their-turn` · branch `assignee-glows-on-their-turn` · commit `a32ed3c` · after S-204, S-205, S-207, S-208 · touches docs/features.md, public/atelier.css, public/atelier.js, server.js, tests/assignee-glows-on-their-turn.test.cjs, tests/several-people-assigned.test.cjs
+1. S-207 `2026-12-10-ai-duo-pull-to-refresh-only-on-purpose` · branch `pull-to-refresh-on-purpose` · commit `1067bf4` · touches docs/features.md, public/atelier.js, tests/pull-to-refresh-on-purpose.test.cjs
+2. S-208 `2026-12-10-dit-gaat-mis-ik-wil-de` · branch `picture-strip-swipe` · commit `efd6027` · after S-207 · touches docs/features.md, public/atelier.js, tests/picture-strip-swipe.test.cjs
+3. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-always-show` · commit `a0f8d7b` · after S-207, S-208 · touches README.md, docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/right-actions-always-show.test.cjs
+4. S-203 `2026-12-10-ai-duo-assignee-glows-on-their-turn` · branch `assignee-glows-on-their-turn` · commit `a32ed3c` · after S-204, S-207, S-208 · touches docs/features.md, public/atelier.css, public/atelier.js, server.js, tests/assignee-glows-on-their-turn.test.cjs, tests/several-people-assigned.test.cjs
