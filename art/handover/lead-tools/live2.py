@@ -1,12 +1,12 @@
 import json,re,sys
 sid,folder,a,b,ref,files,checks,extra=sys.argv[1:9]
 cs=json.load(open('comments-fresh.json'))
-r=[x for x in cs if re.match(r'Claude.*: READY '+sid+r'\b',x['body'])][-1]
+r=[x for x in cs if re.match(r'Claude.*: READY ',x['body']) and (re.search(sid+r'\b',x['body'].split('\n')[0]) or folder in x['body'].split('\n')[0])][-1]
 body=r['body'].split('### Details')[0].split('\n')[1:]
 head=next(l.strip() for l in body if l.strip())
 head=re.sub(r'\*\*','',head).strip()
 m=re.match(r'(.+?[.!])(\s|$)',head); head=m.group(1) if m else head
-yes=[x for x in cs if x['id']>r['id'] and sid in x['body'].split('\n')[0] and '✅' in x['body']][-1]
+yes=[x for x in cs if x['id']>r['id'] and (sid in x['body'].split('\n')[0] or folder in x['body'].split('\n')[0]) and '✅' in x['body']][-1]
 who=re.match(r'(\w[\w-]*)',yes['body']).group(1)
 open(f'live-{sid}.md','w').write(f"""Claude: LIVE {sid} `{folder}` (T1)
 
