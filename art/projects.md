@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-chat-keyboard-covers-text` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-10-ai-duo-chat-keyboard-covers-text` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-guide-for-beginners` · 3. `2026-12-10-ai-duo-colour-theme-per-project`
 - **ChatGPT:** nothing
 
 ## Going live
