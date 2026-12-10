@@ -26,7 +26,8 @@ Rules I keep:
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
 
 Now (07:11 UTC):
-1. S-177 README (urgent): lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
+1. S-177 README (urgent; Calvin 07:29 "This one have to go first now": helper 1 rebases on main now, new READY ASAP, lead sets it live
+   first after the ✅, ahead of S-184, S-187, S-178). Earlier plan: lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
    posts a new READY (~15 min); then Calvin's ✅; then lead. S-188 ~07:35, S-184 ~07:50, S-187 ~08:05, S-178 ~08:20 (Kaitlin ✅), then helper 1 folds four README lines, S-177 READY ~08:35, live ~08:45 after the ✅. Status 7578325494.
 2. S-190 Queue Now line: helper 2 READY 7578655244, waits for a ✅. Helper 2 is first for S-192 once approved.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
