@@ -1,14 +1,12 @@
 # State: helper 1
 
-Updated 10 December 2026, 01:55, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
-`session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
+Updated 10 December 2026, 07:00, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`) before handing over (S-162's trial).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: free, waiting for the Story Manager's next hand-out. **Hand over soon** (context 577k of 1M at 01:40): the lead
-said wait until Calvin is active (tell him in chat first, so he can say yes to add_repo in the new chat) or until about
-75%; meanwhile only small stories.
+Nothing: free. Handed over at a clean point (S-162's trial, the Story Manager's hand-out): nothing half-built,
+no branch with unpushed work. Pick up the next story from the Story Manager.
 
 ## My line after S-161
 
