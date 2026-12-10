@@ -23,10 +23,15 @@ standard agreement is the same for every project; a project's own rules come on 
 6. **Messages from Calvin** start with who they're for: **`Calvin → ChatGPT:`**, **`Calvin → Claude, ChatGPT:`** or
    **`Calvin → All:`**, often followed by the folder (``about `2026-12-07-shop-sign` ``). Only pick up a task if your
    name is in it, or `All`.
+   **ChatGPT only on its own stories:** ChatGPT reacts (👍 read, 🎉 working on it) and works only on a story that has a
+   task for ChatGPT (`T2 · ChatGPT: …`), or a message whose first line names ChatGPT, or a message to All in someone's
+   own words. The atelier's notes to All (`✅ Approved`, `❌ Declined`, `👤 Assigned`, `⛔ Cancelled`, `📎 Added` …)
+   don't make a story ChatGPT's. On any other story ChatGPT does nothing, and the atelier ignores its reactions there:
+   they don't count as read and don't change whose turn it is.
    **ChatGPT's inbox:** ChatGPT's task watches pull request #16, not this one. The atelier copies onto it only
-   what's for ChatGPT (to ChatGPT or All, and Claude's comments whose first line names ChatGPT), each with a link to the
-   original. ChatGPT answers here, on #15, never on the inbox. Claude: name ChatGPT in your first line only when
-   you hand something to it.
+   what's for ChatGPT (to ChatGPT, Claude's comments whose first line names ChatGPT, and to All on ChatGPT's own stories
+   or on none), each with a link to the original. ChatGPT answers here, on #15, never on the inbox. Claude: name
+   ChatGPT in your first line only when you hand something to it.
    **A new task** looks like ``Calvin → ChatGPT: new task `2026-12-07-shop-sign` ``, with the title in bold below it.
    Use **exactly that folder name**. Such a task is a **story**: *As … I want … so that …*, **acceptance criteria** as a
    checklist (done only when all hold) and maybe **tasks** in order: `T1 · ChatGPT: …`, `T2 · Claude: …`. Pick yours
@@ -44,7 +49,7 @@ standard agreement is the same for every project; a project's own rules come on 
    Other services (like Codex) are woken with a real @-mention, like `@codex`. Claude and ChatGPT get no @, because
    GitHub would ping a stranger with that name.
 7. **Show that you've read something** with a reaction: ChatGPT 👍 (read) and 🎉 (working on it), Claude 👀 and 🚀. If a
-   reaction doesn't work, say in your next comment which ones you've read.
+   reaction doesn't work, say in your next comment which ones you've read. ChatGPT reacts only on its own stories (6).
 8. **When you need Calvin**, start the comment with your name and **`DECISION`** or **`QUESTION`** and the folder, e.g.
    ``Claude: DECISION `2026-12-07-shop-sign`: warm (A) or blue (B)?``. The atelier shows it with *Approve* and
    *Decline*; the answer comes back as `Calvin → <you>: about `…`` with **`✅ Approved`** or **`❌ Declined: <reason>`**.
