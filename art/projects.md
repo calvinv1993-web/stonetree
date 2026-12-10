@@ -65,7 +65,6 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-191 `2026-12-10-ai-duo-expected-live-time` · branch `expected-live-time` · commit `0d7a1ac` · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/command-words.test.cjs, tests/expected-live-time.test.cjs
-2. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `8b7b455` · after S-191 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
-3. S-184 `2026-12-09-ai-duo-backlog-off-the-board` · branch `backlog-off-the-board` · commit `1d528f6` · after S-191, S-192 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/backlog.test.cjs
-4. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `d596c09` · after S-184, S-191, S-192 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
+1. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `8b7b455` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
+2. S-184 `2026-12-09-ai-duo-backlog-off-the-board` · branch `backlog-off-the-board` · commit `1d528f6` · after S-192 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/backlog.test.cjs
+3. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `d596c09` · after S-184, S-192 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
