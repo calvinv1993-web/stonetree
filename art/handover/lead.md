@@ -44,7 +44,7 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 
 ## Setting up (first steps of a new lead)
 
-1. Check your name is `Active · AI-duo lead`. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo`; `npm install`;
+1. Check your name is `Active · AI-duo lead`. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo` **with history** (`git fetch --depth=300 origin main` and each branch; a depth-1 clone merges a branch without its changes, 10 Dec); `npm install`;
    `git config core.hooksPath tools/hooks`; `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`.
 2. A clone of `art/chatgpt` (a worktree of the stonetree checkout) for the notes and `projects.md`.
 
