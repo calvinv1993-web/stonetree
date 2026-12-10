@@ -1,20 +1,21 @@
 # State: helper 1
 
-Updated 10 December 2026, 14:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-205 fix and S-210 READY, B's proof running.
+Updated 10 December 2026, 14:20 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): B READY; free.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-- **B** `2026-12-10-ai-duo-steady-tests-in-parallel` (STARTED 7585391828): branch `steady-tests-in-parallel` (`681140b`). Beyond the two named checks: every test file waits for its own server (`tests/server-up.cjs`, 156 files), the runner uses one file per core, a real bug fixed (a swipe just after a lane-end bump lost its peek). Three full suites at once: 44-54 failing files per run before, 2-4 after the first fix; the fourth run is going (logs `triple1-3.log`). Then READY with the numbers (20x three full suites wasn't done: ~20 min each; the 20x proof is tests/steady-under-load.test.cjs on a busy machine).
+- Free; waiting for the Story Manager. **After S-205's LIVE: post a TODO for Calvin's iPhone test** (Story Manager 13:41; never while it waits for a ✅).
 - **CLAUDE_TEST_PASSWORD** is in the environment *Standaard* (Calvin, 13:1x). This chat can't see it (set after it started). **A fresh chat: first check the login** with `node tools/as-claude-test.js read AI-duo` (branch `claude-tests-live`, or main once S-210 is live). A separate check chat's permission check refused to run a login with it.
 
 ## Last #15 comment handled
 
-My READY S-210 (7588074498).
+My READY of B, steady tests (7588787804).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 Live already (not listed): S-185, S-187, S-193, S-194, S-202, the see-through gap, no tasks bar on cards. Still waiting:
+- **B** `2026-12-10-ai-duo-steady-tests-in-parallel`: READY 7588787804; branch `steady-tests-in-parallel` (`681140b`, from main `fbbdb19`). Touches ~160 test files (server wait). Three full runs at once: 0/0/0 failing.
 - **S-210**, Claude-test on the live app: READY 7588074498; branch `claude-tests-live` (`224a4ff`, on main `11e237c`). Claude-test answered Calvin in AI-duo's chat at 13:03.
 - **S-205** fix (iPhone tap did nothing): READY 7587783783; branch `microphone-tap-iphone` (`a73f8d4`, on main `9760cf1`).
 - **S-215**, plain +N more: READY 7585828169; branch `plus-more-plain` (`0c459d6`).
