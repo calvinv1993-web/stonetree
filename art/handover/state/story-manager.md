@@ -2,7 +2,7 @@
 
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
-**Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 01:38: all answered, nothing overdue; handled up to 7577779422; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
+**Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 01:38: all answered, nothing overdue; handled up to 7577791189; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).
 
 ## On now
 
@@ -35,7 +35,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
 - **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
   (waits for a ✅).
-- **S-184** helper 2 READY 7570681648 (waits for a ✅) (Calvin ✅ 7568955741 on the draft): backlog off the board `2026-12-09-ai-duo-backlog-off-the-board` (story 7568900677).
+- **S-184** helper 2 READY 7570681648, Calvin ✅ 7577791189, routed to the lead (Calvin ✅ 7568955741 on the draft): backlog off the board `2026-12-09-ai-duo-backlog-off-the-board` (story 7568900677).
 - **Hide scroll bars** `2026-12-09-ai-duo-hide-scroll-bars` (Automated, Calvin 7568949955, story 7568963463, 🚀): Ready at once.
   Related to the board-swipe bug (Kaitlin's "balk die het schuiven laat zien" is a scroll bar): give both to the same helper.
 - **S-183** helper 2, T1 READY 7570396660 (waits for Kaitlin's ✅; T2 after S-178 live) (Kaitlin ✅ 7568915155): feature descriptions and definitions of done `2026-12-09-ai-duo-feature-descriptions` (story
