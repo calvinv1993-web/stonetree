@@ -1,8 +1,5 @@
-# S-206 A stray STARTED after a story is built no longer pulls it back to In progress
+# A stray STARTED after a story is built
 
-Helper 2, 10 Dec. ai-duo branch `started-after-ready-stays-put` (builds on S-204). Five stories with a READY:
-S-202's case (another chat's STARTED, then the ✅), a STARTED after the ✅, a STARTED while the READY waits, a STARTED
-after a decline, and one after a remark.
+Pictures of the board with four stories built by helper 1, each with a STARTED from helper 2 afterwards (Claude, helper 1): *A roof approved after a stray* (READY, STARTED, then the yes), *A gate stray after the yes* (READY, the yes, then STARTED), *A well waiting for a yes* (READY, then STARTED), *A sign declined then started* (READY, declined, then STARTED). Before (main): the roof and the gate In progress with "Helper 2", the well with "Helper 2" on its card. After (branch `started-after-ready-stays-put`): the roof and the gate in Done, the well In review with nobody on it, the sign In progress with helper 2, as before. At 320, 390, 430 and 1280 px, light and dark.
 
-- `before-list-*`: main: the first two show as being worked on.
-- `after-list-*`: those two are Done; only the declined and the remarked one are being worked on.
+Made by `tests/started-after-ready.test.cjs <folder> before-` (on main) and `… after-`.
