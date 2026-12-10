@@ -27,6 +27,10 @@ Rules I keep:
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
 
+Line 09:21: LIVE today also S-196, S-199, S-191. Going live: S-184 ~09:25, S-190 ~09:40 (lead posts ETA lines now). READY waiting
+for ✅: S-185, S-178, S-187 (refit), S-201 (Calvin asked: only his own notices? helper 2 checks). Helper 2: S-192 refit, then S-200 READY.
+New helper 1 session_01Lw2VaxFB1QohuDeVNjAGmH on S-193; old one archived. My handover waits for Calvin's yes (TODO 7580224629).
+
 Hourly check 07:38: all answered; labels right (one Active per role; helper 2 of 9 Dec stays Retired, unpushed work);
 S-184, S-187 approved >30 min but held behind S-177 on Calvin's word, S-185 and S-178 too.
 
