@@ -8,7 +8,7 @@ in the same push as their *took over* line (S-162). Every other note points here
 | AI-duo lead | lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 9 Dec 15:02 (took over 7555363682) |
 | AI-duo Story Manager | story-manager | `session_01Lw2Vatzf3mao7KMGt4CWDa` | 9 Dec 20:40 (from session_01Lw2Vauz9aTQ1iYXbGQEVoD) |
 | Helper 1 | helper-1 | `session_01Lw2VauwLQ8TPgbPDCiN6QV` | 9 Dec 18:49 (from `session_01Lw2VavPC9gP7rMeXfJjuTu`, S-162's trial) |
-| Helper 2 | helper-2 | `session_01Lw2VavD2UhTaZ6aomZdqy1` | 9 Dec 11:58 |
+| Helper 2 | helper-2 | `session_01Lw2Vau2FoMamu3ndMSzFHS` | 10 Dec 06:50 (from `session_01Lw2VavD2UhTaZ6aomZdqy1`) |
 
 ## Held by one chat only (pass these on at a handover)
 

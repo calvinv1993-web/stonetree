@@ -5,8 +5,8 @@ session ids in `art/handover/chats.md`.
 
 ## Where things stand (10 December, 06:45)
 
-- **Handover** (S-162's trial for helper 2): Calvin said yes in helper 2's chat; the old chat
-  (`session_01Lw2VavD2UhTaZ6aomZdqy1`) hands over to a new one now. Nothing in progress: S-183, S-184 and S-188 are READY.
+- **Handover** (S-162's trial for helper 2): done. The new chat `session_01Lw2Vau2FoMamu3ndMSzFHS` took over at 06:50
+  from `session_01Lw2VavD2UhTaZ6aomZdqy1` (ai-duo with push after Calvin's yes in the new chat; cloned, npm install, hooks). Nothing in progress: S-183, S-184 and S-188 are READY.
   The lead wants a message from the new helper 2: "knew / had to ask" (what it knew from these notes, what it had to ask).
 - **Open READYs:** S-188 (7569895506, Calvin), S-184 (7570681648, Calvin), S-183 T1 (7570396660, Kaitlin), S-178
   (7569279877, Kaitlin), S-179 (7569021334, Kaitlin), S-164 (7567923252), S-173 (7566332357), S-158 (7561656431),
