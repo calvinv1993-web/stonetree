@@ -60,9 +60,3 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 - **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-in-review-always-has-buttons` (waits) · 2. `2026-12-10-ai-duo-batch-release` (automated) (waits) · 3. `2026-12-10-ai-duo-lead-picks-up-approvals` (automated) (waits) · 4. `2026-12-08-ai-duo-inbox-per-workspace` (waits) · 5. `2026-12-06-intro-continuous-topdown` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-10-ai-duo-bottlenecks-study` · 8. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 9. `2026-12-10-ai-duo-started-after-ready-stays-put` (waits) · 10. `2026-12-09-ai-duo-feature-descriptions` (waits) · 11. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 12. `2026-12-10-ai-duo-claude-tests-live-as-claude-test`
 - **ChatGPT:** nothing
-
-## Going live
-
-Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
-
-1. S-203 `2026-12-10-ai-duo-assignee-glows-on-their-turn` · branch `assignee-glows-on-their-turn` · commit `a32ed3c` · touches docs/features.md, public/atelier.css, public/atelier.js, server.js, tests/assignee-glows-on-their-turn.test.cjs, tests/several-people-assigned.test.cjs
