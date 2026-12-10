@@ -58,6 +58,8 @@ Now (07:11 UTC):
     from 08:40, paused for the High to-do story.
 15. HIGH: to-do card cut off `2026-12-10-zie-de-to-do-ik-kan-hier` (Automated, High, Calvin 7580426782, story 7580435743): helper 2
     from 08:48, S-200 paused.
+16. Draft: notices only for you `2026-12-10-ai-duo-notices-only-for-you` (story 7581360656, Calvin's question 7581195659 on S-201;
+    helper 2 found to-dos etc. ring for every approver). Feature App and menu, not Automated (he didn't ask for it).
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465): NEW helper 1 session_01Lw2VaxFB1QohuDeVNjAGmH from 09:12.
