@@ -63,5 +63,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-217 `2026-12-10-ai-duo-ask-the-story-manager` · branch `ask-the-story-manager` · commit `53ba8ef` · touches WAYOFWORK.md, docs/features.md, lib/atelier.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/ask-the-story-manager.test.cjs, tests/critical-review.test.cjs
-2. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `02fcba2` · after S-217 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
+1. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `02fcba2` · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
