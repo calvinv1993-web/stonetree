@@ -56,15 +56,14 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-right-actions-always-show` (now) · `2026-12-10-ai-duo-notices-only-for-you` (now) · 1. `2026-12-10-ai-duo-several-people-assigned` (automated) · 2. `2026-12-10-ai-duo-assignee-glows-on-their-turn` (automated) · 3. `2026-12-10-ai-duo-microphone-everywhere` (automated) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 8. `2026-12-10-ai-duo-bottlenecks-study` (waits) · 9. `2026-12-10-ai-duo-way-of-work-document`
+- **Claude:** `2026-12-10-ai-duo-way-of-work-document` (now) · `2026-12-10-ai-duo-notices-only-for-you` (now) · 1. `2026-12-10-ai-duo-several-people-assigned` (automated) · 2. `2026-12-10-ai-duo-assignee-glows-on-their-turn` (automated) · 3. `2026-12-10-ai-duo-microphone-everywhere` (automated) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 8. `2026-12-10-ai-duo-right-actions-always-show` (waits) · 9. `2026-12-10-ai-duo-more-count-in-column-head` (waits) · 10. `2026-12-10-ai-duo-bottlenecks-study` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-193 `2026-12-10-ai-duo-more-count-in-column-head` · branch `more-count-in-column-head` · commit `32dcced` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/hide-scroll-bars.test.cjs, tests/long-columns-phone.test.cjs
-2. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `1685457` · after S-193 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
-3. S-194 `2026-12-10-ai-duo-chatgpt-only-its-stories` · branch `chatgpt-only-its-stories` · commit `94effa2` · after S-192, S-193 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.js, tests/chatgpt-only-its-stories.test.cjs
-4. S-195 `2026-12-10-ai-duo-board-lane-ends` · branch `board-lane-ends` · commit `87c2d8e` · after S-192, S-193, S-194 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/board-lane-ends.test.cjs
-5. S-185 `2026-12-09-ai-duo-board-swipe-everywhere` · branch `board-swipe-everywhere` · commit `6b00510` · after S-192, S-193, S-194, S-195 · touches docs/features.md, public/atelier.css, tests/board-swipe-everywhere.test.cjs
+1. S-192 `2026-12-10-ai-duo-tests-steady-under-load` · branch `own-name-photo` · commit `1685457` · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/own-name-photo.test.cjs, tests/profile-photo.test.cjs
+2. S-194 `2026-12-10-ai-duo-chatgpt-only-its-stories` · branch `chatgpt-only-its-stories` · commit `94effa2` · after S-192 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.js, tests/chatgpt-only-its-stories.test.cjs
+3. S-195 `2026-12-10-ai-duo-board-lane-ends` · branch `board-lane-ends` · commit `87c2d8e` · after S-192, S-194 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/board-lane-ends.test.cjs
+4. S-185 `2026-12-09-ai-duo-board-swipe-everywhere` · branch `board-swipe-everywhere` · commit `6b00510` · after S-192, S-194, S-195 · touches docs/features.md, public/atelier.css, tests/board-swipe-everywhere.test.cjs
