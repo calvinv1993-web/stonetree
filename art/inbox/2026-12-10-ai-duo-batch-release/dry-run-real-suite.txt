@@ -1,0 +1,19 @@
+release-batch: S-207, S-208, S-204, S-203, in the Going live order.
+  (merged: 0.5 s)
+  approval-check: 9 commits in origin/main..HEAD, 6 stories in it.
+    ok   S-200 2026-12-10-ai-duo-several-people-assigned: yes under its READY
+    ok   S-202 2026-12-10-ai-duo-notices-only-for-you: yes under its READY
+    ok   S-203 2026-12-10-ai-duo-assignee-glows-on-their-turn: yes under its READY
+    ok   S-204 2026-12-10-ai-duo-right-actions-always-show: yes under its READY
+    ok   S-207 2026-12-10-ai-duo-pull-to-refresh-only-on-purpose: yes under its READY
+    ok   S-208 2026-12-10-dit-gaat-mis-ik-wil-de: yes under its READY
+  Every story in it has a yes under its READY.
+    (yes and order checked: 0.8 s)
+  (one test run for 4 stories: passed: 8 min 41 s)
+
+release-batch: ready, not pushed (a dry run): S-207, S-208, S-204, S-203 on branch release-batch, ff77d20. Total 8 min 43 s.
+Push it with --push, or: GOING_LIVE=<projects.md> git push origin release-batch:main
+
+real	8m42.962s
+user	4m49.791s
+sys	1m20.398s
