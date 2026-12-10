@@ -31,7 +31,8 @@ Line 09:40 (hourly check): LIVE today also S-184. Going live (lead ETAs): S-190 
 Calvin's existing ✅ (no new one needed; told the lead). Helper 1: S-194 READY 7581694416 (waits ✅), now S-202 (Calvin ✅ 7581641889, ETA READY ~10:25), then S-197.
 Helper 2: S-195. READY waiting for ✅: S-194, S-185, S-178, S-192. Status on #15: 7581737830. Labels right: one Active per role, all Retired archived.
 Glow story `2026-12-10-ai-duo-assignee-glows-on-their-turn` (Automated, Calvin 7582015377, story 7582021931): helper 1 after S-202, READY ~11:45. S-190 LIVE 7581924811.
-Last #15 comment handled: 7582021931; was 7581772395 (S-195 READY 7581912235 waits ✅; helper 2 now on the S-200 refit; S-192 ✅ 7581759202 and S-194 ✅ 7581772395 routed to the lead, statuses posted).
+09:56: S-202 READY 7582108556 (helper 1, waits ✅); helper 1 on glow story, READY ~11:45. S-200 refit READY 7582140754, TODO for Calvin 7582146767 (tap Approve). Helper 2 → S-197. S-195 ✅ 7582063291 routed, ETA 11:25.
+Last #15 comment handled: 7582146767 (S-195 READY 7581912235 waits ✅; helper 2 now on the S-200 refit; S-192 ✅ 7581759202 and S-194 ✅ 7581772395 routed to the lead, statuses posted).
 09:42: Calvin remark on S-200 (7581743728: overlap a little, vertical; "then approved, live"): helper 2 refits first (READY ~10:15), lead holds S-200,
 S-187 takes its slot after S-193 (order S-190, S-201, S-193, S-187, S-200). Lead: a ✅ in advance does not count (S-129): ask Calvin for the tap as soon as the refit READY is up. Helper 1 STARTED S-202 7581742118, READY ~11:00. Status 7581752986.
 
