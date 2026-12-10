@@ -11,7 +11,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 ## Who has what
 
 - **NEW LEAD session_01Lw2VavES3xAJaPGr5w3CAJ** (10 Dec 06:56): every ✅ goes there. S-181 LIVE 7577919648 (old lead, now stopped). New lead does S-177 (on ✅), then S-188, S-184, S-187.
-  S-162 READY 7577976241 (waits for Calvin's ✅).
+  S-162 READY 7577976241, Calvin ✅ 7577994901, routed to the new lead.
 
 - **Lead**: S-176 LIVE 7566600363 (main 339e8b2); Kaitlin's ✅ counts for going live now. Releasing the chain of eleven one by one
   (S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171), about 8–15 min each. Adds S-164 and S-173 at the end once approved.
