@@ -41,9 +41,9 @@ Stories: 185
 
 Features:
 
-- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175, S-177, S-189, S-192
+- **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-94, S-97, S-100, S-162, S-175, S-177, S-189
 - **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-172, S-178, S-183
-- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171
+- **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171, S-192
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-82, S-83, S-95, S-128, S-140, S-158, S-163, S-167, S-168, S-170, S-173, S-182
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-124, S-137, S-160, S-164
 - **Board and list** · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-88, S-90, S-92, S-93, S-96, S-98, S-125, S-130, S-138, S-139, S-141, S-159, S-161, S-169, S-179, S-180, S-184, S-185, S-190, S-191
@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-queue-now-line-with-date` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 3. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-readme-clean-up` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-10-ai-duo-queue-now-line-with-date` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 3. `2026-12-09-ai-duo-feature-descriptions` (waits) · 4. `2026-12-09-ai-duo-readme-clean-up` · 5. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -66,3 +66,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 1. S-188 `2026-12-09-ai-duo-picture-preview-swipe` · branch `picture-preview-swipe` · commit `d228d24` · touches README.md, public/atelier.js, tests/picture-preview-swipe.test.cjs
 2. S-184 `2026-12-09-ai-duo-backlog-off-the-board` · branch `backlog-off-the-board` · commit `ca21f52` · after S-188 · touches README.md, public/atelier.css, public/atelier.js, tests/backlog.test.cjs
 3. S-187 `2026-12-09-ai-duo-project-chat` · branch `project-chat` · commit `cd30be4` · after S-184, S-188 · touches README.md, lib/store.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/project-chat.test.cjs
+4. S-178 `2026-12-09-ai-duo-feature-definition-of-done` · branch `feature-definition-of-done` · commit `ec54ff7` · after S-184, S-187, S-188 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs
