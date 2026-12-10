@@ -46,7 +46,7 @@ Now (07:11 UTC):
 12. S-198 bottlenecks study (Calvin ✅ 7579511954): lead STARTED 08:08, DECISION ETA ~10:00, between releases
     (knows going live); no third helper for now (Calvin).
 13. No progress bar on cards `2026-12-10-ai-duo-no-progress-bar-on-cards` (Automated, Calvin 7579589620, story 7579596448): helper 1
-    READY 7580142732 (waits ✅).
+    READY 7580142732, S-199, Calvin ✅ 7580187067, routed.
     S-198 DECISION 7579565574 (A-F, lead advises B, A, C, E) waits for Calvin; chosen ones become stories.
 14. Several people assigned `2026-12-10-ai-duo-several-people-assigned` (Automated, Calvin 7580023516, story 7580027643): Ready,
     Automated, after the progress-bar story.
