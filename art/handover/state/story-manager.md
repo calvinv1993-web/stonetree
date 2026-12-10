@@ -37,7 +37,7 @@ Now (07:11 UTC):
 2. S-190 Queue Now line: helper 2 READY 7578655244, Calvin ✅ 7578875873, routed to the lead, ETA ~08:40 (15 min after S-177 LIVE). Helper 2 is first for S-192 once approved.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
-8. Draft: ChatGPT only its stories `2026-12-10-ai-duo-chatgpt-only-its-stories` (story 7578977544, Calvin 7578971943).
+8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
 6. S-192 helper 2 READY 7578995232 (waits for a ✅) (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
