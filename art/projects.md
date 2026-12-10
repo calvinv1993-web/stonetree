@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 3. `2026-12-09-ai-duo-feature-descriptions` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 3. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -70,3 +70,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 5. S-219 `2026-12-10-ai-duo-push-notifications-action-first` · branch `push-notifications-action-first` · commit `fd795f4` · after S-204, S-218, S-220 · touches docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/push-notifications-action-first.test.cjs, tests/push-while-app-closed.test.cjs
 6. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `137af93` · after S-204, S-218, S-219, S-220 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
 7. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same-s216` · commit `43557a1` · after S-204, S-213, S-218, S-219, S-220 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
+8. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-descriptions-v3` · commit `c86943b` · after S-204, S-213, S-216, S-218, S-219, S-220 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-descriptions.test.cjs
