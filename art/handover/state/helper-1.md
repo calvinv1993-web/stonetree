@@ -1,6 +1,7 @@
 # State: helper 1
 
-Updated 10 December 2026, 19:50 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-219 READY; free.
+Updated 10 December 2026, 20:25 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 re-READY on a new branch; free.
+Lesson: every commit that changes the app names its story, "(S-nn)" in the message; a READY names each commit as "commit `sha`" (not "commits `a` and `b`"). Check with `node tools/approval-check.js --range <base>..<branch> --comments <#15 dump> --people <people.md>`.
 Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
@@ -20,7 +21,7 @@ My READY of S-219, notifications action first (7598334102; edited once at 19:46 
 
 - S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat`: READY 7597127076, branch `story-numbers-link-in-chat` (af048f1 on 4645eac). S-217's askText needs `chatRefs(...)` once both are in (told the lead).
 
-- S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same`: READY 7590130376, branch `live-and-fix-same` (1c5ba8f, ba3ffd9 on 6aeb7f2); also changes tests/live.test.cjs's twice-live wording.
+- S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same`: new READY 7599175903, branch `live-and-fix-same-s216` (43557a1, db83509 on 6aeb7f2), after the approval check stopped on 1c5ba8f (no story named). Old branch `live-and-fix-same` is stale.
 
 Live already (not listed): S-185, S-187, S-193, S-194, S-202, the see-through gap, no tasks bar on cards. Still waiting:
 - **B** `2026-12-10-ai-duo-steady-tests-in-parallel`: READY 7588787804; branch `steady-tests-in-parallel` (`681140b`, from main `fbbdb19`). Touches ~160 test files (server wait). Three full runs at once: 0/0/0 failing.
