@@ -1,20 +1,21 @@
 # State: helper 1
 
-Updated 10 December 2026, 11:55, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after the microphone story's READY.
+Updated 10 December 2026, 12:20, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-208.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: told the Story Manager (`session_01Lw2VawstbJpyzb9GBA2eDL`, new since 10:27) `free` after the microphone story's READY. Wait for its next hand-out.
+Nothing: told the Story Manager (`session_01Lw2VawstbJpyzb9GBA2eDL`, new since 10:27) `free` after READY S-208. Wait for its next hand-out.
 
 ## Last #15 comment handled
 
-My TODO on the microphone story (7584132665), after its READY (7584128056).
+My READY S-208 (7584496775).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
-- **The microphone** `2026-12-10-ai-duo-microphone-everywhere` (Automated): READY 7584128056; branch `microphone-everywhere` (`e4cdb69`, from main `e36987c`). A TODO (7584132665) asks Calvin to try it on his iPhone once live: I couldn't run Safari here.
+- **S-208**, swiping the row of pictures: READY 7584496775; branch `picture-strip-swipe` (`efd6027`, from main `f596ef8`).
+- **S-205**, the microphone `2026-12-10-ai-duo-microphone-everywhere` (Automated): READY re-posted 7584144520 (newest, after my TODO 7584132665, which hid Approve); branch `microphone-everywhere` (`e4cdb69`, from main `e36987c`). The iPhone check goes in a TODO only after its LIVE.
 - **The glow** `2026-12-10-ai-duo-assignee-glows-on-their-turn` (Automated, no S-number seen yet): READY 7582747239; branch `assignee-glows-on-their-turn` (`adfdc9d`). Builds on S-202 and S-200 (S-202's branch with `several-people-assigned` merged in). Edits S-200's test.
 - **S-202**, notices only for the person they're for: READY 7582108556; branch `notices-only-for-you` (`e322828`, from main `4e15eb8`). Also changes `tests/feature-auto-approval.test.cjs`.
 - **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
@@ -26,6 +27,8 @@ All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/feature
 - Since S-177, a story changes its feature's bullet in `docs/features.md` in place; `tests/docs-clean.test.cjs` checks it.
 
 ## Don't forget
+
+- **No TODO or QUESTION on a story whose READY waits for a ✅** (playbook, 14aaf57): it hides Approve. A check for Calvin goes inside the READY, or in a TODO after the LIVE.
 
 - **`tools/build-demo.js` fails on main** (it looks for the duo page's old brand line): `demo/index.html` isn't rebuilt per story; S-193's READY says so.
 
