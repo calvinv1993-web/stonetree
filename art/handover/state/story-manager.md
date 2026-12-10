@@ -29,6 +29,8 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
+- **Draft, waiting for a ✅ on the board**: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
+  Calvin's yes in my chat to the lead's proposal).
 - **Draft, waiting for a ✅ on the board**: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
 - **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
@@ -60,7 +62,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   S-185, S-188, S-178, S-183, S-184.
 
 - Lead, 10 Dec 00:04: S-166 … S-180 live; chain paused until ~00:50 UTC (a test that fails in the first hour after midnight). Lead
-  proposes a fix story (Queue's Now line at 320 px with a date); asked Calvin.
+  proposed a fix story (Queue's Now line at 320 px with a date); Calvin said yes, written 7577712312.
 
 - **HARD RULE (Calvin 7567092980): never hand out a story the board shows as Draft. A yes in chat doesn't make a draft Ready;
   only the approval in the atelier does.** (I broke it with S-177 on 9 Dec.)
