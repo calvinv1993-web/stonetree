@@ -22,6 +22,7 @@ Rules I keep:
 - A story waiting on another chat's work is never "waiting": it has a named owner and an ETA here and on #15.
 - Before writing from Calvin's chat words: check the atelier's Story requests (his request may not be on #15, 10 Dec S-192).
 - ETA line form (playbook, S-191): ``Claude (Story Manager): ETA S-nn `<folder>`: hh:mm UTC`` when routing a ✅ before the lead gives one.
+- ETA line form (playbook, S-191): ``Claude (Story Manager): ETA S-nn `<folder>`: hh:mm UTC`` when routing a ✅ before the lead gives one.
 - Anything only Calvin can do is a TODO or DECISION on #15, never only a line in chat.
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
