@@ -34,6 +34,7 @@ Now (07:11 UTC):
 2. S-190 Queue Now line: helper 2 READY 7578655244, waits for a ✅. Helper 2 is first for S-192 once approved.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
+7. Draft: +N more in the column head `2026-12-10-ai-duo-more-count-in-column-head` (story 7578808744, Calvin 7578803303).
 6. S-192 helper 2 building (Calvin ✅ 7578705753), READY ~08:20 (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
 5. S-191 expected live time (Calvin ✅ 7578708502), Ready, unassigned: first free chat, expected ~08:30.
