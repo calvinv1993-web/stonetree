@@ -6,7 +6,9 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## What I'm on
 
-Nothing: free, waiting for the Story Manager's next hand-out.
+Nothing: free, waiting for the Story Manager's next hand-out. **Hand over soon** (context 577k of 1M at 01:40): the lead
+said wait until Calvin is active (tell him in chat first, so he can say yes to add_repo in the new chat) or until about
+75%; meanwhile only small stories.
 
 ## My line after S-161
 
