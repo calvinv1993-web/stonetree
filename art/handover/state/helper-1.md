@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 10 December 2026, 23:50 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-226 READY; S-227 suite running, READY next.
+Updated 11 December 2026, 00:20 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-227 READY; free.
 Lesson: the feature guide is built from docs/features/ (S-213): edit a bullet's own file, never docs/features.md, then `node tools/build-features.js`; a new bullet is a new file, sentences added to a bullet go in that bullet's file (one file per bullet, tests/feature-guide-built).
 Lesson: every commit that changes the app names its story, "(S-nn)" in the message; a READY names each commit as "commit `sha`" (not "commits `a` and `b`"). Check with `node tools/approval-check.js --range <base>..<branch> --comments <#15 dump> --people <people.md>`.
 Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
@@ -8,7 +8,7 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## What I'm on
 
-- **S-227** `2026-12-10-ai-duo-colour-theme-per-project` (STARTED 7604112036): branch `project-colour-2` 15fdd67 on main 443f877 (worktree scratchpad/wt227); pictures in its inbox folder; suite running, READY drafted (scratchpad/ready227.md). Old branch `project-colour` is stale.
+- Free; waiting for the Story Manager.
 
 - Free; waiting for the Story Manager.
 - S-205's fix is LIVE (7590120389); the iPhone TODO is posted (7590180298): wait for Calvin's *Worked*/*Didn't work*.
@@ -16,9 +16,11 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## Last #15 comment handled
 
-My READY of S-223, emoji in the chat (7601681711).
+My READY of S-227, a colour per project (7604632007).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-227 `2026-12-10-ai-duo-colour-theme-per-project`: READY 7604632007, branch `project-colour-2` (15fdd67, 0e5b4d3 on 443f877).
 
 - S-226 `2026-12-10-ai-duo-chat-keyboard-covers-text`: READY 7604108831, branch `chat-keyboard` (1881286, 56fb16d, 7242e82 on 995bde4). May need a rebase after S-220/S-222/S-223.
 
