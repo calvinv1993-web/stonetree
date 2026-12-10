@@ -50,6 +50,10 @@ session ids in `art/handover/chats.md`.
 - **Handover trial** (the lead's and the Story Manager's ask): waiting for Calvin's own yes in my chat. Only at a story's end.
 - Calvin said yes, in this chat, to building the Story Manager's hand-outs.
 
+- **Waiting on the lead:** S-177 (the README rewrite) goes live first. Once the lead says it's live, move S-184's and S-178's
+  README lines into the new layout (short README plus the features guide) and post a new READY for each.
+- **Next:** S-192 (Calvin's photo idea) once he approves the draft; I'm first for it.
+
 ## Don't forget
 
 - Merge the latest `origin/main` into the branch and run the full suite before every READY; main moves fast while the
