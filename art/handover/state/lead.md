@@ -25,16 +25,20 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Next
 
-- Main f108a1f after S-188 (LIVE 7579039268, 07:50 UTC 10 Dec). S-162 LIVE 7578021492, S-189 NO-DEPLOY 7578137150.
-- **S-177 first** (Calvin 7578676551): helper 1 rebases on f108a1f, new READY; on Calvin's ✅ release it past the order
-  check on his word, and say so in the LIVE.
-- Then S-190 (✅ 7578875873). S-184, S-187, S-178, S-185 (✅'d) each refit their README bullet after S-177 and post a new
-  READY (S-184/S-178 helper 2, S-187/S-185 helper 1). S-192 READY 7578995232 waits for a ✅.
-- The suite runs with `TEST_JOBS=4`: at 6 jobs comment-cache's timing and accounts flake under load.
+- Main 11e237c after S-203 (LIVE 7587429431, 13:20 UTC 10 Dec). Live today by this lead: S-162, S-188, S-177, S-196,
+  S-199, S-191, S-184, S-190, S-201, S-187, S-192, S-194, S-195, S-185, S-202, S-200, S-193, S-197, S-205, S-207, S-208,
+  S-204, S-203 (S-189 NO-DEPLOY). S-198 study done, Calvin left the choice to the lead: B, A, C, E (7584621496).
+- Waiting for a ✅ under their newest READY: S-206 (7585272854, builds on S-204), S-209 (builds on S-206, S-197),
+  S-183 (helper 1's v2), S-215, S-212 (batch release, reviewed: 3 small points), S-214 (approval watcher, reviewed:
+  needs `since=` and gh fallback first).
+- Release tools in ~/lead-scratch (copy from lead-tools): ship.sh (push a prepared merge), rel.sh (merge, run, ship),
+  chain.sh. Run the suite with TEST_JOBS=4. The clone needs history (`--depth=300`).
+- The hook enforces Going live; a story not in the list passes it. Don't edit the list to get past it (refused).
+- GitHub 503s fail the approval Action and Railway skips that deploy; the next push deploys it (S-197).
 
 ## Last #15 comment handled
 
-- 7579039268 (S-188 LIVE).
+- 7587429431 (S-203 LIVE).
 
 ## Don't forget
 
