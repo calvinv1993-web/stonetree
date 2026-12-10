@@ -1,19 +1,20 @@
 # State: helper 1
 
-Updated 10 December 2026, 11:50, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after S-193's new READY.
+Updated 10 December 2026, 11:55, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after the microphone story's READY.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: told the Story Manager `free` after S-193's new READY. S-197 is helper 2's now; wait for the Story Manager's next hand-out.
+Nothing: told the Story Manager (`session_01Lw2VawstbJpyzb9GBA2eDL`, new since 10:27) `free` after the microphone story's READY. Wait for its next hand-out.
 
 ## Last #15 comment handled
 
-My new READY S-193 (7583172792).
+My TODO on the microphone story (7584132665), after its READY (7584128056).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
+- **The microphone** `2026-12-10-ai-duo-microphone-everywhere` (Automated): READY 7584128056; branch `microphone-everywhere` (`e4cdb69`, from main `e36987c`). A TODO (7584132665) asks Calvin to try it on his iPhone once live: I couldn't run Safari here.
 - **The glow** `2026-12-10-ai-duo-assignee-glows-on-their-turn` (Automated, no S-number seen yet): READY 7582747239; branch `assignee-glows-on-their-turn` (`adfdc9d`). Builds on S-202 and S-200 (S-202's branch with `several-people-assigned` merged in). Edits S-200's test.
 - **S-202**, notices only for the person they're for: READY 7582108556; branch `notices-only-for-you` (`e322828`, from main `4e15eb8`). Also changes `tests/feature-auto-approval.test.cjs`.
 - **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
