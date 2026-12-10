@@ -10,6 +10,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 
 ## Who has what
 
+- S-162 LIVE 7578021492. Hourly trigger now has step 5 (S-189).
 - **NEW LEAD session_01Lw2VavES3xAJaPGr5w3CAJ** (10 Dec 06:56): every ✅ goes there. S-181 LIVE 7577919648 (old lead, now stopped). New lead does S-177 (on ✅), then S-188, S-184, S-187.
   S-162 READY 7577976241, Calvin ✅ 7577994901, routed to the new lead.
 
@@ -34,7 +35,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-175 T2** is ChatGPT's.
 - **Draft, waiting for a ✅ on the board**: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
   Calvin's yes in my chat to the lead's proposal).
-- **S-189** handed to helper 2 (06:55), Calvin ✅ 7577950835: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
+- **S-189** helper 2 READY 7578023938 (waits for a ✅), T2 TODO for Calvin 7578026305 (environment Repositories), Calvin ✅ 7577950835 on the draft: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
 - **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
   (waits for a ✅).
