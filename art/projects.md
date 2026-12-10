@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-picture-preview-swipe` (automated) (waits) · 2. `2026-12-09-ai-duo-project-chat` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` · 4. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 5. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 6. `2026-12-09-ai-duo-feature-descriptions` (waits) · 7. `2026-12-09-ai-duo-backlog-off-the-board` (waits) · 8. `2026-12-09-ai-duo-readme-clean-up` (waits) · 9. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** `2026-12-09-ai-duo-handover-every-role` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-09-ai-duo-backlog-off-the-board` (waits) · 7. `2026-12-09-ai-duo-readme-clean-up` (waits) · 8. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,3 +64,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-181 `2026-12-09-ai-duo-faster-going-live` · branch `faster-going-live` · commit `0b60d6d` · touches README.md, tests/faster-going-live.test.cjs, tools/release-order.js, tools/run-tests.cjs
+2. S-188 `2026-12-09-ai-duo-picture-preview-swipe` · branch `picture-preview-swipe` · commit `d228d24` · after S-181 · touches README.md, public/atelier.js, tests/picture-preview-swipe.test.cjs
