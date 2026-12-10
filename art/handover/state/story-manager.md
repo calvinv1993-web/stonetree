@@ -149,6 +149,11 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **Until S-204 and S-206 are live (Calvin 11:16: "In review mag NOOIT zonder actie"): post nothing on a story whose READY
+  waits** (no status line, no ETA, no TODO); playbook e831900. Ask Calvin for a tap in chat instead. High story for the
+  app: `2026-12-10-ai-duo-in-review-always-has-buttons` (7584146575, draft). Queue 11:16: helper 1 S-208 (READY ~12:30);
+  helper 2 S-207, then S-206; lead: S-202, S-204 ~11:45, S-200, S-203, S-193, S-197.
+
 - **A new chat's add_repo yes is a TODO on #15 at once** (Calvin, 10 Dec 10:25, in chat: he expected it in the atelier).
   At a handover: the old Story Manager posts it when it starts the new chat; the new one posts it the moment add_repo is
   refused, before or with the question in chat (playbook, *Something only Calvin can do*). Missed on 10 Dec.
