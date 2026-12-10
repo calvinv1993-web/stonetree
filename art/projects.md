@@ -63,5 +63,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-223 `2026-12-10-ai-duo-emoji-in-chat` · branch `emoji-in-chat` · commit `7508fc9` · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/emoji-in-chat.test.cjs
-2. S-222 `2026-12-10-ai-duo-profile-photo-in-chat` · branch `profile-photo-in-chat` · commit `2837123` · after S-223 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/profile-photo-in-chat.test.cjs
+1. S-222 `2026-12-10-ai-duo-profile-photo-in-chat` · branch `profile-photo-in-chat` · commit `2837123` · touches docs/features.md, public/atelier.css, public/atelier.js, tests/profile-photo-in-chat.test.cjs
