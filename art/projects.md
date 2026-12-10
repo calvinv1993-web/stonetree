@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-live-and-fix-shown-the-same` (now) · 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-10-ai-duo-live-and-fix-shown-the-same` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,9 +64,8 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-198 `2026-12-10-ai-duo-bottlenecks-study`
-2. S-205 `2026-12-10-ai-duo-microphone-everywhere` · branch `microphone-tap-iphone` · commit `a73f8d4` · touches public/atelier.js, tests/microphone-tap.test.cjs
-3. S-210 `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · branch `claude-tests-live` · commit `224a4ff` · touches WAYOFWORK.md, docs/features.md, tests/as-claude-test.test.cjs, tools/as-claude-test.js
-4. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-live-closes` · commit `cc4423e` · after S-210 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/live-closes-ready.test.cjs, tools/compare-status.js
-5. S-211 `2026-12-10-ai-duo-steady-tests-in-parallel` · branch `steady-tests-in-parallel` · commit `681140b` · after S-205 · touches README.md, public/atelier.js, tools/run-tests.cjs, tests/server-up.cjs, tests/steady-under-load.test.cjs, tests/comment-cache.test.cjs, tests/accounts.test.cjs, tests/faster-going-live.test.cjs, tests/tidy-previous-next.test.cjs, tests/write-bar-above-keyboard.test.cjs
-6. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `83e0095` · after S-204, S-210, S-211 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
-7. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · after S-204, S-210, S-213 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
+2. S-210 `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · branch `claude-tests-live` · commit `224a4ff` · touches WAYOFWORK.md, docs/features.md, tests/as-claude-test.test.cjs, tools/as-claude-test.js
+3. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-live-closes` · commit `cc4423e` · after S-210 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/live-closes-ready.test.cjs, tools/compare-status.js
+4. S-211 `2026-12-10-ai-duo-steady-tests-in-parallel` · branch `steady-tests-in-parallel` · commit `681140b` · touches README.md, public/atelier.js, tools/run-tests.cjs, tests/server-up.cjs, tests/steady-under-load.test.cjs, tests/comment-cache.test.cjs, tests/accounts.test.cjs, tests/faster-going-live.test.cjs, tests/tidy-previous-next.test.cjs, tests/write-bar-above-keyboard.test.cjs
+5. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `83e0095` · after S-204, S-210, S-211 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
+6. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · after S-204, S-210, S-213 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
