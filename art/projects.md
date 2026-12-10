@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-microphone-everywhere` (automated) (waits) · 2. `2026-12-06-intro-continuous-topdown` (waits) · 3. `2026-12-09-ai-duo-guide-for-beginners` · 4. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · 7. `2026-12-08-ai-duo-inbox-per-workspace` (waits)
+- **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-guide-for-beginners` · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · 6. `2026-12-08-ai-duo-inbox-per-workspace` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -69,3 +69,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 4. S-214 `2026-12-10-ai-duo-lead-picks-up-approvals` · branch `lead-picks-up-approvals` · commit `e589526` · after S-206, S-209 · touches .gitignore, WAYOFWORK.md, docs/features.md, lib/agreement.js, lib/atelier.js, tests/lead-picks-up-approvals.test.cjs, tools/watch-approvals.js
 5. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `23a5964` · after S-206, S-209, S-214 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
 6. S-215 `2026-12-10-ai-duo-plus-more-plain-in-column-head` · branch `plus-more-plain` · commit `0c459d6` · after S-206, S-209, S-212, S-214 · touches docs/features.md, public/atelier.css, tests/long-columns-phone.test.cjs
+7. S-205 `2026-12-10-ai-duo-microphone-everywhere` · branch `microphone-tap-iphone` · commit `a73f8d4` · after S-206, S-209 · touches public/atelier.js, tests/microphone-tap.test.cjs
