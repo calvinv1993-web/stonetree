@@ -3,8 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 06:45)
+## Where things stand (10 December, 07:10)
 
+- **S-189** `2026-12-10-ai-duo-chat-relay-labels` (urgent, Calvin's): READY (7578023938), T1 no code, art/chatgpt `c8406e6`.
+  T2 is Calvin's TODO (7578026305: the environment's Repositories list). Playbook wording sent to the lead to check. On ✅:
+  NO-DEPLOY (the lead). `session_01Lw2VatKCVcFTrh6pQA9Crj` kept Retired (unpushed work on `windows-alike`), not archived.
 - **Handover** (S-162's trial for helper 2): done. The new chat `session_01Lw2Vau2FoMamu3ndMSzFHS` took over at 06:50
   from `session_01Lw2VavD2UhTaZ6aomZdqy1` (ai-duo with push after Calvin's yes in the new chat; cloned, npm install, hooks). Nothing in progress: S-183, S-184 and S-188 are READY.
   The lead wants a message from the new helper 2: "knew / had to ask" (what it knew from these notes, what it had to ask).
