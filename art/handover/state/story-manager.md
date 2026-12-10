@@ -149,6 +149,11 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **12:27 line (hourly check ok):** lead chain in Going live order (hook enforces it): S-205+S-197 12:40, S-207 12:55, S-208 13:10,
+  S-204 13:25 (Calvin may say "S-204 first" on #15), S-203 13:40. Waiting ✅: S-209, S-215, S-206 (new READY), S-183 (Kaitlin/Calvin).
+  Helper 1: B (proof ~1 h), C; S-210 parked on Calvin's CLAUDE_TEST_PASSWORD TODO + chat restart. Helper 2: A, then E.
+  S-198's four (B, A, C, E) are Automated on Calvin's "jij bepaalt" (asked him to confirm; no answer yet).
+
 - **11:32 line:** lead chain S-200, S-203, S-193, S-197, S-207, S-205, S-208 (~13:25); S-204 needs helper 2's rebase READY +
   Calvin's new ✅. Helper 1: S-206 (READY ~12:45), then S-210 (Claude-test; T1 TODO for Calvin while In progress). Helper 2:
   S-204 rebase, then S-209 (High). Waiting on Calvin: S-198 DECISION, S-178 READY. Calvin: a TODO only In progress or after LIVE.
