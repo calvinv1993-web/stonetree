@@ -46,13 +46,13 @@ Now (07:11 UTC):
 12. S-198 bottlenecks study (Calvin ✅ 7579511954): lead STARTED 08:08, DECISION ETA ~10:00, between releases
     (knows going live); no third helper for now (Calvin).
 13. No progress bar on cards `2026-12-10-ai-duo-no-progress-bar-on-cards` (Automated, Calvin 7579589620, story 7579596448): helper 1
-    from 08:26.
+    READY 7580142732 (waits ✅).
     S-198 DECISION 7579565574 (A-F, lead advises B, A, C, E) waits for Calvin; chosen ones become stories.
 14. Several people assigned `2026-12-10-ai-duo-several-people-assigned` (Automated, Calvin 7580023516, story 7580027643): Ready,
     Automated, after the progress-bar story.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
-7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
+7. S-193 +N more in the column head (Calvin ✅ 7578835465): helper 1 from 08:35, READY ~09:10.
 6. S-192 helper 2 READY 7578995232 (waits for a ✅) (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
 5. S-191 expected live time (Calvin ✅ 7578708502): helper 2 building since 07:44, READY ~09:15.
