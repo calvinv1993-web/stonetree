@@ -1,36 +1,44 @@
 # State: AI-duo lead
 
 Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role card is `../lead.md`; who's who is
-`../chats.md`.
+`../chats.md`; the release scripts are `../lead-tools/`.
 
 ## On now
 
-- S-176 (one approvers list): READY 7565407268, branch `one-approvers-list` 339e8b2. Waits for a ✅.
-- S-162 (handover for every role), on `art/chatgpt`: STARTED 7561444059. Trials done: Story Manager, helper 1. Still to do:
-  helper 2, then the lead's own; the new lead posts the READY.
-
-## Last #15 comment handled
-
-- 7565407268 (S-176 READY).
+- **S-162** (handover for every role): STARTED 7561444059; status for Kaitlin 7567435645; Calvin's "Yes" 7567638603.
+  The four trials: Story Manager (9 Dec 20:40), helper 1 (20:39), helper 2 (10 Dec 06:41), and this lead's (now). **The new
+  lead posts the READY**, with what each new chat knew and had to ask:
+  - Story Manager: knew its duties, queue, drafts, backlog, rules, setup and language; stuck on add_repo (Calvin's yes in
+    that chat), read "art/chatgpt" as an ai-duo branch, missed a "last #15 comment" line and people.md, check-comment
+    written two ways. All fixed in the playbook (e378a7d).
+  - Helper 1: knew all setup and rules from the notes; only add_repo (1h45m idle until Calvin came); "art/chatgpt" without
+    "stonetree". Fixed (e378a7d).
+  - Helper 2: knew everything (role, open READYs, status-log test, tips); only add_repo (expected); check-comment.js
+    refused the took-over line without `--comments` (that folder isn't in art/inbox): worth a line in the playbook.
+  - Lead: the new lead adds its own.
+  - No pictures (no screen changed): the READY names the files on art/chatgpt instead (`art/handover/*.md`, `state/*.md`,
+    `chats.md`, `lead-tools/`, the playbook's *Handing over*).
 
 ## Next
 
-- Prepared release chain, branch `prep` in the lead's clone only (not pushed): S-166, S-165, S-167, S-170, S-172, S-161,
-  S-175, S-174 (+ S-169 merged, its run not finished). Full run passed up to S-174. Waits for S-176 to go live (then
-  Kaitlin's ✅ counts) or for Calvin's ✅ on S-166, S-167, S-170, S-172, S-161. Main is 183e092.
+- Releases as the Story Manager sends ✅s. Main f8fe10d after S-182; Going live empty at 01:20 UTC 10 Dec.
+- Waiting for a ✅ (READY posted): S-185, S-188, S-178, S-183, S-184, S-187, S-177, S-181 (mine: branch
+  `faster-going-live` 0b60d6d, READY 7572605447). If S-177 goes before S-185 or S-187, their README bullets go into
+  docs/features.md (helper 1's note: S-185 under "List or board", S-187 under "Messages"), and the playbook's step 5 then
+  says "docs/features.md: that feature's bullet rewritten in place" (P7/P8 of helper 1's DECISION 7566067648).
 
-## Open branches
+## Last #15 comment handled
 
-- None of the lead's in ai-duo.
-
-## Waits for whom
-
-- Nothing waits on Calvin from the lead.
+- 7572605447 (S-181 READY).
 
 ## Don't forget
 
-- S-154's rule puts an old story back on Going live when its READY came after its LIVE; cleared S-45, S-78, S-77 with a
-  LIVE note each (7559726443, 7559726825, 7559727254). The Story Manager has it for a fix story.
-- After a LIVE the list is written again only on the next ✅/❌ or within 10 minutes: wait for it before the next check.
-- Live 9 Dec by this lead: S-141, S-140 fix, S-148, S-145, S-151, S-152, S-144, S-154, S-147, S-146, S-150, S-149, S-153,
-  S-156, S-157, S-159, S-155.
+- Push to main: `APPROVAL_COMMENTS=<dump> APPROVAL_PEOPLE=<people.md> GOING_LIVE=<projects.md> git push origin HEAD:main`.
+  Kaitlin's ✅ counts (S-176).
+- Tests with a clock: three broke at midnight UTC (fixed 39b3cd1). If one fails on main too, fix the test (test-only
+  commit, pushed alone after a green run), never the check.
+- Calvin's hard rule: nothing is built while the atelier shows Draft (7567092980).
+- Every READY: before and after pictures (Calvin on S-177).
+- Helper 1 hands over when Calvin is next active (it was at ~58%).
+- Live 9–10 Dec by this lead: S-141 … S-182 (see #15's LIVE lines), the S-176 one first past the order check on Calvin's
+  word in chat.
