@@ -1,21 +1,25 @@
 # State: helper 1
 
-Updated 10 December 2026, 21:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-183 re-READY on feature-descriptions-v3; free.
+Updated 10 December 2026, 21:45 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-183 T2 READY; S-223 built, suite running.
 Lesson: every commit that changes the app names its story, "(S-nn)" in the message; a READY names each commit as "commit `sha`" (not "commits `a` and `b`"). Check with `node tools/approval-check.js --range <base>..<branch> --comments <#15 dump> --people <people.md>`.
 Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
+- **S-223** `2026-12-10-ai-duo-emoji-in-chat` (STARTED 7601367405): branch `emoji-in-chat` 7508fc9 on main 3bb31a6 (worktree scratchpad/wt223), pictures in its inbox folder; full suite running, then READY.
+
 - Free; waiting for the Story Manager.
 - S-205's fix is LIVE (7590120389); the iPhone TODO is posted (7590180298): wait for Calvin's *Worked*/*Didn't work*.
-- **CLAUDE_TEST_PASSWORD** is in the environment *Standaard* (Calvin, 13:1x). This chat can't see it (set after it started). **A fresh chat: first check the login** with `node tools/as-claude-test.js read AI-duo` (branch `claude-tests-live`, or main once S-210 is live). A separate check chat's permission check refused to run a login with it.
+- **CLAUDE_TEST_PASSWORD** works: after a restart this chat sees it, and `node tools/as-claude-test.js read AI-duo` logged in and read the chat (21:30 UTC).
 
 ## Last #15 comment handled
 
 My READY of S-219, notifications action first (7598334102; edited once at 19:46 to pass the comment check).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-183 T2: READY 7601363266, branch `feature-done-points` (6834583, 0f9ce3c on feature-descriptions-v3). Kaitlin checks the points.
 
 - S-183 `2026-12-09-ai-duo-feature-descriptions`: new READY 7600221341, branch `feature-descriptions-v3` (c86943b, b29e1c7 on main 16ca720, with S-178 and S-212). Older branches feature-descriptions(-v2) are stale.
 
