@@ -10,7 +10,7 @@ Waiting for a ✅ (each READY is on main as it was then):
   hook (`git -c core.hooksPath=/tmp/h merge origin/main`), then fast-forwarding main: agreed and scripted.
 - **S-217** READY 7602195196 `53ba8ef` (Calvin). **S-220** READY 7601336333 `857e681` (Kaitlin).
 - **S-222** READY 7601909389 `2837123` (Kaitlin); S-220 and S-222 both change renderChat (keep both).
-- **S-221** T1 READY 7600614402 (Kaitlin's yes, then T2: the FEATURE lines; list in scratchpad sort.py).
+- **S-221** T2 READY 7602775652: 75 of 76 moved (6 FEATURE comments 7602639020…7602647051); S-91 has a hand-set feature: TODO 7602767352 for a person. Story guide d043952f.
 - Worktrees in the scratchpad: wtC (S-213), wt217, wt220, wt204, wt212.
 
 - **S-221** `2026-12-10-ai-duo-sort-automated-stories` (Kaitlin's): T1 READY 7600614402 (the list, no code). Waiting for
