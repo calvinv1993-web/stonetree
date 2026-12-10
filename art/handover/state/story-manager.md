@@ -42,6 +42,8 @@ Now (07:11 UTC):
    building since 07:52.
 11. S-197 WAYOFWORK.md (Calvin ✅ 7579348571), Ready after S-177 live; after S-193, S-194, S-195 (~09:00). S-168 stays in backlog;
     Calvin's addition posted on it (7579326986): the guide makes the way of work clear to a new user's AI agents too.
+12. Draft: bottlenecks study `2026-12-10-ai-duo-bottlenecks-study` (story 7579507272, Calvin in chat 08:08). Best builder: the lead
+    (knows going live); no third helper for now (Calvin).
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
