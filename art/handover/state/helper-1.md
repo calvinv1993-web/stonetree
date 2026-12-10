@@ -15,6 +15,11 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
+- **The see-through gap under the write bar** `2026-12-10-zie-je-wat-hier-misgaat-de` (Automated): READY 7579416569;
+  branch `write-bar-solid-below` (`5a43efa`), from main `f108a1f`. If S-177 goes live first, move its README line into
+  `docs/features.md` *Typing on a phone* (new READY).
+- **S-177**: new READY 7579178959 (rebased on `f108a1f`, `aba1d9d`); goes live first.
+
 - **S-177**, README clean-up (B): **goes first now** (Calvin 7578676551), right after S-188 (the lead lets it finish).
   Local commit `39ff9f8` in the worktree (S-181 folded in) on main `b9bdc0d`; once S-188 is on main: rebase again, fold
   S-188's README line, full suite, fresh pictures, **new READY** (the ✅ goes under the newest). Then S-187 and S-185:
