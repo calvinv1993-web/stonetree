@@ -125,7 +125,10 @@ standard agreement is the same for every project; a project's own rules come on 
    - **In the right order (S-127):** stories that build on each other or change the same files go live one by one, in the
      order of the atelier's *Going live* list (`art/projects.md`): after what they build on, else in the order they were
      approved (building on always wins, S-155; a loop in *Builds on* stops the check until it's fixed); each merged on top
-     of the one before, the full tests after each. In your READY, put `**Builds on:** S-nn`
+     of the one before. Up to four go together: `node tools/release-batch.js --from <projects.md> --push` merges them in
+     that order, checks each yes and the order once (one without its yes stops the batch), runs the full tests once and
+     pushes once; each still gets its own LIVE. When that run fails it tries them one by one and leaves out the one that
+     fails. In your READY, put `**Builds on:** S-nn`
      when your branch starts from another story's unmerged branch, and the `**Touches:**` line that
      `node tools/release-order.js --touches` gives. Whoever merges checks `node tools/release-order.js --check S-nn` first.
      The lead doesn't wait to be told about a yes: `node tools/watch-approvals.js` checks every minute and starts the
