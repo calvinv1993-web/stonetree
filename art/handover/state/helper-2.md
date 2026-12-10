@@ -3,8 +3,11 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 09:50)
+## Where things stand (10 December, 10:30)
 
+- **S-195** `2026-12-10-ai-duo-board-lane-ends`: READY (7581912235), branch `board-lane-ends` `87c2d8e`.
+- **S-192** refit on dfa2e85: READY (7581577920), branch `own-name-photo` `1685457`; needs Calvin's ✅ again.
+- Helper 1 is now `session_01Lw2VaxFB1QohuDeVNjAGmH`.
 - **S-201** `2026-12-10-zie-de-to-do-ik-kan-hier` (High): READY 7581351838 (first 7581143923), branch `todo-full-view`
   `d52fc67`. Calvin asked whether notices only reach him: no (7581346932): to-dos, waiting, stuck, unapproved and auto
   go to everyone who may approve in the project; the Story Manager writes the fix story.
