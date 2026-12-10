@@ -27,7 +27,9 @@ Rules I keep:
 
 Now (07:11 UTC):
 1. S-177 README (urgent; Calvin 07:29 "This one have to go first now": helper 1 rebases on main now, new READY ASAP, lead sets it live
-   first after the ✅, ahead of S-184, S-187, S-178). Earlier plan: lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
+   first after the ✅, ahead of S-184, S-187, S-178). NOW: S-188 LIVE ~07:37, helper 1 rebases after it, S-177 READY ~08:00, live
+   ~15 min after the ✅ (status 7578690487). Then S-184, S-178 (helper 2) and S-187, S-185 (helper 1, Kaitlin ✅ S-185) rebase their
+   README line onto the new layout + new READY. Earlier plan: lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
    posts a new READY (~15 min); then Calvin's ✅; then lead. S-188 ~07:35, S-184 ~07:50, S-187 ~08:05, S-178 ~08:20 (Kaitlin ✅), then helper 1 folds four README lines, S-177 READY ~08:35, live ~08:45 after the ✅. Status 7578325494.
 2. S-190 Queue Now line: helper 2 READY 7578655244, waits for a ✅. Helper 2 is first for S-192 once approved.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
