@@ -3,8 +3,13 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 07:45)
+## Where things stand (10 December, 09:15)
 
+- **After S-177 (README + docs/features.md, live aba1d9d):** a change rewrites its bullet in docs/features.md in place;
+  the README isn't touched. Refits done, each main merged in, suite green, new READY: S-190 `d596c09` (7579724649),
+  S-184 `1d528f6` (7579901633), S-178 `eb035e7` (7580073865, both CSS end blocks kept).
+- **S-191** `2026-12-10-ai-duo-expected-live-time`: READY (7580256098), branch `expected-live-time` `0d7a1ac`. ETA is a
+  command word (a report); the playbook's Going live has the ETA paragraph (3e7e30e; the lead may change the 10 min).
 - **S-190** `2026-12-10-ai-duo-queue-now-line-with-date`: READY (7578655244), branch `queue-now-line-with-date` `85bf6f7`.
   A dated time breaks once before "since" (class q-dated); undated unchanged. New tests/queue-now-date.test.cjs. Suite
   exit 0, 152 files, 9250 checks. Calvin's 7578472078: the other half of his request is the Story Manager's (told it).
@@ -50,8 +55,6 @@ session ids in `art/handover/chats.md`.
 - **Handover trial** (the lead's and the Story Manager's ask): waiting for Calvin's own yes in my chat. Only at a story's end.
 - Calvin said yes, in this chat, to building the Story Manager's hand-outs.
 
-- **Waiting on the lead:** S-177 (the README rewrite) goes live first. Once the lead says it's live, move S-184's and S-178's
-  README lines into the new layout (short README plus the features guide) and post a new READY for each.
 - **S-192** `2026-12-10-ai-duo-tests-steady-under-load` (your name opens your photo): READY (7578995232), branch `own-name-photo`
   `8b7b455`. Suite exit 0, 152 files, 9298 checks.
 
