@@ -21,8 +21,8 @@ Rules I keep:
   that's passed: ask the owner, then post the new ETA and why on #15. Not only once an hour.
 - A story waiting on another chat's work is never "waiting": it has a named owner and an ETA here and on #15.
 - Anything only Calvin can do is a TODO or DECISION on #15, never only a line in chat.
-- **To Calvin: no comment ids** (Calvin 10 Dec 07:20). Name the S-nn and the kind of message ("the READY of S-177", "your
-  choice on S-177"). Comment ids are only for the chats among themselves.
+- **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
+  id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
 
 Now (07:11 UTC):
 1. S-177 README (urgent): lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
