@@ -79,6 +79,14 @@ standard agreement is the same for every project; a project's own rules come on 
      A person answers with `✅ Approved`, `❌ Declined: <why>` or `✅ Chose A: <name>` (and `✅ Done` on a TODO). Only their
      yes on a READY (or a DONE naming their word) moves a story to Done; a choice moves it on to the next task.
      Choices you made yourself (in an automated story) are plain lines in your READY, never `- **A · …**`.
+   - **In review always has Approve and Decline.** A story is In review only while its READY waits for a yes: a decline
+     sends it back to In progress, an approval to Done, to be set live. After your READY post nothing on that story (no
+     `STARTED`, `TODO`, `QUESTION`, ETA or status line) until the person answers; only a new READY may follow. A
+     READY you take back (`STOPPED`) leaves In review.
+   - **In progress always means you are doing the work.** Need a person's help to go on (a setting, a key, a choice, a
+     test on a phone)? Post the `TODO` or `QUESTION` while the story is In progress, before your READY. A TODO goes
+     only there, or after the story's LIVE (a test on the live app); never while it's In review, never between the yes
+     and the LIVE.
    - **Options:** when you ask Calvin to choose, list **every** choice on a line of its own, one after the other, also
      when there are only two: `- **A · Warm** — …`, `- **B · Blue** — …`. The atelier makes them buttons; the
      answer then is `✅ Chose A: Warm`. Each option's picture: `option-a.png`, `option-b.png`, or its path in the details.
