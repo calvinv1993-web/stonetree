@@ -52,7 +52,8 @@ session ids in `art/handover/chats.md`.
 
 - **Waiting on the lead:** S-177 (the README rewrite) goes live first. Once the lead says it's live, move S-184's and S-178's
   README lines into the new layout (short README plus the features guide) and post a new READY for each.
-- **Next:** S-192 (Calvin's photo idea) once he approves the draft; I'm first for it.
+- **S-192** `2026-12-10-ai-duo-tests-steady-under-load` (your name opens your photo): READY (7578995232), branch `own-name-photo`
+  `8b7b455`. Suite exit 0, 152 files, 9298 checks.
 
 ## Don't forget
 
