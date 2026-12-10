@@ -148,7 +148,8 @@ app says where it stands, so Calvin sees at a glance which chat is working:
 2. **Tell Calvin first**, in your chat, in one line: *"I'm handing over to a new <chat>; it will ask you once to allow
    ai-duo. Please say yes there."* (A new chat's `add_repo` needs a person's yes in that chat: a prompt from another chat
    doesn't count. This is the expected case, not a failure. It is the only step that waits for Calvin; S-189's T2 is the
-   setting that would remove it.)
+   setting that would remove it.) Also post it on #15 as a `TODO` for Calvin (*Something only Calvin can do*), on a story
+   that doesn't wait for a ✅ (S-136's folder), naming the new chat's title.
 3. Start the new chat: `create_session` with `source_url` stonetree, `source_revision` `art/chatgpt`, `title`
    `Active · AI-duo <role>`, and this prompt:
    *"You are the <role> (<chat>) of the AI-duo atelier. First add calvinv1993-web/ai-duo with push access (add_repo); if
@@ -170,7 +171,8 @@ app says where it stands, so Calvin sees at a glance which chat is working:
 ### The new chat's checklist (its first steps)
 
 1. `add_repo calvinv1993-web/ai-duo` with push access, and clone it. A refusal (also one from the permission check, before
-   Calvin is even asked): ask Calvin in chat at once, then call it again after his yes.
+   Calvin is even asked): ask Calvin in chat at once, then call it again after his yes. If no TODO for it is on #15 yet, post one at
+   once (on S-136's folder).
 2. Read, in this order: its role card, its state note, `chats.md`, this playbook, `art/story-guide.md`,
    `art/agreement.md`, `art/people.md`, and ai-duo's `README.md` (every feature and change is kept there). All but the
    README are on stonetree's `art/chatgpt` branch.
