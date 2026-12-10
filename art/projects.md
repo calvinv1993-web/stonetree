@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 3. `2026-12-10-ai-duo-live-and-fix-shown-the-same` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-10-ai-duo-ask-the-story-manager` (waits) · 3. `2026-12-10-ai-duo-live-and-fix-shown-the-same` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,9 +64,8 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-198 `2026-12-10-ai-duo-bottlenecks-study`
-2. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-descriptions-v2` · commit `7570252` · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-descriptions.test.cjs
-3. S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat` · branch `story-numbers-link-in-chat` · commit `af048f1` · after S-183 · touches docs/features.md, public/atelier.js, tests/story-numbers-link-in-chat.test.cjs
-4. S-204 `2026-12-10-ai-duo-right-actions-always-show` · commit `8ee1534` · after S-183, S-218 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/in-review-always-has-buttons.test.cjs, tests/live-closes-ready.test.cjs, tools/compare-status.js
-5. S-220 `2026-12-10-ai-duo-tag-people-in-chat` · branch `tag-people-in-chat` · commit `9d540f3` · after S-183, S-204, S-218 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/tag-people-in-chat.test.cjs
-6. S-219 `2026-12-10-ai-duo-push-notifications-action-first` · branch `push-notifications-action-first` · commit `fd795f4` · after S-183, S-204, S-218, S-220 · touches docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/push-notifications-action-first.test.cjs, tests/push-while-app-closed.test.cjs
-7. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `137af93` · after S-183, S-204, S-218, S-219, S-220 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
+2. S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat` · branch `story-numbers-link-in-chat` · commit `af048f1` · touches docs/features.md, public/atelier.js, tests/story-numbers-link-in-chat.test.cjs
+3. S-204 `2026-12-10-ai-duo-right-actions-always-show` · commit `8ee1534` · after S-218 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/in-review-always-has-buttons.test.cjs, tests/live-closes-ready.test.cjs, tools/compare-status.js
+4. S-220 `2026-12-10-ai-duo-tag-people-in-chat` · branch `tag-people-in-chat` · commit `9d540f3` · after S-204, S-218 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/tag-people-in-chat.test.cjs
+5. S-219 `2026-12-10-ai-duo-push-notifications-action-first` · branch `push-notifications-action-first` · commit `fd795f4` · after S-204, S-218, S-220 · touches docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/push-notifications-action-first.test.cjs, tests/push-while-app-closed.test.cjs
+6. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `137af93` · after S-204, S-218, S-219, S-220 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
