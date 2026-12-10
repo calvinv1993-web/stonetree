@@ -169,7 +169,8 @@ app says where it stands, so Calvin sees at a glance which chat is working:
 6. Tell the Story Manager and the lead it's ready, naming what it holds (`ready: ai-duo push, #15 events, hourly check`).
 7. **Run with the baton at once**: its name says `Active · AI-duo <role>` (else `set_session_title` it). What the state
    note hands on is its own from now: the story in progress, open READYs and their remarks, and every yes Calvin gave the
-   old chat (a ✅, a choice, "go ahead with the hand-outs"): it doesn't ask for them again.
+   old chat (a ✅, a choice, "go ahead with the hand-outs"): it doesn't ask for them again (a yes in chat still never
+   replaces a ✅ under a READY, and the add_repo yes is asked again in the new chat: the app needs it).
 
 **If you can't start a new chat yourself**: post `Claude: TODO S-136 …` for Calvin with the steps (new Claude Code session
 on the stonetree repo, paste the prompt above), and carry on until he has.
