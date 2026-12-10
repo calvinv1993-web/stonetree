@@ -149,6 +149,11 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **15:27 line (hourly ok):** LIVE also S-215, S-205 fix (Calvin: works on iPhone, DONE 7590311993), S-210. Chain: S-211 ~15:40,
+  S-213 ~15:55, S-212 ~16:10, S-216 ~16:25. S-204 fix failed on top of S-209: helper 2 reworks (new ✅ needed). Helper 2 also on
+  S-217 Ask the Story Manager: questions come as `<name> → Story Manager: …`, I answer `Claude (Story Manager) → <name>: …`
+  (no PR event wakes me for chat-posted ones: scan #15 in each 15-min check). Helper 1 free. Waiting ✅: S-183.
+
 - **14:27 line (hourly ok):** LIVE today also S-205(1st), S-207, S-197, S-208, S-204(1st), S-203, S-193, S-206, S-209, S-214. Chain: S-215 ~14:35,
   S-205 fix ~14:50, S-210 ~15:05, S-204 fix 15:20, S-211 15:35; S-212 (rebase on S-214, new ✅), S-213 (new READY 7588610221,
   needs ✅), S-183 (Kaitlin/Calvin ✅). Draft: live-and-fix-shown-the-same 7589172997 (→ helper 1 after ✅). Both helpers free.
