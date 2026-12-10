@@ -8,7 +8,7 @@ while read ID BR FOLDER; do
   ok=
   for i in $(seq 1 40); do
     refresh
-    (cd /home/user/ai-duo && git fetch -q origin main $BR && node tools/release-order.js --from $S/projects.md --check $ID >/dev/null 2>&1) && { ok=1; break; }
+    (cd /home/user/ai-duo && git fetch -q --depth=300 origin main $BR && node tools/release-order.js --from $S/projects.md --check $ID >/dev/null 2>&1) && { ok=1; break; }
     sleep 20
   done
   [ -n "$ok" ] || { echo "ORDER-NO $ID after waiting"; (cd /home/user/ai-duo && node tools/release-order.js --from $S/projects.md --check $ID | tail -1); exit 1; }
@@ -21,7 +21,7 @@ while read ID BR FOLDER; do
     MSG="Merge $ID on top of main: both sides kept in $(echo $U | tr ' ' ',') ($ID)"
   else MSG="Merge $ID on top of main ($ID)"; fi
   TRAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Lw2VatdgEyoMoKnJJvT69L"
+Claude-Session: https://claude.ai/code/session_01Lw2VavES3xAJaPGr5w3CAJ"
   if [ -n "$U" ]; then git commit -q -m "$MSG
 
 $TRAIL" || { echo COMMIT-FAIL; exit 3; }
