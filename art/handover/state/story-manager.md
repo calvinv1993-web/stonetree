@@ -149,6 +149,11 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **Every `write a story` request gets its own story** (Calvin, 22:35: two of Kaitlin's requests stayed in Story requests because I
+  only answered them with an `about S-183`; a request leaves the list only when a story quoting its idea is written). Even when it
+  overlaps an existing story: write a small story that says so (as 7602806448, 7602807471 did).
+- A study or anything with nothing to set live ends with NO-DEPLOY, not DONE (S-198 showed "not live yet").
+
 - **21:27 line (hourly ok):** LIVE tonight S-212, S-178, S-218, S-204 fix. Chain blocked by S-220 rebase (helper 2, new ✅). Then S-219,
   S-213, S-216, S-183 T1 (all ✅ by Kaitlin). Helper 1: S-183 T2 (definitions of done, READY ~21:55), then S-223 emoji. Helper 2:
   S-220 rebase, S-222 profile photo in chat, S-221 T2 after Kaitlin's ✅ on T1 list (7600614402). Waiting ✅: S-217.
