@@ -1,13 +1,14 @@
 # State: helper 1
 
-Updated 10 December 2026, 13:10, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after S-183's new READY.
+Updated 10 December 2026, 12:40 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-215 and B built, waiting on full runs.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-- **S-210** `2026-12-10-ai-duo-claude-tests-live-as-claude-test`: STARTED 7585086681, TODO for Calvin 7585087022 (store `CLAUDE_TEST_PASSWORD` in the environment's settings; the live host is already allowed). Built and tested on the mock: branch `claude-tests-live` (`aebc04e`), playbook section on art/chatgpt (657e721); helper 2 asked to add the WAYOFWORK.md line in S-197. **Parked on Calvin**: env vars reach a chat only when it restarts. Then: `node tools/as-claude-test.js say AI-duo "Hi Calvin, Claude-test here: the chat works."`, a picture of his chat, full suite, READY.
-- Next: B `2026-12-10-ai-duo-steady-tests-in-parallel` (7584631708), then C `2026-12-10-ai-duo-feature-guide-without-conflicts` (7584633965). Both Automated.
-- S-206 stopped (helper 2's stands); my second build is on `started-after-ready-h1`, pictures in that folder's `h1/`.
+- **S-215** `2026-12-10-ai-duo-plus-more-plain-in-column-head` (STARTED 7585539499): built in a worktree, branch `plus-more-plain` (`0c459d6`, on main `4a98f13`), pictures pushed. Needs its full suite run, then READY.
+- **B** `2026-12-10-ai-duo-steady-tests-in-parallel` (STARTED 7585391828): built, branch `steady-tests-in-parallel` (local; not pushed yet). Proof so far: tests/steady-under-load.test.cjs 20/20 on a busy machine; main fails it 5/5. Three full suites at once are running (logs `triple1-3.log` in the scratchpad); then push, READY with the numbers.
+- **S-210** (TODO 7585087022 for Calvin): branch `claude-tests-live` (`f793dc0`, on main `4a98f13`, WAYOFWORK.md section added). Parked until `CLAUDE_TEST_PASSWORD` is in the environment and this chat restarts.
+- Then C `2026-12-10-ai-duo-feature-guide-without-conflicts` (7584633965).
 
 ## Last #15 comment handled
 
