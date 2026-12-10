@@ -149,6 +149,10 @@ Now (07:11 UTC):
 
 ## Don't forget
 
+- **21:27 line (hourly ok):** LIVE tonight S-212, S-178, S-218, S-204 fix. Chain blocked by S-220 rebase (helper 2, new ✅). Then S-219,
+  S-213, S-216, S-183 T1 (all ✅ by Kaitlin). Helper 1: S-183 T2 (definitions of done, READY ~21:55), then S-223 emoji. Helper 2:
+  S-220 rebase, S-222 profile photo in chat, S-221 T2 after Kaitlin's ✅ on T1 list (7600614402). Waiting ✅: S-217.
+
 - **19:27 line (hourly ok):** chain running since 19:19 on Kaitlin's ✅: S-204 19:33, S-213 19:48, S-212 20:03, S-216 20:18, S-178 20:33,
   S-183 20:48, S-218 21:03. Helper 1 S-219 (push notifications action first), helper 2 S-220 (tag people in chat, READY ~21:30).
   Waiting ✅: S-217 READY 7591894121. S-205 DONE (iPhone mic works). Kaitlin approves a lot in the evening; route her ✅s too.
