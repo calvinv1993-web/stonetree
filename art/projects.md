@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-10-ai-duo-live-and-fix-shown-the-same` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-06-intro-continuous-topdown` (waits) · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -69,3 +69,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 4. S-211 `2026-12-10-ai-duo-steady-tests-in-parallel` · branch `steady-tests-in-parallel` · commit `681140b` · touches README.md, public/atelier.js, tools/run-tests.cjs, tests/server-up.cjs, tests/steady-under-load.test.cjs, tests/comment-cache.test.cjs, tests/accounts.test.cjs, tests/faster-going-live.test.cjs, tests/tidy-previous-next.test.cjs, tests/write-bar-above-keyboard.test.cjs
 5. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `83e0095` · after S-204, S-210, S-211 · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
 6. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `1bf5f27` · after S-204, S-210, S-213 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
+7. S-216 `2026-12-10-ai-duo-live-and-fix-shown-the-same` · branch `live-and-fix-same` · after S-204, S-210, S-211, S-212, S-213 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/fixtures/s204-live-and-fix.json, tests/live-and-fix.test.cjs, tests/live.test.cjs
