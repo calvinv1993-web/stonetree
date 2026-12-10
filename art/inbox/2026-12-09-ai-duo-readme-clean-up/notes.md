@@ -8,3 +8,8 @@ Pictures of the README before and after, and of the new feature guide, as they r
 - `features-after-…`: the top of `docs/features.md`, with its contents
 
 Rendered with GitHub's own stylesheet (github-markdown-css) from the markdown on each branch.
+
+## Version 2 (10 December, to go first: Calvin 7578676551)
+
+The newest pictures end in `-v2.png`: the README before (main `f108a1f`, with S-181 and S-188) and after, the guide, and
+`readme-map-before-after-v2.png`. The first version's pictures stay.
