@@ -1,0 +1,17 @@
+ok   docs/features.md is what docs/features/ makes (build-features: docs/features.md is current.)
+ok   a file per heading and per bullet (11 headings, 111 files)
+ok   a bullet’s file is named after its story: going-live/S-127.md
+ok   a guide edited by hand fails the check, which says what to do
+ok   a file with joins: its sentences at the bullet's end, its number in the brackets (…he list. A sentence the later story adds. (S-127, S-154, S-155, S-901))
+ok   --absorb puts a hand edit back into the bullet’s own file
+ok   the hooks set the guide’s merge driver by themselves
+ok   two stories that change Going live merge one after the other without a conflict (0, 0)
+ok   the guide on main has both, and is current (built again after each merge)
+ok   the merge commit itself carries the built guide; nothing left over (clean, Merge B)
+ok   a branch from before, which edited docs/features.md itself: its text is kept and put into the files (0)
+ok   the old way (both editing docs/features.md) clashes
+ok   the README says where
+ok   WAYOFWORK.md says where
+ok   and the guide’s own opening
+
+all passed
