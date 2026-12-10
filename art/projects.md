@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-batch-release` (automated) (waits) · 2. `2026-12-10-ai-duo-lead-picks-up-approvals` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners` · 5. `2026-12-10-ai-duo-bottlenecks-study` · 6. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 7. `2026-12-09-ai-duo-feature-descriptions` (waits) · 8. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 9. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · 10. `2026-12-08-ai-duo-inbox-per-workspace` (waits)
+- **Claude:** `2026-12-10-ai-duo-feature-guide-without-conflicts` (now) · `2026-12-10-ai-duo-steady-tests-in-parallel` (now) · 1. `2026-12-10-ai-duo-batch-release` (automated) (waits) · 2. `2026-12-10-ai-duo-lead-picks-up-approvals` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` (waits) · 4. `2026-12-09-ai-duo-guide-for-beginners` · 5. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 6. `2026-12-09-ai-duo-feature-descriptions` (waits) · 7. `2026-12-10-ai-duo-plus-more-plain-in-column-head` (waits) · 8. `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · 9. `2026-12-08-ai-duo-inbox-per-workspace` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -65,3 +65,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 
 1. S-206 `2026-12-10-ai-duo-started-after-ready-stays-put` · branch `started-after-ready-stays-put` · commit `3cb54d9` · builds on S-204 · touches README.md, docs/features.md, lib/atelier.js, public/atelier.js, server.js, tests/right-actions-always-show.test.cjs, tests/started-after-ready-stays-put.test.cjs, tests/stories-hang.test.cjs
 2. S-209 `2026-12-10-ai-duo-in-review-always-has-buttons` · branch `in-review-always-has-buttons` · commit `4d63645` · after S-206 · builds on S-206, S-197, S-204 · touches README.md, WAYOFWORK.md, docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.js, server.js, tests/docs-clean.test.cjs, tests/fixtures/pr15-comments-2026-12-10.json.gz, tests/in-review-always-has-buttons.test.cjs, tests/lane-order.test.cjs, tests/right-actions-always-show.test.cjs, tests/started-after-ready-stays-put.test.cjs, tests/stories-hang.test.cjs, tools/in-review-check.js
+3. S-198 `2026-12-10-ai-duo-bottlenecks-study`
