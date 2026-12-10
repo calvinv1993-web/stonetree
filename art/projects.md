@@ -63,6 +63,5 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-196 `2026-12-10-zie-je-wat-hier-misgaat-de` · branch `write-bar-solid-below` · commit `9d662f1` · touches docs/features.md, public/atelier.css, tests/solid-under-write-bar.test.cjs
-2. S-199 `2026-12-10-ai-duo-no-progress-bar-on-cards` · branch `no-progress-bar-on-cards` · commit `47ba889` · after S-196 · touches docs/features.md, public/atelier.js, tests/no-progress-bar-on-cards.test.cjs, tests/stories-redesign.test.cjs, tests/tidier-cards.test.cjs
-3. S-191 `2026-12-10-ai-duo-expected-live-time` · branch `expected-live-time` · commit `0d7a1ac` · after S-196, S-199 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/command-words.test.cjs, tests/expected-live-time.test.cjs
+1. S-199 `2026-12-10-ai-duo-no-progress-bar-on-cards` · branch `no-progress-bar-on-cards` · commit `47ba889` · touches docs/features.md, public/atelier.js, tests/no-progress-bar-on-cards.test.cjs, tests/stories-redesign.test.cjs, tests/tidier-cards.test.cjs
+2. S-191 `2026-12-10-ai-duo-expected-live-time` · branch `expected-live-time` · commit `0d7a1ac` · after S-199 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/command-words.test.cjs, tests/expected-live-time.test.cjs
