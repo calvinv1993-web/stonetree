@@ -1,12 +1,12 @@
 # State: helper 1
 
-Updated 10 December 2026, 14:55 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 READY; free.
+Updated 10 December 2026, 15:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-216 READY; S-205's iPhone TODO posted; free.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
 - Free; waiting for the Story Manager.
-- **After S-205's LIVE: post a TODO for Calvin's iPhone test** (Story Manager 13:41; never while it waits for a ✅).
+- S-205's fix is LIVE (7590120389); the iPhone TODO is posted (7590180298): wait for Calvin's *Worked*/*Didn't work*.
 - **CLAUDE_TEST_PASSWORD** is in the environment *Standaard* (Calvin, 13:1x). This chat can't see it (set after it started). **A fresh chat: first check the login** with `node tools/as-claude-test.js read AI-duo` (branch `claude-tests-live`, or main once S-210 is live). A separate check chat's permission check refused to run a login with it.
 
 ## Last #15 comment handled
