@@ -14,7 +14,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171), about 8–15 min each. Adds S-164 and S-173 at the end once approved.
 - **Helper 1**: new chat session_01Lw2VauwLQ8TPgbPDCiN6QV, free, first for the next Ready story; it also holds S-171
   `2026-12-09-ai-duo-profile-photo` (READY 7565484875 by the old chat, which stopped), Calvin ✅ 7565647772, routed to the lead.
-- **Helper 2**: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257, Calvin ❌ 7566992769 ("not in search bars"), fixed, READY again 7567923252, Calvin ✅ 7568005779, routed to the lead; S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` READY 7566332357, Kaitlin ✅ 7567014738, routed to the lead. On S-178. Waits for Calvin's own yes in its chat to hand over (S-162 trial).
+- **Helper 2**: NEW CHAT session_01Lw2Vau2FoMamu3ndMSzFHS (took over 06:41, #15 7577686145; old session_01Lw2VavD2UhTaZ6aomZdqy1 retired). Earlier: S-164 `2026-12-09-ai-duo-microphone-everywhere` READY 7566093257, Calvin ❌ 7566992769 ("not in search bars"), fixed, READY again 7567923252, Calvin ✅ 7568005779, routed to the lead; S-173 `2026-12-09-ai-duo-android-keyboard-write-bar` READY 7566332357, Kaitlin ✅ 7567014738, routed to the lead. On S-178. Waits for Calvin's own yes in its chat to hand over (S-162 trial).
   The lead asked helper 2 to hand over to a fresh chat; only between stories.
 - **S-181 Faster going live** `2026-12-09-ai-duo-faster-going-live` (Automated, Calvin 7568120956, story 7568128309, 🚀): lead READY 7572605447
   (about 11 → 7.5 min per story), waits for a ✅.
