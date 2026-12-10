@@ -18,6 +18,10 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
   3. An approved story with no LIVE, DONE or NO-DEPLOY after **30 minutes** is overdue (Calvin was promised that): send it
      to the lead with priority.
   4. Hand out Ready stories to free chats.
+  5. The relay's labels (S-189): one `Active · AI-duo <role>` per role, as `chats.md` says; put a wrong or missing name
+     right (`set_session_title`). Archive (`archive_session`, never delete) a Retired chat retired for more than a day,
+     or once a newer chat of its role has retired, unless `get_session` shows `unpushed_work: true` (then ask its
+     successor). Update `chats.md`'s *Retired* table.
 - Keeps `art/projects.md` names right (projects, features).
 
 ## What it never does
@@ -46,12 +50,15 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
   (otherwise it lands as a draft instead of in Automated); pictures named in full; react 🚀 on the request.
 - `node tools/check-comment.js <file> --chat "Story Manager"` (in ai-duo) before every post.
 - Kaitlin may approve, and may move stories to the backlog (`art/people.md`).
+- **The relay** (S-189): the Active chat is named `Active · AI-duo Story Manager`; at a handover the old chat names the new one
+  that, renames itself `Retired · AI-duo Story Manager · <d Mon>` and does no more work. The playbook's *The relay*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new Story Manager)
 
-1. `add_repo calvinv1993-web/ai-duo` (push); a clone of `art/chatgpt`.
+1. `add_repo calvinv1993-web/ai-duo` (push); a clone of `art/chatgpt`. Check your name is `Active · AI-duo Story Manager`.
 2. `subscribe_pr_activity calvinv1993-web/stonetree 15` (after the old one stopped its events).
 3. The hourly check: `create_trigger` (hourly, into itself) with this prompt: *"Hourly Story Manager check-in: 1) #15
    comments since the last check, each of Calvin's or Kaitlin's answered; 2) get_session for the lead and the helpers;
-   3) every ✅ without a LIVE after 30 minutes, to the lead with priority; 4) hand out Ready stories."*
+   3) every ✅ without a LIVE after 30 minutes, to the lead with priority; 4) hand out Ready stories; 5) the relay's
+   labels: one Active per role, archive Retired chats that are due (playbook, *The relay*)."*

@@ -94,11 +94,27 @@ until those READYs are fixed (S-155).
 - Check before posting, in ai-duo: `node tools/check-comment.js <file.md> [<art checkout>] [--comments <dump>] [--chat "<chat>"]`
   (the art checkout checks the pictures against the story's folder; `--chat` checks the chat's name on the first line).
 
-## Handing over to a fresh chat (S-136, S-162)
+## Handing over to a fresh chat (S-136, S-162, S-189)
 
 A long chat costs more with every step, because it re-reads its whole conversation each time. So each chat hands over to
 a fresh one once its conversation is about half of what it can hold (it has been summarised once), or once a day. Only
 between stories, never in the middle of one.
+
+### The relay: Active, Retired, Archived (S-189)
+
+A handover is a relay: the old chat passes the baton, the new one runs at once. Every AI-duo chat's name in the Claude
+app says where it stands, so Calvin sees at a glance which chat is working:
+
+| Label | Name in the Claude app | What it means |
+|---|---|---|
+| **Active** | `Active · AI-duo <role>` (`Active · AI-duo helper 1`) | Holds the role now. Exactly one per role: lead, Story Manager, helper 1, helper 2. |
+| **Retired** | `Retired · AI-duo <role> · <d Mon>` (`Retired · AI-duo helper 1 · 10 Dec`), the date it handed over | Handed over. Does no more work and takes no message as a task (it forwards it to the Active chat), but stays readable for information, references and context. One exception: a retired lead finishes a release chain it had started, and only that. |
+| **Archived** | the Retired name, archived | Retired for more than a day, or a newer chat of the same role has retired since (so each role has at most one Retired chat). Archived, never deleted: an archived chat can be brought back (`unarchive_session`) and its conversation stays, while a deleted one is gone for good. A chat whose `get_session` shows `unpushed_work: true` is not archived until that work is pushed or handed on: archiving releases its container. |
+
+- The old chat names the new one (`title` in `create_session`) and itself (`set_session_title`), as the checklists say.
+- The Story Manager's hourly check archives what's due (`archive_session`) and puts a wrong or missing label right.
+- `chats.md` lists the Active chat per role and the Retired ones not yet archived.
+- Only AI-duo's role chats get these labels; Calvin's other chats are left as they are.
 
 **What's kept, on `art/chatgpt`, in `art/handover/`:**
 
@@ -106,7 +122,7 @@ between stories, never in the middle of one.
 |---|---|---|
 | `<role>.md` (`lead`, `story-manager`, `helper`) | The **role card**: what the role does and never does, who it talks to, the rules that matter most for it, its first steps. Fixed. | the lead |
 | `state/<chat>.md` (`lead`, `story-manager`, `helper-1`, `helper-2`) | The **state note**: the story it's on, its line of next stories, open branches, what waits for whom, the last #15 comment it handled (its id), what not to forget. Updated after every hand-out, READY or LIVE. | that chat |
-| `chats.md` | The current session ids, what only one chat holds (#15's events, the hourly check) and the repositories every chat has. | whoever hands over |
+| `chats.md` | The Active chat per role (session ids), the Retired ones not yet archived, what only one chat holds (#15's events, the hourly check) and the repositories every chat has. | whoever hands over |
 
 ### The old chat's checklist (before it stops)
 
@@ -114,8 +130,10 @@ between stories, never in the middle of one.
    them itself before it stops).
 2. **Tell Calvin first**, in your chat, in one line: *"I'm handing over to a new <chat>; it will ask you once to allow
    ai-duo. Please say yes there."* (A new chat's `add_repo` needs a person's yes in that chat: a prompt from another chat
-   doesn't count. This is the expected case, not a failure.)
-3. Start the new chat: `create_session` with `source_url` stonetree, `source_revision` `art/chatgpt`, and this prompt:
+   doesn't count. This is the expected case, not a failure. It is the only step that waits for Calvin; S-189's T2 is the
+   setting that would remove it.)
+3. Start the new chat: `create_session` with `source_url` stonetree, `source_revision` `art/chatgpt`, `title`
+   `Active · AI-duo <role>`, and this prompt:
    *"You are the <role> (<chat>) of the AI-duo atelier. First add calvinv1993-web/ai-duo with push access (add_repo); if
    it's refused, ask Calvin in this chat to allow it and wait for his yes. Then follow the new chat's checklist in
    art/playbook.md on stonetree's art/chatgpt branch (it's checked out here, not in ai-duo): read art/handover/<role>.md,
@@ -126,9 +144,11 @@ between stories, never in the middle of one.
    no new one, and don't stop.
 5. Pass on what only you hold (`chats.md`): the Story Manager stops #15's events (`unsubscribe_pr_activity`) and deletes
    its hourly check; other chats hold nothing.
-6. Update `chats.md` (the new session id, *Since*) and push it.
-7. Tell the other three chats the new session id, in one line.
-8. Forward anything that still reaches you afterwards to the new chat (`send_message`), then stop: don't act on it yourself.
+6. Update `chats.md` (the new session id, *Since*; yourself under *Retired*) and push it.
+7. **Pass the baton**: rename yourself `Retired · AI-duo <role> · <d Mon>` (`set_session_title` with your own id, from
+   `get_session`). From here you're Retired.
+8. Tell the other three chats the new session id, in one line.
+9. Forward anything that still reaches you afterwards to the new chat (`send_message`), then stop: don't act on it yourself.
 
 ### The new chat's checklist (its first steps)
 
@@ -147,6 +167,9 @@ between stories, never in the middle of one.
    The lead also reads the old lead's last turns (`list_events`) for a release still running: the old lead finishes that
    chain and says so, and the new lead starts no release until it has.
 6. Tell the Story Manager and the lead it's ready, naming what it holds (`ready: ai-duo push, #15 events, hourly check`).
+7. **Run with the baton at once**: its name says `Active · AI-duo <role>` (else `set_session_title` it). What the state
+   note hands on is its own from now: the story in progress, open READYs and their remarks, and every yes Calvin gave the
+   old chat (a ✅, a choice, "go ahead with the hand-outs"): it doesn't ask for them again.
 
 **If you can't start a new chat yourself**: post `Claude: TODO S-136 …` for Calvin with the steps (new Claude Code session
 on the stonetree repo, paste the prompt above), and carry on until he has.

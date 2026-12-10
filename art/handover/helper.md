@@ -30,9 +30,11 @@ Fixed: changes only when the way of work changes (S-162). What each helper is on
 - The playbook's *A story, from hand-out to Done* and *Comments on #15*.
 - `node tools/check-comment.js <file> <art checkout> --chat "helper N"` before every post.
 - Automated stories: choose yourself and say why in the READY; ask only when it can't be undone or costs money.
+- **The relay** (S-189): the Active chat is named `Active · AI-duo helper <n>`; at a handover the old chat names the new one
+  that, renames itself `Retired · AI-duo helper <n> · <d Mon>` and does no more work. The playbook's *The relay*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new helper)
 
-1. `add_repo calvinv1993-web/ai-duo` (push); clone it; `npm install`.
+1. `add_repo calvinv1993-web/ai-duo` (push); clone it; `npm install`. Check your name is `Active · AI-duo helper <n>`.
 2. A clone of `art/chatgpt` for pictures (`git pull --rebase` before each push).

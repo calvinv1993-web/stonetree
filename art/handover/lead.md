@@ -32,11 +32,13 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
   (Calvin, Kaitlin: S-176); building on decides the order first (S-155).
 - An S-number in a commit counts only on its first line or as `(S-nn)`: never name another story in a merge message.
 - Don't touch `js/game-tales.js`; no PRs; no model names in commits; never a real `@claude` or `@chatgpt`.
+- **The relay** (S-189): the Active chat is named `Active · AI-duo lead`; at a handover the old chat names the new one
+  that, renames itself `Retired · AI-duo lead · <d Mon>` and does no more work (except finishing a release chain it had started). The playbook's *The relay*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
 ## Setting up (first steps of a new lead)
 
-1. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo`; `npm install`;
+1. Check your name is `Active · AI-duo lead`. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo`; `npm install`;
    `git config core.hooksPath tools/hooks`; `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`.
 2. A clone of `art/chatgpt` (a worktree of the stonetree checkout) for the notes and `projects.md`.
 
