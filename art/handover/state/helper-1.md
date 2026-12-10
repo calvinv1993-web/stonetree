@@ -15,11 +15,10 @@ Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
-- **S-177**, README clean-up (B): goes live **last**, after S-188, S-184, S-187 and S-178 (Calvin chose A, 7578154453). When the
-  lead says S-178 is live (about 08:20): rebase, fold those four stories' README lines into `docs/features.md`, full suite, tell the
-  lead, and post a new READY (the lead asked: the ✅ goes under the newest READY). READY 7571922708; branch `readme-clean-up` (`223e3f3`), rebased on main `f8fe10d`.
-  README 8.6 KB, `docs/features.md` (98 bullets, 13 subjects), `tests/docs-clean.test.cjs`. S-185 and S-187 change
-  README lines that no longer exist: told the lead where they go in the guide.
+- **S-177**, README clean-up (B): **goes first now** (Calvin 7578676551), right after S-188 (the lead lets it finish).
+  Local commit `39ff9f8` in the worktree (S-181 folded in) on main `b9bdc0d`; once S-188 is on main: rebase again, fold
+  S-188's README line, full suite, fresh pictures, **new READY** (the ✅ goes under the newest). Then S-187 and S-185:
+  move their README line into `docs/features.md`, new READY each. Old READY 7571922708.
 - **S-187** (Automated), project chat: READY 7571720533; branch `project-chat` (`cd30be4`, main `9f43098` merged in).
 
 - **S-185**, swipe the board anywhere (cause: `.col ul` overscroll-behavior contain on both axes; now y only): READY
