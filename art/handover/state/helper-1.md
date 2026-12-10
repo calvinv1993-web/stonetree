@@ -1,22 +1,23 @@
 # State: helper 1
 
-Updated 10 December 2026, 12:40 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-215 and B built, waiting on full runs.
+Updated 10 December 2026, 14:00 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-205 fix and S-210 READY, B's proof running.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-- **S-215** `2026-12-10-ai-duo-plus-more-plain-in-column-head` (STARTED 7585539499): built in a worktree, branch `plus-more-plain` (`0c459d6`, on main `4a98f13`), pictures pushed. Needs its full suite run, then READY.
-- **B** `2026-12-10-ai-duo-steady-tests-in-parallel` (STARTED 7585391828): built, branch `steady-tests-in-parallel` (local; not pushed yet). Proof so far: tests/steady-under-load.test.cjs 20/20 on a busy machine; main fails it 5/5. Three full suites at once are running (logs `triple1-3.log` in the scratchpad); then push, READY with the numbers.
-- **S-210** (TODO 7585087022 for Calvin): branch `claude-tests-live` (`f793dc0`, on main `4a98f13`, WAYOFWORK.md section added). Parked until `CLAUDE_TEST_PASSWORD` is in the environment and this chat restarts.
-- Then C `2026-12-10-ai-duo-feature-guide-without-conflicts` (7584633965).
+- **B** `2026-12-10-ai-duo-steady-tests-in-parallel` (STARTED 7585391828): branch `steady-tests-in-parallel` (`681140b`). Beyond the two named checks: every test file waits for its own server (`tests/server-up.cjs`, 156 files), the runner uses one file per core, a real bug fixed (a swipe just after a lane-end bump lost its peek). Three full suites at once: 44-54 failing files per run before, 2-4 after the first fix; the fourth run is going (logs `triple1-3.log`). Then READY with the numbers (20x three full suites wasn't done: ~20 min each; the 20x proof is tests/steady-under-load.test.cjs on a busy machine).
+- **CLAUDE_TEST_PASSWORD** is in the environment *Standaard* (Calvin, 13:1x). This chat can't see it (set after it started). **A fresh chat: first check the login** with `node tools/as-claude-test.js read AI-duo` (branch `claude-tests-live`, or main once S-210 is live). A separate check chat's permission check refused to run a login with it.
 
 ## Last #15 comment handled
 
-My READY S-183 (7585376376).
+My READY S-210 (7588074498).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 Live already (not listed): S-185, S-187, S-193, S-194, S-202, the see-through gap, no tasks bar on cards. Still waiting:
+- **S-210**, Claude-test on the live app: READY 7588074498; branch `claude-tests-live` (`224a4ff`, on main `11e237c`). Claude-test answered Calvin in AI-duo's chat at 13:03.
+- **S-205** fix (iPhone tap did nothing): READY 7587783783; branch `microphone-tap-iphone` (`a73f8d4`, on main `9760cf1`).
+- **S-215**, plain +N more: READY 7585828169; branch `plus-more-plain` (`0c459d6`).
 - **S-183** (helper 2's, rebased by me): new READY 7585376376; branch `feature-descriptions-v2` (`7570252`, on main `fbbdb19`).
 - **S-203**, the glow: new READY 7585068603; branch `assignee-glows-on-their-turn` (`a32ed3c`, on main `d55c6de`).
 - **S-208**, swiping the row of pictures: READY 7584496775; branch `picture-strip-swipe` (`efd6027`, from main `f596ef8`).
