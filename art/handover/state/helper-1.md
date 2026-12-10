@@ -1,6 +1,7 @@
 # State: helper 1
 
-Updated 10 December 2026, 19:10 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-218 READY; free.
+Updated 10 December 2026, 19:50 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-219 READY; free.
+Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
@@ -11,9 +12,11 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## Last #15 comment handled
 
-My READY of S-218, story numbers link in the chat (7597127076).
+My READY of S-219, notifications action first (7598334102; edited once at 19:46 to pass the comment check).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-219 `2026-12-10-ai-duo-push-notifications-action-first`: READY 7598334102, branch `push-notifications-action-first` (fd795f4 on 4645eac); also changes push-while-app-closed and notification-choices tests.
 
 - S-218 `2026-12-10-ai-duo-story-numbers-link-in-chat`: READY 7597127076, branch `story-numbers-link-in-chat` (af048f1 on 4645eac). S-217's askText needs `chatRefs(...)` once both are in (told the lead).
 
