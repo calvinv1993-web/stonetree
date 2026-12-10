@@ -1,26 +1,23 @@
 # State: helper 1
 
-Updated 10 December 2026, 00:20, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
+Updated 10 December 2026, 01:55, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`), who took over from
 `session_01Lw2VavPC9gP7rMeXfJjuTu` (S-162's trial; that chat stopped after S-171's READY).
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-**S-177** README clean-up `2026-12-09-ai-duo-readme-clean-up`, past Draft since Calvin's ✅ 7567493652 (scope:
-7567495728). STARTED T2 again 7567506667. Branch `readme-clean-up` (`959b46f`, rebased on main `3bf558f`, S-165 folded
-into the guide): README with *For AI agents* then Calvin's *How it works* (7567397546, "In review" per 7567449508), the
-guide `docs/features.md`, `tests/docs-clean.test.cjs` (also checks the lanes against `LOG_LANES`). Full suite on the
-first commit: 135 files, 8064 checks, exit 0. **Next:** when the lead says Going live is empty: rebase, fold each story's
-new README bullet into its subject in the guide, run the docs test and the full suite, make the before and after
-pictures (`readme-before/after-<390|1280>-<light|dark>.png`, `features-after-…`, from a scratch script rendering the
-markdown with marked + github-markdown-css; push them to `art/inbox/2026-12-09-ai-duo-readme-clean-up/`), then READY
-listing C1–C14 resolved and O1–O4 removed, naming every picture in full.
+Nothing: free, waiting for the Story Manager's next hand-out.
 
 ## My line after S-161
 
 Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170 and S-172 were built by the old chat while this one waited for ai-duo access.)
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- **S-177**, README clean-up (B): READY 7571922708; branch `readme-clean-up` (`223e3f3`), rebased on main `f8fe10d`.
+  README 8.6 KB, `docs/features.md` (98 bullets, 13 subjects), `tests/docs-clean.test.cjs`. S-185 and S-187 change
+  README lines that no longer exist: told the lead where they go in the guide.
+- **S-187** (Automated), project chat: READY 7571720533; branch `project-chat` (`cd30be4`, main `9f43098` merged in).
 
 - **S-185**, swipe the board anywhere (cause: `.col ul` overscroll-behavior contain on both axes; now y only): READY
   7569764137; branch `board-swipe-everywhere` (`cb1c6ad`), from main `b13d4c7`.
