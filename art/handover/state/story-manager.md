@@ -39,6 +39,8 @@ Now (07:11 UTC):
 4. TODO for Calvin: environment Repositories (7578026305).
 10. See-through under the write bar `2026-12-10-zie-je-wat-hier-misgaat-de` (Automated, Calvin 7579150973, story 7579157347): helper 1
    building since 07:52.
+11. Draft: WAYOFWORK.md `2026-12-10-ai-duo-way-of-work-document` (story 7579327278, Calvin in chat 07:57). S-168 stays in backlog;
+    Calvin's addition posted on it (7579326986): the guide makes the way of work clear to a new user's AI agents too.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
