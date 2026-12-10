@@ -3,8 +3,12 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 09:15)
+## Where things stand (10 December, 09:50)
 
+- **S-201** `2026-12-10-zie-de-to-do-ik-kan-hier` (High): READY 7581351838 (first 7581143923), branch `todo-full-view`
+  `d52fc67`. Calvin asked whether notices only reach him: no (7581346932): to-dos, waiting, stuck, unapproved and auto
+  go to everyone who may approve in the project; the Story Manager writes the fix story.
+- **S-200** `2026-12-10-ai-duo-several-people-assigned`: READY (7581368150), branch `several-people-assigned` `d469319`.
 - **After S-177 (README + docs/features.md, live aba1d9d):** a change rewrites its bullet in docs/features.md in place;
   the README isn't touched. Refits done, each main merged in, suite green, new READY: S-190 `d596c09` (7579724649),
   S-184 `1d528f6` (7579901633), S-178 `eb035e7` (7580073865, both CSS end blocks kept).
