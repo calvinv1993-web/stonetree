@@ -3,8 +3,15 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 10:30)
+## Where things stand (10 December, 11:25)
 
+- **S-204** `2026-12-10-ai-duo-right-actions-always-show`: READY (7583065185), branch `right-actions-always-show` `c4a858e`.
+  Status now from lib openAsks (every open ask; READY first). The lead takes the playbook's stop-gap rule out at LIVE.
+- **S-200** refit (faces vertical, overlapping): READY 7582140754, reposted 7582652926 (Calvin asked), `572d29f`.
+- **S-202**: helper 1's (READY 7582108556, Calvin ✅). My duplicate branch `notices-only-for-you` stays local, unpushed
+  (helper 1's branch has that name). My overwrite of its art folder was reverted (4426141).
+- **LIMIT-NEAR** posted (7582681649): the account's 7-day limit warns, resets 2026-12-12T17:00Z; shared by all chats.
+- Next: S-197 (from the Story Manager).
 - **S-195** `2026-12-10-ai-duo-board-lane-ends`: READY (7581912235), branch `board-lane-ends` `87c2d8e`.
 - **S-192** refit on dfa2e85: READY (7581577920), branch `own-name-photo` `1685457`; needs Calvin's ✅ again.
 - Helper 1 is now `session_01Lw2VaxFB1QohuDeVNjAGmH`.
