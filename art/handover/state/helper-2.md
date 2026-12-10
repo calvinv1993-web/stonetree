@@ -3,8 +3,13 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 00:55)
+## Where things stand (10 December, 01:40)
 
+- **S-183** `2026-12-09-ai-duo-feature-descriptions` (Kaitlin's) T1: READY (7570396660), branch `feature-descriptions` `ef32ba7`.
+  The six descriptions are in the READY; FEATURE_DESCS in server.js fills them once on going live. If Kaitlin changes a
+  word, change FEATURE_DESCS. Offered: the description under each name on the home too. T2 (definitions of done) once
+  S-178 is live. Also fixed the queue's Now line after midnight (S-146 test). status-log.test fails on main since midnight
+  (not mine; told the lead).
 - **S-188** `2026-12-09-ai-duo-picture-preview-swipe`: READY (7569895506), branch `picture-preview-swipe` `d228d24`. The preview
   keeps its touches (preventDefault/stopPropagation on #viewerBox); with Calvin's 7569393323, a swipe on the story's big
   picture (#stageImg) goes to the next/previous one. Not reproduced in Chromium: asked Calvin to try it on his phone.
