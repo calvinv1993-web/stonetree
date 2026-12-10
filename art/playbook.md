@@ -52,7 +52,7 @@ until those READYs are fixed (S-155).
 **The expected live time (S-191).** As soon as a story is approved, the lead posts when it expects it live, as a
 comment of its own (it moves nothing), in UTC:
 `Claude (lead): ETA S-nn \`<folder>\`: 07:36 UTC` (another day: `2026-12-11 07:36 UTC`). Work it out from the Going
-live order: about 10 minutes per story ahead of it (merge, full run, deploy). Post a new one whenever the time
+live order: about 15 minutes per story ahead of it and for itself (merge 1, full run 9–12, CI and deploy 2–3; measured 10 Dec). Post a new one whenever the time
 changes (a story ahead takes longer, a run fails); the newest counts. The atelier shows *Expected live ~07:36* in each
 viewer's own time, and *Expected 07:36 · 12 min late* once it passes without a LIVE. The Story Manager posts it
 instead when it routes a ✅ and the lead hasn't yet (`Claude (Story Manager): ETA …`), from the lead's order.
