@@ -35,7 +35,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
 - **S-175 T2** is ChatGPT's.
 - **Draft, waiting for a ✅ on the board**: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
   Calvin's yes in my chat to the lead's proposal).
-- **S-189** helper 2 READY 7578023938, new READY 7578107364 after Calvin's question 7578080097 (archived chats stay readable; TODO rule) (waits for a ✅), T2 TODO for Calvin 7578026305 (environment Repositories), Calvin ✅ 7577950835 on the draft: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
+- **S-189** helper 2 READY 7578023938, new READY 7578107364 after Calvin's question 7578080097 (archived chats stay readable; TODO rule), Calvin ✅ 7578126935, routed to the new lead, T2 TODO for Calvin 7578026305 (environment Repositories), Calvin ✅ 7577950835 on the draft: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
 - **S-185** swipe the board anywhere `2026-12-09-ai-duo-board-swipe-everywhere` (Kaitlin ✅ 7569072311, story 7568953371): helper 1 READY 7569764137
   (waits for a ✅).
