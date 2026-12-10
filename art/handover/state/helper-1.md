@@ -1,23 +1,20 @@
 # State: helper 1
 
-Updated 10 December 2026, 08:40, by helper 1 (`session_01Lw2VauwLQ8TPgbPDCiN6QV`) before handing over (context 73%).
+Updated 10 December 2026, 09:40, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-193.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-**S-193** `2026-12-10-ai-duo-more-count-in-column-head` is yours, handed out by the Story Manager at 08:35 (Calvin's ✅
-7578835465; story 7578808744): a column's *+N more* moves into the right of its header, on the line with its name and
-count; the one at the column's foot goes; it updates while scrolling, a tap scrolls down, and it says *+N* where it's
-tight at 320 px. Size S, before and after pictures. Not started: post STARTED and branch from the newest origin/main.
-(The foot pill is `.col-more`, `colMore()` in public/atelier.js; `tests/long-columns-phone.test.cjs` checks it.)
+Nothing: told the Story Manager `free` at 09:40. Waiting for its next hand-out.
 
-## My line after S-161
+## Last #15 comment handled
 
-Nothing handed out yet: tell the Story Manager `free` once S-161 is done. (S-170 and S-172 were built by the old chat while this one waited for ai-duo access.)
+My READY S-193 (7581365376).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
+- **S-193**, *+N more* in the column's header: READY 7581365376; branch `more-count-in-column-head` (`32dcced`, from main `dfa2e85`). Pictures in `art/inbox/2026-12-10-ai-duo-more-count-in-column-head/`.
 - **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
 - **S-185**, swipe the board anywhere: new READY 7579925929; branch `board-swipe-everywhere` (`6b00510`).
 - **The see-through gap** `2026-12-10-zie-je-wat-hier-misgaat-de`: new READY 7579926283; branch `write-bar-solid-below` (`9d662f1`).
@@ -25,6 +22,8 @@ All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/feature
 - Since S-177, a story changes its feature's bullet in `docs/features.md` in place; `tests/docs-clean.test.cjs` checks it.
 
 ## Don't forget
+
+- **`tools/build-demo.js` fails on main** (it looks for the duo page's old brand line): `demo/index.html` isn't rebuilt per story; S-193's READY says so.
 
 - **Hard rule (Calvin, 7567092980): build only a story the Story Manager handed out AND the atelier shows past Draft**
   (Ready or In progress). A yes in a chat doesn't count. Check the board (or `projects.md`) before STARTED.
