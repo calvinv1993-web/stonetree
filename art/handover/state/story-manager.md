@@ -31,7 +31,7 @@ Now (07:11 UTC):
    ~15 min after the ✅ (status 7578690487). Then S-184, S-178 (helper 2) and S-187, S-185 (helper 1, Kaitlin ✅ S-185) rebase their
    README line onto the new layout + new READY. Earlier plan: lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
    posts a new READY (~15 min); then Calvin's ✅; then lead. S-188 ~07:35, S-184 ~07:50, S-187 ~08:05, S-178 ~08:20 (Kaitlin ✅), then helper 1 folds four README lines, S-177 READY ~08:35, live ~08:45 after the ✅. Status 7578325494.
-2. S-190 Queue Now line: helper 2 READY 7578655244, waits for a ✅. Helper 2 is first for S-192 once approved.
+2. S-190 Queue Now line: helper 2 READY 7578655244, Calvin ✅ 7578875873, routed to the lead (after S-177). Helper 2 is first for S-192 once approved.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
