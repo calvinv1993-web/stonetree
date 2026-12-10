@@ -37,12 +37,12 @@ Stories: 4
 
 Make it work
 
-Stories: 219
+Stories: 220
 
 Features:
 
 - **Way of work** · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-78, S-86, S-94, S-97, S-100, S-101, S-105, S-106, S-110, S-122, S-127, S-129, S-135, S-136, S-154, S-155, S-162, S-175, S-177, S-181, S-189, S-194, S-197, S-198, S-210, S-211, S-212, S-214
-- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-104, S-111, S-142, S-172, S-178, S-183, S-187, S-221, S-224, S-225
+- **Projects and features** · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-104, S-111, S-142, S-172, S-178, S-183, S-187, S-221, S-224, S-225, S-227
 - **Accounts and people** · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171, S-176, S-192, S-200
 - **App and menu** · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-80, S-82, S-83, S-85, S-95, S-103, S-109, S-113, S-114, S-116, S-117, S-119, S-120, S-123, S-128, S-131, S-134, S-140, S-151, S-152, S-153, S-157, S-158, S-163, S-166, S-167, S-168, S-170, S-173, S-182, S-186, S-196, S-202, S-205, S-207, S-219
 - **Answering** · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-76, S-77, S-84, S-99, S-107, S-108, S-121, S-124, S-137, S-144, S-145, S-156, S-160, S-164, S-165, S-201, S-204, S-209, S-217, S-218, S-220, S-222, S-223, S-226
@@ -63,8 +63,7 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-213 `2026-12-10-ai-duo-feature-guide-without-conflicts` · branch `feature-guide-without-conflicts` · commit `02fcba2` · touches .gitattributes, README.md, WAYOFWORK.md, docs/features.md, tests/feature-guide-built.test.cjs, tools/build-features.js, tools/hooks/post-checkout, tools/hooks/post-merge
-2. S-220 `2026-12-10-ai-duo-tag-people-in-chat` · branch `tag-people-in-chat` · commit `857e681` · after S-213 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/tag-people-in-chat.test.cjs
-3. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-done-points` · commit `6834583` · after S-213, S-220 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs, tests/feature-descriptions.test.cjs, tests/feature-done-points.test.cjs, tests/features-names-and-counts.test.cjs
-4. S-223 `2026-12-10-ai-duo-emoji-in-chat` · branch `emoji-in-chat` · commit `7508fc9` · after S-183, S-213, S-220 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/emoji-in-chat.test.cjs
-5. S-222 `2026-12-10-ai-duo-profile-photo-in-chat` · branch `profile-photo-in-chat` · commit `2837123` · after S-183, S-213, S-220, S-223 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/profile-photo-in-chat.test.cjs
+1. S-220 `2026-12-10-ai-duo-tag-people-in-chat` · branch `tag-people-in-chat` · commit `857e681` · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/notification-choices.test.cjs, tests/tag-people-in-chat.test.cjs
+2. S-183 `2026-12-09-ai-duo-feature-descriptions` · branch `feature-done-points` · commit `6834583` · after S-220 · touches docs/features.md, lib/agreement.js, lib/atelier.js, public/atelier.css, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs, tests/feature-descriptions.test.cjs, tests/feature-done-points.test.cjs, tests/features-names-and-counts.test.cjs
+3. S-223 `2026-12-10-ai-duo-emoji-in-chat` · branch `emoji-in-chat` · commit `7508fc9` · after S-183, S-220 · touches docs/features.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/emoji-in-chat.test.cjs
+4. S-222 `2026-12-10-ai-duo-profile-photo-in-chat` · branch `profile-photo-in-chat` · commit `2837123` · after S-183, S-220, S-223 · touches docs/features.md, public/atelier.css, public/atelier.js, tests/profile-photo-in-chat.test.cjs
