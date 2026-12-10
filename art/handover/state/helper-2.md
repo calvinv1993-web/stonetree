@@ -3,8 +3,12 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 13:50)
+## Where things stand (10 December, 14:25)
 
+- **S-204 fix** (urgent, Calvin: "fix this. For every other same cases."): READY 7588358158, branch
+  `right-actions-live-closes` `4f59fe5`. A READY from before RULES_FROM is closed by any word of Calvin's, as then.
+  compare-status vs 823a173: no story changes; tests/live-closes-ready.test.cjs guards all 119 statuses.
+- **S-213** new READY 7588610221 (`83e0095`), answering the lead's two questions (ff/rebase/squash, no-driver conflict).
 - **S-213** `2026-12-10-ai-duo-feature-guide-without-conflicts` (Automated, lead reviews): READY (7588021589), branch
   `feature-guide-without-conflicts` `d7d7459`. docs/features/ (111 files) → tools/build-features.js; post-merge hook
   rebuilds; older branches merged bullet by bullet.
