@@ -18,7 +18,7 @@ They do no more work and are archived as soon as the handover is done; only thes
 
 | Role | Session | Retired | Why it waits |
 |---|---|---|---|
-| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 10 Dec | finishes its running release chain (S-188, S-184, S-187), then archived |
+| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 10 Dec | chain done (06:56), nothing unpushed: archived once S-189 has its ✅ (the lead's word) |
 | Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | `get_session` shows unpushed work (branch `windows-alike`); archived once it's pushed or known to be unneeded |
 
 ## Held by one chat only (pass these on at a handover)
