@@ -1,19 +1,20 @@
 # State: helper 1
 
-Updated 10 December 2026, 10:10, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-194.
+Updated 10 December 2026, 10:45, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY S-202.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: told the Story Manager `free` after READY S-194. It named S-197 (`2026-12-10-ai-duo-way-of-work-document`, story 7579327278, Calvin ✅ 7579348571) as next; wait for its hand-out.
+Nothing: told the Story Manager `free` after READY S-202. It named S-197 (`2026-12-10-ai-duo-way-of-work-document`) as next; wait for its hand-out.
 
 ## Last #15 comment handled
 
-My READY S-194 (7581694416).
+My READY S-202 (7582108556).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
 All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/features.md`:
+- **S-202**, notices only for the person they're for: READY 7582108556; branch `notices-only-for-you` (`e322828`, from main `4e15eb8`). Also changes `tests/feature-auto-approval.test.cjs`.
 - **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
 - **S-193**, *+N more* in the column's header: READY 7581365376; branch `more-count-in-column-head` (`32dcced`, from main `dfa2e85`). Pictures in `art/inbox/2026-12-10-ai-duo-more-count-in-column-head/`.
 - **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
