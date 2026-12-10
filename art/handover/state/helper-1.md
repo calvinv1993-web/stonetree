@@ -1,15 +1,15 @@
 # State: helper 1
 
-Updated 10 December 2026, 11:20, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after READY of the glow story.
+Updated 10 December 2026, 11:50, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`) after S-193's new READY.
 The role is in `../helper.md`, who's who in `../chats.md`. This note holds only what's going on.
 
 ## What I'm on
 
-Nothing: told the Story Manager `free` after READY of `2026-12-10-ai-duo-assignee-glows-on-their-turn`. S-197 (`2026-12-10-ai-duo-way-of-work-document`) is next; wait for its hand-out.
+Nothing: told the Story Manager `free` after S-193's new READY. S-197 is helper 2's now; wait for the Story Manager's next hand-out.
 
 ## Last #15 comment handled
 
-My READY of `2026-12-10-ai-duo-assignee-glows-on-their-turn` (7582747239).
+My new READY S-193 (7583172792).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
 
@@ -17,7 +17,7 @@ All rebased on main `aba1d9d` (S-177 live), each line for users in `docs/feature
 - **The glow** `2026-12-10-ai-duo-assignee-glows-on-their-turn` (Automated, no S-number seen yet): READY 7582747239; branch `assignee-glows-on-their-turn` (`adfdc9d`). Builds on S-202 and S-200 (S-202's branch with `several-people-assigned` merged in). Edits S-200's test.
 - **S-202**, notices only for the person they're for: READY 7582108556; branch `notices-only-for-you` (`e322828`, from main `4e15eb8`). Also changes `tests/feature-auto-approval.test.cjs`.
 - **S-194**, ChatGPT only on its own stories: READY 7581694416; branch `chatgpt-only-its-stories` (`94effa2`, from main `dfa2e85`). T2 is ChatGPT's after it's live.
-- **S-193**, *+N more* in the column's header: READY 7581365376; branch `more-count-in-column-head` (`32dcced`, from main `dfa2e85`). Pictures in `art/inbox/2026-12-10-ai-duo-more-count-in-column-head/`.
+- **S-193**, *+N more* in the column's header: new READY 7583172792; branch `more-count-in-column-head` (`ea2a584`, rebased on main `3848c43`). Pictures `-v2`. Pictures in `art/inbox/2026-12-10-ai-duo-more-count-in-column-head/`.
 - **S-187**, a chat per project: new READY 7579595719; branch `project-chat` (`cdf780f`).
 - **S-185**, swipe the board anywhere: new READY 7579925929; branch `board-swipe-everywhere` (`6b00510`).
 - **The see-through gap** `2026-12-10-zie-je-wat-hier-misgaat-de`: new READY 7579926283; branch `write-bar-solid-below` (`9d662f1`).
