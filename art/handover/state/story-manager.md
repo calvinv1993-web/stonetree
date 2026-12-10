@@ -33,7 +33,7 @@ Kept by the Story Manager, updated after every hand-out, routed ✅ and new stor
   (7562559873), S-172 (7562938979), S-161 (7563447341). S-165 has Calvin's ✅ but goes after S-166 (order).
 - **S-163** READY 7564988769, Calvin ✅ 7565465464, routed to the lead. Calvin ✅ (route to lead, done): S-174, S-175 T1, S-169.
 - **S-175 T2** is ChatGPT's.
-- **Draft, waiting for a ✅ on the board**: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
+- **S-190** handed to helper 2 (07:06), Calvin ✅ 7578176595: Queue Now line with a date `2026-12-10-ai-duo-queue-now-line-with-date` (story 7577712312,
   Calvin's yes in my chat to the lead's proposal).
 - **S-189** helper 2 READY 7578023938, new READY 7578107364 after Calvin's question 7578080097 (archived chats stay readable; TODO rule), Calvin ✅ 7578126935, routed to the new lead, T2 TODO for Calvin 7578026305 (environment Repositories), Calvin ✅ 7577950835 on the draft: chats as a relay (Active / Retired / archived) `2026-12-10-ai-duo-chat-relay-labels` (story
   7577594257, Calvin 7577586650, 🚀 done). I chose archive over delete; "alle goedkeuring" read as repos and rights at handover.
