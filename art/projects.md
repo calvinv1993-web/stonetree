@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-tests-steady-under-load` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-10-ai-duo-queue-now-line-with-date` (waits) · 4. `2026-12-10-ai-duo-expected-live-time` · 5. `2026-12-09-ai-duo-readme-clean-up` · 6. `2026-12-09-ai-duo-guide-for-beginners` · 7. `2026-12-10-ai-duo-more-count-in-column-head`
+- **Claude:** `2026-12-10-ai-duo-tests-steady-under-load` (now) · 1. `2026-12-06-intro-continuous-topdown` · 2. `2026-12-09-ai-duo-feature-descriptions` (waits) · 3. `2026-12-10-ai-duo-expected-live-time` · 4. `2026-12-09-ai-duo-readme-clean-up` · 5. `2026-12-10-ai-duo-more-count-in-column-head` · 6. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -68,3 +68,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 3. S-187 `2026-12-09-ai-duo-project-chat` · branch `project-chat` · commit `cd30be4` · after S-184, S-188 · touches README.md, lib/store.js, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/project-chat.test.cjs
 4. S-178 `2026-12-09-ai-duo-feature-definition-of-done` · branch `feature-definition-of-done` · commit `ec54ff7` · after S-184, S-187, S-188 · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs
 5. S-185 `2026-12-09-ai-duo-board-swipe-everywhere` · branch `board-swipe-everywhere` · commit `cb1c6ad` · after S-178, S-184, S-187, S-188 · touches README.md, public/atelier.css, tests/board-swipe-everywhere.test.cjs
+6. S-190 `2026-12-10-ai-duo-queue-now-line-with-date` · branch `queue-now-line-with-date` · commit `85bf6f7` · after S-178, S-184, S-185, S-187, S-188 · touches README.md, public/atelier.css, public/atelier.js, tests/queue-now-date.test.cjs
