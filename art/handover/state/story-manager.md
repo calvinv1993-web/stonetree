@@ -44,6 +44,9 @@ Now (07:11 UTC):
     Calvin's addition posted on it (7579326986): the guide makes the way of work clear to a new user's AI agents too.
 12. S-198 bottlenecks study (Calvin ✅ 7579511954): lead STARTED 08:08, DECISION ETA ~10:00, between releases
     (knows going live); no third helper for now (Calvin).
+13. No progress bar on cards `2026-12-10-ai-duo-no-progress-bar-on-cards` (Automated, Calvin 7579589620, story 7579596448): Ready,
+    Automated first for the next free chat (after refits).
+    S-198 DECISION 7579565574 (A-F, lead advises B, A, C, E) waits for Calvin; chosen ones become stories.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
