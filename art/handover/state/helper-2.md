@@ -3,8 +3,14 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 13:10)
+## Where things stand (10 December, 13:50)
 
+- **S-213** `2026-12-10-ai-duo-feature-guide-without-conflicts` (Automated, lead reviews): READY (7588021589), branch
+  `feature-guide-without-conflicts` `d7d7459`. docs/features/ (111 files) → tools/build-features.js; post-merge hook
+  rebuilds; older branches merged bullet by bullet.
+- **S-212** new READY after the lead's review (7587788833), `23a5964`. **S-214** new READY (7587789229), `e589526`.
+- Two full suites at once in this container clash (shared test ports): run them one at a time.
+- Worktrees in my scratchpad: wt212 (batch-release), wtC (feature-guide-without-conflicts).
 - **S-214** `2026-12-10-ai-duo-lead-picks-up-approvals` (Automated, the lead reviews): READY (7586986836), branch
   `lead-picks-up-approvals` `0ff8992`. tools/watch-approvals.js + lib approvedNotLive. Told the SM I'm free.
 - **S-212** `2026-12-10-ai-duo-batch-release` (Automated, the lead reviews): READY (7586701824), branch `batch-release`
