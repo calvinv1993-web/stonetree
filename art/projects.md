@@ -63,6 +63,5 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-179 `2026-12-09-ai-duo-card-shows-last-update` · branch `card-shows-last-update` · commit `186dbcd` · touches README.md, public/atelier.css, public/atelier.js, tests/answer-once.test.cjs, tests/board.test.cjs, tests/card-shows-last-update.test.cjs, tests/less-clutter.test.cjs, tests/open-decision-stays.test.cjs, tests/review-text.test.cjs, tests/stories-redesign.test.cjs, tests/tidier-cards.test.cjs
-2. S-186 `2026-12-09-ai-duo-hide-scroll-bars` · branch `hide-scroll-bars` · commit `c63c43a` · after S-179 · touches README.md, public/atelier.css, tests/hide-scroll-bars.test.cjs
-3. S-182 `2026-12-09-ai-duo-bell-shows-live` · branch `bell-shows-live` · commit `6d41957` · after S-179, S-186 · touches README.md, public/atelier.css, public/atelier.js, tests/bell-shows-live.test.cjs, tests/live.test.cjs
+1. S-186 `2026-12-09-ai-duo-hide-scroll-bars` · branch `hide-scroll-bars` · commit `c63c43a` · touches README.md, public/atelier.css, tests/hide-scroll-bars.test.cjs
+2. S-182 `2026-12-09-ai-duo-bell-shows-live` · branch `bell-shows-live` · commit `6d41957` · after S-186 · touches README.md, public/atelier.css, public/atelier.js, tests/bell-shows-live.test.cjs, tests/live.test.cjs
