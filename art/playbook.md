@@ -49,6 +49,10 @@ were approved. For each story, in that order:
 Building on decides first: a story always goes after what it builds on; a loop in Builds on stops the check (exit 1)
 until those READYs are fixed (S-155).
 
+**No TODO or QUESTION on a story whose READY waits for a ✅** (10 Dec: S-187, S-200). It becomes what the story waits
+on: the card shows its buttons instead of Approve, and the story leaves Going live. Ask in a comment about another
+story, or in the Story Manager's chat; a ✅ under the newest READY is the only thing that sets it live.
+
 **A story waiting for a refit holds no one back** (Calvin, 10 Dec 08:57, in the Story Manager's chat; posted on #15 as his
 word). An approved story whose branch no longer merges cleanly on main (it needs a rebase, a new READY and a new ✅)
 doesn't stop the stories behind it: the lead passes the order check for them, names this rule and the waiting story in
