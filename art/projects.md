@@ -64,8 +64,7 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-198 `2026-12-10-ai-duo-bottlenecks-study`
-2. S-214 `2026-12-10-ai-duo-lead-picks-up-approvals` · branch `lead-picks-up-approvals` · commit `e589526` · touches .gitignore, WAYOFWORK.md, docs/features.md, lib/agreement.js, lib/atelier.js, tests/lead-picks-up-approvals.test.cjs, tools/watch-approvals.js
-3. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `23a5964` · after S-214 · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
-4. S-215 `2026-12-10-ai-duo-plus-more-plain-in-column-head` · branch `plus-more-plain` · commit `0c459d6` · after S-212, S-214 · touches docs/features.md, public/atelier.css, tests/long-columns-phone.test.cjs
-5. S-205 `2026-12-10-ai-duo-microphone-everywhere` · branch `microphone-tap-iphone` · commit `a73f8d4` · touches public/atelier.js, tests/microphone-tap.test.cjs
-6. S-210 `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · branch `claude-tests-live` · commit `224a4ff` · after S-212, S-214, S-215 · touches WAYOFWORK.md, docs/features.md, tests/as-claude-test.test.cjs, tools/as-claude-test.js
+2. S-212 `2026-12-10-ai-duo-batch-release` · branch `batch-release` · commit `23a5964` · touches WAYOFWORK.md, docs/features.md, lib/agreement.js, tests/batch-release.test.cjs, tools/release-batch.js, tools/release-order.js
+3. S-215 `2026-12-10-ai-duo-plus-more-plain-in-column-head` · branch `plus-more-plain` · commit `0c459d6` · after S-212 · touches docs/features.md, public/atelier.css, tests/long-columns-phone.test.cjs
+4. S-205 `2026-12-10-ai-duo-microphone-everywhere` · branch `microphone-tap-iphone` · commit `a73f8d4` · touches public/atelier.js, tests/microphone-tap.test.cjs
+5. S-210 `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · branch `claude-tests-live` · commit `224a4ff` · after S-212, S-215 · touches WAYOFWORK.md, docs/features.md, tests/as-claude-test.test.cjs, tools/as-claude-test.js
