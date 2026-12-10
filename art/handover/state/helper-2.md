@@ -3,8 +3,10 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 01:40)
+## Where things stand (10 December, 02:30)
 
+- **S-184** `2026-12-09-ai-duo-backlog-off-the-board`: READY (7570681648), branch `backlog-off-the-board` `ca21f52`. The board
+  skips the Backlog column; the fold's code and CSS are gone; backlog.test updated.
 - **S-183** `2026-12-09-ai-duo-feature-descriptions` (Kaitlin's) T1: READY (7570396660), branch `feature-descriptions` `ef32ba7`.
   The six descriptions are in the READY; FEATURE_DESCS in server.js fills them once on going live. If Kaitlin changes a
   word, change FEATURE_DESCS. Offered: the description under each name on the home too. T2 (definitions of done) once
