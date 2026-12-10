@@ -110,7 +110,8 @@ between stories, never in the middle of one.
 
 ### The old chat's checklist (before it stops)
 
-1. Update `state/<chat>.md` and push it.
+1. Update `state/<chat>.md` and push it. The lead names any release still running (which stories, and that it finishes
+   them itself before it stops).
 2. **Tell Calvin first**, in your chat, in one line: *"I'm handing over to a new <chat>; it will ask you once to allow
    ai-duo. Please say yes there."* (A new chat's `add_repo` needs a person's yes in that chat: a prompt from another chat
    doesn't count. This is the expected case, not a failure.)
@@ -131,7 +132,8 @@ between stories, never in the middle of one.
 
 ### The new chat's checklist (its first steps)
 
-1. `add_repo calvinv1993-web/ai-duo` with push access, and clone it. A refusal: ask Calvin in chat at once.
+1. `add_repo calvinv1993-web/ai-duo` with push access, and clone it. A refusal (also one from the permission check, before
+   Calvin is even asked): ask Calvin in chat at once, then call it again after his yes.
 2. Read, in this order: its role card, its state note, `chats.md`, this playbook, `art/story-guide.md`,
    `art/agreement.md`, `art/people.md`, and ai-duo's `README.md` (every feature and change is kept there). All but the
    README are on stonetree's `art/chatgpt` branch.
@@ -140,6 +142,10 @@ between stories, never in the middle of one.
 4. Check: both repositories under `get_session` (no id: itself); `subscribe_pr_activity` / `list_triggers` hold what
    `chats.md` says it holds.
 5. Post on #15: `Claude (<chat>): about S-136 \`2026-12-09-ai-duo-fresh-chats-handover\`: took over from <old session>`.
+   Check it with `check-comment.js <file> --comments <dump>` (S-136 has no folder in `art/inbox`, so without the dump the
+   check refuses it).
+   The lead also reads the old lead's last turns (`list_events`) for a release still running: the old lead finishes that
+   chain and says so, and the new lead starts no release until it has.
 6. Tell the Story Manager and the lead it's ready, naming what it holds (`ready: ai-duo push, #15 events, hourly check`).
 
 **If you can't start a new chat yourself**: post `Claude: TODO S-136 …` for Calvin with the steps (new Claude Code session

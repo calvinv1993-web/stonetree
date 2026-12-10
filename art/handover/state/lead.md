@@ -15,7 +15,11 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
     "stonetree". Fixed (e378a7d).
   - Helper 2: knew everything (role, open READYs, status-log test, tips); only add_repo (expected); check-comment.js
     refused the took-over line without `--comments` (that folder isn't in art/inbox): worth a line in the playbook.
-  - Lead: the new lead adds its own.
+  - Lead (session_01Lw2VavES3xAJaPGr5w3CAJ, 10 Dec): knew its duties, setup, release steps and scripts from the notes; only
+    add_repo (the permission check refused it before Calvin was asked; his "Ja" fixed it). Not in the note: the old lead's
+    release chain was still running (S-188, S-184, S-187); found in its `list_events`. Fixed in the playbook: the old lead
+    names a running chain in its state note and finishes it; the new lead reads `list_events` and starts no release
+    before that. Helper 2's check-comment point is in the playbook too.
   - No pictures (no screen changed): the READY names the files on art/chatgpt instead (`art/handover/*.md`, `state/*.md`,
     `chats.md`, `lead-tools/`, the playbook's *Handing over*).
 
@@ -29,7 +33,7 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Last #15 comment handled
 
-- 7572605447 (S-181 READY).
+- 7577950835 (S-189 ✅). S-181 LIVE 7577919648 (main b9bdc0d); S-188, S-184, S-187 ✅'d, in the old lead's chain.
 
 ## Don't forget
 
