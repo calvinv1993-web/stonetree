@@ -7,7 +7,7 @@ in the same push as their *took over* line (S-162). Every other note points here
 
 | Role | Chat | Session | Since |
 |---|---|---|---|
-| AI-duo lead | lead | `session_01Lw2VavES3xAJaPGr5w3CAJ` | 10 Dec 07:05 (from `session_01Lw2VatdgEyoMoKnJJvT69L`, S-162's trial; it finishes its running release chain: S-188, S-184, S-187) |
+| AI-duo lead | lead | `session_01Lw2VavES3xAJaPGr5w3CAJ` | 10 Dec 07:05 (from `session_01Lw2VatdgEyoMoKnJJvT69L`, S-162's trial; archived 10 Dec 07:04) |
 | AI-duo Story Manager | story-manager | `session_01Lw2Vatzf3mao7KMGt4CWDa` | 9 Dec 20:40 (from session_01Lw2Vauz9aTQ1iYXbGQEVoD) |
 | Helper 1 | helper-1 | `session_01Lw2VauwLQ8TPgbPDCiN6QV` | 9 Dec 18:49 (from `session_01Lw2VavPC9gP7rMeXfJjuTu`, S-162's trial) |
 | Helper 2 | helper-2 | `session_01Lw2Vau2FoMamu3ndMSzFHS` | 10 Dec 06:50 (from `session_01Lw2VavD2UhTaZ6aomZdqy1`) |
@@ -18,7 +18,6 @@ They do no more work and are archived as soon as the handover is done; only thes
 
 | Role | Session | Retired | Why it waits |
 |---|---|---|---|
-| AI-duo lead | `session_01Lw2VatdgEyoMoKnJJvT69L` | 10 Dec | chain done (06:56), nothing unpushed: archived once S-189 has its ✅ (the lead's word) |
 | Helper 2 | `session_01Lw2VatKCVcFTrh6pQA9Crj` | 9 Dec 11:58 | `get_session` shows unpushed work (branch `windows-alike`); archived once it's pushed or known to be unneeded |
 
 ## Held by one chat only (pass these on at a handover)
