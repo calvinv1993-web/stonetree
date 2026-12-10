@@ -30,15 +30,15 @@ S-184, S-187 approved >30 min but held behind S-177 on Calvin's word, S-185 and 
 
 Now (07:11 UTC):
 1. S-177 README (urgent; Calvin 07:29 "This one have to go first now": helper 1 rebases on main now, new READY ASAP, lead sets it live
-   first after the ✅, ahead of S-184, S-187, S-178). NOW: S-188 LIVE 07:45 (7579039268), helper 1 rebasing, S-177 READY ~08:05, live
+   first after the ✅, ahead of S-184, S-187, S-178). NOW: S-188 LIVE 07:45 (7579039268), S-177 new READY 7579178959 (07:52), waits for Calvin's ✅ (he wrote "Yes" before it, 7579169963; asked him to Approve under it), live
    ~15 min after the ✅ (status 7578690487). Then S-184, S-178 (helper 2) and S-187, S-185 (helper 1, Kaitlin ✅ S-185) rebase their
    README line onto the new layout + new READY. Earlier plan: lead sets S-188, S-184, S-187 live (~8 min each); then helper 1 folds their README lines in and
    posts a new READY (~15 min); then Calvin's ✅; then lead. S-188 ~07:35, S-184 ~07:50, S-187 ~08:05, S-178 ~08:20 (Kaitlin ✅), then helper 1 folds four README lines, S-177 READY ~08:35, live ~08:45 after the ✅. Status 7578325494.
 2. S-190 Queue Now line: helper 2 READY 7578655244, Calvin ✅ 7578875873, routed to the lead, ETA ~08:40 (15 min after S-177 LIVE). Helper 2 is first for S-192 once approved.
 3. S-188 → S-184 → S-187: lead, ETAs 07:35 / 07:50 / 08:05 (lead's role card now has the 5-minute rule).
 4. TODO for Calvin: environment Repositories (7578026305).
-10. See-through under the write bar `2026-12-10-zie-je-wat-hier-misgaat-de` (Automated, Calvin 7579150973, story 7579157347): Ready,
-   first in line (Automated) for the next free chat.
+10. See-through under the write bar `2026-12-10-zie-je-wat-hier-misgaat-de` (Automated, Calvin 7579150973, story 7579157347): helper 1
+   building since 07:52.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
