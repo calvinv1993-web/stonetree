@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-10-ai-duo-expected-live-time` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-10-zie-je-wat-hier-misgaat-de` (automated) (waits) · 3. `2026-12-10-ai-duo-no-progress-bar-on-cards` (automated) · 4. `2026-12-06-intro-continuous-topdown` · 5. `2026-12-09-ai-duo-feature-descriptions` (waits) · 6. `2026-12-10-ai-duo-tests-steady-under-load` (waits) · 7. `2026-12-09-ai-duo-guide-for-beginners` · 8. `2026-12-10-ai-duo-queue-now-line-with-date` (waits) · 9. `2026-12-09-ai-duo-backlog-off-the-board` (waits) · 10. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 11. `2026-12-10-ai-duo-more-count-in-column-head` · 12. `2026-12-10-ai-duo-chatgpt-only-its-stories` · 13. `2026-12-10-ai-duo-board-lane-ends` · 14. `2026-12-10-ai-duo-way-of-work-document` · 15. `2026-12-10-ai-duo-bottlenecks-study` (waits)
+- **Claude:** `2026-12-10-ai-duo-no-progress-bar-on-cards` (now) · `2026-12-10-ai-duo-expected-live-time` (now) · 1. `2026-12-09-ai-duo-project-chat` (automated) · 2. `2026-12-06-intro-continuous-topdown` · 3. `2026-12-09-ai-duo-feature-descriptions` (waits) · 4. `2026-12-10-ai-duo-tests-steady-under-load` (waits) · 5. `2026-12-09-ai-duo-guide-for-beginners` · 6. `2026-12-10-ai-duo-queue-now-line-with-date` (waits) · 7. `2026-12-09-ai-duo-backlog-off-the-board` (waits) · 8. `2026-12-09-ai-duo-board-swipe-everywhere` (waits) · 9. `2026-12-10-ai-duo-more-count-in-column-head` · 10. `2026-12-10-ai-duo-chatgpt-only-its-stories` · 11. `2026-12-10-ai-duo-board-lane-ends` · 12. `2026-12-10-ai-duo-way-of-work-document` · 13. `2026-12-10-ai-duo-bottlenecks-study` (waits)
 - **ChatGPT:** nothing
 
 ## Going live
@@ -64,3 +64,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
 1. S-178 `2026-12-09-ai-duo-feature-definition-of-done` · branch `feature-definition-of-done` · commit `ec54ff7` · touches README.md, public/atelier.css, public/atelier.html, public/atelier.js, server.js, tests/feature-definition-of-done.test.cjs
+2. S-196 `2026-12-10-zie-je-wat-hier-misgaat-de` · branch `write-bar-solid-below` · commit `9d662f1` · after S-178 · touches docs/features.md, public/atelier.css, tests/solid-under-write-bar.test.cjs
