@@ -114,6 +114,12 @@ standard agreement is the same for every project; a project's own rules come on 
      A project can have **features** (parts of the product, listed under it in projects.md); a story names one of its own
      project's with a line `**Feature:** <name>`, or later ``Claude: FEATURE `<folder>`: <name>`` (several at once: a line
      ``- `<folder>`: <name>`` each). Use only the names listed there; a new name makes a new feature, so only after approval.
+     **A feature you make says what it is (S-183):** the FEATURE comment with a new name has a line of its own
+     `What it is: <one plain line: what part of the product it covers>`, so the new feature never starts empty. A feature
+     a person makes may stay without it: it then shows *What it is: not filled in yet*. It also gives the feature's
+     **definition of done** (S-183 T2): a line `Definition of done:` with, under it, a few points that can each be checked,
+     one a line (`- <a thing you can check>`, at most 10), so the new feature knows when it's complete. A person's feature
+     may stay without one: it then shows *No definition of done yet*.
    - **Going live:** no merge to main and no LIVE without a person's yes on your newest READY: `✅ Approved` here from
      someone who may approve (a project's own rules say how it goes live). Never before, also not in a feature with
      automatic approval: your own automatic approval doesn't count. A LIVE without it shows as *Live without approval* and
