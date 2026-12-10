@@ -56,7 +56,7 @@ Now (07:11 UTC):
     from 08:48, S-200 paused.
 9. S-195 board lane ends (Calvin ✅ 7579097653), Ready, after S-193 and S-194.
 8. S-194 ChatGPT only its stories (Calvin ✅ 7579012717), Ready, after S-193 for the first free chat (~08:45).
-7. S-193 +N more in the column head (Calvin ✅ 7578835465): helper 1 from 08:35, READY ~09:10.
+7. S-193 +N more in the column head (Calvin ✅ 7578835465): NEW helper 1 session_01Lw2VaxFB1QohuDeVNjAGmH from 09:12.
 6. S-192 helper 2 READY 7578995232 (waits for a ✅) (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
 5. S-191 expected live time: helper 2 READY 7580256098 (waits ✅). Refits S-190, S-184, S-178 all READY (wait ✅).
