@@ -25,6 +25,9 @@ Rules I keep:
 - **To Calvin: S-nn first** (Calvin 10 Dec 07:20-07:22). Name the S-nn and the kind of message ("the READY of S-177"). A comment
   id only when he really needs that one message, and then say it's GitHub's number for that one message on #15.
 
+Hourly check 07:38: all answered; labels right (one Active per role; helper 2 of 9 Dec stays Retired, unpushed work);
+S-184, S-187 approved >30 min but held behind S-177 on Calvin's word, S-185 and S-178 too.
+
 Now (07:11 UTC):
 1. S-177 README (urgent; Calvin 07:29 "This one have to go first now": helper 1 rebases on main now, new READY ASAP, lead sets it live
    first after the ✅, ahead of S-184, S-187, S-178). NOW: S-188 LIVE ~07:52 (shallow-clone slip, real run from 07:36), helper 1 rebases after it, S-177 READY ~08:10, live
