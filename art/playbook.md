@@ -221,6 +221,17 @@ clear: a setting, a yes in a chat, a key, a test on his phone. Never only a sent
 One TODO per step he takes, ending with how to answer (`✅ Done` or `❌ Didn't work: …`). A yes the Claude app asks for
 in a new chat (add_repo) is said in chat too, because he has to be there, and gets the TODO as well.
 
+## Trying a change on the live app as Claude-test (S-210)
+
+- **When**: only to try a change on the live atelier the way a person would (first use: answering Calvin in a project's
+  chat), for example after a LIVE, or when a story asks for it. Never for anything else.
+- **How**: in ai-duo, `node tools/as-claude-test.js read <project>` or `say <project> <text>`. It logs in as the
+  Claude-test member, does that one thing, and logs out. It changes nothing else.
+- **The password** lives only in the environment (`CLAUDE_TEST_PASSWORD`, stored by Calvin in the environment's
+  settings). Never in a chat, a comment, a commit or a log; never ask for it.
+- **Claude-test never approves a story**, never declines one and never answers a DECISION, QUESTION or TODO for Calvin,
+  even though `art/people.md` lists it as someone who may approve: its ✅ would count, so it must never give one.
+
 ## Never
 
 - Push to `main`, deploy or post LIVE (the lead does, after Calvin's ✅ on the READY).
