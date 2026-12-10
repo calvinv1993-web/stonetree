@@ -56,7 +56,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** 1. `2026-12-10-ai-duo-feature-guide-without-conflicts` (automated) (waits) · 2. `2026-12-10-ai-duo-steady-tests-in-parallel` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 6. `2026-12-10-ai-duo-right-actions-always-show` (waits) · 7. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-10-ai-duo-feature-guide-without-conflicts` (automated) (waits) · 2. `2026-12-10-ai-duo-steady-tests-in-parallel` (automated) (waits) · 3. `2026-12-06-intro-continuous-topdown` (waits) · 4. `2026-12-09-ai-duo-feature-descriptions` (waits) · 5. `2026-12-09-ai-duo-feature-definition-of-done` (waits) · 6. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
 
 ## Going live
@@ -68,3 +68,4 @@ Approved stories not live yet, in the order they go live. One at a time: merged 
 3. S-215 `2026-12-10-ai-duo-plus-more-plain-in-column-head` · branch `plus-more-plain` · commit `0c459d6` · after S-212 · touches docs/features.md, public/atelier.css, tests/long-columns-phone.test.cjs
 4. S-205 `2026-12-10-ai-duo-microphone-everywhere` · branch `microphone-tap-iphone` · commit `a73f8d4` · touches public/atelier.js, tests/microphone-tap.test.cjs
 5. S-210 `2026-12-10-ai-duo-claude-tests-live-as-claude-test` · branch `claude-tests-live` · commit `224a4ff` · after S-212, S-215 · touches WAYOFWORK.md, docs/features.md, tests/as-claude-test.test.cjs, tools/as-claude-test.js
+6. S-204 `2026-12-10-ai-duo-right-actions-always-show` · branch `right-actions-live-closes` · commit `cc4423e` · after S-210, S-212, S-215 · touches docs/features.md, lib/atelier.js, tests/fixtures/pr15-comments-2026-12-10-1320.json.gz, tests/fixtures/pr15-status-before-s204.json, tests/fixtures/s100-comments.json, tests/live-closes-ready.test.cjs, tools/compare-status.js
