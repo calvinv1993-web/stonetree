@@ -39,9 +39,9 @@ Now (07:11 UTC):
 4. TODO for Calvin: environment Repositories (7578026305).
 8. Draft: ChatGPT only its stories `2026-12-10-ai-duo-chatgpt-only-its-stories` (story 7578977544, Calvin 7578971943).
 7. S-193 +N more in the column head (Calvin ✅ 7578835465), Ready, after S-191 for the first free chat.
-6. S-192 helper 2 building (Calvin ✅ 7578705753), READY ~08:20 (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
+6. S-192 helper 2 READY 7578995232 (waits for a ✅) (folder says tests-steady-under-load, but rewritten 7578623633 to Calvin's real idea: change your photo by tapping your
    name in the menu, Your photo out). His request was only in the atelier, never on #15: told the lead. Flaky-tests story withdrawn.
-5. S-191 expected live time (Calvin ✅ 7578708502), Ready, unassigned: first free chat, expected ~08:30.
+5. S-191 expected live time (Calvin ✅ 7578708502): helper 2 building since 07:44, READY ~09:15.
 
 ## Who has what
 
