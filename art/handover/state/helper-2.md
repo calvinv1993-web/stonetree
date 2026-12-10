@@ -3,12 +3,16 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 12:15)
+## Where things stand (10 December, 12:50)
 
+- **S-209** `2026-12-10-ai-duo-in-review-always-has-buttons` (High): READY (7585859242), branch
+  `in-review-always-has-buttons` `4d63645`, builds on S-206 and S-197. Claude's turn is In progress now; a STOPPED drops a
+  READY; `tools/in-review-check.js` + #15 fixture (3 without buttons before, 0 after); rules in WAYOFWORK.md and the
+  agreement. Asked the lead for a playbook pointer at LIVE. Told the SM I'm free.
+- **S-206**: newest READY 7585272854 (`3cb54d9`, on S-204's `a0f8d7b`).
 - **S-206** `2026-12-10-ai-duo-started-after-ready-stays-put`: READY (7584700333), branch `started-after-ready-stays-put`
   `59600ad`, builds on S-204. stories-hang test changed by design.
 - Calvin's rules (playbook): nothing after a READY except a new READY; a TODO or QUESTION only before the READY.
-- Next: the High `2026-12-10-ai-duo-in-review-always-has-buttons` once Calvin approves it.
 - **S-207** `2026-12-10-ai-duo-pull-to-refresh-only-on-purpose`: READY (7584233133), branch `pull-to-refresh-on-purpose` `1067bf4`.
 - **S-204** `2026-12-10-ai-duo-right-actions-always-show`: READY (7583065185), branch `right-actions-always-show` `c4a858e`.
   Status now from lib openAsks (every open ask; READY first). The lead takes the playbook's stop-gap rule out at LIVE.
