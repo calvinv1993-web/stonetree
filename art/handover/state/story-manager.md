@@ -30,7 +30,7 @@ S-184, S-187 approved >30 min but held behind S-177 on Calvin's word, S-185 and 
 
 Now (07:11 UTC):
 1. S-177 README LIVE 08:03 (7579415035, main aba1d9d). Refits now: helper 2 S-190 (READY 7579724649, waits ✅), S-184 ~08:30, S-178 ~08:45; helper 1 S-187 (✅, but Calvin chose B 7579858634:
-   wait behind S-184, S-178, S-185; ETA ~09:15), S-185 READY 7579925929 (waits ✅); see-through gap READY 7579926283 (waits ✅); each a new
+   wait behind S-184, S-178, S-185; ETA ~09:15), S-185 READY 7579925929 (waits ✅); S-196 see-through gap READY 7579926283, Calvin ✅ 7579998817, routed; each a new
    READY, needs Calvin's ✅ again. (Was: urgent; Calvin 07:29 "This one have to go first now": helper 1 rebases on main now, new READY ASAP, lead sets it live
    first after the ✅, ahead of S-184, S-187, S-178). NOW: S-188 LIVE 07:45 (7579039268), S-177 new READY 7579178959 (07:52), Calvin ✅ 7579205602 (07:53), with the lead, ETA ~08:10, live
    ~15 min after the ✅ (status 7578690487). Then S-184, S-178 (helper 2) and S-187, S-185 (helper 1, Kaitlin ✅ S-185) rebase their
