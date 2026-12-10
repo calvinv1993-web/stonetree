@@ -6,7 +6,8 @@ session ids in `art/handover/chats.md`.
 ## Where things stand (10 December, 14:25)
 
 - **S-204 fix** (urgent, Calvin: "fix this. For every other same cases."): READY 7588358158, branch
-  `right-actions-live-closes` `4f59fe5`. A READY from before RULES_FROM is closed by any word of Calvin's, as then.
+  `right-actions-live-closes` `cc4423e` (newest READY 7588917292: also compare-status reads chat names, guard of 212
+  stories, S-100's whole chain). A READY from before RULES_FROM is closed by any word of Calvin's, as then.
   compare-status vs 823a173: no story changes; tests/live-closes-ready.test.cjs guards all 119 statuses.
 - **S-213** new READY 7588610221 (`83e0095`), answering the lead's two questions (ff/rebase/squash, no-driver conflict).
 - **S-213** `2026-12-10-ai-duo-feature-guide-without-conflicts` (Automated, lead reviews): READY (7588021589), branch
