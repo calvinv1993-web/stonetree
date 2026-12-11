@@ -55,7 +55,9 @@ Features:
 
 Robot stofzuiger app
 
-Stories: 0
+Stories: 1
+
+High priority (open): S-245
 
 ## Queues
 
