@@ -36,5 +36,6 @@ Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, P
 - Confirm `2026-12-11-ai-duo-plugin-shortlist` is visible in AI-duo → Automated → Ready in live Atelier before marking it processed.
 - Treat a request as processed only when its story is confirmed visible in the correct live Atelier lane. Reconcile already-posted stories awaiting board confirmation without reposting.
 - Confirmed duplicate Story Requests from Calvin may be closed automatically under the PR #16 watcher after their full scope is covered by one verified existing story in the correct Atelier lane. Retain the newer request verbatim on PR #15 with its closed header and canonical link; no deletions or PR #16 writes.
+- For ambiguous overlaps, leave the original in Story Requests and ask with a standalone Atelier TODO on PR #15. Record the TODO, candidate and original request IDs; use one correlated explicit answer before acting. Do not move a card or repeat the question while waiting.
 
 Last verified inbox checkpoint: PR #16 comment 7624219089. This is a read checkpoint, not a claim that every earlier request is already complete.
