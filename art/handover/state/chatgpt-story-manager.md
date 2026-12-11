@@ -48,12 +48,13 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7630717752 (direct event, no mirror), Calvin → ChatGPT, Robi de Zuiger: claimed 2026-12-11T18:33:25.755Z to ask one TODO about adding the scope to S-245 versus a separate AI-duo story. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
 | Original PR #15 request | TODO comment | Reply token | Candidate story | Meaning |
 | --- | --- | --- | --- | --- |
+| 7630717752 (direct PR #15; no mirror) | [7630764146](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630764146) | `SR-7630717752 A` / `SR-7630717752 B` | [S-245](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7629390006) | A: add project-local numbering and Robi story migration to S-245 if safe; B: write a distinct AI-duo numbering/migration story for Robi as the first migration, respecting existing folder setup S-245 and new-project folder story PR #15 comment 7630101333. Preserve existing S-number references and state. No execution authorised. Source remains in queue; standalone TODO verified 2026-12-11T18:33:41.538Z. |
 
 ## Pending
 
