@@ -42,7 +42,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7628411063; 7628478301 answered by Calvin in Dot chat at 2026-12-11T17:20:38Z: add current/findable information check to appreview 7616869238, no new story. Claimed 2026-12-11T17:21:39.446Z.
 
 ## Pending Atelier TODO decisions
 
