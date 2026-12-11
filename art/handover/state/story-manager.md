@@ -153,6 +153,7 @@ Now (07:11 UTC):
   in Dutch for Calvin), S-213. Chain blocked by S-220's new READY 7603834816 (needs ✅); then S-183 (T1+T2), S-223, S-222.
   Helper 1: S-226 keyboard (READY soon), then S-227 colour per project. Helper 2: tidy-workspace-home (Automated, Calvin).
   Cancelled S-224, S-225 (duplicates of S-183, Kaitlin). S-221 NO-DEPLOY.
+- **11 Dec 00:27 line (hourly ok):** new lead `session_01Lw2VaxEPdRjaMGtU9KFbm3` (old one archived); every ✅ goes there. Waiting for a ✅: S-220, S-226, S-227, S-228 (helper 1's new READY 7605120801), and the draft 7605023416 (queue Now line overlaps on a new day, found by helper 2; give it to helper 1 once Calvin's ✅ makes it Ready). S-222: helper 2 posts its READY after the lead's test fix on main and a clean suite after 00:45 UTC (needs Kaitlin's ✅). Helper 1 is free.
 
 - **Every `write a story` request gets its own story** (Calvin, 22:35: two of Kaitlin's requests stayed in Story requests because I
   only answered them with an `about S-183`; a request leaves the list only when a story quoting its idea is written). Even when it
