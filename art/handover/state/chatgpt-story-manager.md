@@ -33,6 +33,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 | Original PR #15 request | PR #16 mirror | Existing PR #15 story | Check |
 | --- | --- | --- | --- |
 | 7624198856 | 7624219089 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | Scope added in place: AI-duo integrations, design, game design and prompt quality. Exact edit verified 2026-12-11T14:52:33.684Z; parser preserved the existing Ready card and first request match. Calvin asked to remove only this duplicate from the queue. Its original content and ID were kept, and its request header was closed on PR #15 at 2026-12-11T15:14:15Z. Verified against the deployed parser: only this request leaves Story Requests, no story change. Do not repost. |
+| 7628296116 | Direct PR #15 | [7626401670](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626401670) | Added Calvin's right-swipe gesture to existing unstarted S-240 (native Kaitlin link preserved). Atelier-generated live queue and approval corroborate Ready; exact parser verified card, Ready lane and Claude task unchanged. Closed only the new overlapping source with its wording preserved on 2026-12-11T17:11:08Z. No duplicate and no task started. |
 
 ## First independent event
 
@@ -40,7 +41,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 7628296116, authentic direct event `99518eae-f585-11f1-8aa5-7f5677588413` received 2026-12-11T17:09:18.506Z. Add only the right-swipe detail to the existing ready S-240 comment 7626401670; no separate story. Claimed 2026-12-11T17:10:45.852Z.
+- None.
 
 ## Pending
 
