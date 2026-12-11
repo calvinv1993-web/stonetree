@@ -41,7 +41,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7628411063; authentic direct event `0ef17930-f586-11f1-8592-180ac9c8ae16` received 2026-12-11T17:12:36.484Z; clarify overlap with app-review 7616869238 via one Atelier TODO `SR-7628411063`. Claimed 2026-12-11T17:14:08.757Z.
 
 ## Pending
 
