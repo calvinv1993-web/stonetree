@@ -40,7 +40,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7628296116, authentic direct event `99518eae-f585-11f1-8aa5-7f5677588413` received 2026-12-11T17:09:18.506Z. Add only the right-swipe detail to the existing ready S-240 comment 7626401670; no separate story. Claimed 2026-12-11T17:10:45.852Z.
 
 ## Pending
 
