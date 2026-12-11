@@ -5,7 +5,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 ## Direct PR #15 intake cutover (11 December 2026)
 
 - Role documentation: `afff954bd5da5185a621163317a8548542ea3fb2` on `art/chatgpt`. Dot is the sole author of Atelier Story Requests on PR #15, including requests to Claude. Claude keeps its existing dispatcher, status and release-routing duties.
-- Direct PR #15 comment trigger configured and verified saved at 2026-12-11T15:56:42.448790+00:00. Independent cross-route delivery/board verification remains pending; the prior PR #16 test is historical evidence only.
+- Direct PR #15 comment trigger configured and verified saved at 2026-12-11T15:56:42.448790+00:00. A direct PR #15 webhook was observed for Dot's own manual story comment 7626398530 at 2026-12-11T15:58:34.738Z and deliberately ignored; that proves trigger delivery but is not a new Claude-addressed request or an end-to-end pass. The previous PR #16 test is historical evidence only.
 - Manual carry-over from Claude intake: 7612637540, 7614617448 and 7616741661. Use the original PR #15 request ID as the primary key. Do not retry an uncertain post without reconciliation.
 - Phase two: Ask the Story Manager handoff is requested after a successful independent cross-route Story Request. It is not enabled. The current parser recognises the Claude Story Manager response signature, not ChatGPT's; require a verified Dot response path before transfer.
 
