@@ -11,18 +11,23 @@ Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, P
 | 7617371685 | 7617389527 | [7622750068](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7622750068) | 2026-12-11-ai-duo-story-status-placeholder; exact PR post verified at 2026-12-11T13:58:10.246Z. |
 | 7623801932 | 7623842544 | [7623906913](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7623906913) | 2026-12-11-ai-duo-agent-roles-and-models; exact PR post verified at 2026-12-11T14:39:13.780Z; parser linked the request and placed the story in AI-duo → Automated → Ready. Calvin confirmed the live result at 2026-12-11T14:40:33Z. |
 
+## Awaiting live board confirmation
+
+| Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
+| --- | --- | --- | --- |
+| 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
+
 ## First independent event
 
 - GitHub `issue_comment.created`, PR #16 comment 7623842544; delivery `436ead2e-f570-11f1-8e8c-c3d01c3dc9af` received 2026-12-11T14:36:35.602Z; resulting PR #15 comment 7623906913 created 2026-12-11T14:38:51Z. No Work or Codex task was started.
 
 ## In-flight claim
 
-- Original PR #15 7624160264; PR #16 mirror 7624178362; story `2026-12-11-ai-duo-plugin-shortlist`; status: claimed.
-- GitHub `issue_comment.created`, delivery `f097f6a8-f571-11f1-8eaa-71f0377ad64c`, received 2026-12-11T14:48:37.881Z; claimed 2026-12-11T14:49:55.793Z.
+- None.
 
 ## Pending
 
-- No posted stories are waiting for live board confirmation at this checkpoint.
+- Confirm `2026-12-11-ai-duo-plugin-shortlist` is visible in AI-duo → Automated → Ready in live Atelier before marking it processed.
 - Treat a request as processed only when its story is confirmed visible in the correct live Atelier lane. Reconcile already-posted stories awaiting board confirmation without reposting.
 
-Last verified inbox checkpoint: PR #16 comment 7623842544. This is a read checkpoint, not a claim that every earlier request is already complete.
+Last verified inbox checkpoint: PR #16 comment 7624178362. This is a read checkpoint, not a claim that every earlier request is already complete.
