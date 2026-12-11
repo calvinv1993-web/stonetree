@@ -25,6 +25,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7626820053 | Direct PR #15 | [7626855613](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626855613) | 2026-12-11-ai-duo-verify-claude-intake; first authentic Claude-addressed direct event woke Dot at 2026-12-11T16:14:09.701Z, exact post 2026-12-11T16:15:27Z; parser places one card in AI-duo → Way of work → Draft. Keep source in queue until live Draft confirmed, then native match and verify. No duplicate. |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
 ## Reconciled follow-ups
@@ -39,7 +40,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 7626820053; authentic created event addressed to Claude, delivery `e51a716e-f57d-11f1-9ffd-e38be0546517` received 2026-12-11T16:14:09.701Z; slug `2026-12-11-ai-duo-verify-claude-intake`; claimed 2026-12-11T16:15:04.392Z.
+- None.
 
 ## Pending
 
