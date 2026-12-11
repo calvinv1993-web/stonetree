@@ -38,7 +38,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7616741661; direct intake (no PR #16 mirror); story `2026-12-11-ai-duo-show-requests-to-project-members`; status: manual cutover claim at 2026-12-11T15:58:45.350Z.
 
 ## Pending
 
