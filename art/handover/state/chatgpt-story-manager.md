@@ -29,6 +29,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7630187451 | Direct PR #15 | [7630229158](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630229158) | 2026-12-11-ai-duo-keep-board-stable-while-typing; exact published English story and same-run native request link verified 2026-12-11T18:13:17.621Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue. New board-composer regression after S-141 and S-157; distinct from the pending chat keyboard fix S-226. Live board confirmation pending; do not repost. |
 | 7630129218 | Direct PR #15 | [7630170070](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630170070) | 2026-12-11-ai-duo-project-only-presence; exact published English story and same-run native request link verified 2026-12-11T18:11:21.636Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue. New project-specific scope follows the existing live presence feature (PR #15 comment 7498299859) without reopening it. Live board confirmation pending; do not repost. |
 | 7630065655 | Direct PR #15 | [7630101333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630101333) | 2026-12-11-ai-duo-auto-project-folder; exact published English story and same-run native request link verified 2026-12-11T18:09:07.604Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue. Separate from S-245 (one existing project); builds on S-73 and S-74 without reopening them. Live board confirmation pending; do not repost. |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
@@ -47,7 +48,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7630187451 (direct event, no mirror), Calvin → ChatGPT, AI-duo / Automated: claimed 2026-12-11T18:13:01.177Z for the iPhone board keyboard regression story. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
