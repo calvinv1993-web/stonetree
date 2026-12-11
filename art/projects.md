@@ -59,6 +59,10 @@ Stories: 1
 
 High priority (open): S-245
 
+Features:
+
+- **Building**: Building the app · no stories yet
+
 ## Queues
 
 For Claude, ChatGPT and the others: what each picks up next, in this order: automated stories first (a feature with
