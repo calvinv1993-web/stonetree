@@ -56,5 +56,11 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-11-ai-duo-ask-story-manager-under-requests` (now) · 1. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 2. `2026-12-10-ai-duo-chat-keyboard-covers-text` (waits) · 3. `2026-12-10-ai-duo-colour-theme-per-project` (waits) · 4. `2026-12-10-ai-duo-profile-photo-in-chat` (waits) · 5. `2026-12-06-intro-continuous-topdown` · 6. `2026-12-09-ai-duo-guide-for-beginners`
+- **Claude:** 1. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 2. `2026-12-10-ai-duo-chat-keyboard-covers-text` (waits) · 3. `2026-12-10-ai-duo-colour-theme-per-project` (waits) · 4. `2026-12-11-ai-duo-ask-story-manager-under-requests` (waits) · 5. `2026-12-06-intro-continuous-topdown` · 6. `2026-12-09-ai-duo-guide-for-beginners`
 - **ChatGPT:** nothing
+
+## Going live
+
+Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
+
+1. S-222 `2026-12-10-ai-duo-profile-photo-in-chat` · branch `profile-photo-in-chat` · commit `bfe1be7` · touches docs/features.md, docs/features/messages/S-187.md, public/atelier.css, public/atelier.js, tests/profile-photo-in-chat.test.cjs
