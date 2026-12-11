@@ -13,6 +13,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7629346489 | Direct PR #15 | [7629390006](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7629390006) | 2026-12-11-robi-dedicated-github-workspace; exact published English story and same-run native request link verified 2026-12-11T17:47:25.428Z. Verified member/requester Dirtyharry91; parser assigns the single card to Robi de Zuiger → Draft (project has no features). Retained original idea and signature and changed only the request's authoring recipient; original leaves the queue. Latest Atelier-generated project data on 2026-12-11 shows the operator has since placed this same story as open High-priority S-245 under Backend architecture (automatic) in the live Ready queue. Do not repost. |
 | 7628572402 | Direct PR #15 | [7628620399](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7628620399) | 2026-12-11-ai-duo-notify-declined-story-requests; exact comment and same-run native request link verified 2026-12-11T17:18:28.017Z. Calvin is the requester; parser assigns the single card to AI-duo → Automated → Ready. Original request left the queue. Live Atelier-generated project data confirmed S-244 in Automated and in Claude's Ready queue at 2026-12-11T17:47:25.428Z. Do not repost. |
 | 7613806335 | 7613816079 | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | Existing app-review draft linked in place; GitHub edit and Atelier parser replay verified on 2026-12-11. Calvin confirmed the live result: request no longer in queue; the existing story stays in Draft. Not reposted. |
 | 7617281604 | 7617311554 | [7622739181](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7622739181) | 2026-12-11-ai-duo-swipe-blur-transition; exact PR post verified at 2026-12-11T13:57:45.013Z. |
@@ -27,7 +28,6 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
-| 7629346489 | Direct PR #15 | [7629390006](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7629390006) | 2026-12-11-robi-dedicated-github-workspace; exact published English story and same-run native request link verified 2026-12-11T17:47:25.428Z. Verified member/requester Dirtyharry91; parser assigns the single card to Robi de Zuiger → Draft (project has no features). Retained original idea and signature and changed only the request's authoring recipient; original leaves the queue. Live Draft-lane confirmation pending; do not repost. |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
 ## Reconciled follow-ups
@@ -44,7 +44,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7629616637 (direct event, no mirror), Dirtyharry91 → Claude, Robi de Zuiger / Building: claimed 2026-12-11T17:55:23.235Z for one Draft. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
