@@ -58,7 +58,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-11-ai-duo-release-in-batches-for-real` (now) · 1. `2026-12-11-ai-duo-protect-done-stories` (automated) · 2. `2026-12-11-ai-duo-swipe-blur-transition` (automated) · 3. `2026-12-11-ai-duo-story-status-placeholder` (automated) · 4. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 5. `2026-12-10-ai-duo-colour-theme-per-project` (waits) · 6. `2026-12-09-ai-duo-handover-every-role` (waits) · 7. `2026-12-06-intro-continuous-topdown` · 8. `2026-12-09-ai-duo-guide-for-beginners` · 9. `2026-12-11-ai-duo-reply-to-chat-message`
+- **Claude:** `2026-12-11-ai-duo-release-in-batches-for-real` (now) · 1. `2026-12-11-ai-duo-protect-done-stories` (automated) · 2. `2026-12-11-ai-duo-swipe-blur-transition` (automated) · 3. `2026-12-11-ai-duo-story-status-placeholder` (automated) · 4. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 5. `2026-12-10-ai-duo-colour-theme-per-project` (waits) · 6. `2026-12-09-ai-duo-handover-every-role` (waits) · 7. `2026-12-06-intro-continuous-topdown` · 8. `2026-12-09-ai-duo-guide-for-beginners` · 9. `2026-12-11-ai-duo-reply-to-chat-message` · 10. `2026-12-11-ai-duo-show-requests-to-project-members`
 - **ChatGPT:** 1. `2026-12-11-ai-duo-agent-roles-and-models` (automated) · 2. `2026-12-11-ai-duo-plugin-shortlist` (automated)
 
 ## Going live
