@@ -34,6 +34,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7631387862 | Direct PR #15 | [7631426488](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7631426488) | 2026-12-11-ai-duo-correct-local-times; exact published English story and same-run native request link verified 2026-12-11T18:59:41.395Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Time display and viewer preference only; existing timestamps, ordering and schedules are unaffected by the story's proposed change. Live board confirmation pending; do not repost. |
 
 ## Reconciled follow-ups
 
@@ -49,7 +50,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7631387862 (direct event, no mirror), Calvin → ChatGPT, AI-duo / Automated: claimed 2026-12-11T18:59:26.468Z for the local-time display story. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
