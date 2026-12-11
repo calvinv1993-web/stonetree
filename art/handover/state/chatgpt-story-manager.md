@@ -35,6 +35,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 | --- | --- | --- | --- |
 | 7624198856 | 7624219089 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | Scope added in place: AI-duo integrations, design, game design and prompt quality. Exact edit verified 2026-12-11T14:52:33.684Z; parser preserved the existing Ready card and first request match. Calvin asked to remove only this duplicate from the queue. Its original content and ID were kept, and its request header was closed on PR #15 at 2026-12-11T15:14:15Z. Verified against the deployed parser: only this request leaves Story Requests, no story change. Do not repost. |
 | 7628296116 | Direct PR #15 | [7626401670](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626401670) | Added Calvin's right-swipe gesture to existing unstarted S-240 (native Kaitlin link preserved). Atelier-generated live queue and approval corroborate Ready; exact parser verified card, Ready lane and Claude task unchanged. Closed only the new overlapping source with its wording preserved on 2026-12-11T17:11:08Z. No duplicate and no task started. |
+| 7628411063 | Direct PR #15 | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | Calvin chose the existing app review on 2026-12-11T17:20:38Z. Added checking for stale or hard-to-find information and full To-do readability on phone. Previously confirmed existing Draft, original requester, feature and execution task unchanged in parser. Closed only the overlapping source (verbatim retained) and resolved TODO 7628478301; verified at 2026-12-11T17:22:05.840Z. |
 
 ## First independent event
 
@@ -42,13 +43,12 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 7628411063; 7628478301 answered by Calvin in Dot chat at 2026-12-11T17:20:38Z: add current/findable information check to appreview 7616869238, no new story. Claimed 2026-12-11T17:21:39.446Z.
+- None.
 
 ## Pending Atelier TODO decisions
 
 | Original PR #15 request | TODO comment | Reply token | Candidate story | Meaning |
 | --- | --- | --- | --- | --- |
-| 7628411063 | [7628478301](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7628478301) | `SR-7628411063` | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | A: add a text accuracy check to the existing app review. B: write a separate audit of copy and board facts. Source stays in Story Requests; no story or lane changed. Exact standalone TODO verified 2026-12-11T17:14:30.954Z. Calvin clarified in PR #15 comment 7628654600: check for stale and hard-to-find information. The TODO was not fully readable and the reply did not choose A/B. The owner was asked privately for the decision because the Atelier answer could not safely resume it. Keep original request open and do not repost the TODO. |
 
 ## Pending
 
