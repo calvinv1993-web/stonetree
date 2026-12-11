@@ -28,6 +28,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7629616637 | Direct PR #15 | [7629651068](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7629651068) | 2026-12-11-robi-plan-vacuum-control; exact published English story and same-run native request link verified 2026-12-11T17:55:46.947Z. Verified member/requester Dirtyharry91; parser assigns the single card to Robi de Zuiger → Building → Draft. The MVP plan is separate from the work-folder story S-245. Retained original idea and signature and changed only the request's authoring recipient; original leaves the queue. Live Draft-lane confirmation pending; do not repost. |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
 ## Reconciled follow-ups
@@ -44,7 +45,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7629616637 (direct event, no mirror), Dirtyharry91 → Claude, Robi de Zuiger / Building: claimed 2026-12-11T17:55:23.235Z for one Draft. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
