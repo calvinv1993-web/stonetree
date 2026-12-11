@@ -39,7 +39,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7612637540; existing PR #15 story 7626398530; user-authorised requester and queue correction, recipient metadata only; claimed 2026-12-11T16:11:53.738Z.
 
 ## Pending
 
