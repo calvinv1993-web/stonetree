@@ -33,6 +33,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7630717752 | Direct PR #15 | [7630825429](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630825429) | 2026-12-11-ai-duo-project-story-numbering; Calvin clarified directly at 2026-12-11T18:34:28Z that the story belongs to AI-duo, not Robi de Zuiger. Exact published story and native request link verified 2026-12-11T18:36:21.189Z: requester Calvin, AI-duo → Projects and features → Draft. Original request is retained unedited and leaves the queue in replay. Robi is only the first proposed migration; S-245 and the new-project folder story are unchanged. TODO 7630764146 resolved in place after confirmation. Live Draft-lane confirmation pending; do not repost. |
 
 ## Reconciled follow-ups
 
@@ -48,13 +49,12 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7630717752 (direct event, no mirror), Calvin → ChatGPT: claimed 2026-12-11T18:35:45.646Z after Calvin confirmed directly that this is a distinct AI-duo story, not Robi. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
 | Original PR #15 request | TODO comment | Reply token | Candidate story | Meaning |
 | --- | --- | --- | --- | --- |
-| 7630717752 (direct PR #15; no mirror) | [7630764146](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630764146) | `SR-7630717752 A` / `SR-7630717752 B` | [S-245](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7629390006) | A: add project-local numbering and Robi story migration to S-245 if safe; B: write a distinct AI-duo numbering/migration story for Robi as the first migration, respecting existing folder setup S-245 and new-project folder story PR #15 comment 7630101333. Preserve existing S-number references and state. No execution authorised. Source remains in queue; standalone TODO verified 2026-12-11T18:33:41.538Z. |
 
 ## Pending
 
