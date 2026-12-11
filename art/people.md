@@ -10,4 +10,4 @@ not Calvin’s word. Someone not on this list has no say at all.
 - **Calvin** · owner · everything · role: Product owner (EMVORIA), Product owner (AI-duo)
 - **Kaitlin** · member · may approve · projects: AI-duo · role: Business consultant (AI-duo)
 - **Claude-test** · member · projects: EMVORIA, AI-duo · role: Tester (EMVORIA), Tester (AI-duo)
-- **Dirtyharry91** · member · may approve · projects: Robi de Zuiger
+- **Dirtyharry91** · member · may approve · projects: Robi de Zuiger · role: App Owner (Robi de Zuiger)
