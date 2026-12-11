@@ -63,5 +63,4 @@ that doesn't wait for a person; one marked *waits* is skipped until it's answere
 
 Approved stories not live yet, in the order they go live. One at a time: merged on top of the one before, the full test suite after each. Check with `node tools/release-order.js --check S-nn` before merging.
 
-1. S-230 `2026-12-11-ai-duo-ask-story-manager-under-requests` · branch `ask-story-manager-under-requests` · commit `c4f50a3` · touches WAYOFWORK.md, docs/features.md, docs/features/messages/S-217.md, docs/features/projects-features-and-rules/a-projects-home.md, public/atelier.css, public/atelier.html, public/atelier.js, tests/ask-story-manager-under-requests.test.cjs, tests/ask-the-story-manager.test.cjs, tests/workspace-home-at-a-glance.test.cjs
-2. S-226 `2026-12-10-ai-duo-chat-keyboard-covers-text` · branch `chat-keyboard` · commit `1881286` · after S-230 · touches docs/features.md, docs/features/messages/S-187.md, public/atelier.css, public/atelier.js, tests/chat-above-keyboard.test.cjs
+1. S-226 `2026-12-10-ai-duo-chat-keyboard-covers-text` · branch `chat-keyboard` · commit `1881286` · touches docs/features.md, docs/features/messages/S-187.md, public/atelier.css, public/atelier.js, tests/chat-above-keyboard.test.cjs
