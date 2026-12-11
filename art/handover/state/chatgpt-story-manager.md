@@ -1,6 +1,13 @@
 # ChatGPT Story Manager state
 
-Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, PR #15 post and parser match verified on 2026-12-11. First unattended run verified end to end; Calvin confirmed visibility in Atelier. The 2026-12-11 backlog through the recorded checkpoint was reconciled and posted by the Dot's GitHub connection. Ask Story Manager integration (answering questions), execution and Claude configuration are unchanged.
+Status: direct event-driven PR #15 intake enabled for all verified Claude- or ChatGPT-addressed Atelier Story Requests. Prior PR #16 watcher verification is preserved below. Ask the Story Manager is unchanged until the separate verified cutover.
+
+## Direct PR #15 intake cutover (11 December 2026)
+
+- Role documentation: `afff954bd5da5185a621163317a8548542ea3fb2` on `art/chatgpt`. Dot is the sole author of Atelier Story Requests on PR #15, including requests to Claude. Claude keeps its existing dispatcher, status and release-routing duties.
+- Direct PR #15 comment trigger configured and verified saved at 2026-12-11T15:56:42.448790+00:00. Independent cross-route delivery/board verification remains pending; the prior PR #16 test is historical evidence only.
+- Manual carry-over from Claude intake: 7612637540, 7614617448 and 7616741661. Use the original PR #15 request ID as the primary key. Do not retry an uncertain post without reconciliation.
+- Phase two: Ask the Story Manager handoff is requested after a successful independent cross-route Story Request. It is not enabled. The current parser recognises the Claude Story Manager response signature, not ChatGPT's; require a verified Dot response path before transfer.
 
 ## Processed requests
 
@@ -38,4 +45,4 @@ Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, P
 - Confirmed duplicate Story Requests from Calvin may be closed automatically under the PR #16 watcher after their full scope is covered by one verified existing story in the correct Atelier lane. Retain the newer request verbatim on PR #15 with its closed header and canonical link; no deletions or PR #16 writes.
 - For ambiguous overlaps, leave the original in Story Requests and ask with a standalone Atelier TODO on PR #15. Record the TODO, candidate and original request IDs; use one correlated explicit answer before acting. Do not move a card or repeat the question while waiting.
 
-Last verified inbox checkpoint: PR #16 comment 7624219089. This is a read checkpoint, not a claim that every earlier request is already complete.
+Historical PR #16 inbox checkpoint: comment 7624219089. This is a read checkpoint, not a claim that every earlier request is already complete.
