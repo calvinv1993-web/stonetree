@@ -17,11 +17,11 @@ Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, P
 | --- | --- | --- | --- |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
-## Reconciled follow-ups still displayed in Story Requests
+## Reconciled follow-ups
 
 | Original PR #15 request | PR #16 mirror | Existing PR #15 story | Check |
 | --- | --- | --- | --- |
-| 7624198856 | 7624219089 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | Scope added in place: AI-duo integrations, design, game design and prompt quality. Exact edit verified 2026-12-11T14:52:33.684Z; parser preserved the existing Ready card and first request match. Atelier matches one request per card, so this follow-up remains in Story Requests; never repost. |
+| 7624198856 | 7624219089 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | Scope added in place: AI-duo integrations, design, game design and prompt quality. Exact edit verified 2026-12-11T14:52:33.684Z; parser preserved the existing Ready card and first request match. Calvin asked to remove only this duplicate from the queue. Its original content and ID were kept, and its request header was closed on PR #15 at 2026-12-11T15:14:15Z. Verified against the deployed parser: only this request leaves Story Requests, no story change. Do not repost. |
 
 ## First independent event
 
