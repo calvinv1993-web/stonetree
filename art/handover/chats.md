@@ -7,7 +7,7 @@ in the same push as their *took over* line (S-162). Every other note points here
 
 | Role | Chat | Session | Since |
 |---|---|---|---|
-| AI-duo lead | lead | `session_01Lw2VavES3xAJaPGr5w3CAJ` | 10 Dec 07:05 (from `session_01Lw2VatdgEyoMoKnJJvT69L`, S-162's trial; archived 10 Dec 07:04) |
+| AI-duo lead | lead | `session_01Lw2VaxEPdRjaMGtU9KFbm3` | 11 Dec 00:05 (from `session_01Lw2VavES3xAJaPGr5w3CAJ`, at 75%; archived 11 Dec) |
 | AI-duo Story Manager | story-manager | `session_01Lw2VawstbJpyzb9GBA2eDL` | 10 Dec 10:27 (from session_01Lw2Vatzf3mao7KMGt4CWDa) |
 | Helper 1 | helper-1 | `session_01Lw2VaxFB1QohuDeVNjAGmH` | 10 Dec 09:10 (from `session_01Lw2VauwLQ8TPgbPDCiN6QV`, context 73%) |
 | Helper 2 | helper-2 | `session_01Lw2Vau2FoMamu3ndMSzFHS` | 10 Dec 06:50 (from `session_01Lw2VavD2UhTaZ6aomZdqy1`) |
