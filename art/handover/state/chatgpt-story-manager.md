@@ -40,9 +40,11 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Direct Calvin request after the verified intake test: draft Ask responder support, slug `2026-12-11-ai-duo-dot-ask-responder`; claimed 2026-12-11T16:22:03.485Z. No app changes, activation or delegation.
+- None.
 
 ## Pending
+
+- Ask the Story Manager implementation Draft: [PR #15 comment 7627033178](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7627033178), `2026-12-11-ai-duo-dot-ask-responder`. Exact post and Draft parsing verified 2026-12-11T16:22:10.007Z. It is not a request queue item. Await Calvin's existing Draft approval and Claude build/release evidence; do not activate the Dot Ask responder before an authenticated live end-to-end check and a single-responder handoff.
 
 - For new Claude-addressed requests with a single Dot story, post and reread the exact card, verify the expected parser lane and native match, then correct only the recipient of the source header within that same run. Retain the original person, contents and signature. Verify requester, unchanged story and queue removal without waiting for a chat confirmation. Keep any linked result awaiting live Atelier board proof separate from processed requests.
 - Confirm `2026-12-11-ai-duo-plugin-shortlist` is visible in AI-duo → Automated → Ready in live Atelier before marking it processed.
