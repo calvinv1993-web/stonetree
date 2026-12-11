@@ -1,6 +1,6 @@
 # State: helper 1
 
-Updated 11 December 2026, 00:10 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-228 rework built, suite running.
+Updated 11 December 2026, 00:30 UTC, by helper 1 (`session_01Lw2VaxFB1QohuDeVNjAGmH`): S-228 READY; free.
 Lesson: the feature guide is built from docs/features/ (S-213): edit a bullet's own file, never docs/features.md, then `node tools/build-features.js`; a new bullet is a new file, sentences added to a bullet go in that bullet's file (one file per bullet, tests/feature-guide-built).
 Lesson: every commit that changes the app names its story, "(S-nn)" in the message; a READY names each commit as "commit `sha`" (not "commits `a` and `b`"). Check with `node tools/approval-check.js --range <base>..<branch> --comments <#15 dump> --people <people.md>`.
 Lesson: run `node tools/check-comment.js` on its own and read its exit code; never pipe it into `tail` before posting.
@@ -8,7 +8,7 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## What I'm on
 
-- **S-228** `2026-12-10-ai-duo-tidy-workspace-home` rework (STARTED 7604678236, after Calvin's ❌ 7604309423 on helper 2's version): branch `workspace-home-bold` e751b0e on abef3b3 (worktree scratchpad/wt228); pictures in `art/inbox/.../h1-bold/`; READY drafted (scratchpad/ready228.md), suite running. Helper 2's `tidy-workspace-home` 0f50169 left alone.
+- Free; waiting for the Story Manager. **Since midnight two tests fail on main itself**: live-and-fix (mine, S-216: expects "10 Dec") and queue-now-time; told the lead (00:25), offered a date-proof fix for live-and-fix.
 - **The lead is now `session_01Lw2VaxEPdRjaMGtU9KFbm3`** (11 Dec 00:01): READY lines and process questions go there.
 
 - Free; waiting for the Story Manager.
@@ -17,9 +17,11 @@ The role is in `../helper.md`, who's who in `../chats.md`. This note holds only 
 
 ## Last #15 comment handled
 
-My READY of S-227, a colour per project (7604632007).
+My READY of S-228, the home at a glance (7605120801).
 
 ## Waiting for Calvin's ✅ (READY posted, not on main yet)
+
+- S-228 `2026-12-10-ai-duo-tidy-workspace-home`: READY 7605120801 (helper 1's rework), branch `workspace-home-bold` (e751b0e on abef3b3).
 
 - S-227 `2026-12-10-ai-duo-colour-theme-per-project`: READY 7604632007, branch `project-colour-2` (15fdd67, 0e5b4d3 on 443f877).
 
