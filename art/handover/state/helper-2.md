@@ -15,7 +15,7 @@ session ids in `art/handover/chats.md`.
 - **S-220** READY 7603834816 `6566505` (Kaitlin). **S-221**: S-91's feature TODO 7602767352 waits for a person.
 - Live: S-209, S-212, S-213, S-214, S-217, S-204 fix.
 
-## Earlier (Where things stand (10 December, 22:45)
+## Earlier: where things stood (10 December, 22:45)
 
 Waiting for a ✅ (each READY is on main as it was then):
 - **S-213** READY 7602481690 `02fcba2` (main 04b2770). The lead releases it by merging main INTO the branch with its
