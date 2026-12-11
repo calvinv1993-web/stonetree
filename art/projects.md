@@ -37,13 +37,13 @@ Stories: 4
 
 Make it work
 
-Stories: 234
+Stories: 235
 
 High priority (open): S-239
 
 Features:
 
-- **Way of work**: How the people, Claude and ChatGPT work together: the agreement and story guide, STARTED, READY and approval, and going live in the right order. · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-78, S-86, S-94, S-97, S-100, S-101, S-105, S-106, S-110, S-122, S-127, S-129, S-135, S-136, S-154, S-155, S-162, S-175, S-177, S-181, S-189, S-194, S-197, S-198, S-210, S-211, S-212, S-214
+- **Way of work**: How the people, Claude and ChatGPT work together: the agreement and story guide, STARTED, READY and approval, and going live in the right order. · S-15, S-17, S-20, S-26, S-38, S-43, S-47, S-69, S-71, S-72, S-75, S-78, S-86, S-94, S-97, S-100, S-101, S-105, S-106, S-110, S-122, S-127, S-129, S-135, S-136, S-154, S-155, S-162, S-175, S-177, S-181, S-189, S-194, S-197, S-198, S-210, S-211, S-212, S-214, S-242
 - **Projects and features**: Projects and their features: making and editing them, a project's home, and which feature each story belongs to. · S-14, S-16, S-18, S-36, S-37, S-49, S-64, S-74, S-87, S-89, S-104, S-111, S-142, S-172, S-178, S-183, S-187, S-221, S-224, S-225, S-227
 - **Accounts and people**: Logging in, accounts and people: who has access, and who can see, write and approve in which project. · S-30, S-31, S-34, S-39, S-42, S-45, S-58, S-60, S-73, S-171, S-176, S-192, S-200, S-241
 - **App and menu**: The app itself: installing it on a phone, the menu, notifications, icons, and how it looks and feels. · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-80, S-82, S-83, S-85, S-95, S-103, S-109, S-113, S-114, S-116, S-117, S-119, S-120, S-123, S-128, S-131, S-134, S-140, S-151, S-152, S-153, S-157, S-158, S-163, S-166, S-167, S-168, S-170, S-173, S-182, S-186, S-196, S-202, S-205, S-207, S-219, S-234
