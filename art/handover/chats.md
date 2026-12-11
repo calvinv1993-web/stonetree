@@ -19,7 +19,9 @@ They do no more work and are archived as soon as the handover is done; only thes
 | Role | Session | Retired | Why it waits |
 |---|---|---|---|
 
-## Held by one chat only (pass these on at a handover)
+## Held by one Claude chat only (pass these on at a Claude handover)
+
+The existing Claude Story Manager chat is the dispatcher; its session name and subscriptions remain. Dot watches PR #15 separately and is the sole Atelier Story Request author. See [the current role split](story-intake.md).
 
 | What | Held by | How to pass it on |
 |---|---|---|

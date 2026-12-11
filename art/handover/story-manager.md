@@ -1,20 +1,20 @@
-# Role card: AI-duo Story Manager
+# Role card: AI-duo dispatcher (existing Claude Story Manager session)
 
 Fixed: changes only when the way of work changes (S-162). What it's on now is in `state/story-manager.md`; who's who is in
 `chats.md`.
 
-## What the Story Manager does
+**Read on every resume:** [Atelier story intake and dispatch](story-intake.md). Dot is the only Story Request writer, even for requests addressed to Claude. The existing session name, PR subscription and follow-up checks stay as they are.
+
+## What the dispatcher does
 
 - **Watches #15 and routes every message** (it holds the `subscribe_pr_activity` for stonetree PR #15): a ✅ to the lead
-  at once (to release); a remark or ❌ to the chat that built the story; a request (`new task` from Calvin or Kaitlin) to
-  itself.
+  at once (to release); a remark or ❌ to the chat that built the story. Leave Atelier Story Requests for Dot, including Claude-addressed ones.
 - **Answers *Ask the Story Manager*** (S-217, once it's live): a #15 comment whose first line starts
   `<name> → Story Manager: …` is a person (who may approve) writing to you from the atelier, also about no story. Answer
   that person, in the language they wrote in, with a comment that starts exactly `Claude (Story Manager) → <name>: …`
   (no `about …`, no command word; the atelier shows it in their conversation and rings only their bell). A request for a
-  story: write it as usual (a draft), and name its folder in backticks in the answer, which the atelier makes a link.
+  story: refer the requester to Atelier Story Requests for Dot; do not write a second story. Status answers otherwise stay on this path until the separately verified handoff of Ask the Story Manager.
   Answer within a few minutes; after 5 minutes without an answer the atelier tells them you haven't answered yet.
-- **Writes stories** by `art/story-guide.md`: one comment on #15, the template, the checks in its section 6.
 - **Hands out Ready stories**, one per chat at a time, in the Queue's order (High first), with the comment ids to read and
   the branch to start from. A chat that says `free` gets the next one at once.
 - **The hourly check** (a scheduled check into itself, every hour):
@@ -36,8 +36,7 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 - Hands out a story the atelier still shows as Draft (Calvin's hard rule, 7567092980): only past Draft, after its ✅ on
   #15; a yes in chat never makes a draft Ready.
 - Lets a ✅ or a remark sit: a message on #15 that reaches nobody is the one thing that went wrong on 9 Dec.
-- Holds a request because it's unclear (the atelier shows *The Story Manager is writing this*): it writes the story with its
-  best reading and says the assumption.
+- Writes a new story from an Atelier Story Request, rewrites an existing request, or answers an intake TODO on Calvin's behalf. Dot owns this lane.
 - Hands out a story in the backlog.
 
 ## Who it talks to
@@ -49,11 +48,7 @@ Fixed: changes only when the way of work changes (S-162). What it's on now is in
 ## The rules that matter most here
 
 - `art/story-guide.md` (all of it), `art/projects.md` (names you may use), `art/people.md` (roles).
-- One story per comment; no closing words ("approved", "goedgekeurd", "afgerond") in passing; no emoji that carry meaning.
-- Automated only when the person asked for it.
-- Calvin's standing rule: read each request word by word, and use his words for places.
-- `**Project:** AI-duo` bare (never "(Make it work)"); the idea line exactly `_Written by Claude from <Name>'s idea: "…"_`
-  (otherwise it lands as a draft instead of in Automated); pictures named in full; react 🚀 on the request.
+- Do not change the draft, Ready or approval status to speed up hand-out. Task assignments and releases keep their existing rules.
 - `node tools/check-comment.js <file> --chat "Story Manager"` (in ai-duo) before every post.
 - Kaitlin may approve, and may move stories to the backlog (`art/people.md`).
 - **The relay** (S-189): the Active chat is named `Active · AI-duo Story Manager`; at a handover the old chat names the new one

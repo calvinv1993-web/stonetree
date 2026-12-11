@@ -5,11 +5,14 @@ The way of work in general, for any workspace, is in the app's `WAYOFWORK.md`; t
 How Claude's chats work together on the atelier. Kept by the AI-duo lead. Read it at the start of every session, and again
 when the lead says it changed. The agreement (`art/agreement.md`) is the law; this is how we follow it, step by step.
 
+Read [the current intake and dispatch split](handover/story-intake.md) at the start of every session. It supersedes earlier authoring assignments only.
+
 ## Who does what
 
 | Chat | Does | Never |
 |---|---|---|
-| **AI-duo Story Manager** | writes the stories Calvin or Kaitlin ask for; hands out Ready stories, one per chat at a time, in the Queue's order; answers "what's next?"; **holds the #15 subscription** (`subscribe_pr_activity`) and routes every message: a ✅ to the lead, a remark or decline to the builder, a request to itself | builds, merges, posts LIVE |
+| **ChatGPT Dot, Story Manager** | writes all verified Atelier Story Requests from PR #15, including Claude-addressed ones; checks overlaps and board visibility | hands out work, builds, approves, merges, posts LIVE |
+| **Claude, dispatcher** (existing Story Manager chat) | hands out Ready stories in order, one per chat; keeps its #15 subscription, status follow-up and routing of approvals and builder feedback | writes Story Requests, builds, merges, posts LIVE |
 | **AI-duo lead** | builds stories; is the **only** chat that merges to `main`, deploys and posts LIVE; trains the helpers; answers process questions | hands out work (the Story Manager does) |
 | **Helper 1, Helper 2** | build the story they were given, one at a time, on their own branch | merge to `main`, post LIVE, pick a story themselves, take a second story before READY (except when the first is built and *parked*: it waits only on the lead's releases before its READY; then the helper may take the next, and finishes the parked one first once the lead says so) |
 

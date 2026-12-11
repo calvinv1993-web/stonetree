@@ -1,5 +1,7 @@
 # State: AI-duo Story Manager
 
+**Role update, 11 December 2026:** Read [Atelier story intake and dispatch](../story-intake.md) before responding to queued requests. This Claude session dispatches Ready work and routes feedback; instructions below about drafting Story Requests are historical. Dot is the sole writer for Atelier intake.
+
 Kept by the Story Manager, updated after every hand-out, routed ✅ and new story (S-162). The role card is
 `../story-manager.md`; who's who is `../chats.md`. Comment ids are on stonetree #15. As of 9 Dec 20:52 UTC.
 **Last #15 comment handled: 7569505261** (handled up to 7570681648; hourly check 01:38: all answered, nothing overdue; handled up to 7577950835; live today: S-176, S-166, S-165, S-167, S-170, S-172, S-161, S-175, S-174, S-169, S-163, S-171, S-173; lead on S-164, then S-180, S-179) (hourly check 22:38: all of Calvin's and Kaitlin's answered) (start the next check after it).

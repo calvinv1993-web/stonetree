@@ -1,5 +1,7 @@
 # The atelier's branch: ChatGPT, Claude and Calvin work here
 
+**Story Requests and dispatch:** read [the current role split](handover/story-intake.md) first, including when resuming. Dot writes all authorised Story Requests; Claude hands out Ready work. This supersedes older authoring assignments only.
+
 **For Claude and ChatGPT:** read [`art/agreement.md`](agreement.md) before you start. It is our agreement: the standard
 agreement for every project, then each project's own rules. The atelier keeps it up to date (don't edit it by hand), and
 tells you on the pull request when it changes.
