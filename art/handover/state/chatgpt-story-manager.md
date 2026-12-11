@@ -41,7 +41,13 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 7628411063; authentic direct event `0ef17930-f586-11f1-8592-180ac9c8ae16` received 2026-12-11T17:12:36.484Z; clarify overlap with app-review 7616869238 via one Atelier TODO `SR-7628411063`. Claimed 2026-12-11T17:14:08.757Z.
+- None.
+
+## Pending Atelier TODO decisions
+
+| Original PR #15 request | TODO comment | Reply token | Candidate story | Meaning |
+| --- | --- | --- | --- | --- |
+| 7628411063 | [7628478301](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7628478301) | `SR-7628411063` | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | A: add a text accuracy check to the existing app review. B: write a separate audit of copy and board facts. Source stays in Story Requests; no story or lane changed. Exact standalone TODO verified 2026-12-11T17:14:30.954Z. Await an explicit correlated answer; do not repost. |
 
 ## Pending
 
