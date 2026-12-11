@@ -48,7 +48,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7630717752 (direct event, no mirror), Calvin → ChatGPT: claimed 2026-12-11T18:35:45.646Z after Calvin confirmed directly that this is a distinct AI-duo story, not Robi. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
