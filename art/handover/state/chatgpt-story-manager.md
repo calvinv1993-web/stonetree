@@ -48,7 +48,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7630717752 (direct event, no mirror), Calvin → ChatGPT, Robi de Zuiger: claimed 2026-12-11T18:33:25.755Z to ask one TODO about adding the scope to S-245 versus a separate AI-duo story. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
