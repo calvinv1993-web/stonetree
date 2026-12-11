@@ -41,7 +41,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7628572402; authentic direct event `af7e48ce-f586-11f1-91df-adf653d9e835` received 2026-12-11T17:17:06.099Z; slug `2026-12-11-ai-duo-notify-declined-story-requests`; claimed 2026-12-11T17:18:06.388Z.
 
 ## Pending Atelier TODO decisions
 
