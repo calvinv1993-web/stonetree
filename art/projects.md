@@ -62,6 +62,7 @@ High priority (open): S-245
 Features:
 
 - **Building**: Building the app · no stories yet
+- **Backend architecture**: Mappenstructuur · no stories yet · *Approval: automatic*
 
 ## Queues
 
