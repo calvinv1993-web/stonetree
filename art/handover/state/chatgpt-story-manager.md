@@ -44,7 +44,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## Pending
 
-- Claude-addressed requests with a single verified Dot story use native request matching: correct the recipient to ChatGPT in the source header while preserving the original person, contents and signature. Verify requester, unchanged story and queue removal. Do not archive such a request to the side, which loses requester attribution.
+- For new Claude-addressed requests with a single Dot story, post and reread the exact card, verify the expected parser lane and native match, then correct only the recipient of the source header within that same run. Retain the original person, contents and signature. Verify requester, unchanged story and queue removal without waiting for a chat confirmation. Keep any linked result awaiting live Atelier board proof separate from processed requests.
 - Confirm `2026-12-11-ai-duo-plugin-shortlist` is visible in AI-duo → Automated → Ready in live Atelier before marking it processed.
 - Treat a request as processed only when its story is confirmed visible in the correct live Atelier lane. Reconcile already-posted stories awaiting board confirmation without reposting.
 - Confirmed duplicate Story Requests from Calvin may be closed automatically under the PR #15 watcher after their full scope is covered by one verified existing story in the correct Atelier lane. Retain the newer request verbatim on PR #15 with its closed header and canonical link; no deletions or PR #16 writes.
