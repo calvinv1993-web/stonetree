@@ -7,7 +7,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 - Role documentation: `afff954bd5da5185a621163317a8548542ea3fb2` on `art/chatgpt`. Dot is the sole author of Atelier Story Requests on PR #15, including requests to Claude. Claude keeps its existing dispatcher, status and release-routing duties.
 - Direct PR #15 comment trigger configured and verified saved at 2026-12-11T15:56:42.448790+00:00. A direct PR #15 webhook was observed for Dot's own manual story comment 7626398530 at 2026-12-11T15:58:34.738Z and deliberately ignored; that proves trigger delivery but is not a new Claude-addressed request or an end-to-end pass. The previous PR #16 test is historical evidence only.
 - Manual carry-over from Claude intake: 7612637540, 7614617448 and 7616741661. Use the original PR #15 request ID as the primary key. Do not retry an uncertain post without reconciliation.
-- Phase two: Ask the Story Manager handoff is requested after a successful independent cross-route Story Request. It is not enabled. The current parser recognises the Claude Story Manager response signature, not ChatGPT's; require a verified Dot response path before transfer.
+- Phase one passed: independent Claude-addressed PR #15 request 7626820053 produced one live Draft (Calvin confirmed) and native queue match. Phase two is now eligible for preparation. The deployed parser only recognises the Claude Story Manager response signature; Ask remains with Claude until the app has a verified Dot response path.
 
 ## Processed requests
 
@@ -20,12 +20,12 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 | 7612637540 | Direct PR #15 | [7626398530](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626398530) | 2026-12-11-ai-duo-protect-done-stories; Calvin saw the card in Atelier and requested correction. Native request link and requester Calvin verified; recipient metadata corrected, original text and signature retained. The request left the queue in replay. Existing card, lane and execution tasks unchanged. Corrected 2026-12-11T16:11:56Z. |
 | 7614617448 | Direct PR #15 | [7626401670](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626401670) | 2026-12-11-ai-duo-reply-to-chat-message; Calvin saw the card in Atelier and requested correction. Native request link and requester Kaitlin verified; recipient metadata corrected, original text and signature retained. The request left the queue in replay. Existing card, lane and execution tasks unchanged. Corrected 2026-12-11T16:12:05Z. |
 | 7616741661 | Direct PR #15 | [7626404919](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626404919) | 2026-12-11-ai-duo-show-requests-to-project-members; Calvin saw the card in Atelier and requested correction. Native request link and requester Kaitlin verified; recipient metadata corrected, original text and signature retained. The request left the queue in replay. Existing card, lane and execution tasks unchanged. Corrected 2026-12-11T16:12:14Z. |
+| 7626820053 | Direct PR #15 | [7626855613](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626855613) | 2026-12-11-ai-duo-verify-claude-intake; first authentic Claude-addressed event at 2026-12-11T16:14:09.701Z, post at 2026-12-11T16:15:27Z. Calvin confirmed the correct live Draft on 2026-12-11T16:17:14Z. Native source match verified at 2026-12-11T16:18:03.863Z: requester Calvin, queue entry gone, exact existing card and Draft lane unchanged, no duplicates. |
 
 ## Awaiting live board confirmation
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
-| 7626820053 | Direct PR #15 | [7626855613](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626855613) | 2026-12-11-ai-duo-verify-claude-intake; first authentic Claude-addressed direct event woke Dot at 2026-12-11T16:14:09.701Z, exact post 2026-12-11T16:15:27Z; parser places one card in AI-duo → Way of work → Draft. Keep source in queue until live Draft confirmed, then native match and verify. No duplicate. |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
 ## Reconciled follow-ups
@@ -40,7 +40,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 7626820053; existing test Draft 7626855613. Calvin confirmed live visibility at 2026-12-11T16:17:14Z. Claim for native queue matching.
+- None.
 
 ## Pending
 
