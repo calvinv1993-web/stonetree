@@ -40,7 +40,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7626820053; existing test Draft 7626855613. Calvin confirmed live visibility at 2026-12-11T16:17:14Z. Claim for native queue matching.
 
 ## Pending
 
