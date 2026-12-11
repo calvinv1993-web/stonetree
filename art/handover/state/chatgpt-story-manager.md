@@ -40,7 +40,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Direct Calvin request after the verified intake test: draft Ask responder support, slug `2026-12-11-ai-duo-dot-ask-responder`; claimed 2026-12-11T16:22:03.485Z. No app changes, activation or delegation.
 
 ## Pending
 
