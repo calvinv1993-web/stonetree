@@ -51,6 +51,12 @@ Features:
 - **Board and list**: Finding and following stories: the board and the list, their cards, filters and search, and moving between stories. · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-79, S-81, S-88, S-90, S-92, S-93, S-96, S-98, S-102, S-112, S-115, S-118, S-125, S-126, S-130, S-132, S-133, S-138, S-139, S-141, S-143, S-146, S-147, S-148, S-149, S-150, S-159, S-161, S-169, S-174, S-179, S-180, S-184, S-185, S-188, S-190, S-191, S-193, S-195, S-199, S-203, S-206, S-208, S-215, S-216, S-229, S-231
 - **Automated**: Stories that do not need member approval · S-91, S-213, S-228, S-233, S-235, S-236, S-237, S-238, S-239, S-244 · *Approval: automatic*
 
+## Robi de Zuiger
+
+Robot stofzuiger app
+
+Stories: 0
+
 ## Queues
 
 For Claude, ChatGPT and the others: what each picks up next, in this order: automated stories first (a feature with
