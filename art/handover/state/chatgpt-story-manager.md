@@ -12,7 +12,8 @@ Status: event-driven PR #16 watcher enabled; independent webhook-to-post run not
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7623801932; PR #16 mirror 7623842544; story `2026-12-11-ai-duo-agent-roles-and-models`; status: claimed.
+- GitHub `issue_comment.created`, delivery `436ead2e-f570-11f1-8e8c-c3d01c3dc9af`, received 2026-12-11T14:36:35.602Z; claimed 2026-12-11T14:38:38.613Z.
 
 ## Pending
 
