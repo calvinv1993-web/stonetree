@@ -25,9 +25,10 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Next
 
-- Main abef3b3 after S-223 (LIVE 7604402207, 23:50 UTC 10 Dec). Nothing approved waits on the lead.
-- Waiting for a ✅ under their newest READY: S-220 (7603834816), S-222 (helper 2 rebasing on abef3b3, READY ~00:10),
-  S-226 (7604108831), S-227 (7604632007). S-228 is being rebuilt by helper 1.
+- Main 46961f7 (test-only fix of tests/live-and-fix.test.cjs, 11 Dec 00:59; CI and deploy green). Nothing approved waits.
+- Waiting for a ✅ under their newest READY: S-220 (7603834816), S-222 (7606196587, branch profile-photo-in-chat
+  bfe1be7), S-226 (7604108831), S-227 (7604632007), S-228 (7605120801, branch workspace-home-bold e751b0e).
+- Draft bug story 7605023416 (queue Now line overlaps when started on an earlier day; queue-now-time fails 00:00-00:45 UTC).
 - How to release: copy `lead-tools/*` to ~/lead-scratch; write `chain.txt` (`S-nn <branch> <folder>` per line, in Going
   live order) and run `bash chain.sh` in the background. It waits for the order check, merges, runs the suite, pushes
   (`ship.sh`), posts the LIVE (`live2.py`). A conflict outside CSS/README, a failing suite or a failing approval check
@@ -40,7 +41,7 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Last #15 comment handled
 
-- 7604732276 (took over, S-136). Since 7604632007: Calvin asked about S-228 (7604663202); helper 1 STARTED S-228
+- 7606196587 (S-222 READY). Took over: 7604732276. Since 7604632007: Calvin asked about S-228 (7604663202); helper 1 STARTED S-228
   again after Calvin's ❌ (7604678236), so S-228 is In progress, not waiting for a ✅.
 
 ## Don't forget
