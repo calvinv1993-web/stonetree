@@ -17,18 +17,23 @@ Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, P
 | --- | --- | --- | --- |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
+## Reconciled follow-ups still displayed in Story Requests
+
+| Original PR #15 request | PR #16 mirror | Existing PR #15 story | Check |
+| --- | --- | --- | --- |
+| 7624198856 | 7624219089 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | Scope added in place: AI-duo integrations, design, game design and prompt quality. Exact edit verified 2026-12-11T14:52:33.684Z; parser preserved the existing Ready card and first request match. Atelier matches one request per card, so this follow-up remains in Story Requests; never repost. |
+
 ## First independent event
 
 - GitHub `issue_comment.created`, PR #16 comment 7623842544; delivery `436ead2e-f570-11f1-8e8c-c3d01c3dc9af` received 2026-12-11T14:36:35.602Z; resulting PR #15 comment 7623906913 created 2026-12-11T14:38:51Z. No Work or Codex task was started.
 
 ## In-flight claim
 
-- Original PR #15 7624198856; PR #16 mirror 7624219089; scope addition to existing PR #15 story 7624226333 (`2026-12-11-ai-duo-plugin-shortlist`), no new story; status: claimed.
-- GitHub `issue_comment.created`, delivery `267fb09e-f572-11f1-98e8-974b47fdb9d8`, received 2026-12-11T14:50:06.381Z; claimed 2026-12-11T14:52:07.209Z.
+- None.
 
 ## Pending
 
 - Confirm `2026-12-11-ai-duo-plugin-shortlist` is visible in AI-duo → Automated → Ready in live Atelier before marking it processed.
 - Treat a request as processed only when its story is confirmed visible in the correct live Atelier lane. Reconcile already-posted stories awaiting board confirmation without reposting.
 
-Last verified inbox checkpoint: PR #16 comment 7624178362. This is a read checkpoint, not a claim that every earlier request is already complete.
+Last verified inbox checkpoint: PR #16 comment 7624219089. This is a read checkpoint, not a claim that every earlier request is already complete.
