@@ -17,6 +17,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 | 7617281604 | 7617311554 | [7622739181](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7622739181) | 2026-12-11-ai-duo-swipe-blur-transition; exact PR post verified at 2026-12-11T13:57:45.013Z. |
 | 7617371685 | 7617389527 | [7622750068](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7622750068) | 2026-12-11-ai-duo-story-status-placeholder; exact PR post verified at 2026-12-11T13:58:10.246Z. |
 | 7623801932 | 7623842544 | [7623906913](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7623906913) | 2026-12-11-ai-duo-agent-roles-and-models; exact PR post verified at 2026-12-11T14:39:13.780Z; parser linked the request and placed the story in AI-duo → Automated → Ready. Calvin confirmed the live result at 2026-12-11T14:40:33Z. |
+| 7612637540 | Direct PR #15 | [7626398530](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626398530) | 2026-12-11-ai-duo-protect-done-stories; Calvin saw the card in Atelier and requested correction. Native request link and requester Calvin verified; recipient metadata corrected, original text and signature retained. The request left the queue in replay. Existing card, lane and execution tasks unchanged. Corrected 2026-12-11T16:11:56Z. |
 
 ## Awaiting live board confirmation
 
@@ -24,7 +25,6 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 | --- | --- | --- | --- |
 | 7616741661 | Direct PR #15 | [7626404919](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626404919) | 2026-12-11-ai-duo-show-requests-to-project-members; manual cutover carry-over post verified 2026-12-11T15:58:52.160Z; parser puts it in AI-duo → Accounts and people → Draft. Claude-addressed source stays intact until correct live board visibility is confirmed; do not repost. |
 | 7614617448 | Direct PR #15 | [7626401670](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626401670) | 2026-12-11-ai-duo-reply-to-chat-message; manual cutover carry-over post verified 2026-12-11T15:58:42.058Z; parser puts it in AI-duo → Answering → Draft. Claude-addressed source stays intact until correct live board visibility is confirmed; do not repost. |
-| 7612637540 | Direct PR #15 | [7626398530](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626398530) | 2026-12-11-ai-duo-protect-done-stories; manual cutover carry-over post verified 2026-12-11T15:58:34.664Z; parser puts it in AI-duo → Automated → Ready. Claude-addressed source stays intact until correct live board visibility is confirmed; do not repost. |
 | 7624160264 | 7624178362 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | 2026-12-11-ai-duo-plugin-shortlist; exact PR post verified at 2026-12-11T14:50:21.061Z; parser linked the request and placed it in AI-duo → Automated → Ready. Live board check pending; do not repost. |
 
 ## Reconciled follow-ups
@@ -39,13 +39,13 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 7612637540; existing PR #15 story 7626398530; user-authorised requester and queue correction, recipient metadata only; claimed 2026-12-11T16:11:53.738Z.
+- None.
 
 ## Pending
 
 - Confirm `2026-12-11-ai-duo-plugin-shortlist` is visible in AI-duo → Automated → Ready in live Atelier before marking it processed.
 - Treat a request as processed only when its story is confirmed visible in the correct live Atelier lane. Reconcile already-posted stories awaiting board confirmation without reposting.
-- Confirmed duplicate Story Requests from Calvin may be closed automatically under the PR #16 watcher after their full scope is covered by one verified existing story in the correct Atelier lane. Retain the newer request verbatim on PR #15 with its closed header and canonical link; no deletions or PR #16 writes.
+- Confirmed duplicate Story Requests from Calvin may be closed automatically under the PR #15 watcher after their full scope is covered by one verified existing story in the correct Atelier lane. Retain the newer request verbatim on PR #15 with its closed header and canonical link; no deletions or PR #16 writes.
 - For ambiguous overlaps, leave the original in Story Requests and ask with a standalone Atelier TODO on PR #15. Record the TODO, candidate and original request IDs; use one correlated explicit answer before acting. Do not move a card or repeat the question while waiting.
 
 Historical PR #16 inbox checkpoint: comment 7624219089. This is a read checkpoint, not a claim that every earlier request is already complete.
