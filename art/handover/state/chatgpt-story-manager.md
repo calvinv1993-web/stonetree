@@ -39,7 +39,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7626820053; authentic created event addressed to Claude, delivery `e51a716e-f57d-11f1-9ffd-e38be0546517` received 2026-12-11T16:14:09.701Z; slug `2026-12-11-ai-duo-verify-claude-intake`; claimed 2026-12-11T16:15:04.392Z.
 
 ## Pending
 
