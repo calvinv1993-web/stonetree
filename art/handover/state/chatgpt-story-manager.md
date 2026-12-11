@@ -48,7 +48,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | TODO comment | Reply token | Candidate story | Meaning |
 | --- | --- | --- | --- | --- |
-| 7628411063 | [7628478301](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7628478301) | `SR-7628411063` | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | A: add a text accuracy check to the existing app review. B: write a separate audit of copy and board facts. Source stays in Story Requests; no story or lane changed. Exact standalone TODO verified 2026-12-11T17:14:30.954Z. Await an explicit correlated answer; do not repost. |
+| 7628411063 | [7628478301](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7628478301) | `SR-7628411063` | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | A: add a text accuracy check to the existing app review. B: write a separate audit of copy and board facts. Source stays in Story Requests; no story or lane changed. Exact standalone TODO verified 2026-12-11T17:14:30.954Z. Calvin clarified in PR #15 comment 7628654600: check for stale and hard-to-find information. The TODO was not fully readable and the reply did not choose A/B. The owner was asked privately for the decision because the Atelier answer could not safely resume it. Keep original request open and do not repost the TODO. |
 
 ## Pending
 
