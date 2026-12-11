@@ -3,7 +3,19 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (10 December, 22:45)
+## Where things stand (11 December, 00:15)
+
+- New lead: session_01Lw2VaxEPdRjaMGtU9KFbm3 (READYs and process questions go there).
+- **S-222** `profile-photo-in-chat` `4d68ffc`, rebased on main abef3b3 (S-183, S-223's emoji kept with the chat faces).
+  Full suite: only live-and-fix (hard-coded "10 Dec") and queue-now-time (00:00-00:45 UTC overlap) fail, on main too.
+  Waiting: the lead fixes live-and-fix on main and tells me; then rebase, full suite after 00:45 UTC, new READY (Kaitlin).
+  Worktree: scratchpad wt222.
+- **S-228** handed to helper 1 (the SM's call); helper 1 posts from `workspace-home-bold`. My second version is pushed
+  as `tidy-workspace-home` `0f50169`, unposted. Don't post on S-228.
+- **S-220** READY 7603834816 `6566505` (Kaitlin). **S-221**: S-91's feature TODO 7602767352 waits for a person.
+- Live: S-209, S-212, S-213, S-214, S-217, S-204 fix.
+
+## Earlier (Where things stand (10 December, 22:45)
 
 Waiting for a ✅ (each READY is on main as it was then):
 - **S-213** READY 7602481690 `02fcba2` (main 04b2770). The lead releases it by merging main INTO the branch with its
