@@ -17,7 +17,8 @@ Status: event-driven PR #16 watcher enabled; first independent GitHub webhook, P
 
 ## In-flight claim
 
-- None.
+- Original PR #15 7624160264; PR #16 mirror 7624178362; story `2026-12-11-ai-duo-plugin-shortlist`; status: claimed.
+- GitHub `issue_comment.created`, delivery `f097f6a8-f571-11f1-8eaa-71f0377ad64c`, received 2026-12-11T14:48:37.881Z; claimed 2026-12-11T14:49:55.793Z.
 
 ## Pending
 
