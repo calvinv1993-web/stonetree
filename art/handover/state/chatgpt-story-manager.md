@@ -50,7 +50,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7631488029 (direct event, no mirror), Calvin → ChatGPT, AI-duo / Automated: claimed 2026-12-11T19:02:36.806Z for the GitHub sign-in onboarding story. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
