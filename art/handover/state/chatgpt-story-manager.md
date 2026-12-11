@@ -12,7 +12,8 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 ## Processed requests
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
-| --- | --- | --- | --- |
+| --- | --- | --- |
+| 7634282134 | Direct PR #15 | [7634324748](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634324748) | 2026-12-11-ai-duo-one-story-queue; exact published English story and same-run native request link verified 2026-12-11T20:46:36.295Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Changes the proposed work Queue display only, not Story Requests or actual dispatch. Live Atelier-generated project data confirmed AI-duo → Automated → Ready at 2026-12-11T20:57:35.428Z. Do not repost. | --- |
 | 7631488029 | Direct PR #15 | [7631517584](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7631517584) | 2026-12-11-ai-duo-github-sign-in-onboarding; exact published English story and same-run native request link verified 2026-12-11T19:02:52.785Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Authentication and repository consent are distinct; no access, security configuration or execution changed by Dot. Live Atelier-generated project data confirmed AI-duo → Automated → Ready at 2026-12-11T20:46:36.295Z. Do not repost. |
 | 7631387862 | Direct PR #15 | [7631426488](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7631426488) | 2026-12-11-ai-duo-correct-local-times; exact published English story and same-run native request link verified 2026-12-11T18:59:41.395Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Time display and viewer preference only; existing timestamps, ordering and schedules are unaffected by the story's proposed change. Live Atelier-generated project data confirmed AI-duo → Automated → Ready at 2026-12-11T20:46:36.295Z. Do not repost. |
 | 7630717752 | Direct PR #15 | [7630825429](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7630825429) | 2026-12-11-ai-duo-project-story-numbering; Calvin clarified directly at 2026-12-11T18:34:28Z that the story belongs to AI-duo, not Robi de Zuiger. Exact published story and native request link verified 2026-12-11T18:36:21.189Z: requester Calvin, AI-duo → Projects and features → Draft. Original request is retained unedited and leaves the queue in replay. Robi is only the first proposed migration; S-245 and the new-project folder story are unchanged. TODO 7630764146 resolved in place after confirmation. Live Atelier-generated project data and Calvin's authenticated in-app reply on S-250 (PR #15 comment 7630870375) confirm AI-duo → Projects and features at 2026-12-11T18:38:24.465Z. Verified Draft parsing remains unchanged with no approval posted. Ordinary scope feedback is not a new request or TODO answer. Do not repost. |
@@ -35,8 +36,8 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 ## Awaiting live board confirmation
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
-| --- | --- | --- | --- |
-| 7634282134 | Direct PR #15 | [7634324748](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634324748) | 2026-12-11-ai-duo-one-story-queue; exact published English story and same-run native request link verified 2026-12-11T20:46:36.295Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Changes the proposed work Queue display only, not Story Requests or actual dispatch. Live board confirmation pending; do not repost. |
+| --- | --- | --- |
+| 7634652266 | Direct PR #15 | [7634683225](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634683225) | 2026-12-11-ai-duo-playful-board-edges; exact published English story and same-run native request link verified 2026-12-11T20:57:35.428Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Follow-up to live S-195 only; preserved the four requested hint texts and reset after inactivity. Live board confirmation pending; do not repost. | --- |
 
 ## Reconciled follow-ups
 
@@ -52,7 +53,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7634652266 (direct event, no mirror), Calvin → ChatGPT, AI-duo / Automated: claimed 2026-12-11T20:57:18.751Z for the playful board-edge follow-up to S-195. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
