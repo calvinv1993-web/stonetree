@@ -25,9 +25,9 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Next
 
-- Main 46961f7 (test-only fix of tests/live-and-fix.test.cjs, 11 Dec 00:59; CI and deploy green). Nothing approved waits.
+- Main 48f04c5 after S-228 (LIVE 7611551732, 05:55 UTC 11 Dec). Nothing approved waits.
 - Waiting for a ✅ under their newest READY: S-220 (7603834816), S-222 (7606196587, branch profile-photo-in-chat
-  bfe1be7), S-226 (7604108831), S-227 (7604632007), S-228 (7605120801, branch workspace-home-bold e751b0e).
+  bfe1be7), S-226 (7604108831), S-227 (7604632007).
 - Draft bug story 7605023416 (queue Now line overlaps when started on an earlier day; queue-now-time fails 00:00-00:45 UTC).
 - How to release: copy `lead-tools/*` to ~/lead-scratch; write `chain.txt` (`S-nn <branch> <folder>` per line, in Going
   live order) and run `bash chain.sh` in the background. It waits for the order check, merges, runs the suite, pushes
@@ -41,7 +41,7 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Last #15 comment handled
 
-- 7606196587 (S-222 READY). Took over: 7604732276. Since 7604632007: Calvin asked about S-228 (7604663202); helper 1 STARTED S-228
+- 7611551732 (S-228 LIVE). Took over: 7604732276. Since 7604632007: Calvin asked about S-228 (7604663202); helper 1 STARTED S-228
   again after Calvin's ❌ (7604678236), so S-228 is In progress, not waiting for a ✅.
 
 ## Don't forget
