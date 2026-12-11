@@ -47,7 +47,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7630187451 (direct event, no mirror), Calvin → ChatGPT, AI-duo / Automated: claimed 2026-12-11T18:13:01.177Z for the iPhone board keyboard regression story. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
