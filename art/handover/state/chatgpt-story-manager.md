@@ -37,6 +37,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7634820686 | Direct PR #15 | [7634845931](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634845931) | 2026-12-11-ai-duo-center-bell-count; exact published English story and same-run native request link verified 2026-12-11T21:02:57.242Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Badge alignment only, not count or notifications. Live board confirmation pending; do not repost. |
 | 7634652266 | Direct PR #15 | [7634683225](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634683225) | 2026-12-11-ai-duo-playful-board-edges; exact published English story and same-run native request link verified 2026-12-11T20:57:35.428Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Follow-up to live S-195 only; preserved the four requested hint texts and reset after inactivity. Live board confirmation pending; do not repost. |
 
 ## Reconciled follow-ups
@@ -53,7 +54,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7634820686 (direct event, no mirror), Calvin → ChatGPT, AI-duo / Automated: claimed 2026-12-11T21:02:40.755Z for the notification badge alignment story. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
