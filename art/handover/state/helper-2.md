@@ -3,11 +3,13 @@
 What helper 2 is on, kept by helper 2 and updated after every READY. The role is in `art/handover/helper.md`, the chats'
 session ids in `art/handover/chats.md`.
 
-## Where things stand (11 December, 01:30)
+## Where things stand (11 December, 06:45)
 
 - New lead: session_01Lw2VaxEPdRjaMGtU9KFbm3 (READYs and process questions go there).
 - **S-222** READY 7606196587 `profile-photo-in-chat` `bfe1be7` on main 46961f7, suite green (Kaitlin ✅'d the earlier
-  version 7603327610). Worktree: scratchpad wt222. Free for a new story.
+  version 7603327610). Worktree: scratchpad wt222.
+- **S-230** READY 7612039496 `ask-story-manager-under-requests` `c4f50a3` on main 48f04c5 (Calvin's). With Calvin's own
+  asks: the entry below the queue, Open the board a plain tile. Free for a new story.
 - **S-228** handed to helper 1 (the SM's call); helper 1 posts from `workspace-home-bold`. My second version is pushed
   as `tidy-workspace-home` `0f50169`, unposted. Don't post on S-228.
 - **S-220** READY 7603834816 `6566505` (Kaitlin). **S-221**: S-91's feature TODO 7602767352 waits for a person.
