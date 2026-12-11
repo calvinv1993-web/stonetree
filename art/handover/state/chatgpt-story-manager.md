@@ -43,7 +43,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7629346489 (direct event, no mirror), Dirtyharry91 → Claude, Robi de Zuiger: claimed 2026-12-11T17:46:53.807Z for one Draft. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
