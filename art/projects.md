@@ -37,7 +37,7 @@ Stories: 4
 
 Make it work
 
-Stories: 247
+Stories: 248
 
 High priority (open): S-239
 
@@ -49,7 +49,7 @@ Features:
 - **App and menu**: The app itself: installing it on a phone, the menu, notifications, icons, and how it looks and feels. · S-4, S-23, S-24, S-28, S-33, S-35, S-52, S-53, S-56, S-59, S-65, S-80, S-82, S-83, S-85, S-95, S-103, S-109, S-113, S-114, S-116, S-117, S-119, S-120, S-123, S-128, S-131, S-134, S-140, S-151, S-152, S-153, S-157, S-158, S-163, S-166, S-167, S-168, S-170, S-173, S-182, S-186, S-196, S-202, S-205, S-207, S-219, S-234
 - **Answering**: Talking with Claude and ChatGPT on a story: the message box, answering a question or decision, files, and the microphone. · S-9, S-10, S-12, S-19, S-21, S-27, S-46, S-50, S-51, S-55, S-57, S-61, S-76, S-77, S-84, S-99, S-107, S-108, S-121, S-124, S-137, S-144, S-145, S-156, S-160, S-164, S-165, S-201, S-204, S-209, S-217, S-218, S-220, S-222, S-223, S-226, S-230, S-232, S-240, S-243
 - **Board and list**: Finding and following stories: the board and the list, their cards, filters and search, and moving between stories. · S-8, S-11, S-13, S-22, S-25, S-29, S-40, S-41, S-44, S-48, S-54, S-62, S-63, S-66, S-67, S-68, S-70, S-79, S-81, S-88, S-90, S-92, S-93, S-96, S-98, S-102, S-112, S-115, S-118, S-125, S-126, S-130, S-132, S-133, S-138, S-139, S-141, S-143, S-146, S-147, S-148, S-149, S-150, S-159, S-161, S-169, S-174, S-179, S-180, S-184, S-185, S-188, S-190, S-191, S-193, S-195, S-199, S-203, S-206, S-208, S-215, S-216, S-229, S-231
-- **Automated**: Stories that do not need member approval · S-91, S-213, S-228, S-233, S-235, S-236, S-237, S-238, S-239, S-244, S-247, S-248, S-249, S-251, S-252, S-253, S-254, S-255, S-256 · *Approval: automatic*
+- **Automated**: Stories that do not need member approval · S-91, S-213, S-228, S-233, S-235, S-236, S-237, S-238, S-239, S-244, S-247, S-248, S-249, S-251, S-252, S-253, S-254, S-255, S-256, S-257 · *Approval: automatic*
 
 ## Robi de Zuiger
 
@@ -71,7 +71,7 @@ For Claude, ChatGPT and the others: what each picks up next, in this order: auto
 In progress, then Ready: finishing comes first), then the order in its lane on the board. Pick up the first one in yours
 that doesn't wait for a person; one marked *waits* is skipped until it's answered, then it's first again.
 
-- **Claude:** `2026-12-11-ai-duo-release-in-batches-for-real` (now) · 1. `2026-12-11-ai-duo-protect-done-stories` (automated) · 2. `2026-12-11-robi-dedicated-github-workspace` (automated) · 3. `2026-12-11-ai-duo-swipe-blur-transition` (automated) · 4. `2026-12-11-ai-duo-story-status-placeholder` (automated) · 5. `2026-12-11-ai-duo-notify-declined-story-requests` (automated) · 6. `2026-12-11-ai-duo-auto-project-folder` (automated) · 7. `2026-12-11-ai-duo-project-only-presence` (automated) · 8. `2026-12-11-ai-duo-keep-board-stable-while-typing` (automated) · 9. `2026-12-11-ai-duo-github-sign-in-onboarding` (automated) · 10. `2026-12-11-ai-duo-correct-local-times` (automated) · 11. `2026-12-11-ai-duo-one-story-queue` (automated) · 12. `2026-12-11-ai-duo-center-bell-count` (automated) · 13. `2026-12-11-ai-duo-playful-board-edges` (automated) · 14. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 15. `2026-12-10-ai-duo-colour-theme-per-project` (waits) · 16. `2026-12-09-ai-duo-handover-every-role` (waits) · 17. `2026-12-06-intro-continuous-topdown` · 18. `2026-12-09-ai-duo-guide-for-beginners` · 19. `2026-12-11-ai-duo-reply-to-chat-message` · 20. `2026-12-11-ai-duo-show-requests-to-project-members` · 21. `2026-12-11-robi-plan-vacuum-control`
+- **Claude:** `2026-12-11-ai-duo-release-in-batches-for-real` (now) · 1. `2026-12-11-ai-duo-protect-done-stories` (automated) · 2. `2026-12-11-robi-dedicated-github-workspace` (automated) · 3. `2026-12-11-ai-duo-swipe-blur-transition` (automated) · 4. `2026-12-11-ai-duo-story-status-placeholder` (automated) · 5. `2026-12-11-ai-duo-notify-declined-story-requests` (automated) · 6. `2026-12-11-ai-duo-auto-project-folder` (automated) · 7. `2026-12-11-ai-duo-project-only-presence` (automated) · 8. `2026-12-11-ai-duo-keep-board-stable-while-typing` (automated) · 9. `2026-12-11-ai-duo-github-sign-in-onboarding` (automated) · 10. `2026-12-11-ai-duo-correct-local-times` (automated) · 11. `2026-12-11-ai-duo-one-story-queue` (automated) · 12. `2026-12-11-ai-duo-center-bell-count` (automated) · 13. `2026-12-11-ai-duo-playful-board-edges` (automated) · 14. `2026-12-12-ai-duo-block-stories-for-days` (automated) · 15. `2026-12-10-ai-duo-tag-people-in-chat` (waits) · 16. `2026-12-10-ai-duo-colour-theme-per-project` (waits) · 17. `2026-12-09-ai-duo-handover-every-role` (waits) · 18. `2026-12-06-intro-continuous-topdown` · 19. `2026-12-09-ai-duo-guide-for-beginners` · 20. `2026-12-11-ai-duo-reply-to-chat-message` · 21. `2026-12-11-ai-duo-show-requests-to-project-members` · 22. `2026-12-11-robi-plan-vacuum-control`
 - **ChatGPT:** 1. `2026-12-11-ai-duo-agent-roles-and-models` (automated) · 2. `2026-12-11-ai-duo-plugin-shortlist` (automated) · 3. `2026-12-12-ai-duo-story-manager-avatar` (automated)
 
 ## Going live
