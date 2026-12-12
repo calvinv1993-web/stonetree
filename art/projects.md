@@ -25,11 +25,11 @@ answers a TODO, nor anything about keys, money, accounts or deleting, nor work o
 Calvin or an approver. An approver can still decline afterwards; that question then waits for a person. Automated
 stories come first in your queue: once approved, pick them up without being asked.
 
-## EMVORIA
+## EMVORI
 
-Game EMVORIA
+Game EMVORI
 
-Earlier names: Sortia
+Earlier names: Sortia, EMVORIA
 
 Stories: 4
 
