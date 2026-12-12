@@ -54,7 +54,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Original PR #15 request 7641495439 (direct event, no mirror), Calvin → ChatGPT: claimed 2026-12-12T01:42:01.416Z to add only the project filter detail to the verified unstarted Ready story S-253. Reconcile this request and the PR before any retry.
 
 ## Pending Atelier TODO decisions
 
