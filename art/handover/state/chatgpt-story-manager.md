@@ -55,7 +55,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- PR #15 request `7648582591` (Calvin), webhook `724c84ca-f608-11f1-923c-bdb7d4de3c88` received 2026-12-12 08:45:57 UTC; sole publication claim `2026-12-12-ai-duo-story-manager-avatar`. No PR #16 write or mirror required. Native same-run linking expected; do not repost if this run is interrupted.
 
 ## Pending Atelier TODO decisions
 
