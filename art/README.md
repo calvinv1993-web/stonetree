@@ -9,9 +9,9 @@ tells you on the pull request when it changes.
 Next to it, also kept by the atelier: [`projects.md`](projects.md) (projects, features, queues) and
 [`people.md`](people.md) (who has access, and who may approve).
 
-## EMVORIA's own rules, until they are in the atelier
+## EMVORI's own rules, until they are in the atelier
 
-These move into the atelier (Projects → EMVORIA → Rules), and from there into `agreement.md`. Until then they hold here.
+These move into the atelier (Projects → the game project → Rules), and from there into `agreement.md`. Until then they hold here.
 
 Pictures for the game: ChatGPT draws them, Claude puts them in the game.
 
