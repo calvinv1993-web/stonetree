@@ -58,7 +58,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- Direct Calvin chat brief, 12 December 2026: `2026-12-12-ai-duo-logo-redesign`. Sole publication claim; a Work design brief, not an Atelier Story Request. Do not repost if interrupted.
 
 ## Pending Atelier TODO decisions
 
