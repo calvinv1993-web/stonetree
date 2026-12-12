@@ -44,6 +44,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | Existing PR #15 story | Check |
 | --- | --- | --- | --- |
+| 7641495439 | Direct PR #15 | [7634324748](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634324748) | Added Calvin's selected-project-only Queue and workspace project picker to existing, unstarted S-253. Single ordered list per project without agent split; no change to dispatch. Original S-253 requester, source, Automated → Ready and tasks unchanged. Live Atelier-generated queue and exact replay corroborated the lane. Closed only the later source with its wording preserved; reread and verified 2026-12-12T01:42:20.915Z. No duplicate and no task started. |
 | 7624198856 | 7624219089 | [7624226333](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7624226333) | Scope added in place: AI-duo integrations, design, game design and prompt quality. Exact edit verified 2026-12-11T14:52:33.684Z; parser preserved the existing Ready card and first request match. Calvin asked to remove only this duplicate from the queue. Its original content and ID were kept, and its request header was closed on PR #15 at 2026-12-11T15:14:15Z. Verified against the deployed parser: only this request leaves Story Requests, no story change. Do not repost. |
 | 7628296116 | Direct PR #15 | [7626401670](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7626401670) | Added Calvin's right-swipe gesture to existing unstarted S-240 (native Kaitlin link preserved). Atelier-generated live queue and approval corroborate Ready; exact parser verified card, Ready lane and Claude task unchanged. Closed only the new overlapping source with its wording preserved on 2026-12-11T17:11:08Z. No duplicate and no task started. |
 | 7628411063 | Direct PR #15 | [7616869238](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7616869238) | Calvin chose the existing app review on 2026-12-11T17:20:38Z. Added checking for stale or hard-to-find information and full To-do readability on phone. Previously confirmed existing Draft, original requester, feature and execution task unchanged in parser. Closed only the overlapping source (verbatim retained) and resolved TODO 7628478301; verified at 2026-12-11T17:22:05.840Z. |
@@ -54,7 +55,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Original PR #15 request 7641495439 (direct event, no mirror), Calvin → ChatGPT: claimed 2026-12-12T01:42:01.416Z to add only the project filter detail to the verified unstarted Ready story S-253. Reconcile this request and the PR before any retry.
+- None.
 
 ## Pending Atelier TODO decisions
 
