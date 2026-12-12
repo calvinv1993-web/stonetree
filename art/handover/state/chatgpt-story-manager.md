@@ -41,6 +41,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7650522380 | Direct PR #15 | [7650643722](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7650643722) | `2026-12-12-ai-duo-token-use-dashboard`; authentic webhook d5e8ef50-f61c-11f1-8601-1be6d5576ba8 received 11:11:54 UTC, posted 2026-12-12T11:20:46Z. Exact native match, Calvin requester and AI-duo → Automated → Ready verified with parser; original preserved and only this request leaves Story Requests. Authoritative live lane pending; do not repost. Distinct from existing research story 7623906913; no model switching, build, Work or dispatch. |
 
 ## Reconciled follow-ups
 
@@ -57,7 +58,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- PR #15 request `7650522380` (Calvin), webhook `d5e8ef50-f61c-11f1-8601-1be6d5576ba8` received 2026-12-12 11:11:54 UTC; sole publication claim `2026-12-12-ai-duo-token-use-dashboard`. Native same-run linking expected; do not repost if interrupted.
+- None.
 
 ## Pending Atelier TODO decisions
 
