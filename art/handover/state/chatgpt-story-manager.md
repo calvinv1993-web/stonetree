@@ -13,6 +13,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7649488996 | Direct PR #15 | [7649515410](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7649515410) | `2026-12-12-ai-duo-block-stories-for-days`; authentic webhook f89a4022-f611-11f1-9012-f504c2fe2913 received 09:54:08 UTC, posted 2026-12-12T09:56:07Z. Parser verified AI-duo → Automated → Ready, requester Calvin and exact native request match; source unchanged, only this request leaves Story Requests, no duplicate. Atelier-generated project and work queue confirmed S-257 in AI-duo → Automated → Ready on 12 December at 11:15 UTC. Follow-up to existing AI-limit handling: manual selection of a calendar date plus time within the existing limit, no change to dispatch or the wider S-251 date/time story. |
 | 7648582591 | Direct PR #15 | [7648602415](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7648602415) | `2026-12-12-ai-duo-story-manager-avatar`; authentic webhook 724c84ca-f608-11f1-923c-bdb7d4de3c88 received 08:45:57 UTC, posted 2026-12-12T08:47:17Z. Parser verified AI-duo → Automated → Ready, requester Calvin and exact native request match; source unchanged, only this request leaves Story Requests, no duplicate. Atelier-generated project and work queue confirmed S-256 in AI-duo → Automated → Ready on 12 December at 09:54 UTC. Distinct from S-243: this card adds design/voice/tips, no change to the responder. |
 | 7634820686 | Direct PR #15 | [7634845931](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634845931) | 2026-12-11-ai-duo-center-bell-count; exact published English story and same-run native request link verified 2026-12-11T21:02:57.242Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Badge alignment only, not count or notifications. Live Atelier-generated project data confirmed AI-duo → Automated → Ready at 2026-12-11T21:10:03.829Z. Do not repost. |
 | 7634652266 | Direct PR #15 | [7634683225](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7634683225) | 2026-12-11-ai-duo-playful-board-edges; exact published English story and same-run native request link verified 2026-12-11T20:57:35.428Z. Verified requester Calvin; parser assigns the single card to AI-duo → Automated → Ready. Original source was not edited and leaves the queue in replay. Follow-up to live S-195 only; preserved the four requested hint texts and reset after inactivity. Live Atelier-generated project data confirmed AI-duo → Automated → Ready at 2026-12-11T21:10:03.829Z. Do not repost. |
@@ -40,7 +41,6 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
-| 7649488996 | Direct PR #15 | [7649515410](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7649515410) | `2026-12-12-ai-duo-block-stories-for-days`; authentic webhook f89a4022-f611-11f1-9012-f504c2fe2913 received 09:54:08 UTC, posted 2026-12-12T09:56:07Z. Parser verified AI-duo → Automated → Ready, requester Calvin and exact native request match; source unchanged, only this request leaves Story Requests, no duplicate. Authoritative live lane pending; do not repost. Follow-up to existing AI-limit handling: manual selection of a calendar date plus time within the existing limit, no change to dispatch or the wider S-251 date/time story. |
 
 ## Reconciled follow-ups
 
@@ -57,7 +57,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- None.
+- PR #15 request `7650522380` (Calvin), webhook `d5e8ef50-f61c-11f1-8601-1be6d5576ba8` received 2026-12-12 11:11:54 UTC; sole publication claim `2026-12-12-ai-duo-token-use-dashboard`. Native same-run linking expected; do not repost if interrupted.
 
 ## Pending Atelier TODO decisions
 
