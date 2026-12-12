@@ -58,12 +58,16 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- Direct Calvin chat brief, 12 December 2026: `2026-12-12-ai-duo-logo-redesign`. Sole publication claim; a Work design brief, not an Atelier Story Request. Do not repost if interrupted.
+- None.
 
 ## Pending Atelier TODO decisions
 
 | Original PR #15 request | TODO comment | Reply token | Candidate story | Meaning |
 | --- | --- | --- | --- | --- |
+
+## Direct chat briefs
+
+- 12 December 2026, direct Calvin chat request: [AI-duo logo redesign](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7652826458), `2026-12-12-ai-duo-logo-redesign`. AI-duo → Automated, original wrote-on-behalf attribution Calvin, one deliverable task in ChatGPT Work, design only, no source queue entry or change to the completed logo. Exact deployed-parser replay places it in Ready; live board confirmation pending.
 
 ## Pending
 
