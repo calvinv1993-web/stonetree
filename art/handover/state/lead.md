@@ -25,24 +25,23 @@ Kept by the lead, updated after every hand-out, READY or LIVE (S-162). The role 
 
 ## Next
 
-- Main 48f04c5 after S-228 (LIVE 7611551732, 05:55 UTC 11 Dec). Nothing approved waits.
-- Waiting for a ✅ under their newest READY: S-220 (7603834816), S-222 (7606196587, branch profile-photo-in-chat
-  bfe1be7), S-226 (7604108831), S-227 (7604632007).
-- Draft bug story 7605023416 (queue Now line overlaps when started on an earlier day; queue-now-time fails 00:00-00:45 UTC).
-- How to release: copy `lead-tools/*` to ~/lead-scratch; write `chain.txt` (`S-nn <branch> <folder>` per line, in Going
-  live order) and run `bash chain.sh` in the background. It waits for the order check, merges, runs the suite, pushes
-  (`ship.sh`), posts the LIVE (`live2.py`). A conflict outside CSS/README, a failing suite or a failing approval check
-  stops it: abort the merge (`git merge --abort; git checkout -B rel origin/main`) and send it to its builder.
-  `waitorder.sh` waits until a story may go by the order check, then runs the chain.
-- S-212 (`tools/release-batch.js`) and S-214 (`tools/watch-approvals.js`) are live but not yet used by the lead: try them.
-- S-213 is live: docs/features/ files, merged by a driver and hook (`core.hooksPath tools/hooks` in the clone).
-- Rules learned today: a READY's commits must each name its story; never name another story in a commit's first line;
-  a new READY needs a new ✅; ETA lines only after a ✅; nothing else under a READY that waits.
+- Main 64ed6d2 after S-230 (LIVE 7612831184, 11 Dec 07:06; S-222 LIVE 7612590473 before it). S-162 closed NO-DEPLOY
+  (7656091317) after Calvin's ✅. Limits stopped every chat from 11 Dec ~07:00 to 12 Dec 17:00.
+- **In use since 12 Dec 17:10 UTC**: the approvals watcher (S-214) runs in the background with `--run "bash
+  ~/lead-scratch/batch.sh"` and `--state ~/lead-scratch/watch.json`; every release goes as a batch (S-212) through
+  `batch.sh`. After a restart of this machine: start the watcher again first (the role card's *Setting up*, step 3) and
+  tell the Story Manager. Until the first batch has run, the Story Manager also forwards ✅s.
+- Building: `2026-12-11-ai-duo-release-in-batches-for-real` (STARTED 7612598407, CONTINUE 7656058869). READY after the
+  first real batch, with its timings against one by one (about 15 min a story: S-228 12 min, S-222 and S-230 15 min
+  each after a failed first run).
+- Waiting: S-226 (helper 1 rebases `chat-keyboard` to `chat-keyboard-2`, then a new READY and ✅; its old ✅ is marked
+  handled in watch.json so it doesn't start a batch that can't merge).
+- Rules learned: a merge finished by hand skips the post-merge hook, so build the feature guide (`chain.sh` does now);
+  a state note never says "try it": a live rule is a duty from the hour it's live (Calvin, 11 Dec).
 
 ## Last #15 comment handled
 
-- 7611551732 (S-228 LIVE). Took over: 7604732276. Since 7604632007: Calvin asked about S-228 (7604663202); helper 1 STARTED S-228
-  again after Calvin's ❌ (7604678236), so S-228 is In progress, not waiting for a ✅.
+- 7656091317 (S-162 NO-DEPLOY).
 
 ## Don't forget
 

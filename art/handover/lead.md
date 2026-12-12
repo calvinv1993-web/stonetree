@@ -6,7 +6,8 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 ## What the lead does
 
 - **Releases**: the only chat that merges to `main` of `calvinv1993-web/ai-duo` (a push deploys on Railway) and posts LIVE
-  on stonetree PR #15. One story per push, in the *Going live* order, after Calvin's ✅ under its newest READY.
+  on stonetree PR #15. In batches (up to four stories, one run, one push, a LIVE each), in the *Going live* order, each
+  after a ✅ under its newest READY. The approvals watcher starts each batch by itself.
 - **Keeps the playbook and the story guide** (`art/playbook.md`, `art/story-guide.md`) and trains the helpers in them.
 - **Builds** a story when the Story Manager hands one out, like a helper (its own branch, READY, then releases it).
 - **Answers process questions** from the other chats.
@@ -38,6 +39,9 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
   chat. The playbook's *Something only Calvin can do*.
 - **Nearly at your limit** (S-175): at about 80% used, hand your work over first, then post once `Claude (<chat>): LIMIT-NEAR: about 80% used · resets <ISO time with zone> · handed to <chat>` (`resets unknown` when you can't know). The playbook's *Nearly at your limit*.
 
+- **A live way of work is in use within the hour** (Calvin, 11 Dec): a LIVE that changes how the lead works is taken into
+  use in the same hour, with `in use since <time>` in the state note; never "try it" or "later". A handover passes live
+  rules on as duties.
 - **No silent waits** (Calvin, 10 Dec): within 5 minutes of a ✅ or a choice, #15 says where the story stands, with who
   has it and when it's expected (the Story Manager posts it). The lead tells the Story Manager each LIVE at once, with its
   ETA for the next, and says so at once when a run fails or an ETA slips.
@@ -47,20 +51,20 @@ Fixed: changes only when the way of work changes (S-162). What the lead is on no
 1. Check your name is `Active · AI-duo lead`. `add_repo calvinv1993-web/ai-duo` (push); clone it to `/home/user/ai-duo` **with history** (`git fetch --depth=300 origin main` and each branch; a depth-1 clone merges a branch without its changes, 10 Dec); `npm install`;
    `git config core.hooksPath tools/hooks`; `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`.
 2. A clone of `art/chatgpt` (a worktree of the stonetree checkout) for the notes and `projects.md`.
+3. Copy `lead-tools/*` to `~/lead-scratch` and start the approvals watcher in the background (it runs `batch.sh` on each
+   new ✅): `node tools/watch-approvals.js --art /home/user/stonetree --people ~/lead-scratch/people.md --state
+   ~/lead-scratch/watch.json --run "bash ~/lead-scratch/batch.sh"` (the state file outside the clone, or the batch sees
+   a dirty tree). Start it again after every restart of the chat's machine, and tell the Story Manager it runs.
 
 ## A release, step by step
 
-1. Fresh dump of #15's comments (every page of `issues/15/comments?per_page=100&page=N`, one JSON array) and
-   `git show origin/art/chatgpt:art/projects.md > projects.md`.
-2. `node tools/release-order.js --from projects.md --check S-nn`: exit 0, or wait (the list is written again on each
-   ✅/❌, or within 10 minutes after a LIVE).
-3. Merge the branch onto the newest `origin/main`. A conflict where both added a CSS block at the end: keep both. Any other
-   conflict: stop and ask the builder.
-4. `node --check` on the server files, `node tests/css-balanced.test.cjs`,
-   `node tools/approval-check.js --range origin/main..HEAD --comments <dump>`.
-5. `npm run -s test:ui`: exit 0, tested in the script (one full run at a time). The next story's merge and run may start
-   once this one is pushed (S-181); its push waits for this one's CI and deploy.
-6. `APPROVAL_COMMENTS=<dump> APPROVAL_PEOPLE=people.md GOING_LIVE=projects.md git push origin HEAD:main` (people.md:
-   `git show origin/art/chatgpt:art/people.md`); wait for
-   `commits/<sha>/status` success (the Railway deploy) and the `approval` check run.
-7. LIVE on #15 (plain words first, then the details; `node tools/check-comment.js <file>` first), with Calvin's ✅ id.
+`batch.sh` (started by the watcher, or by hand) does all of it; by hand only when it stops:
+
+1. Fresh dump of #15's comments (`dump.py`), `projects.md` and `people.md` from `origin/art/chatgpt`.
+2. `tools/release-batch.js --from projects.md --push`: the stories that may go now (up to four) merged in order onto the
+   newest `origin/main` (a branch that doesn't merge cleanly waits for its builder's rebase), the approval and order
+   checks, **one** full `npm run -s test:ui` (exit 0; when it fails, one by one to find the story that breaks it), one
+   push (the pre-push hook checks again).
+3. Wait for `commits/<sha>/status` success (the Railway deploy) and the `approval` check run.
+4. A LIVE on #15 for each story, naming the others in its batch (`node tools/check-comment.js` first); an `about … waits`
+   on each story left out, with why. Then tell the Story Manager, with the next ETA.

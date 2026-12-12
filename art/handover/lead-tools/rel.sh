@@ -7,7 +7,7 @@ U=$(git diff --name-only --diff-filter=U); [ -z "$U" ] || { echo "CONFLICT: $U";
 if git log -1 --format=%P | grep -q ' '; then git commit -q --amend -m "Merge $ID on top of main ($ID)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Lw2VavES3xAJaPGr5w3CAJ"; fi
+Claude-Session: https://claude.ai/code/session_01Lw2VaxEPdRjaMGtU9KFbm3"; fi
 echo "merged $(git log -1 --format='%h %p') from $(git rev-parse --short origin/main)"
 TEST_JOBS=4 npm run -s test:ui > $S/run-$ID.log 2>&1; R=$?; tail -2 $S/run-$ID.log | head -1; echo "suite exit $R"; [ $R = 0 ] || exit 6
 bash $S/ship.sh $ID

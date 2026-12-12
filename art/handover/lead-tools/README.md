@@ -11,3 +11,8 @@ there; the ai-duo clone is `/home/user/ai-duo`, the stonetree clone `/home/user/
 - `test.sh S-nn`: node checks, css-balanced, the approval check (with `APPROVAL_PEOPLE`), the full suite, the push with
   `APPROVAL_COMMENTS`, `APPROVAL_PEOPLE` and `GOING_LIVE`, then waits for CI and the deploy.
 - Run long ones in the background, and never switch branches in the ai-duo clone while a suite runs there.
+- `batch.sh` (the default since 12 Dec): every approved story that may go now, up to four, as one batch with
+  `tools/release-batch.js` (one run, one push), then a LIVE per story naming the others, and an `about … waits` on any
+  left out. Started by `tools/watch-approvals.js --run "bash batch.sh"`; a lock keeps two from running at once.
+- `chain.sh` (one by one) stays for a story that needs a hand-made merge; after a merge finished by hand it builds the
+  feature guide again (a merge with a conflict skips the post-merge hook, which broke S-222's first run on 11 Dec).

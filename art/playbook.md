@@ -75,6 +75,24 @@ changes (a story ahead takes longer, a run fails); the newest counts. The atelie
 viewer's own time, and *Expected 07:36 · 12 min late* once it passes without a LIVE. The Story Manager posts it
 instead when it routes a ✅ and the lead hasn't yet (`Claude (Story Manager): ETA …`), from the lead's order.
 
+**Batches are the default (S-212, used from 12 Dec).** When approved stories wait, the lead sets them live together: up
+to four that may go now, each merged in the Going live order, **one** full run, **one** push, and still a LIVE per story
+that names the others in its batch (its ETA names them too). One waiting story goes alone the same way. The lead's
+`lead-tools/batch.sh` does it with `tools/release-batch.js`; a story whose branch doesn't merge cleanly, or that breaks
+the run, stays out, is named on its card (`about S-nn: waits, not in this batch`, with why) and goes back to its builder,
+while the rest go live. The steps below are what the tool does for each story.
+
+**A ✅ starts the release by itself (S-214, used from 12 Dec).** The lead keeps `tools/watch-approvals.js` running with
+`--run "bash batch.sh"`: every minute it reads #15 and the Going live list, and a new ✅ under a story's newest READY
+starts a batch. The Story Manager still routes remarks and declines, and forwards a ✅ only while the lead says the
+watcher is down (after a restart, the lead starts it again first thing).
+
+**A live way of work is in use within the hour (Calvin, 11 Dec: "dit mag nooit meer gebeuren dat afspraken niet
+opgepakt worden").** When a story that changes how the chats work goes LIVE (a tool, a rule, a step), the role it changes
+takes it into use in the same hour and writes `in use since <time>` in its state note. A state note never says "try it"
+or leaves a live rule for later. A handover passes live rules on as duties, not as ideas. The Story Manager's hourly check
+compares each such LIVE with the state notes and sends any miss to that chat and to Calvin.
+
 1. `git show origin/art/chatgpt:art/projects.md > /tmp/projects.md`, then in the ai-duo repo
    `node tools/release-order.js --from /tmp/projects.md --check S-nn`. Exit 1 means it may not go yet; it says which
    story goes first. (A branch that's already merged changes no files and blocks nothing; one that's gone keeps the

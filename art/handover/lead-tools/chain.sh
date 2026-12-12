@@ -18,10 +18,12 @@ while read ID BR FOLDER; do
   if [ -n "$U" ]; then
     for f in $U; do case "$f" in public/atelier.css|README.md) ;; *) echo "CONFLICT outside CSS/README: $f"; exit 2;; esac; done
     python3 $S/keepboth2.py $U && git add $U
+    # a merge finished by hand skips the post-merge hook: build the feature guide here (S-213)
+    node tools/build-features.js >/dev/null && git add docs/features.md
     MSG="Merge $ID on top of main: both sides kept in $(echo $U | tr ' ' ',') ($ID)"
   else MSG="Merge $ID on top of main ($ID)"; fi
   TRAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Lw2VavES3xAJaPGr5w3CAJ"
+Claude-Session: https://claude.ai/code/session_01Lw2VaxEPdRjaMGtU9KFbm3"
   if [ -n "$U" ]; then git commit -q -m "$MSG
 
 $TRAIL" || { echo COMMIT-FAIL; exit 3; }
