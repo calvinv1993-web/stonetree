@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stories redesign sketches</title>
+<style>
+:root { --bg:#f4f3ef; --panel:#fff; --line:#e3e1da; --text:#1d1d1b; --muted:#6d6b66; --you:#2f5fd0; --you-bg:#e8eefc; --wait:#c98a00; --wait-bg:#fff6dc; --ok:#2e8b57; --ok-bg:#e6f4ec; --c:#7b5cc4; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9d7d0; font: 15px/1.4 -apple-system, "Segoe UI", Inter, system-ui, sans-serif; color: var(--text); display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+.frame { width: 390px; height: 844px; background: var(--bg); position: relative; overflow: hidden; border-radius: 24px; box-shadow: 0 6px 30px #0003; display: flex; flex-direction: column; }
+.label { position: absolute; top: -9999px; }
+.bar { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
+.bar b { font-size: 17px; flex: 1; }
+.ic { width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; color: var(--muted); font-size: 18px; }
+.scroll { flex: 1; overflow: hidden; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.sec { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 6px 2px 0; display: flex; justify-content: space-between; }
+.sec span { font-weight: 500; text-transform: none; letter-spacing: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.card.you { border-color: var(--wait); box-shadow: inset 4px 0 0 var(--wait); }
+.t { font-weight: 650; font-size: 16px; line-height: 1.3; }
+.meta { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.state { font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
+.dot.wait { background: var(--wait); } .dot.idle { background: #b9b6ae; }
+.bar2 { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; } .bar2 i { display: block; height: 100%; background: var(--ok); }
+.row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.btn { border: 0; border-radius: 12px; padding: 11px 16px; font: inherit; font-weight: 650; background: var(--text); color: #fff; min-height: 44px; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.small { min-height: 36px; padding: 7px 14px; font-size: 14px; }
+.auto { font-size: 12px; color: var(--c); border: 1px solid #d9cff3; border-radius: 6px; padding: 0 5px; }
+.lane { display: inline-flex; gap: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); font-size: 12px; }
+.lane span { padding: 4px 7px; color: var(--muted); background: var(--panel); }
+.lane span.on { background: var(--text); color: #fff; font-weight: 650; }
+.ask { background: var(--wait-bg); border: 1px solid #f0d48a; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ask .k { font-size: 13px; font-weight: 700; color: #8a5d00; }
+.crit { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
+.crit li { display: flex; gap: 8px; } .crit li::before { content: '○'; color: var(--muted); } .crit li.done::before { content: '✓'; color: var(--ok); font-weight: 700; }
+.fold { font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.msg { display: flex; gap: 8px; font-size: 14px; } .face { width: 26px; height: 26px; border-radius: 50%; flex: none; color: #fff; font-size: 12px; display: grid; place-items: center; font-weight: 700; }
+.note { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; padding-left: 4px; }
+.dock { flex: none; padding: 10px 12px 18px; background: var(--panel); border-top: 1px solid var(--line); display: flex; gap: 8px; }
+.dock .btn { flex: 1; }
+.tabs { display: flex; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
+.tabs span { flex: 1; text-align: center; padding: 11px 0; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs span.on { color: var(--text); font-weight: 650; border-color: var(--text); }
+.story { font-size: 15px; } .story b { font-weight: 650; }
+.thumbs { display: flex; gap: 6px; } .thumbs i { width: 64px; height: 64px; border-radius: 10px; background: linear-gradient(135deg, #2b2b33, #4a4a5a); }
+.time { display: flex; flex-direction: column; gap: 10px; border-left: 2px solid var(--line); margin-left: 12px; padding-left: 14px; }
+.time .msg { margin-left: -28px; }
+.tag { position: absolute; left: 0; right: 0; bottom: 0; }
+h2 { width: 100%; margin: 12px 0 -10px; font-size: 18px; }
+</style></head><body>
+
+<h2>A · One calm page, the action docked at the bottom</h2>
+
+<!-- A: home -->
+<div class="frame" id="A-home">
+  <div class="bar"><span class="face" style="background:linear-gradient(90deg,#e07a5f 50%,#3aa17e 50%)"></span><b>AI-duo</b><span class="ic">○</span><span class="ic">⋯</span></div>
+  <div class="scroll">
+    <div class="sec">Waiting for you <span>2</span></div>
+    <div class="card you">
+      <div class="t">New story always at the bottom of the screen</div>
+      <div class="meta">S-80 · Board and list <span class="auto">Auto</span></div>
+      <div class="row"><div class="state"><span class="dot wait"></span>Review: Claude finished it</div><button class="btn small">Review</button></div>
+    </div>
+    <div class="card you">
+      <div class="t">The atelier gives each project its working agreement</div>
+      <div class="meta">S-77 · Way of work</div>
+      <div class="row"><div class="state"><span class="dot wait"></span>Review: Claude finished it</div><button class="btn small">Review</button></div>
+    </div>
+    <div class="sec">Being worked on <span>3</span></div>
+    <div class="card">
+      <div class="t">One redesign of how a story looks and works</div>
+      <div class="meta">S-81 · Automated <span class="auto">Auto</span></div>
+      <div class="state"><span class="dot"></span>Claude · sketching (T1 of 2)</div>
+      <div class="bar2"><i style="width:15%"></i></div>
+    </div>
+    <div class="card">
+      <div class="t">Ten redesigns of the board</div>
+      <div class="meta">S-79 · Automated</div>
+      <div class="state"><span class="dot"></span>ChatGPT · version 2 posted</div>
+      <div class="bar2"><i style="width:50%"></i></div>
+    </div>
+    <div class="sec">Next up <span>4</span></div>
+    <div class="card"><div class="t">No fixed names or folders</div><div class="state"><span class="dot idle"></span>Ready · Claude picks it up next</div></div>
+    <div class="fold"><span>Done this week · 18</span><span>›</span></div>
+  </div>
+  <div class="dock"><button class="btn ghost">+ New story</button></div>
+</div>
+
+<!-- A: story waiting for you -->
+<div class="frame" id="A-story">
+  <div class="bar"><span class="ic">‹</span><b>S-80</b><span class="ic">⋯</span></div>
+  <div class="scroll">
+    <div class="t" style="font-size:20px">New story always at the bottom of the screen</div>
+    <div class="meta">AI-duo › Board and list · Size S <span class="auto">Auto</span></div>
+    <div class="lane"><span>Draft</span><span>Ready</span><span>Building</span><span class="on">Review</span><span>Done</span></div>
+    <div class="ask">
+      <div class="k">YOUR TURN · REVIEW</div>
+      <div>Claude finished it. <b>+ New story</b> now sits at the bottom of the screen on the list and the board.</div>
+      <div class="thumbs"><i></i><i></i><i></i></div>
+    </div>
+    <div class="sec">Done when <span>6 of 6 ✓ by Claude</span></div>
+    <ul class="crit">
+      <li class="done">On the board it sits at the bottom, as on the list</li>
+      <li class="done">No longer at the foot of the Draft column</li>
+      <li class="done">Stays in view while you scroll, covers no card</li>
+      <li class="done">Starts in the project you're looking at</li>
+      <li class="done">Hidden for someone who can only look</li>
+    </ul>
+    <div class="fold"><span>The story: As a product owner, I want…</span><span>›</span></div>
+    <div class="fold"><span>Conversation · 6 · last: Claude, READY, 12 min</span><span>›</span></div>
+    <div class="fold"><span>Details · priority, feature, for developers</span><span>›</span></div>
+  </div>
+  <div class="dock"><button class="btn ghost">Decline…</button><button class="btn">Approve</button></div>
+</div>
+
+<!-- A: story being worked on -->
+<div class="frame" id="A-working">
+  <div class="bar"><span class="ic">‹</span><b>S-81</b><span class="ic">⋯</span></div>
+  <div class="scroll">
+    <div class="t" style="font-size:20px">One redesign of how a story looks and works</div>
+    <div class="meta">AI-duo › Automated · Size L <span class="auto">Auto</span></div>
+    <div class="lane"><span>Draft</span><span>Ready</span><span class="on">Building</span><span>Review</span><span>Done</span></div>
+    <div class="card"><div class="state"><span class="dot"></span><b>Claude is on it</b> · T1 Sketch the new story</div><div class="meta">Started 18:02 · nothing asked of you now</div></div>
+    <div class="sec">Tasks <span>0 of 2</span></div>
+    <ul class="crit"><li>T1 · Claude: Sketch it (DECISION)</li><li>T2 · Claude: Build it; READY</li></ul>
+    <div class="sec">Done when <span>0 of 7</span></div>
+    <ul class="crit"><li>Opened, a story reads top to bottom in one logical order</li><li>What's asked of me is the first thing I see</li><li>Nothing shown twice…</li></ul>
+    <div class="sec">Latest</div>
+    <div class="msg"><span class="face" style="background:var(--c)">C</span><div><b>Claude</b> · 18:02<br>Started T1.</div></div>
+    <div class="fold"><span>All 5 messages</span><span>›</span></div>
+  </div>
+  <div class="dock"><button class="btn ghost">Write to Claude…</button></div>
+</div>
+
+<h2>B · Tabs: Overview, Conversation, Files</h2>
+<div class="frame" id="B-story">
+  <div class="bar"><span class="ic">‹</span><b>S-80</b><span class="ic">⋯</span></div>
+  <div class="tabs"><span class="on">Overview</span><span>Talk · 6</span><span>Files · 3</span></div>
+  <div class="scroll">
+    <div class="t" style="font-size:20px">New story always at the bottom of the screen</div>
+    <div class="meta">AI-duo › Board and list · In review</div>
+    <div class="ask"><div class="k">YOUR TURN · REVIEW</div><div>Claude finished it. See the Talk tab for its READY.</div>
+      <div class="row"><button class="btn ghost small">Decline…</button><button class="btn small">Approve</button></div></div>
+    <div class="sec">Done when <span>6 of 6</span></div>
+    <ul class="crit"><li class="done">On the board it sits at the bottom</li><li class="done">No longer in the Draft column</li><li class="done">Stays in view, covers no card</li></ul>
+    <div class="sec">The story</div>
+    <div class="story">As a <b>product owner</b>, I want <b>+ New story</b> at the bottom on the board too, so that I always find it in the same place.</div>
+  </div>
+</div>
+
+<h2>C · The story as a timeline, the question pinned on top</h2>
+<div class="frame" id="C-story">
+  <div class="bar"><span class="ic">‹</span><b>S-80</b><span class="ic">⋯</span></div>
+  <div class="scroll">
+    <div class="ask"><div class="k">YOUR TURN · REVIEW</div><div><b>New story always at the bottom</b> is finished.</div>
+      <div class="row"><button class="btn ghost small">Decline…</button><button class="btn small">Approve</button></div></div>
+    <div class="time">
+      <div class="note">● Draft written by Claude from your idea · 17:31</div>
+      <div class="note">● Ready · automated, no draft approval · 17:31</div>
+      <div class="msg"><span class="face" style="background:var(--c)">C</span><div><b>Claude</b> started T1 · 17:33</div></div>
+      <div class="msg"><span class="face" style="background:var(--c)">C</span><div><b>Claude</b> · READY · 17:44<br>+ New story now has one fixed place… <span style="color:var(--muted)">6 ✓</span></div></div>
+      <div class="thumbs"><i></i><i></i><i></i></div>
+    </div>
+    <div class="fold"><span>The story and its criteria</span><span>›</span></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,24 @@
+ok   the Going live order: S-302 after S-301, same file (2. S-302 2026-12-10-batch-302  after S-301 · same files as S-301 · branch b302)
+ok   a dry run: four stories in order, ready, not pushed (0)
+ok   the fifth waits for the next batch; nothing went to main
+ok   one test run for the four
+ok   --push: the four are on main, pushed once through the pre-push hook (0)
+ok   a LIVE line for each of the four (4)
+ok   merged on main in the Going live order, one merge each
+ok   timed: one test run of 0.3 s for the four stories, 1.7 s in all; one at a time: four runs, about 1.2 s of tests alone
+     (with the real suite, about 7.3 min a run: one at a time four stories take about 4 × 7.3 = 29 min of tests; a batch about 7.3 min)
+ok   one story without a ✅: the whole batch stops and names it, nothing on main (release-batch: stopped. Not every story has its yes, so the whole batch waits. S-312 has no yes under its newest READY (the yes was for an e)
+ok   the order check refuses a batch out of order (Out of order: S-322 is merged before S-321 in this push, but goes live after it. Merge that one first.)
+ok   the pre-push hook refuses it too
+ok   in the Going live order the check accepts the batch (release-order: S-321, S-322 may go live now.)
+ok   and so does the pre-push hook (0)
+ok   the batch's run fails: it tries them one by one (0)
+ok   it names the story that fails
+ok   one that goes after it (same file) stays out too
+ok   the others go live without it
+ok   LIVE lines only for the ones that went
+ok   WAYOFWORK.md describes going live in batches
+ok   the agreement names the tool
+ok   and the feature guide
+
+all passed

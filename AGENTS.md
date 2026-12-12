@@ -4,6 +4,10 @@ The game is EMVORI: The Age of Legends. It was called Tilequest, then Lickii Adv
 
 This is a guide for AI agents (and developers) who continue the project: how the code works, the rules that keep it working, and how to check a change. `README.md` is the player-facing reference (features, controls, rules of play). `HANDOVER.md` covers setup.
 
+## Atelier story workflow
+
+For Story Requests or dispatch on the `art/chatgpt` branch, read [Atelier story intake and dispatch](art/handover/story-intake.md) first, including when resuming a session. This scoped note governs who writes and who hands out stories; it does not change the game or release rules below.
+
 ## What it is
 
 - A 2D tile RPG in the style of Tibia: floors, a starter island, vocations, parties, guilds, PvP with skulls, houses, a forge and a main story.
