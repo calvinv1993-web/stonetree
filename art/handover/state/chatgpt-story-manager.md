@@ -40,6 +40,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7649488996 | Direct PR #15 | [7649515410](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7649515410) | `2026-12-12-ai-duo-block-stories-for-days`; authentic webhook f89a4022-f611-11f1-9012-f504c2fe2913 received 09:54:08 UTC, posted 2026-12-12T09:56:07Z. Parser verified AI-duo → Automated → Ready, requester Calvin and exact native request match; source unchanged, only this request leaves Story Requests, no duplicate. Authoritative live lane pending; do not repost. Follow-up to existing AI-limit handling: manual selection of a calendar date plus time within the existing limit, no change to dispatch or the wider S-251 date/time story. |
 
 ## Reconciled follow-ups
 
@@ -56,7 +57,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- PR #15 request `7649488996` (Calvin), webhook `f89a4022-f611-11f1-9012-f504c2fe2913` received 2026-12-12 09:54:08 UTC; sole publication claim `2026-12-12-ai-duo-block-stories-for-days`. Native same-run linking expected; do not repost if interrupted.
+- None.
 
 ## Pending Atelier TODO decisions
 
