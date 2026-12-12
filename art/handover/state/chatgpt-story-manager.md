@@ -39,6 +39,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 | Original PR #15 request | PR #16 mirror | PR #15 outcome | Check |
 | --- | --- | --- | --- |
+| 7648582591 | Direct PR #15 | [7648602415](https://github.com/calvinv1993-web/stonetree/pull/15#issuecomment-7648602415) | `2026-12-12-ai-duo-story-manager-avatar`; authentic webhook 724c84ca-f608-11f1-923c-bdb7d4de3c88 received 08:45:57 UTC, posted 2026-12-12T08:47:17Z. Parser verified AI-duo → Automated → Ready, requester Calvin and exact native request match; source unchanged, only this request leaves Story Requests, no duplicate. Visual/authoritative live lane pending; do not repost. Distinct from S-243: this card adds design/voice/tips, no change to the responder. |
 
 ## Reconciled follow-ups
 
@@ -55,7 +56,7 @@ Status: direct event-driven PR #15 intake enabled for all verified Claude- or Ch
 
 ## In-flight claim
 
-- PR #15 request `7648582591` (Calvin), webhook `724c84ca-f608-11f1-923c-bdb7d4de3c88` received 2026-12-12 08:45:57 UTC; sole publication claim `2026-12-12-ai-duo-story-manager-avatar`. No PR #16 write or mirror required. Native same-run linking expected; do not repost if this run is interrupted.
+- None.
 
 ## Pending Atelier TODO decisions
 
